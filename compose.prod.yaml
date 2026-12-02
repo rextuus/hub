@@ -42,6 +42,8 @@ x-app: &app
     SENTRY_DSN: ${SENTRY_DSN:-}
     # Mailversand (Secret, da Zugangsdaten enthalten sein können). null://null = keine Mails.
     MAILER_DSN: ${MAILER_DSN:-null://null}
+    # Einladungscode für /register (leer = Registrierung geschlossen). Secret.
+    REGISTRATION_CODE: ${REGISTRATION_CODE:-}
     # Anfragen kommen vom Caddy im Dienst web (Docker-Netz) bzw. dahinter vom VPS – beides private Adressen.
     # Damit erkennt Symfony https und die echte Gast-IP (X-Forwarded-*, von web gesetzt bzw. geprüft).
     SYMFONY_TRUSTED_PROXIES: private_ranges

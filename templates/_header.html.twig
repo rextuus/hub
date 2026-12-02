@@ -19,7 +19,7 @@
                     {% if app.user %}
                         <div class="dropdown">
                             <button class="btn btn-outline-light btn-sm dropdown-toggle d-flex align-items-center px-3" type="button" data-bs-toggle="dropdown">
-                                {{ ux_icon('lucide:user', {class: 'me-2'}) }} {{ app.user.userIdentifier }}
+                                {{ ux_icon('lucide:user', {class: 'me-2'}) }} {{ app.user.publicName }}
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg mt-2">
                                 <li>

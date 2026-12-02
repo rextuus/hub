@@ -48,7 +48,10 @@ class UserAuthenticator extends AbstractLoginFormAuthenticator
             return new RedirectResponse($targetPath);
         }
 
-        return new RedirectResponse($this->urlGenerator->generate('admin'));
+        // Nur Admins dürfen ins Backend; alle anderen landen auf der Startseite (sonst 403 direkt nach dem Login)
+        $route = \in_array('ROLE_ADMIN', $token->getRoleNames(), true) ? 'admin' : 'app_landing_page';
+
+        return new RedirectResponse($this->urlGenerator->generate($route));
     }
 
     protected function getLoginUrl(Request $request): string

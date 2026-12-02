@@ -58,6 +58,7 @@ SENTRY_DSN = [[HUB_SENTRY_DSN]]
 IMGPROXY_KEY = [[HUB_IMGPROXY_KEY]]
 IMGPROXY_SALT = [[HUB_IMGPROXY_SALT]]
 MAILER_DSN = [[HUB_MAILER_DSN]]
+REGISTRATION_CODE = [[HUB_REGISTRATION_CODE]]
 
 # Datenbank (nicht ändern, sonst passt es nicht mehr zum bestehenden Volume)
 MYSQL_DATABASE = hub

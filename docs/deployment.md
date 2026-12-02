@@ -76,6 +76,7 @@ Netz. Fällt einer davon aus, scheitert der Build – die laufende Version bleib
    | `HUB_GEMINI_API_KEY` | `GEMINI_API_KEY` von securitas (Pflicht; ohne Wert startet `app` nicht) |
    | `HUB_SENTRY_DSN` | `SENTRY_DSN` von securitas bzw. aus Sentry. Ohne Sentry: Zeile im Stack-Environment löschen |
    | `HUB_MAILER_DSN` | `null://null` (Hub verschickt keine Mails) |
+| `HUB_REGISTRATION_CODE` | neu: `openssl rand -hex 8` – Einladungscode für `/register`; weitergeben an alle, die ein Konto bekommen sollen |
    | `HUB_IMGPROXY_KEY` | neu: `openssl rand -hex 32` (Pflicht; gilt für `app` und `imgproxy`) |
    | `HUB_IMGPROXY_SALT` | neu: `openssl rand -hex 32` (Pflicht) |
 

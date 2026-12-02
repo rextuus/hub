@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{% block title %}Registrieren · WH-Company{% endblock %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h1 class="h3 mb-3 font-weight-normal text-center">
+                        {{ ux_icon('lucide:user-plus', {class: 'me-2'}) }}Konto anlegen
+                    </h1>
+
+                    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+                        {{ form_row(form.displayName) }}
+                        {{ form_row(form.email) }}
+                        {{ form_row(form.plainPassword.first) }}
+                        {{ form_row(form.plainPassword.second) }}
+                        {{ form_row(form.inviteCode) }}
+
+                        <div class="d-grid">
+                            <button class="btn btn-primary" type="submit">
+                                {{ ux_icon('lucide:user-plus', {class: 'me-1'}) }}Registrieren
+                            </button>
+                        </div>
+                    {{ form_end(form) }}
+
+                    <p class="text-center mt-3 mb-0 small">
+                        Schon ein Konto? <a href="{{ path('app_login') }}">Anmelden</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
