@@ -1,0 +1,115 @@
+id: stochastics.probability
+title: Wahrscheinlichkeit und Baumdiagramme
+summary: Laplace, Gegenereignis, Pfadregeln, bedingte Wahrscheinlichkeit – und der Klassiker mit dem falsch-positiven Test.
+
+levels:
+  - |
+    **Wahrscheinlichkeit** misst, wie sicher etwas ist – als Zahl zwischen 0 (unmöglich) und 1 (sicher), oft auch
+    in Prozent. Beim fairen Würfel hat jede Zahl die Chance $\frac16$, weil alle sechs Seiten gleich wahrscheinlich
+    sind.
+
+    Allgemein, wenn alle Ausgänge gleich wahrscheinlich sind:
+
+    $$P = \frac{\text{günstige Fälle}}{\text{mögliche Fälle}}$$
+
+    Eine gerade Zahl würfeln: günstig sind 2, 4, 6 – also $\frac36 = \frac12$.
+
+    Passiert etwas in **mehreren Schritten** (zweimal würfeln, Kugeln ziehen), zeichnet man ein
+    **Baumdiagramm**: Jeder Ast ist ein möglicher Ausgang, an den Ästen stehen die Wahrscheinlichkeiten.
+  - |
+    **Gegenereignis:** $P(\overline{A}) = 1 - P(A)$. Oft viel einfacher: „mindestens eine Sechs bei drei Würfen“
+    $= 1 - P(\text{keine Sechs}) = 1 - \left(\frac56\right)^3$.
+
+    **Pfadregeln im Baumdiagramm:**
+
+    - **Entlang eines Pfades multiplizieren** – erst A, dann B: $P = P(A) \cdot P(B \text{ danach})$
+    - **Mehrere Pfade addieren** – wenn mehrere Wege zum Ergebnis führen
+
+    **Mit oder ohne Zurücklegen:** Legt man eine gezogene Kugel nicht zurück, ändern sich die Wahrscheinlichkeiten
+    im zweiten Schritt.
+  - |
+    **Bedingte Wahrscheinlichkeit** $P_B(A)$ (auch $P(A \mid B)$): Wie wahrscheinlich ist $A$, **wenn man schon
+    weiß**, dass $B$ eingetreten ist?
+
+    $$P_B(A) = \frac{P(A \cap B)}{P(B)}$$
+
+    **Vierfeldertafel:** Zwei Merkmale (z. B. krank/gesund und Test positiv/negativ) in einer Tabelle – damit lassen
+    sich bedingte Wahrscheinlichkeiten oft leichter ablesen als im Baum. Ein umgedrehter Baum (erst Test, dann
+    krank) beantwortet die Frage, die Patienten eigentlich interessiert.
+
+    **Unabhängigkeit:** $A$ und $B$ sind unabhängig, wenn $P(A \cap B) = P(A) \cdot P(B)$ – das Wissen über $B$
+    ändert nichts an $A$. Zwei Würfelwürfe sind unabhängig; Ziehen ohne Zurücklegen nicht.
+  - |
+    **Satz von Bayes:** $P_B(A) = \frac{P_A(B) \cdot P(A)}{P(B)}$ – er dreht die Bedingung um. Der berühmte
+    Denkfehler (*base rate fallacy*): Ein Test mit 99 % Trefferquote auf eine Krankheit, die nur 1 von 1000 hat,
+    liefert trotzdem überwiegend **falsch-positive** Befunde – weil es so viel mehr Gesunde gibt.
+
+    **Kombinatorik** für Laplace-Rechnungen: $n!$ Reihenfolgen von $n$ Dingen; $\binom{n}{k}$ Möglichkeiten, $k$ aus $n$
+    ohne Reihenfolge auszuwählen (Lotto: $\binom{49}{6} \approx 14$ Millionen).
+
+    **Ausblick Binomialverteilung:** $n$ unabhängige Versuche mit Trefferwahrscheinlichkeit $p$:
+    $P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$ – genau die Pfadregeln, systematisch gezählt.
+
+steps:
+  - type: number
+    id: laplace
+    question: Wie groß ist die Wahrscheinlichkeit, mit einem fairen Würfel eine Zahl größer als 4 zu würfeln?
+    answer: 1/3
+    hint: Welche Zahlen sind größer als 4? Wie viele gibt es insgesamt?
+    explain: Günstig sind 5 und 6, also $\frac26 = \frac13$.
+
+  - type: number
+    id: complement
+    question: Wie groß ist die Wahrscheinlichkeit, bei zwei Würfen **mindestens eine** Sechs zu würfeln?
+    answer: 11/36
+    hint: Rechne über das Gegenereignis „keine Sechs“, $\left(\frac56\right)^2$.
+    explain: $1 - \left(\frac56\right)^2 = 1 - \frac{25}{36} = \frac{11}{36} \approx 30{,}6\,\%$.
+
+  - type: match
+    id: rules
+    question: Welche Regel passt?
+    pairs:
+      - ['erst A, dann B (ein Pfad)', 'Wahrscheinlichkeiten **multiplizieren**']
+      - ['A oder B (mehrere Pfade)', 'Wahrscheinlichkeiten der Pfade **addieren**']
+      - ['„mindestens einmal“', 'über das Gegenereignis, $1 - P(\text{keinmal})$']
+      - ['alle Ausgänge gleich wahrscheinlich', '$\frac{\text{günstige}}{\text{mögliche}}$']
+
+  - type: number
+    id: without-replacement
+    question: In einer Urne liegen 3 rote und 2 blaue Kugeln. Du ziehst zweimal **ohne Zurücklegen**. Wie wahrscheinlich sind beide rot?
+    answer: 3/10
+    hint: Nach der ersten roten Kugel liegen noch 2 rote unter 4 Kugeln.
+    explain: $\frac35 \cdot \frac24 = \frac{6}{20} = \frac{3}{10}$.
+
+  - type: number
+    id: two-paths
+    question: Gleiche Urne (3 rot, 2 blau), zweimal ohne Zurücklegen. Wie wahrscheinlich ziehst du **genau eine** rote Kugel?
+    answer: 3/5
+    hint: Zwei Pfade führen dahin – rot-blau und blau-rot. Beide berechnen und addieren.
+    explain: $\frac35 \cdot \frac24 + \frac25 \cdot \frac34 = \frac{6}{20} + \frac{6}{20} = \frac{12}{20} = \frac35$.
+
+  - type: choice
+    id: independent
+    question: Welche Ereignisse sind **unabhängig**?
+    options:
+      - Zwei Münzwürfe nacheinander
+      - Zweimal Ziehen ohne Zurücklegen
+      - „Es regnet“ und „die Straße ist nass“
+      - Erste und zweite Karte beim Ziehen aus demselben Stapel
+    answer: Zwei Münzwürfe nacheinander
+    explain: Die Münze hat kein Gedächtnis – das erste Ergebnis ändert nichts am zweiten.
+
+  - type: number
+    id: conditional
+    question: In einer Klasse spielen 12 von 30 Kindern ein Instrument, 9 davon sind Mädchen. Du wählst zufällig ein Kind, das ein Instrument spielt. Wie wahrscheinlich ist es ein Mädchen?
+    answer: 3/4
+    hint: Bedingung „spielt ein Instrument“ – du schaust nur auf die 12.
+    explain: $P_{\text{Instrument}}(\text{Mädchen}) = \frac{9}{12} = \frac34$.
+
+  - type: choice
+    id: base-rate
+    question: Eine Krankheit hat 1 von 1000 Menschen. Ein Test erkennt jeden Kranken, ist aber bei 1 % der Gesunden fälschlich positiv. Dein Test ist positiv. Wie wahrscheinlich bist du krank?
+    options: ['etwa 9 %', 'etwa 99 %', 'etwa 50 %', 'genau 1 %']
+    answer: 'etwa 9 %'
+    hint: Denk an 100 000 Menschen. Wie viele Kranke werden positiv getestet, wie viele Gesunde?
+    explain: Von 100 000 sind 100 krank (alle positiv) und rund 999 Gesunde falsch-positiv. $\frac{100}{1099} \approx 9\,\%$ – die seltene Krankheit macht den Unterschied.

@@ -18,7 +18,7 @@ MYSQL_ROOT = $(DC) exec -T database mysql -uroot -p'!ChangeMe!'
 MEDIA_SRC ?= ../hub-altbestand/media
 
 .DEFAULT_GOAL := help
-.PHONY: help up down restart logs sh console install db db-test admin media seed advent-demo sass watch tailwind test lint qa \
+.PHONY: help up down restart logs sh console install db db-test admin media seed advent-demo sass watch tailwind test lint qa shellcraft \
         probe-up probe-down probe-status probe-logs
 
 help: ## Diese Hilfe
@@ -90,11 +90,15 @@ test: ## PHPUnit
 
 # --skip-property-types: BetAI (PlacedBet, Bankroll) hat float-Properties auf decimal-Spalten – bekannt, unabhängig
 # vom Rest. Voller Check: make console CMD=doctrine:schema:validate
-lint: ## Container, Twig, YAML, Doctrine-Schema prüfen
+lint: ## Container, Twig, YAML, Doctrine-Schema, Shellcraft-Inhalte prüfen
 	@$(CONSOLE) lint:container
 	@$(CONSOLE) lint:twig templates
 	@$(CONSOLE) lint:yaml config docs/advent
 	@$(CONSOLE) doctrine:schema:validate --skip-property-types
+	@$(CONSOLE) app:shellcraft:validate
+
+shellcraft: ## Shellcraft-Inhalte prüfen (content/shellcraft/, nach dem Schreiben einer Lektion)
+	@$(CONSOLE) app:shellcraft:validate
 
 qa: lint test ## Alle Prüfungen
 

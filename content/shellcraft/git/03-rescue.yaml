@@ -1,0 +1,146 @@
+id: git.rescue
+title: Git-Rettung – stash, reset, revert, reflog
+summary: Arbeit kurz beiseitelegen, Commits zurücknehmen, und verloren geglaubte Stände wiederfinden.
+
+levels:
+  - |
+    Mit Git geht fast nichts endgültig verloren – solange man es einmal **committet** hat. Für die üblichen
+    Pannen gibt es je ein Werkzeug:
+
+    - **Kurz weglegen:** Du bist mitten in einer Änderung, musst aber schnell etwas anderes reparieren. `git stash`
+      legt deine Änderungen in eine Schublade, `git stash pop` holt sie wieder heraus.
+    - **Letzten Commit zurücknehmen:** Falsche Nachricht, Datei vergessen, oder ganz daneben – dafür gibt es
+      `reset`, `revert` und `commit --amend`.
+    - **„Ich habe alles kaputt gemacht“:** Git führt ein Tagebuch über jede Bewegung, das **Reflog**. Darin findest
+      du auch Stände, die in keinem Branch mehr auftauchen.
+  - |
+    **Stash:** `git stash` (Änderungen weglegen) · `git stash list` · `git stash pop` (zurückholen und aus der Liste
+    löschen) · `git stash apply` (zurückholen, aber behalten).
+
+    **Letzten Commit ändern:** `git commit --amend` – ergänzt vergessene Dateien (vorher `git add`) oder ändert die
+    Nachricht. Erzeugt einen **neuen** Commit, also nur, wenn er noch nicht gepusht ist.
+
+    **reset** setzt den Branch-Zeiger zurück:
+
+    - `git reset --soft HEAD~1` – Commit weg, Änderungen bleiben **vorgemerkt**
+    - `git reset HEAD~1` (= `--mixed`) – Commit weg, Änderungen bleiben in den Dateien, **nicht** vorgemerkt
+    - `git reset --hard HEAD~1` – Commit **und** Änderungen weg
+
+    `HEAD~1` heißt „ein Commit vor dem aktuellen“.
+  - |
+    **revert statt reset, wenn schon gepusht:** `git revert <hash>` erzeugt einen **neuen** Commit, der die
+    Änderungen eines alten rückgängig macht. Die Geschichte bleibt erhalten, niemand bekommt Probleme beim Pullen.
+
+    - lokal, noch nicht gepusht → `reset` oder `commit --amend`
+    - schon geteilt → `revert`
+
+    **Reflog:** `git reflog` listet, wohin `HEAD` in den letzten Wochen gezeigt hat – auch nach `reset --hard` oder
+    einem gelöschten Branch. Mit dem Hash daraus holt man den Stand zurück: `git reset --hard <hash>` oder
+    `git branch rettung <hash>`.
+
+    **Uncommittete Änderungen** nach `git reset --hard` oder `git restore` sind dagegen wirklich weg – das Reflog
+    kennt nur Commits.
+  - |
+    **Wie lange hält das Reflog?** Standardmäßig 90 Tage für erreichbare, 30 Tage für unerreichbare Einträge
+    (`gc.reflogExpire`, `gc.reflogExpireUnreachable`). Erst danach räumt `git gc` die Objekte weg. Das Reflog ist
+    **lokal** – auf einem frischen Clone gibt es die Einträge nicht.
+
+    **Gestashte Arbeit verloren?** Ein gedroppter Stash ist ein unerreichbarer Commit; `git fsck --unreachable |
+    grep commit` findet ihn noch eine Weile.
+
+    **Nur eine Datei aus einem alten Stand:** `git restore --source=<hash> -- pfad/datei`.
+
+    **Force-Push sicherer:** Musst du doch eine geteilte Geschichte umschreiben, dann mit
+    `git push --force-with-lease` – das bricht ab, wenn auf dem Server inzwischen jemand anderes etwas gepusht hat.
+
+    **Fehler eingrenzen:** `git bisect` sucht per binärer Suche den Commit, der einen Fehler eingebaut hat – bei
+    1000 Commits in etwa 10 Schritten.
+
+steps:
+  - type: command
+    id: stash
+    task: Du bist mitten in einer Änderung und musst schnell einen anderen Fehler reparieren. Lege deine Änderungen beiseite, ohne sie zu committen.
+    accept:
+      - 'git stash'
+      - 'git stash push'
+    hint: Das englische Wort für „verstauen“.
+    solution: git stash
+    explain: Danach ist das Arbeitsverzeichnis sauber. Zurück holst du alles mit `git stash pop`.
+
+  - type: command
+    id: stash-pop
+    task: Der Fehler ist behoben. Hol deine beiseitegelegten Änderungen zurück und entferne sie aus der Ablage.
+    accept:
+      - 'git stash pop'
+    hint: Vom Stapel nehmen …
+    solution: git stash pop
+    explain: '`git stash apply` holt sie auch zurück, lässt sie aber zusätzlich in der Liste.'
+
+  - type: command
+    id: amend
+    task: Du hast gerade committet und dabei `README.md` vergessen. Die Datei ist schon mit `git add` vorgemerkt. Füge sie dem **letzten** Commit hinzu, ohne die Nachricht zu ändern.
+    accept:
+      - 'git commit --amend --no-edit'
+    hint: '`git commit` hat einen Schalter zum Nachbessern – und einen, um die Nachricht zu behalten.'
+    solution: git commit --amend --no-edit
+    explain: Ohne `--no-edit` öffnet sich der Editor für die Nachricht. Nur machen, solange der Commit nicht gepusht ist.
+
+  - type: match
+    id: reset-modes
+    question: Was bleibt nach `git reset … HEAD~1` übrig?
+    pairs:
+      - ['`--soft`', 'Änderungen bleiben vorgemerkt']
+      - ['`--mixed` (Standard)', 'Änderungen bleiben in den Dateien, nicht vorgemerkt']
+      - ['`--hard`', 'Commit und Änderungen sind weg']
+
+  - type: choice
+    id: revert-or-reset
+    question: Ein fehlerhafter Commit ist schon auf dem Server, und andere haben ihn gezogen. Wie machst du ihn rückgängig?
+    options: ['git revert <hash>', 'git reset --hard HEAD~1', 'git commit --amend', 'git stash']
+    answer: 'git revert <hash>'
+    explain: '`revert` erzeugt einen neuen Gegen-Commit und schreibt keine geteilte Geschichte um.'
+
+  - type: terminal
+    id: reflog
+    task: Du hast aus Versehen `git reset --hard HEAD~3` gemacht – drei Commits sind weg. Finde heraus, wo `HEAD` vorher stand, und setze den Branch dorthin zurück.
+    scenario:
+      'git log --oneline': |
+        3e1f7a2 (HEAD -> main) Docker: Healthcheck
+        91bd4c0 Erste Version
+      'git reflog': |
+        3e1f7a2 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~3
+        c8d2f19 HEAD@{1}: commit: Mathe: Graphen
+        5a0e7b3 HEAD@{2}: commit: Mathe: KaTeX
+        f41c6d8 HEAD@{3}: commit: Mathe: Bereich
+        3e1f7a2 (HEAD -> main) HEAD@{4}: commit: Docker: Healthcheck
+      'git status': |
+        Auf Branch main
+        nichts zu committen, Arbeitsverzeichnis unverändert
+    goal:
+      - 'git reset --hard c8d2f19'
+      - 'git reset --hard HEAD@{1}'
+    goal_output: |
+      HEAD ist jetzt bei c8d2f19 Mathe: Graphen
+    hint: '`git reflog` zeigt, wohin HEAD vorher zeigte. Der Eintrag direkt vor dem Reset ist der richtige.'
+    solution: git reset --hard c8d2f19
+    explain: Das Reflog merkt sich jede Bewegung von HEAD – damit sind auch „weg-resettete“ Commits wieder erreichbar.
+
+  - type: choice
+    id: reflog-limits
+    question: Was kann das Reflog **nicht** zurückholen?
+    options:
+      - Änderungen, die nie committet wurden und mit `git restore` verworfen sind
+      - Commits nach einem `git reset --hard`
+      - Einen gelöschten lokalen Branch
+      - Den Stand vor einem missglückten Rebase
+    answer: Änderungen, die nie committet wurden und mit `git restore` verworfen sind
+    explain: Das Reflog kennt nur Commits. Was nie committet war, ist nach `restore` oder `reset --hard` weg – im Zweifel lieber einmal mehr committen oder stashen.
+
+  - type: command
+    id: force-with-lease
+    task: Du musst einen umgeschriebenen Feature-Branch pushen – aber nur, falls niemand anderes inzwischen etwas dorthin gepusht hat. Welcher Push ist der sichere?
+    accept:
+      - 'git push --force-with-lease'
+    hint: Es gibt eine vorsichtige Variante von `--force`.
+    solution: git push --force-with-lease
+    explain: '`--force-with-lease` bricht ab, wenn der Server-Stand nicht mehr dem entspricht, den du zuletzt gesehen hast.'

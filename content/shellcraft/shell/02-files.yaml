@@ -1,0 +1,109 @@
+id: shell.files
+title: Dateien anfassen – mkdir, cp, mv, rm
+summary: Ordner anlegen, kopieren, verschieben, löschen – und warum es keinen Papierkorb gibt.
+
+levels:
+  - |
+    Bleiben wir im **Bürogebäude**: Jetzt willst du nicht nur herumlaufen, sondern Akten bewegen.
+
+    - `mkdir` stellt einen **neuen Aktenordner** ins Regal.
+    - `cp` macht eine **Fotokopie** – das Original bleibt liegen.
+    - `mv` **trägt** eine Akte woanders hin (oder klebt ein neues Etikett drauf – Umbenennen ist auch nur Verschieben).
+    - `rm` wirft eine Akte **in den Reißwolf**.
+
+    Wichtig: Im Terminal gibt es **keinen Papierkorb**. Was `rm` löscht, ist weg. Deshalb schauen Profis vorher
+    lieber zweimal hin.
+  - |
+    Die Grundform ist immer **Befehl Quelle Ziel**:
+
+    ```terminal
+    $ mkdir backup
+    $ cp compose.yaml backup/
+    $ mv notizen.txt alt.txt
+    $ rm alt.txt
+    ```
+
+    - `mkdir -p a/b/c` legt auch alle Zwischenordner an (und meckert nicht, wenn es sie schon gibt).
+    - Für **Ordner** brauchen `cp` und `rm` den Schalter `-r` (rekursiv): `cp -r config config.bak`.
+    - `touch datei` legt eine leere Datei an (oder aktualisiert nur das Datum).
+  - |
+    Ein paar Schalter, die dir Ärger ersparen:
+
+    - `-i` fragt vor dem Überschreiben bzw. Löschen nach, `-v` sagt, was passiert.
+    - `cp -a` kopiert mit allen Rechten, Besitzern und Zeitstempeln – gut für Backups.
+    - `mv -n` überschreibt nichts, was schon existiert.
+
+    Und die gefährlichste Zeile im Unix-Universum: `rm -rf` mit einer leeren Variable dahinter. `rm -rf "$DIR/"` löscht
+    bei leerem `$DIR` plötzlich `/`. Darum: Variablen in Anführungszeichen und vorher mit `echo` testen.
+  - |
+    `mv` innerhalb **eines** Dateisystems benennt nur den Verzeichniseintrag um (Inode bleibt gleich) – das ist atomar
+    und sofort fertig, egal wie groß die Datei ist. Über Dateisystemgrenzen hinweg wird kopiert und gelöscht.
+    Atomare Updates von Konfigurationen macht man daher so: in eine Temp-Datei im **selben** Ordner schreiben, dann
+    per `mv` drüberschieben.
+
+    `rm` entfernt nur den Namen (den Link); der Speicher wird frei, wenn kein Link und kein offener Dateideskriptor
+    mehr darauf zeigt. Deshalb wird eine gelöschte, aber von einem Prozess noch geöffnete Logdatei nicht kleiner –
+    `lsof +L1` findet solche Leichen. Für Ordnerbäume mit Rechten und Links ist `rsync -a` oft die bessere Wahl als `cp`.
+
+steps:
+  - type: command
+    id: mkdir-p
+    task: Lege die Ordnerstruktur `backup/2026/12` an – in **einem** Befehl, inklusive der Zwischenordner.
+    accept:
+      - 'mkdir -p backup/2026/12'
+    hint: '`mkdir` braucht einen Schalter, damit es die Eltern-Ordner gleich mit anlegt.'
+    solution: mkdir -p backup/2026/12
+    explain: '`-p` steht für *parents*. Gibt es die Ordner schon, passiert einfach nichts.'
+
+  - type: command
+    id: cp-r
+    task: Kopiere den ganzen Ordner `config` nach `config.bak`.
+    accept:
+      - 'cp -r config config.bak'
+      - 'cp -R config config.bak'
+      - 'cp -a config config.bak'
+    hint: Ordner kopiert man rekursiv.
+    solution: cp -r config config.bak
+    explain: Ohne `-r` weigert sich `cp` bei Ordnern. `-a` würde zusätzlich Rechte und Zeitstempel erhalten.
+
+  - type: choice
+    id: mv-rename
+    question: Wie benennst du `alt.txt` in `neu.txt` um?
+    options: ['mv alt.txt neu.txt', 'rename alt.txt neu.txt', 'cp alt.txt neu.txt', 'mv neu.txt alt.txt']
+    answer: 'mv alt.txt neu.txt'
+    explain: Umbenennen ist Verschieben an einen neuen Namen – Quelle zuerst, Ziel danach. `cp` würde eine Kopie anlegen.
+
+  - type: predict
+    id: rm-dir
+    code: |
+      $ rm logs
+    options:
+      - "rm: cannot remove 'logs': Is a directory"
+      - Der Ordner wird gelöscht
+      - Der Ordner landet im Papierkorb
+      - Es passiert gar nichts
+    answer: "rm: cannot remove 'logs': Is a directory"
+    explain: Für Ordner braucht `rm` den Schalter `-r`. Einen Papierkorb gibt es im Terminal nicht.
+
+  - type: explain
+    title: Erst gucken, dann löschen
+    body: |
+      Ein guter Reflex: Bevor du mit Platzhaltern löschst, zeig dir an, was getroffen würde.
+
+      ```terminal
+      $ ls *.log
+      app.log  error.log  old.log
+      $ rm *.log
+      ```
+
+      Oder lass dir jede Datei bestätigen: `rm -i *.log`.
+
+  - type: command
+    id: rm-r
+    task: Lösche den Ordner `cache` samt Inhalt – und lass dir **jede gelöschte Datei anzeigen**.
+    accept:
+      - 'rm -rv cache'
+      - 'rm -rfv cache'
+    hint: Rekursiv löschen und dabei gesprächig sein (*verbose*).
+    solution: rm -rv cache
+    explain: '`-v` zeigt jede gelöschte Datei. Mit `-f` gäbe es keine Rückfragen bei schreibgeschützten Dateien.'

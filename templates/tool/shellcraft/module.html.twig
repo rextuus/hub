@@ -1,0 +1,53 @@
+{% extends 'tool/shellcraft/layout.html.twig' %}
+
+{% block sc_title %}{{ module.title }}{% endblock %}
+
+{% block content %}
+<div class="sc-narrow">
+    <a class="sc-link sc-back" href="{{ path('app_shellcraft_index') }}">{{ ux_icon('lucide:arrow-left') }} Alle Module</a>
+
+    <header class="sc-modhead" style="--c: {{ module.color }}">
+        <span class="sc-modhead__icon">{{ ux_icon(module.icon) }}</span>
+        <div>
+            <p class="sc-eyebrow">$ cd module/{{ module.id }}</p>
+            <h1 class="sc-h1">{{ module.title }}</h1>
+            <p class="sc-lead">{{ module.description }}</p>
+        </div>
+    </header>
+
+    {% if lessons is empty %}
+        <p class="sc-muted">Für dieses Modul gibt es noch keine Lektionen.</p>
+    {% else %}
+        <ol class="sc-path" style="--c: {{ module.color }}">
+            {% for item in lessons %}
+                {% set lesson = item.lesson %}
+                {% set isRec = recommended and recommended.id == lesson.id %}
+                <li class="sc-path__item is-{{ item.state }}{{ isRec ? ' is-recommended' : '' }}">
+                    <span class="sc-path__dot" aria-hidden="true">
+                        {% if item.state == 'done' %}{{ ux_icon('lucide:check') }}{% else %}{{ loop.index }}{% endif %}
+                    </span>
+                    <a class="sc-path__card" href="{{ path('app_shellcraft_lesson', {module: module.id, lesson: lesson.slug}) }}"{% if isRec %} data-sc-key="enter"{% endif %}>
+                        <div class="sc-path__text">
+                            {% if isRec %}<span class="sc-path__flag">Empfohlen</span>{% endif %}
+                            <span class="sc-path__title">
+                                {{ lesson.title }}
+                                {% if item.mastered %}<span class="sc-path__star" title="Gemeistert: alle Aufgaben in Kasten 5">{{ ux_icon('lucide:star') }}</span>{% endif %}
+                            </span>
+                            <span class="sc-path__summary">{{ lesson.summary }}</span>
+                            <span class="sc-path__meta">
+                                ~{{ lesson.minutes }} Min. · {{ lesson.exercises|length }} Aufgaben
+                                {% if item.state == 'done' %} · {{ item.progress.bestScore }}/{{ lesson.exercises|length }} auf Anhieb{% endif %}
+                                {% if item.state == 'started' %} · bei Schritt {{ item.progress.currentStep + 1 }}{% endif %}
+                            </span>
+                        </div>
+                        <span class="sc-path__cta">
+                            {% if item.state == 'done' %}Nochmal{% elseif item.state == 'started' %}Weiter{% else %}Starten{% endif %}
+                            {{ ux_icon('lucide:chevron-right') }}
+                        </span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+</div>
+{% endblock %}

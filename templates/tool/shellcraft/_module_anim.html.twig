@@ -1,0 +1,197 @@
+{#
+    Kleine Szene oben in der Modul-Kachel: zeigt mit Augenzwinkern, was das Werkzeug kann (docs/shellcraft/concept.md).
+    Reines HTML/CSS (_shellcraft.scss → „Modul-Szenen“). Animierte Elemente tragen .sc-a und wählen ihre Keyframes
+    über --k: sc-in-N / sc-draw-N / sc-fill-N starten bei N % des gemeinsamen Takts --d der Szene, so bleibt alles
+    synchron. --t verschiebt Dauerschleifen (Rauch, Pakete). Im Ruhezustand steht das Standbild bei --p.
+    Braucht `module`. Unbekannte Module bekommen das große Icon. Mathe-Szenen zeichnen in ein SVG (.sc-plot).
+#}
+{% set id = module.id %}
+<div class="sc-anim sc-anim--{{ id }}" aria-hidden="true">
+{% if id == 'shell' %}
+    <span class="sc-anim__cmd"><b>$</b> sl</span>
+    <div class="sc-sl sc-a">
+        <span class="sc-sl__smoke"><i class="sc-a"></i><i class="sc-a" style="--t: .4s"></i><i class="sc-a" style="--t: .8s"></i></span>
+<pre class="sc-a">     ++      +------ ____
+     ||      |+-+ |  |   \@@@@@@@@@@@
+   /---------|| | |  |    \@@@@@@@@@@@@@_
+  + ========  +-+ |  |                  |
+ _|--O========O~\-+  |__________________|
+//// \_/      \_/       (O)       (O)</pre>
+    </div>
+{% elseif id == 'text' %}
+    <span class="sc-anim__cmd"><b>$</b> grep ERROR app.log</span>
+    <div class="sc-grep">
+        <span class="sc-a">INFO&nbsp; boot ok</span>
+        <span class="sc-a is-hit">ERROR db timeout</span>
+        <span class="sc-a">INFO&nbsp; GET /health 200</span>
+        <span class="sc-a">WARN&nbsp; slow query</span>
+        <span class="sc-a is-hit">ERROR disk full</span>
+    </div>
+    <i class="sc-grep__scan sc-a"></i>
+{% elseif id == 'git' %}
+    <span class="sc-anim__cmd"><b>$</b> git merge feature</span>
+    <svg class="sc-git" viewBox="0 0 200 64" preserveAspectRatio="xMidYMid meet">
+        <path class="sc-a sc-git__main" pathLength="1" style="--k: sc-draw-0" d="M10 48 H190"></path>
+        <path class="sc-a sc-git__branch" pathLength="1" style="--k: sc-draw-15" d="M55 48 C75 48 72 18 92 18 H128 C148 18 145 48 165 48"></path>
+        <circle class="sc-a" style="--k: sc-in-0" cx="20" cy="48" r="4.5"></circle>
+        <circle class="sc-a" style="--k: sc-in-5" cx="55" cy="48" r="4.5"></circle>
+        <circle class="sc-a is-branch" style="--k: sc-in-25" cx="98" cy="18" r="4.5"></circle>
+        <circle class="sc-a" style="--k: sc-in-30" cx="112" cy="48" r="4.5"></circle>
+        <circle class="sc-a is-branch" style="--k: sc-in-35" cx="128" cy="18" r="4.5"></circle>
+        <circle class="sc-a is-merge" style="--k: sc-in-45" cx="165" cy="48" r="5.5"></circle>
+        <text x="186" y="60" text-anchor="end">main</text>
+        <text class="is-branch" x="110" y="8" text-anchor="middle">feature</text>
+    </svg>
+{% elseif id == 'docker' %}
+    <span class="sc-anim__cmd"><b>$</b> docker run</span>
+    <div class="sc-dock">
+        <div class="sc-dock__box sc-a" style="--k: sc-in-30; left: 50%; bottom: 22px">app<i class="sc-a" style="--k: sc-in-40"></i></div>
+        <div class="sc-dock__box sc-a" style="--k: sc-in-0; left: 18%">web<i class="sc-a" style="--k: sc-in-10"></i></div>
+        <div class="sc-dock__box sc-a" style="--k: sc-in-10; left: 50%">db<i class="sc-a" style="--k: sc-in-20"></i></div>
+        <div class="sc-dock__box sc-a" style="--k: sc-in-20; left: 82%">cache<i class="sc-a" style="--k: sc-in-30"></i></div>
+        <span class="sc-dock__hull"></span>
+    </div>
+{% elseif id == 'compose' %}
+    <span class="sc-anim__cmd"><b>$</b> docker compose up</span>
+    <div class="sc-net">
+        <span class="sc-net__line"></span>
+        <span class="sc-net__node sc-a" style="--k: sc-in-0; left: 14%">proxy</span>
+        <span class="sc-net__node sc-a" style="--k: sc-in-10; left: 50%">app</span>
+        <span class="sc-net__node sc-a" style="--k: sc-in-20; left: 86%">db</span>
+        <i class="sc-net__pkt sc-a" style="--t: .6s"></i>
+        <i class="sc-net__pkt sc-net__pkt--back sc-a" style="--t: 1.8s"></i>
+    </div>
+{% elseif id == 'make' %}
+    <span class="sc-anim__cmd"><b>$</b> make deploy</span>
+    <div class="sc-make">
+        {% for target in ['build', 'test', 'deploy'] %}
+            <div class="sc-make__row">
+                <span>{{ target }}</span>
+                <span class="sc-make__track"><i class="sc-a" style="--k: sc-fill-{{ loop.index0 * 20 }}"></i></span>
+                <b class="sc-a" style="--k: sc-in-{{ loop.index0 * 20 + 15 }}">✓</b>
+            </div>
+        {% endfor %}
+    </div>
+{% elseif id == 'ssh' %}
+    <span class="sc-anim__cmd"><b>$</b> ssh abyss</span>
+    <div class="sc-ssh">
+        <span class="sc-ssh__host">{{ ux_icon('lucide:laptop') }}</span>
+        <span class="sc-ssh__wire"></span>
+        <span class="sc-ssh__key sc-a">{{ ux_icon('lucide:key-round') }}</span>
+        <span class="sc-ssh__host sc-ssh__host--server">{{ ux_icon('lucide:server') }}
+            <span class="sc-ssh__lock sc-a">{{ ux_icon('lucide:lock') }}</span>
+            <span class="sc-ssh__lock sc-ssh__lock--open sc-a">{{ ux_icon('lucide:lock-open') }}</span>
+        </span>
+        <span class="sc-ssh__prompt sc-a" style="--k: sc-in-55">wolfgang@abyss:~$</span>
+    </div>
+{% elseif id == 'wireguard' %}
+    <span class="sc-anim__cmd"><b>$</b> wg show</span>
+    <div class="sc-wg">
+        <span class="sc-wg__end">home</span>
+        <span class="sc-wg__tunnel"><span class="sc-wg__shield">{{ ux_icon('lucide:shield') }}</span>
+            <i class="sc-a"></i><i class="sc-a" style="--t: .8s"></i><i class="sc-a" style="--t: 1.6s"></i>
+        </span>
+        <span class="sc-wg__end">vps</span>
+    </div>
+{% elseif id == 'systemd' %}
+    <span class="sc-anim__cmd"><b>$</b> systemctl status hub</span>
+    <p class="sc-sysd"><i class="sc-a"></i> hub.service · <em>active (running)</em></p>
+    <svg class="sc-ecg" viewBox="0 0 200 30" preserveAspectRatio="none">
+        <path class="sc-ecg__bg" d="M0 18 H55 L62 18 L67 6 L73 28 L79 12 L84 18 H130 L137 18 L142 6 L148 28 L154 12 L159 18 H200"></path>
+        <path class="sc-a" pathLength="1" d="M0 18 H55 L62 18 L67 6 L73 28 L79 12 L84 18 H130 L137 18 L142 6 L148 28 L154 12 L159 18 H200"></path>
+    </svg>
+{% elseif id == 'network' %}
+    <span class="sc-anim__cmd"><b>$</b> ping abyss</span>
+    <div class="sc-ping">
+        {% for ms in ['0.41', '0.38', '0.44'] %}
+            <span class="sc-a" style="--k: sc-in-{{ 10 + loop.index0 * 20 }}">64 bytes · time={{ ms }} ms</span>
+        {% endfor %}
+    </div>
+    <span class="sc-sonar">{% for i in 0..2 %}<i class="sc-a" style="--t: {{ i }}s"></i>{% endfor %}<b></b></span>
+{% elseif id == 'identity' %}
+    <span class="sc-anim__cmd"><b>$</b> man oauth</span>
+    <div class="sc-ssh sc-oauth">
+        <span class="sc-ssh__host">{{ ux_icon('lucide:app-window') }}<span class="sc-oauth__name">Hub</span></span>
+        <span class="sc-ssh__wire"></span>
+        <span class="sc-oauth__ask sc-a">Kalender lesen?</span>
+        <span class="sc-oauth__ok sc-a">{{ ux_icon('lucide:check') }} erlaubt</span>
+        <span class="sc-ssh__key sc-oauth__token sc-a">{{ ux_icon('lucide:key-round') }}</span>
+        <span class="sc-ssh__host sc-ssh__host--server">{{ ux_icon('lucide:shield-check') }}<span class="sc-oauth__name">Login</span></span>
+        <span class="sc-ssh__prompt sc-a" style="--k: sc-in-60">Token: nur Kalender, 1 h gültig</span>
+    </div>
+{% elseif id == 'linux' %}
+    <span class="sc-anim__cmd"><b>$</b> tree -L 1 /</span>
+    <div class="sc-tree">
+        {% for dir in [{n: 'etc', t: 'Konfiguration'}, {n: 'var', t: 'Daten, Logs'}, {n: 'home', t: 'Benutzer'}, {n: 'usr', t: 'Programme'}] %}
+            <span class="sc-a" style="--k: sc-in-{{ loop.index0 * 12 }}; --from: translateX(-6px)"><i>{{ loop.last ? '└──' : '├──' }}</i> <b>{{ dir.n }}/</b> <em class="sc-a" style="--k: sc-in-{{ loop.index0 * 12 + 6 }}; --from: none"># {{ dir.t }}</em></span>
+        {% endfor %}
+    </div>
+{% elseif id == 'homelab' %}
+    <span class="sc-anim__cmd"><b>$</b> curl https://wh-company.com</span>
+    <div class="sc-net">
+        <span class="sc-net__line"></span>
+        <span class="sc-net__node sc-a" style="--k: sc-in-0; left: 14%">VPS</span>
+        <span class="sc-net__node sc-a" style="--k: sc-in-10; left: 50%">wg0</span>
+        <span class="sc-net__node sc-a" style="--k: sc-in-20; left: 86%">abyss</span>
+        <i class="sc-net__pkt sc-a" style="--t: .6s"></i>
+        <i class="sc-net__pkt sc-net__pkt--back sc-a" style="--t: 1.8s"></i>
+    </div>
+{% elseif id == 'algebra' %}
+    <span class="sc-anim__cmd"><b>$</b> bc -l</span>
+    <div class="sc-alg">
+        <span class="sc-a" style="--k: sc-in-0; --from: translateY(4px)">x² − 5x + 6 = 0</span>
+        <span class="sc-a" style="--k: sc-in-20; --from: translateY(4px)">(x − 2)(x − 3) = 0</span>
+        <span class="sc-a is-result" style="--k: sc-in-40; --from: translateY(4px)">x = 2 ∨ x = 3 <b>✓</b></span>
+    </div>
+{% elseif id == 'functions' %}
+    <span class="sc-anim__cmd"><b>$</b> plot f g</span>
+    <svg class="sc-plot" viewBox="0 0 200 70" preserveAspectRatio="xMidYMid meet">
+        <path class="sc-plot__axis" d="M4 50 H196 M100 4 V68"></path>
+        <path class="sc-a sc-plot__f" pathLength="1" style="--k: sc-draw-0" d="M52 6 Q100 94 148 6"></path>
+        <path class="sc-a sc-plot__g" pathLength="1" style="--k: sc-draw-30" d="M4 50 C30 22 46 22 70 50 S110 78 134 50 S174 22 196 50"></path>
+        <text class="sc-a sc-plot__f" style="--k: sc-in-20" x="152" y="12">f</text>
+        <text class="sc-a sc-plot__g" style="--k: sc-in-50" x="186" y="40">g</text>
+    </svg>
+{% elseif id == 'derivative' %}
+    <span class="sc-anim__cmd"><b>$</b> f'(x)</span>
+    <svg class="sc-plot" viewBox="0 0 200 70" preserveAspectRatio="xMidYMid meet">
+        <path class="sc-plot__axis" d="M4 62 H196"></path>
+        <path class="sc-plot__f" d="M10 58 C50 58 60 10 100 14 S150 58 190 22"></path>
+        <g class="sc-tangent sc-a"><path d="M-26 0 H26"></path><circle r="3"></circle></g>
+    </svg>
+{% elseif id == 'integral' %}
+    <span class="sc-anim__cmd"><b>$</b> ∫ f(x) dx</span>
+    <svg class="sc-plot sc-plot--area" viewBox="0 0 200 70" preserveAspectRatio="xMidYMid meet">
+        {% for h in [5, 8, 11, 16, 24, 33, 41, 47] %}
+            <rect class="sc-a" style="--k: sc-in-{{ loop.index0 * 5 }}; --from: scaleY(0)" x="{{ 40 + loop.index0 * 15 }}" y="{{ 62 - h }}" width="14" height="{{ h }}"></rect>
+        {% endfor %}
+        <clipPath id="sc-int-clip"><rect x="40" y="0" width="120" height="62"></rect></clipPath>
+        <path class="sc-a sc-plot__area" clip-path="url(#sc-int-clip)" style="--k: sc-in-45; --from: none" d="M14 60 C40 58 80 52 100 38 S150 10 192 4 L192 62 L14 62 Z"></path>
+        <path class="sc-plot__axis" d="M4 62 H196"></path>
+        <path class="sc-plot__f" d="M14 60 C40 58 80 52 100 38 S150 10 192 4"></path>
+        <text class="sc-a" style="--k: sc-in-55" x="24" y="22">A ≈ 3,7</text>
+    </svg>
+{% elseif id == 'vectors' %}
+    <span class="sc-anim__cmd"><b>$</b> vec a + b</span>
+    <svg class="sc-plot sc-vec" viewBox="0 0 200 70" preserveAspectRatio="xMidYMid meet">
+        <path class="sc-a sc-vec__a" pathLength="1" style="--k: sc-draw-0" d="M50 62 L108 40.7"></path>
+        <path class="sc-a sc-vec__b" pathLength="1" style="--k: sc-draw-20" d="M110 40 L138.6 9.5"></path>
+        <path class="sc-a sc-vec__sum" pathLength="1" style="--k: sc-draw-40" d="M50 62 L138.3 9"></path>
+        {% for tip in [{c: 'a', x: 110, y: 40, r: -20.1, k: 15}, {c: 'b', x: 140, y: 8, r: -46.8, k: 35}, {c: 'sum', x: 140, y: 8, r: -31, k: 55}] %}
+            <g transform="translate({{ tip.x }} {{ tip.y }}) rotate({{ tip.r }})"><path class="sc-a sc-vec__tip sc-vec__{{ tip.c }}" style="--k: sc-in-{{ tip.k }}; --from: none" d="M0 0 L-8 -4 L-8 4 Z"></path></g>
+        {% endfor %}
+        <text class="sc-a sc-vec__a" style="--k: sc-in-10" x="78" y="64">a</text>
+        <text class="sc-a sc-vec__b" style="--k: sc-in-30" x="128" y="32">b</text>
+        <text class="sc-a sc-vec__sum" style="--k: sc-in-55" x="68" y="30">a + b</text>
+    </svg>
+{% elseif id == 'stochastics' %}
+    <span class="sc-anim__cmd"><b>$</b> B(10; 0,5)</span>
+    <div class="sc-hist">
+        {% for p in [1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 1] %}
+            <i class="sc-a" style="--k: sc-in-{{ (loop.index0 * 5) }}; --from: scaleY(0); height: {{ (p / 252 * 100)|round }}%"></i>
+        {% endfor %}
+    </div>
+{% else %}
+    <span class="sc-anim__icon">{{ ux_icon(module.icon) }}</span>
+{% endif %}
+</div>

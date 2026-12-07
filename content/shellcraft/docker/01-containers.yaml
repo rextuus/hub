@@ -1,0 +1,120 @@
+id: docker.containers
+title: Container im Griff – ps, logs, exec
+summary: Nachsehen, was läuft, in Logs lesen und in einen Container hineinspringen.
+
+levels:
+  - |
+    Stell dir **Schiffscontainer** vor: Egal was drin ist – Bananen, Autos, Möbel –, außen sehen alle gleich aus und
+    passen auf jedes Schiff. Der Hafen muss nicht wissen, was drin ist.
+
+    Docker macht das mit Programmen. Jedes Programm (z. B. eine Datenbank oder eine Webseite) kommt in seinen eigenen
+    Container, mit allem, was es braucht. Dein Server ist das Schiff.
+
+    - `docker ps` – **Welche Container sind gerade an Bord?**
+    - `docker logs` – **Was hat der Container ins Logbuch geschrieben?**
+    - `docker exec` – **Tür auf und reinschauen.**
+  - |
+    Ein **Image** ist die Vorlage (wie ein Bauplan), ein **Container** ist ein laufendes Exemplar davon.
+
+    ```terminal
+    $ docker ps
+    CONTAINER ID  IMAGE      STATUS        NAMES
+    3f2a91c0d1e2  hub-app    Up 2 hours    hub-app-1
+    $ docker logs hub-app-1
+    $ docker exec -it hub-app-1 sh
+    ```
+
+    - `docker ps -a` zeigt auch **gestoppte** Container
+    - `docker logs -f NAME` folgt dem Log live (wie `tail -f`), `--tail 50` zeigt nur die letzten 50 Zeilen
+    - `docker exec -it NAME sh` öffnet eine Shell im Container (`-i` interaktiv, `-t` mit Terminal)
+  - |
+    - `docker restart NAME`, `docker stop NAME`, `docker start NAME` – Lebenszyklus
+    - `docker logs --since 10m NAME` – nur die letzten zehn Minuten
+    - `docker inspect NAME` – alle Details als JSON (Netze, Mounts, Umgebungsvariablen)
+    - `docker stats` – CPU und RAM aller Container live
+    - Aufräumen: `docker image prune` (ungenutzte Images), `docker system df` (wer frisst Platz?)
+
+    Container sind **wegwerfbar**: Alles, was nicht in einem Volume liegt, ist beim Neuerstellen weg. Änderungen per
+    `exec` im Container sind also nur zum Nachschauen da, nicht zum Reparieren.
+  - |
+    Ein Container ist kein Mini-VM, sondern ein normaler Linux-Prozess mit eigenen **Namespaces** (PID, Netz, Mounts,
+    UTS, IPC, User) und **cgroups** für Ressourcengrenzen. Das Dateisystem ist ein **OverlayFS** aus schreibgeschützten
+    Image-Layern plus einer beschreibbaren Schicht – deshalb startet ein Container in Millisekunden und deshalb sind
+    Änderungen darin flüchtig.
+
+    `docker logs` liest nur, was PID 1 nach stdout/stderr schreibt (Logging-Treiber, z. B. `json-file` mit Rotation
+    über `max-size`). Schreibt eine App in eine Datei im Container, sieht `docker logs` nichts. Ein sauberer PID 1
+    muss Signale weiterreichen und Zombies einsammeln – daher `tini` bzw. `init: true`. Mit `docker exec` startest du
+    einen zusätzlichen Prozess in denselben Namespaces; `nsenter` kann das sogar ohne Docker.
+
+steps:
+  - type: choice
+    id: ps-a
+    question: Ein Container ist abgestürzt und taucht in `docker ps` nicht mehr auf. Wie siehst du ihn trotzdem?
+    options: ['docker ps -a', 'docker ps --dead', 'docker images', 'docker logs']
+    answer: 'docker ps -a'
+    explain: '`-a` (*all*) zeigt auch gestoppte Container – mit Exit-Code in der STATUS-Spalte.'
+
+  - type: command
+    id: logs-tail
+    task: Zeige die **letzten 50 Zeilen** des Logs von `hub-app-1`.
+    accept:
+      - 'docker logs --tail 50 hub-app-1'
+      - 'docker logs --tail=50 hub-app-1'
+      - 'docker logs -n 50 hub-app-1'
+    hint: 'Die Option heißt wie der Befehl, mit dem man sich das Ende einer Datei ansieht.'
+    solution: docker logs --tail 50 hub-app-1
+    explain: Mit `-f` dazu folgst du dem Log anschließend live.
+
+  - type: terminal
+    id: find-crash
+    task: Ein Container läuft nicht mehr. Finde heraus, **welcher** es ist, und zeig dann **seine Logs** an.
+    scenario:
+      'docker ps': |
+        CONTAINER ID  IMAGE      STATUS        NAMES
+        3f2a91c0d1e2  hub-app    Up 2 hours    hub-app-1
+        9c1d4e5f6a7b  caddy:2    Up 2 hours    hub-web-1
+      'docker ps -a': |
+        CONTAINER ID  IMAGE      STATUS                     NAMES
+        3f2a91c0d1e2  hub-app    Up 2 hours                 hub-app-1
+        9c1d4e5f6a7b  caddy:2    Up 2 hours                 hub-web-1
+        7b44c2a1e9f0  mysql:8.4  Exited (1) 3 minutes ago   hub-database-1
+      'docker logs hub-app-1': |
+        [info] Doctrine: connection refused (database:3306)
+        [info] retrying in 5s …
+    goal:
+      - 'docker logs hub-database-1'
+      - 'docker logs 7b44c2a1e9f0'
+      - 'docker logs --tail 50 hub-database-1'
+    goal_output: |
+      [ERROR] [MY-010273] [Server] Could not create unix socket lock file /var/run/mysqld/mysqld.sock.lock.
+      [ERROR] [MY-010119] [Server] Aborting
+    hint: '`docker ps` zeigt nur laufende Container. Mit einem Schalter siehst du alle – dann `docker logs NAME`.'
+    solution: docker logs hub-database-1
+    explain: 'Der Exit-Code in `docker ps -a` (hier 1) und die letzten Logzeilen sind fast immer die schnellste Spur.'
+
+  - type: command
+    id: exec-sh
+    task: Öffne eine **interaktive Shell** (`sh`) im Container `hub-app-1`.
+    accept:
+      - 'docker exec -it hub-app-1 sh'
+      - 'docker exec -ti hub-app-1 sh'
+      - 'docker exec -it hub-app-1 /bin/sh'
+      - 'docker exec -it hub-app-1 bash'
+    hint: 'Zwei Schalter: einer für interaktiv, einer für ein Terminal. Dann Name und Programm.'
+    solution: docker exec -it hub-app-1 sh
+    explain: Ohne `-it` würde `sh` sofort wieder beenden, weil es keine Eingabe bekommt.
+
+  - type: predict
+    id: ephemeral
+    code: |
+      $ docker exec hub-app-1 touch /tmp/notiz.txt
+      $ docker compose up -d --force-recreate app
+      $ docker exec hub-app-1 ls /tmp/notiz.txt
+    options:
+      - "ls: /tmp/notiz.txt: No such file or directory"
+      - /tmp/notiz.txt
+      - Der Container startet nicht
+      - Permission denied
+    answer: "ls: /tmp/notiz.txt: No such file or directory"
+    explain: Beim Neuerstellen bekommt der Container eine frische beschreibbare Schicht. Was bleiben soll, gehört in ein Volume.

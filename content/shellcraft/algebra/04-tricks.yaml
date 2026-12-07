@@ -1,0 +1,198 @@
+id: algebra.tricks
+title: 'Rechentricks: Kürzen und Umschreiben'
+summary: Brüche kürzen, binomische Formeln rückwärts, Wurzeln vereinfachen, Potenzen umschreiben – Terme so lange umbauen, bis sie leicht werden.
+
+levels:
+  - |
+    Viele Aufgaben sehen schwer aus und sind es gar nicht – man muss sie nur **anders hinschreiben**. Wie beim
+    Aufräumen: Erst wenn alles sortiert ist, sieht man, was eigentlich da ist.
+
+    Der wichtigste Trick heißt **Kürzen**: Bei $\frac{6}{8}$ stecken oben und unten eine 2 drin. Teilt man beide
+    durch 2, bleibt $\frac{3}{4}$ – derselbe Wert, nur einfacher. Ein halber Kuchen bleibt ein halber Kuchen, egal
+    ob in 2 oder in 8 Stücke geschnitten.
+
+    Der Gegentrick heißt **Erweitern**: oben und unten mit derselben Zahl malnehmen. Das macht Brüche
+    vergleichbar, z. B. $\frac{1}{2} = \frac{3}{6}$ und $\frac{1}{3} = \frac{2}{6}$.
+
+    Und ein Kopfrechen-Trick zum Mitnehmen: **8 % von 25 ist dasselbe wie 25 % von 8** – also 2.
+  - |
+    **Kürzen** heißt: Zähler und Nenner durch **dieselbe Zahl teilen**. Am schnellsten mit dem größten
+    gemeinsamen Teiler: $\frac{84}{126} = \frac{2 \cdot 42}{3 \cdot 42} = \frac{2}{3}$.
+
+    **Die goldene Regel:** Kürzen darf man nur **Faktoren**, nie Summanden.
+
+    - richtig: $\frac{2x + 4}{2} = \frac{2(x + 2)}{2} = x + 2$ – erst ausklammern, dann kürzen
+    - falsch: $\frac{x + 4}{x} = 4$ – das $x$ ist oben nur ein Summand
+
+    **Teilen durch einen Bruch** = mit dem Kehrbruch malnehmen:
+    $\frac{3}{4} : \frac{9}{8} = \frac{3}{4} \cdot \frac{8}{9} = \frac{24}{36} = \frac{2}{3}$. Noch besser: vor
+    dem Ausmultiplizieren über Kreuz kürzen ($3$ mit $9$, $4$ mit $8$).
+
+    **Die drei binomischen Formeln** – vorwärts zum Ausrechnen, **rückwärts** zum Zusammenfassen:
+
+    $$(a+b)^2 = a^2 + 2ab + b^2 \qquad (a-b)^2 = a^2 - 2ab + b^2 \qquad (a+b)(a-b) = a^2 - b^2$$
+
+    Achtung: $(a + b)^2$ ist **nicht** $a^2 + b^2$ – das $2ab$ in der Mitte fehlt sonst.
+  - |
+    **Binomisch im Kopf rechnen:**
+
+    - $98 \cdot 102 = (100 - 2)(100 + 2) = 10\,000 - 4 = 9\,996$
+    - $41^2 = (40 + 1)^2 = 1600 + 80 + 1 = 1681$
+
+    **Brüche mit Variablen kürzen:** erst faktorisieren, dann kürzen.
+    $\frac{x^2 - 9}{x - 3} = \frac{(x - 3)(x + 3)}{x - 3} = x + 3$ (für $x \neq 3$). So verschwinden scheinbare
+    Probleme wie „durch null teilen“ – genau das braucht man später bei Grenzwerten.
+
+    **Wurzeln vereinfachen:** Quadratzahlen herausziehen: $\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt{2}$.
+
+    **Wurzel aus dem Nenner holen:** mit der Wurzel erweitern:
+    $\frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}$.
+
+    **Potenzen statt Brüche und Wurzeln** – das macht Ableiten und Integrieren viel einfacher:
+    $\frac{1}{x^3} = x^{-3}$, $\sqrt{x} = x^{\frac12}$, $\frac{1}{\sqrt{x}} = x^{-\frac12}$, $\sqrt[3]{x^2} = x^{\frac23}$.
+  - |
+    **Quadratische Ergänzung** – eine „geschickte Null“ addieren: Zu $x^2 + 8x$ fehlt für eine binomische Formel
+    noch $\left(\frac{8}{2}\right)^2 = 16$. Also $x^2 + 8x = x^2 + 8x + 16 - 16 = (x + 4)^2 - 16$. Daran liest man
+    direkt den Scheitelpunkt $(-4 \mid -16)$ der Parabel ab.
+
+    **Eine geschickte Eins:** Mit $\frac{\sqrt{a} + \sqrt{b}}{\sqrt{a} + \sqrt{b}}$ erweitern macht aus der
+    Differenz im Nenner die dritte binomische Formel – $\frac{1}{\sqrt{5} - \sqrt{3}} = \frac{\sqrt{5} + \sqrt{3}}{2}$.
+
+    **Ausklammern zuerst:** $3x^2 - 12 = 3(x^2 - 4) = 3(x - 2)(x + 2)$. Erst den gemeinsamen Faktor, dann binomisch
+    – so findet man Nullstellen ohne Formel.
+
+    **Logarithmus und e:** Jede Potenz lässt sich zur Basis $e$ umschreiben, $2^x = e^{x \ln 2}$ – damit gilt eine
+    einzige Ableitungsregel für alle Exponentialfunktionen.
+
+    **Kontrolle:** Jede Umformung lässt sich prüfen, indem man eine krumme Zahl für $x$ in beide Seiten einsetzt.
+    Kommt Verschiedenes heraus, war ein Schritt falsch.
+
+steps:
+  - type: explain
+    title: Nur Faktoren kürzen
+    body: |
+      Kürzen heißt **teilen** – und teilen muss man **alles** oben und **alles** unten. Darum geht es nur,
+      wenn oben und unten ein Produkt steht:
+
+      $$\frac{2x + 4}{2} = \frac{2 \cdot (x + 2)}{2} = x + 2$$
+
+      Steht ein Plus dazwischen, zuerst ausklammern. Merksatz aus der Schule: „Aus Summen kürzen nur die Dummen.“
+
+  - type: number
+    id: ggt
+    question: Durch welche Zahl musst du $\frac{84}{126}$ teilen, um in **einem** Schritt vollständig zu kürzen?
+    answer: 42
+    hint: 'Gesucht ist der größte gemeinsame Teiler. Zerlege – $84 = 2 \cdot 2 \cdot 3 \cdot 7$ und $126 = 2 \cdot 3 \cdot 3 \cdot 7$.'
+    explain: 'Gemeinsam sind $2 \cdot 3 \cdot 7 = 42$. Dann ist $\frac{84}{126} = \frac{2}{3}$.'
+
+  - type: choice
+    id: sum-cancel
+    question: Welche Umformung ist richtig?
+    options:
+      - '$\frac{2x + 4}{2} = x + 2$'
+      - '$\frac{x + 4}{x} = 4$'
+      - '$\frac{x + 3}{x + 5} = \frac{3}{5}$'
+      - '$\frac{3x}{3 + x} = \frac{x}{1 + x}$'
+    answer: '$\frac{2x + 4}{2} = x + 2$'
+    hint: Wo stehen oben **und** unten nur Produkte?
+    explain: 'Nur hier lässt sich oben die 2 ausklammern – $\frac{2(x+2)}{2}$. Bei den anderen wurde aus einer Summe gekürzt. Probe mit $x = 1$ – $\frac{5}{1} \neq 4$.'
+
+  - type: number
+    id: divide-fraction
+    question: 'Berechne $\frac{3}{4} : \frac{9}{8}$ und gib das Ergebnis als gekürzten Bruch an.'
+    answer: 2/3
+    hint: Durch einen Bruch teilt man, indem man mit dem Kehrbruch $\frac{8}{9}$ malnimmt.
+    explain: '$\frac{3}{4} \cdot \frac{8}{9}$ – über Kreuz kürzen (3 mit 9, 4 mit 8) ergibt $\frac{1}{1} \cdot \frac{2}{3} = \frac{2}{3}$.'
+
+  - type: match
+    id: binomial-back
+    question: Welche binomische Formel steckt dahinter?
+    pairs:
+      - ['$x^2 + 6x + 9$', '$(x + 3)^2$']
+      - ['$x^2 - 10x + 25$', '$(x - 5)^2$']
+      - ['$x^2 - 16$', '$(x - 4)(x + 4)$']
+      - ['$4x^2 + 4x + 1$', '$(2x + 1)^2$']
+
+  - type: number
+    id: mental-product
+    question: Rechne im Kopf mit der dritten binomischen Formel – $98 \cdot 102$.
+    answer: 9996
+    hint: $98 = 100 - 2$ und $102 = 100 + 2$.
+    explain: $(100 - 2)(100 + 2) = 100^2 - 2^2 = 10\,000 - 4 = 9\,996$.
+
+  - type: number
+    id: mental-square
+    question: Rechne im Kopf – $41^2$.
+    answer: 1681
+    hint: $41 = 40 + 1$, dann die erste binomische Formel.
+    explain: $(40 + 1)^2 = 1600 + 2 \cdot 40 \cdot 1 + 1 = 1681$.
+
+  - type: spot
+    id: binomial-error
+    question: In dieser Rechnung steckt ein Fehler. In welcher Zeile?
+    file: rechnung.txt
+    code: |
+      (x + 3)² − x² = 15
+      x² + 9 − x² = 15
+      9 = 15
+      → keine Lösung
+    answer: 2
+    hint: Was ergibt $(x + 3)^2$ ausmultipliziert?
+    explain: 'Das Mittelglied fehlt – richtig ist $x^2 + 6x + 9 - x^2 = 15$, also $6x = 6$ und $x = 1$.'
+
+  - type: choice
+    id: factor-fully
+    question: Wie lautet $3x^2 - 12$ vollständig faktorisiert?
+    options:
+      - '$3(x - 2)(x + 2)$'
+      - '$3(x - 2)^2$'
+      - '$3(x - 4)^2$'
+      - '$(3x - 4)(x + 3)$'
+    answer: '$3(x - 2)(x + 2)$'
+    hint: Erst die 3 ausklammern. Was bleibt in der Klammer übrig?
+    explain: '$3x^2 - 12 = 3(x^2 - 4)$, und $x^2 - 4$ ist die dritte binomische Formel. Die Nullstellen $x = \pm 2$ stehen jetzt direkt da.'
+
+  - type: number
+    id: cancel-limit
+    question: Kürze $\frac{x^2 - 9}{x - 3}$. Welchen Wert hat der gekürzte Term an der Stelle $x = 3$?
+    answer: 6
+    hint: 'Der Zähler ist die dritte binomische Formel – $x^2 - 9 = (x - 3)(x + 3)$.'
+    explain: 'Nach dem Kürzen bleibt $x + 3$, an der Stelle 3 also 6. Der ursprüngliche Bruch ist bei $x = 3$ nicht definiert (0 durch 0) – aber er nähert sich der 6. Das ist der Grenzwert.'
+
+  - type: choice
+    id: sqrt-simplify
+    question: Was ist $\sqrt{50}$ vereinfacht?
+    options: ['$5\sqrt{2}$', '$25\sqrt{2}$', '$2\sqrt{5}$', '$10\sqrt{5}$']
+    answer: '$5\sqrt{2}$'
+    hint: Welche Quadratzahl steckt in 50?
+    explain: '$\sqrt{50} = \sqrt{25 \cdot 2} = \sqrt{25} \cdot \sqrt{2} = 5\sqrt{2}$.'
+
+  - type: number
+    id: rationalize
+    question: 'Es gilt $\frac{6}{\sqrt{3}} = a \cdot \sqrt{3}$. Wie groß ist $a$?'
+    answer: 2
+    hint: Erweitere den Bruch mit $\sqrt{3}$ – im Nenner steht dann $\sqrt{3} \cdot \sqrt{3} = 3$.
+    explain: '$\frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}$.'
+
+  - type: match
+    id: as-powers
+    question: Schreib als Potenz von $x$.
+    pairs:
+      - ['$\frac{1}{x^3}$', '$x^{-3}$']
+      - ['$\sqrt{x}$', '$x^{\frac12}$']
+      - ['$\frac{1}{\sqrt{x}}$', '$x^{-\frac12}$']
+      - ['$\sqrt[3]{x^2}$', '$x^{\frac23}$']
+
+  - type: number
+    id: completing-square
+    question: 'Welche Zahl fehlt? $x^2 + 8x + \square = (x + 4)^2$'
+    answer: 16
+    hint: Das letzte Glied ist das Quadrat der halben Zahl vor dem $x$.
+    explain: '$\left(\frac{8}{2}\right)^2 = 16$. Das ist die quadratische Ergänzung – so wird $x^2 + 8x = (x + 4)^2 - 16$.'
+
+  - type: number
+    id: percent-swap
+    question: Wie viel sind 16 % von 25?
+    answer: 4
+    hint: 16 % von 25 ist dasselbe wie 25 % von 16.
+    explain: Prozent heißt „mal $\frac{1}{100}$“, und beim Malnehmen ist die Reihenfolge egal. 25 % sind ein Viertel – ein Viertel von 16 ist 4.

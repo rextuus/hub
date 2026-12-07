@@ -1,0 +1,143 @@
+id: derivative.slope
+title: Steigung und Ableitung
+summary: Von der Durchschnitts- zur Momentangeschwindigkeit – was die Ableitung ist und wie man sie am Graphen sieht.
+
+levels:
+  - |
+    Du fährst 120 km in 2 Stunden – im **Durchschnitt** 60 km/h. Aber der Tacho zeigt in jedem Moment etwas
+    anderes: an der Ampel 0, auf der Autobahn 130. Die **Ableitung** ist der Tacho: Sie sagt, **wie schnell sich
+    etwas genau jetzt ändert**.
+
+    Am Graphen einer Funktion ist das die **Steigung** an einer Stelle. Bei einer Geraden ist sie überall gleich.
+    Bei einer Kurve ändert sie sich – dort, wo die Kurve steil nach oben geht, ist sie groß; ganz oben auf einem
+    Hügel ist sie null; bergab ist sie negativ.
+
+    Man schreibt die Ableitung von $f$ als $f'$ („f Strich“). $f'(2) = 3$ heißt: An der Stelle 2 steigt der Graph
+    so steil wie eine Gerade mit Steigung 3.
+  - |
+    **Mittlere Änderungsrate** zwischen zwei Stellen $a$ und $b$ – die Steigung der **Sekante** durch beide Punkte:
+
+    $$\frac{f(b) - f(a)}{b - a}$$
+
+    Schiebt man $b$ immer näher an $a$, wird aus der Sekante die **Tangente**, die die Kurve in $a$ nur berührt.
+    Ihre Steigung ist die **Ableitung** $f'(a)$, die **momentane Änderungsrate**.
+
+    Macht man das an jeder Stelle, erhält man die **Ableitungsfunktion** $f'$. Für $f(x) = x^2$ ist
+    $f'(x) = 2x$ – an der Stelle 3 also Steigung 6.
+
+    **Am Graphen ablesen:** Steigt $f$, ist $f' > 0$. Fällt $f$, ist $f' < 0$. Hoch- und Tiefpunkte haben
+    eine waagrechte Tangente, also $f' = 0$.
+  - |
+    **Die h-Methode** rechnet den Grenzübergang aus. Für $f(x) = x^2$:
+
+    $$\frac{(x+h)^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h \;\xrightarrow{h \to 0}\; 2x$$
+
+    **Tangentengleichung** an der Stelle $a$: Gerade durch $(a \mid f(a))$ mit Steigung $f'(a)$:
+
+    $$t(x) = f'(a) \cdot (x - a) + f(a)$$
+
+    **Graph von $f'$ skizzieren:** Wo $f$ einen Hoch- oder Tiefpunkt hat, hat $f'$ eine Nullstelle. Wo $f$ am
+    steilsten ist (Wendepunkt), hat $f'$ einen Hoch- oder Tiefpunkt.
+  - |
+    **Formal:** $f'(a) = \lim\limits_{h \to 0} \frac{f(a+h) - f(a)}{h}$ – existiert dieser Grenzwert, heißt $f$ in
+    $a$ **differenzierbar**. Nicht jede stetige Funktion ist das: $|x|$ hat bei 0 einen Knick, von links Steigung
+    $-1$, von rechts $+1$.
+
+    **Leibniz-Schreibweise:** $\frac{dy}{dx}$ erinnert an den Differenzenquotienten $\frac{\Delta y}{\Delta x}$ und
+    ist in der Physik üblich ($v = \frac{ds}{dt}$).
+
+    **Lineare Näherung:** In der Nähe von $a$ ist $f(x) \approx f(a) + f'(a)(x - a)$ – die Tangente ersetzt die
+    Kurve. Darauf beruhen Näherungsverfahren wie das Newton-Verfahren für Nullstellen.
+
+steps:
+  - type: explain
+    title: Sekante und Tangente
+    body: |
+      Der Graph von $f(x) = \frac{1}{2}x^2$ mit der **Tangente** an der Stelle $x = 2$. Sie berührt die Parabel
+      im Punkt $(2 \mid 2)$ und hat dort dieselbe Steigung wie die Kurve: $f'(2) = 2$.
+
+      Die Tangente ist die Gerade $t(x) = 2x - 2$ – sie steigt pro Schritt nach rechts um 2.
+    graph:
+      x: [-3, 4]
+      y: [-3, 6]
+      functions:
+        - { f: 0.5x^2, label: f }
+        - { f: 2x - 2, label: t, dashed: true }
+      points: [[2, 2, 'P(2|2)']]
+
+  - type: number
+    id: secant
+    question: Wie groß ist die mittlere Änderungsrate von $f(x) = x^2$ zwischen $x = 1$ und $x = 3$?
+    answer: 4
+    hint: $\frac{f(3) - f(1)}{3 - 1}$
+    explain: $\frac{9 - 1}{2} = 4$ – die Steigung der Sekante durch $(1 \mid 1)$ und $(3 \mid 9)$.
+
+  - type: number
+    id: line-slope
+    question: Welche Steigung hat die Gerade durch die beiden Punkte?
+    graph:
+      x: [-1, 4]
+      y: [-1, 6]
+      functions:
+        - { f: 2x + 1 }
+      points: [[0, 1, 'A(0|1)'], [2, 5, 'B(2|5)']]
+    answer: 2
+    hint: Steigung = Höhenunterschied durch Abstand nach rechts.
+    explain: $m = \frac{5 - 1}{2 - 0} = 2$.
+
+  - type: choice
+    id: flat-point
+    question: An welcher Stelle hat $f$ die Steigung 0?
+    graph:
+      x: [-2, 4]
+      y: [-3, 4]
+      functions:
+        - { f: x^2 - 2x - 1, label: f }
+    options: ['$x = 1$', '$x = 0$', '$x = -1$', '$x = 2$']
+    answer: '$x = 1$'
+    hint: Wo ist die Tangente waagrecht?
+    explain: Am Tiefpunkt $(1 \mid -2)$ ist die Tangente waagrecht – dort ist $f'(1) = 0$.
+
+  - type: order
+    id: h-method
+    question: Bring die Schritte der h-Methode für $f(x) = x^2$ in die richtige Reihenfolge.
+    items:
+      - 'Differenzenquotient aufstellen, $\frac{(x+h)^2 - x^2}{h}$'
+      - 'Ausmultiplizieren, $\frac{2xh + h^2}{h}$'
+      - 'Durch $h$ kürzen, $2x + h$'
+      - '$h$ gegen 0 laufen lassen, $f''(x) = 2x$'
+
+  - type: number
+    id: f-prime-3
+    question: Für $f(x) = x^2$ ist $f'(x) = 2x$. Wie steil ist der Graph an der Stelle $x = 3$?
+    answer: 6
+
+  - type: match
+    id: read-graph
+    question: Was sagt $f'$ über den Graphen von $f$?
+    pairs:
+      - ['$f$ steigt', '$f''(x) > 0$']
+      - ['$f$ fällt', '$f''(x) < 0$']
+      - ['$f$ hat einen Hoch- oder Tiefpunkt', '$f''(x) = 0$ mit Vorzeichenwechsel']
+      - ['$f$ ist dort am steilsten', '$f''$ hat einen Hoch- oder Tiefpunkt']
+
+  - type: number
+    id: tangent-read
+    question: Die Tangente an $f$ im Punkt $(1 \mid 2)$ ist $t(x) = 3x - 1$. Wie groß ist $f'(1)$?
+    answer: 3
+    hint: Die Ableitung an einer Stelle ist die Steigung der Tangente dort.
+
+  - type: choice
+    id: which-derivative
+    question: Der Graph zeigt $f(x) = x^2 - 1$ und zwei Geraden $g$ und $h$. Welche ist der Graph von $f'$?
+    graph:
+      x: [-3, 3]
+      y: [-4, 5]
+      functions:
+        - { f: x^2 - 1, label: f }
+        - { f: 2x, label: g }
+        - { f: -2x + 1, label: h }
+    options: ['$g$', '$h$']
+    answer: '$g$'
+    hint: Wo hat $f$ seinen Tiefpunkt? Dort muss $f'$ null sein.
+    explain: $f$ fällt links von 0 und steigt rechts davon. Nur $g$ ist links negativ, rechts positiv und hat bei 0 die Nullstelle.

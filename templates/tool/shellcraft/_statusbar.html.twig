@@ -1,0 +1,46 @@
+{# Statusleiste wie ein Shell-Prompt: Marke, Navigation, Level/XP, Streak, Tagesziel, Name. Braucht `hud`. #}
+{% import 'tool/shellcraft/_macros.html.twig' as sc %}
+{% set route = app.request.attributes.get('_route') %}
+<header class="sc-bar">
+    <a class="sc-brand" href="{{ path('app_shellcraft_index') }}" aria-label="Shellcraft – Übersicht">
+        <span class="sc-brand__tilde">~/</span>shellcraft<span class="sc-cursor" aria-hidden="true"></span>
+    </a>
+
+    <nav class="sc-nav" aria-label="Shellcraft">
+        <a href="{{ path('app_shellcraft_index') }}" {% if route in ['app_shellcraft_index', 'app_shellcraft_module'] %}class="is-active" aria-current="page"{% endif %}>{{ ux_icon('lucide:layout-grid') }}<span>Übersicht</span></a>
+        <a href="{{ path('app_shellcraft_review') }}">{{ ux_icon('lucide:rotate-ccw') }}<span>Wiederholen</span></a>
+        <a href="{{ path('app_shellcraft_leaderboard') }}" {% if route == 'app_shellcraft_leaderboard' %}class="is-active" aria-current="page"{% endif %}>{{ ux_icon('lucide:trophy') }}<span>Rangliste</span></a>
+        <a href="{{ path('app_shellcraft_stats') }}" {% if route == 'app_shellcraft_stats' %}class="is-active" aria-current="page"{% endif %}>{{ ux_icon('lucide:chart-column') }}<span>Statistik</span></a>
+    </nav>
+
+    <div class="sc-hud">
+        <div class="sc-hud__level" title="{{ hud.level.toNext }} XP bis Level {{ hud.level.level + 1 }}">
+            <div class="sc-hud__row">
+                <span><strong class="sc-accent">Lvl {{ hud.level.level }}</strong> · {{ hud.level.title }}</span>
+                <span class="sc-muted">{{ hud.level.xp }} / {{ hud.level.next }} XP</span>
+            </div>
+            <div class="sc-xpbar"><span style="width: {{ hud.level.percent }}%"></span></div>
+        </div>
+
+        <div class="sc-streak{{ hud.activeToday ? '' : ' is-cold' }}" title="{{ hud.activeToday ? 'Heute schon gelernt' : 'Heute noch nichts gelöst – dein Streak wartet' }}">
+            {{ ux_icon('lucide:flame') }}
+            <span><strong>{{ hud.streak }}</strong> <span class="sc-muted">{{ hud.streak == 1 ? 'Tag' : 'Tage' }}</span></span>
+            {% set shield = {
+                ready: {icon: 'lucide:shield', text: 'Streak-Schutz bereit – ein verpasster Tag pro Woche wird verziehen.'},
+                used: {icon: 'lucide:shield-off', text: 'Streak-Schutz diese Woche schon verbraucht – ab Montag wieder bereit.'},
+                saving: {icon: 'lucide:shield-alert', text: 'Gestern verpasst – der Streak-Schutz hält deinen Streak. Lerne heute, sonst reißt er.'},
+            }[hud.shield ?? 'ready'] %}
+            <span class="sc-shield sc-shield--{{ hud.shield ?? 'ready' }}" title="{{ shield.text }}" aria-label="{{ shield.text }}">{{ ux_icon(shield.icon) }}{% if hud.shield ?? '' == 'saving' %}<span class="sc-shield__note">Schutz aktiv</span>{% endif %}</span>
+        </div>
+
+        <div class="sc-goal" title="Tagesziel: {{ hud.today }} von {{ hud.goal }} Aufgaben">
+            {{ sc.ring(hud.goalPercent, '#3fb950', 34, 'Tagesziel: ' ~ hud.today ~ ' von ' ~ hud.goal ~ ' Aufgaben') }}
+            <span><strong>{{ hud.today }}</strong><span class="sc-muted">/{{ hud.goal }} heute</span></span>
+        </div>
+
+        <a class="sc-user" href="{{ path('app_landing_page') }}" title="Zurück zum Hub">
+            <span class="sc-avatar">{{ hud.initial }}</span>
+            <span class="sc-user__name">{{ hud.name }}</span>
+        </a>
+    </div>
+</header>

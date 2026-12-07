@@ -1,0 +1,182 @@
+id: identity.sessions
+title: Sessions und Cookies – wie der Server dich wiedererkennt
+summary: HTTP vergisst alles. Wie ein Cookie dich trotzdem angemeldet hält, was HttpOnly, Secure und SameSite tun, und was CSRF ist.
+
+levels:
+  - |
+    Stell dir eine **Garderobe** im Theater vor. Du gibst deinen Mantel ab und bekommst eine **Marke mit einer
+    Nummer**. Die Garderobe merkt sich: Nummer 42 – grauer Mantel. Später zeigst du nur die Marke, und du bekommst
+    deinen Mantel zurück – niemand muss sich dein Gesicht merken.
+
+    So funktioniert die Anmeldung auf Webseiten. Der Server vergisst nach jeder Anfrage, wer du bist. Deshalb gibt
+    er dir nach dem Anmelden eine Marke: ein kleines Stück Text, das dein Browser speichert – ein **Cookie**. Bei
+    jedem weiteren Klick zeigt der Browser die Marke automatisch vor, und der Server weiß: Das ist Nummer 42, also
+    du.
+
+    Und genau wie bei der Garderobe gilt: **Wer die Marke hat, bekommt den Mantel.** Deshalb ist es so wichtig,
+    dass niemand anderes an dein Cookie kommt.
+  - |
+    **HTTP ist zustandslos:** Jede Anfrage steht für sich. Damit eine Anmeldung „hält“, braucht es eine **Session**:
+
+    1. Du schickst Benutzername und Passwort.
+    2. Der Server prüft sie, legt eine Session an (z. B. „Session `a8f3…` gehört zu Benutzer 7“) und antwortet mit
+       `Set-Cookie: PHPSESSID=a8f3…`.
+    3. Dein Browser schickt ab jetzt bei jeder Anfrage an diese Domain `Cookie: PHPSESSID=a8f3…` mit.
+    4. Der Server schlägt die Session-ID nach und weiß, wer du bist.
+
+    Die eigentlichen Daten (wer du bist, was im Warenkorb liegt) bleiben **auf dem Server**. Im Cookie steht nur
+    eine lange, zufällige ID. **Abmelden** heißt: Der Server löscht die Session – die alte ID ist danach wertlos.
+  - |
+    **Cookie-Attribute** entscheiden, wie gut die Marke geschützt ist:
+
+    - `HttpOnly` – JavaScript kommt nicht an das Cookie. Schleust jemand Skript in die Seite ein (**XSS**), kann
+      es die Session-ID nicht auslesen.
+    - `Secure` – das Cookie geht nur über HTTPS, nie im Klartext.
+    - `SameSite` – ob das Cookie bei Anfragen **von fremden Seiten** mitgeht: `Strict` nie, `Lax` nur bei normalem
+      Draufklicken (kein fremdes Formular-POST), `None` immer (dann ist `Secure` Pflicht).
+
+    **CSRF** (Cross-Site Request Forgery): Eine fremde Seite lässt deinen Browser heimlich ein Formular an deine
+    Bank schicken – und der Browser legt brav dein Cookie dazu. Dagegen helfen `SameSite=Lax` (heute Standard)
+    und **CSRF-Tokens**: Ein Formular ist nur gültig, wenn es einen Wert enthält, den nur die echte Seite kennt.
+
+    **Session Fixation:** Nach dem Anmelden muss der Server eine **neue** Session-ID ausgeben – sonst könnte ein
+    Angreifer dir vorher eine ID unterschieben, die er kennt. Symfony macht das automatisch.
+  - |
+    **CSRF ohne Session:** Klassische CSRF-Tokens liegen in der Session, d. h. jede Seite mit Formular startet eine
+    Session. Der Hub nutzt **zustandslose CSRF-Prüfung** (Symfony `stateless_token_ids`): Der Server prüft den
+    `Origin`- bzw. `Referer`-Header – kommt die Anfrage von der eigenen Seite? Zusätzlich setzt ein kleines Skript
+    ein Cookie und ein gleichlautendes Formularfeld (*Double Submit*): Eine fremde Seite kann zwar Formulare
+    schicken, aber keine Cookies für deine Domain setzen. So bleibt die Startseite für Gäste ohne Session – gut
+    für Caching und Datenschutz.
+
+    **Cookie-Präfixe:** Ein Name mit `__Host-` erzwingt `Secure`, `Path=/` und kein `Domain` – das Cookie kann dann
+    auch keine Subdomain überschreiben.
+
+    **Remember me:** Ein zweites, langlebiges Cookie, mit dem der Server nach Ablauf der Session eine neue anlegt.
+    Im Hub signiert (mit `kernel.secret`), eine Woche gültig – ein Passwortwechsel macht es ungültig.
+
+    **Sessions vs. Tokens:** Statt Session-ID kann man auch alle Infos signiert ins Cookie packen (z. B. ein JWT).
+    Dann muss der Server nichts nachschlagen – kann aber auch nichts sofort widerrufen. Für eine normale Webseite
+    sind serverseitige Sessions meist die einfachere und sicherere Wahl.
+
+steps:
+  - type: flow
+    title: Anmelden und wiedererkannt werden
+    body: Du meldest dich im Hub an und öffnest danach Shellcraft. Achte darauf, was der Browser bei der zweiten Anfrage **von sich aus** mitschickt.
+    actors: [Browser, Hub-Server, Session-Speicher]
+    messages:
+      - from: Browser
+        to: Hub-Server
+        label: POST /login mit E-Mail und Passwort
+      - from: Hub-Server
+        to: Session-Speicher
+        label: neue Session a8f3… → Benutzer 7
+      - from: Hub-Server
+        to: Browser
+        label: 'Set-Cookie: PHPSESSID=a8f3…'
+        note: HttpOnly; Secure; SameSite=Lax
+      - from: Browser
+        to: Hub-Server
+        label: 'GET /shellcraft · Cookie: PHPSESSID=a8f3…'
+        note: der Browser schickt das Cookie automatisch mit
+      - from: Hub-Server
+        to: Session-Speicher
+        label: wer ist a8f3…?
+      - [Session-Speicher, Hub-Server, Benutzer 7]
+      - [Hub-Server, Browser, deine Übersicht]
+
+  - type: choice
+    id: whats-in-cookie
+    question: Was steht bei einer klassischen Session im Cookie?
+    options:
+      - Eine lange, zufällige Session-ID
+      - Benutzername und Passwort
+      - Alle Benutzerdaten im Klartext
+      - Das gehashte Passwort
+    answer: Eine lange, zufällige Session-ID
+    hint: Denk an die Garderobenmarke – was steht darauf?
+    explain: Die Daten bleiben auf dem Server, im Cookie steht nur die ID. Wer sie hat, ist allerdings angemeldet – deshalb wird sie geschützt.
+
+  - type: match
+    id: flags
+    question: Welches Cookie-Attribut schützt wogegen?
+    pairs:
+      - ['`HttpOnly`', 'Skript in der Seite (XSS) kann das Cookie nicht lesen']
+      - ['`Secure`', 'Cookie geht nie unverschlüsselt über HTTP']
+      - ['`SameSite=Lax`', 'fremde Seiten können kein Formular mit deinem Cookie abschicken']
+      - ['`Max-Age`', 'Cookie verfällt nach einer bestimmten Zeit']
+
+  - type: flow
+    id: csrf
+    title: Ein CSRF-Angriff
+    body: Du bist bei deiner Bank angemeldet und besuchst nebenbei eine präparierte Seite. Die enthält ein unsichtbares Formular, das sich selbst abschickt.
+    actors: [Böse Seite, Browser, Bank]
+    messages:
+      - [Böse Seite, Browser, verstecktes Formular „Überweise 500 €“]
+      - from: Browser
+        to: Bank
+        label: POST /ueberweisung
+        note: ohne SameSite legt der Browser dein Bank-Cookie automatisch dazu
+      - from: Bank
+        to: Browser
+        label: Überweisung ausgeführt
+        note: Die Bank sieht ein gültiges Cookie und glaubt, du warst es.
+    ask:
+      at: 3
+      question: Die Bank prüft nur das Cookie. Was antwortet sie?
+      options:
+        - Überweisung ausgeführt
+        - Fehler – falsches Passwort
+        - Fehler – die böse Seite hat kein Cookie
+      answer: Überweisung ausgeführt
+    hint: Wer schickt die Anfrage ab – und legt der Browser das Cookie dazu?
+    explain: Genau das ist CSRF – die Anfrage kommt aus *deinem* Browser, mit *deinem* Cookie. Dagegen helfen SameSite und CSRF-Tokens.
+
+  - type: choice
+    id: csrf-defense
+    question: Was hilft gegen CSRF? Wähle alle passenden.
+    options:
+      - Cookie mit `SameSite=Lax` oder `Strict`
+      - Ein CSRF-Token im Formular, den nur die echte Seite kennt
+      - Prüfen, ob der `Origin`-Header die eigene Seite ist
+      - Ein längeres Passwort
+    answer:
+      - Cookie mit `SameSite=Lax` oder `Strict`
+      - Ein CSRF-Token im Formular, den nur die echte Seite kennt
+      - Prüfen, ob der `Origin`-Header die eigene Seite ist
+    explain: Das Passwort spielt bei CSRF keine Rolle – du bist ja schon angemeldet. Der Hub nutzt Origin-Prüfung plus Double-Submit-Cookie.
+
+  - type: order
+    id: logout
+    question: Was passiert beim Abmelden? Bring die Schritte in die richtige Reihenfolge.
+    items:
+      - Der Browser schickt `POST /logout` mit seinem Session-Cookie
+      - Der Server prüft das CSRF-Token des Formulars
+      - Der Server löscht die Session im Speicher
+      - Die Antwort enthält `Set-Cookie` mit Ablaufdatum in der Vergangenheit
+      - Die alte Session-ID ist wertlos, selbst wenn sie jemand kopiert hat
+
+  - type: spot
+    id: weak-cookie
+    question: Welche Zeile macht dieses Session-Cookie angreifbar über JavaScript in der Seite (XSS)?
+    language: http
+    file: antwort.http
+    code: |
+      HTTP/1.1 302 Found
+      Location: /dashboard
+      Set-Cookie: SESSION=9f1c2e…; Path=/; Secure; SameSite=Lax
+      Cache-Control: no-store
+    answer: 3
+    hint: Welches Attribut fehlt, damit Skripte das Cookie nicht lesen können?
+    explain: Es fehlt `HttpOnly`. Ohne das Attribut kann `document.cookie` die Session-ID auslesen und an einen Angreifer schicken.
+
+  - type: choice
+    id: fixation
+    question: Warum vergibt der Server beim Anmelden eine **neue** Session-ID, statt die alte weiterzuverwenden?
+    options:
+      - Damit eine vorher untergeschobene ID nach dem Login nichts wert ist
+      - Weil alte IDs nach 60 Sekunden ablaufen
+      - Damit das Cookie kleiner wird
+      - Weil der Browser sonst das Cookie nicht speichert
+    answer: Damit eine vorher untergeschobene ID nach dem Login nichts wert ist
+    explain: Das nennt man Session Fixation. Kennt ein Angreifer deine ID schon vor dem Login, wäre er sonst danach mit angemeldet.

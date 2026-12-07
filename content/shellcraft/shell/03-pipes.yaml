@@ -1,0 +1,100 @@
+id: shell.pipes
+title: Pipes & Umleitungen – |, >, >>, &&
+summary: Kleine Werkzeuge zu großen verbinden. Das Herz der Shell.
+
+levels:
+  - |
+    Stell dir eine **Fließband-Küche** vor: Einer schält die Kartoffeln, der Nächste schneidet sie, der Dritte
+    frittiert. Keiner kann alles – aber zusammen kommen Pommes raus.
+
+    Im Terminal ist der senkrechte Strich `|` (die **Pipe**) dieses Fließband: Was der erste Befehl ausgibt, bekommt
+    der zweite als Futter. `docker ps | grep hub` heißt: „Zeig alle Container – und davon nur die mit *hub* im Namen.“
+
+    Und `>` ist ein **Eimer am Ende des Bands**: Statt auf den Bildschirm wandert das Ergebnis in eine Datei.
+  - |
+    Jedes Programm hat drei Kanäle: **Eingabe** (stdin), **Ausgabe** (stdout) und **Fehler** (stderr).
+
+    - `a | b` – die Ausgabe von `a` wird die Eingabe von `b`
+    - `befehl > datei` – Ausgabe in eine Datei, **überschreibt** sie
+    - `befehl >> datei` – Ausgabe **anhängen**
+    - `befehl < datei` – Datei als Eingabe
+
+    ```terminal
+    $ ls config | wc -l
+    7
+    $ echo "Backup ok" >> backup.log
+    ```
+  - |
+    **Fehler umleiten:** `2>` leitet stderr um, `2>&1` schickt stderr dorthin, wo stdout gerade hingeht.
+    `befehl > log.txt 2>&1` sammelt also beides in einer Datei. Die Reihenfolge zählt: erst `>`, dann `2>&1`.
+    Nur Fehler wegwerfen: `2>/dev/null`.
+
+    **Befehle verketten:**
+
+    - `a && b` – `b` nur, wenn `a` **geklappt** hat (Exit-Code 0): `make test && make deploy`
+    - `a || b` – `b` nur, wenn `a` **fehlgeschlagen** ist: `ping -c1 host || echo offline`
+    - `a ; b` – einfach nacheinander, egal was passiert
+  - |
+    In einer Pipeline laufen alle Teile **gleichzeitig** als eigene Prozesse, verbunden über Kernel-Puffer. Der
+    Exit-Code einer Pipeline ist standardmäßig der des **letzten** Befehls – `false | true` gilt als Erfolg. In Skripten
+    deshalb `set -o pipefail` (zusammen mit `set -eu`), sonst rutschen Fehler durch.
+
+    Weil jeder Teil einer Pipe in einer Subshell läuft, verschwinden dort gesetzte Variablen: `echo x | read v` lässt
+    `$v` leer (in Bash; zsh macht es anders). `tee` verzweigt einen Strom (`… | tee out.log | grep ERR`), `>|`
+    überschreibt trotz `set -o noclobber`, und `<(befehl)` (Process Substitution) macht aus einer Ausgabe eine
+    Pseudo-Datei: `diff <(sort a) <(sort b)`.
+
+steps:
+  - type: command
+    id: pipe-grep
+    task: Zeige alle laufenden Container mit `docker ps` – aber nur die Zeilen, die **hub** enthalten.
+    accept:
+      - 'docker ps | grep hub'
+    hint: 'Die Ausgabe von `docker ps` per Pipe an `grep` weiterreichen.'
+    solution: docker ps | grep hub
+    explain: Die Pipe `|` reicht die Ausgabe von links als Eingabe nach rechts.
+
+  - type: choice
+    id: append
+    question: Du willst eine Zeile **ans Ende** von `backup.log` schreiben, ohne den bisherigen Inhalt zu verlieren. Welcher Operator?
+    options: ['>>', '>', '|', '<']
+    answer: '>>'
+    explain: '`>` überschreibt die Datei, `>>` hängt an. `|` und `<` sind für Ein- und Weitergabe.'
+
+  - type: command
+    id: redirect-both
+    task: Führe `make test` aus und schreibe **Ausgabe und Fehler** zusammen in die Datei `test.log`.
+    accept:
+      - 'make test > test.log 2>&1'
+      - 'make test &> test.log'
+      - 'make test >& test.log'
+    hint: Erst stdout in die Datei, dann stderr (`2`) dorthin, wo stdout hingeht (`&1`).
+    solution: make test > test.log 2>&1
+    explain: 'Die Reihenfolge zählt: `2>&1 > test.log` würde die Fehler noch auf den Bildschirm schicken.'
+
+  - type: predict
+    id: and-or
+    code: |
+      $ false && echo A || echo B
+    options: ['B', 'A', 'A und B', 'nichts']
+    answer: 'B'
+    explain: '`false` schlägt fehl, also wird `echo A` übersprungen – und weil die Kette fehlgeschlagen ist, greift `|| echo B`.'
+
+  - type: command
+    id: and-chain
+    task: Führe `make test` aus und **nur wenn das klappt** danach `make deploy`.
+    accept:
+      - 'make test && make deploy'
+    hint: Es gibt einen Operator für „und dann – aber nur bei Erfolg“.
+    solution: make test && make deploy
+    explain: '`&&` prüft den Exit-Code: 0 heißt Erfolg. So landet kein kaputter Stand auf dem Server.'
+
+  - type: command
+    id: count-lines
+    task: Zähle, wie viele Dateien und Ordner in `config/packages` liegen – mit `ls` und `wc`.
+    accept:
+      - 'ls config/packages | wc -l'
+      - 'ls -1 config/packages | wc -l'
+    hint: '`wc -l` zählt Zeilen. Was davor kommt, liefert eine Zeile pro Eintrag.'
+    solution: ls config/packages | wc -l
+    explain: Wenn `ls` in eine Pipe schreibt, gibt es automatisch einen Eintrag pro Zeile aus.

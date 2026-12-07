@@ -1,0 +1,150 @@
+id: ssh.keys-config
+title: SSH – Schlüssel, config und Tunnel
+summary: Ohne Passwort auf den Server, kurze Aliase in ~/.ssh/config, Dateien kopieren und Ports durchtunneln.
+
+levels:
+  - |
+    **SSH** ist eine verschlüsselte Fernbedienung für andere Rechner: Du tippst Befehle bei dir, sie laufen auf dem
+    Server. `ssh anna@server.example.com` – und du bist drin.
+
+    Statt eines Passworts benutzt man meistens ein **Schlüsselpaar**: wie ein Vorhängeschloss und der passende
+    Schlüssel. Das **Schloss** (der *öffentliche* Schlüssel) hängst du an jeden Server, an dem du dich anmelden
+    willst – das darf jeder sehen. Den **Schlüssel** (den *privaten*) behältst du für dich, er verlässt nie deinen
+    Rechner. Nur wer den passenden Schlüssel hat, bekommt das Schloss auf.
+  - |
+    **Schlüssel anlegen und verteilen:**
+
+    - `ssh-keygen -t ed25519` – erzeugt `~/.ssh/id_ed25519` (privat) und `~/.ssh/id_ed25519.pub` (öffentlich)
+    - `ssh-copy-id anna@server` – hängt den öffentlichen Schlüssel auf dem Server an `~/.ssh/authorized_keys` an
+
+    **~/.ssh/config** spart Tipparbeit:
+
+    ```text
+    Host abyss
+        HostName 192.168.1.20
+        User wolfgang
+        Port 2222
+        IdentityFile ~/.ssh/id_ed25519
+    ```
+
+    Danach reicht `ssh abyss`.
+
+    **Dateien kopieren:** `scp datei.txt abyss:/tmp/` oder besser `rsync -avz ordner/ abyss:/srv/ordner/`.
+  - |
+    **Rechte:** SSH verweigert Schlüssel, die andere lesen können. `~/.ssh` braucht `700`, der private Schlüssel
+    `600`, `authorized_keys` `600`.
+
+    **Tunnel (Port-Weiterleitung):** `ssh -L 8081:localhost:80 abyss` – Port 8081 **bei dir** führt zu Port 80
+    **auf dem Server** (aus dessen Sicht `localhost`). So erreichst du Admin-Oberflächen, die nur auf dem Server
+    lauschen. `-N` startet keine Shell, nur den Tunnel.
+
+    **Jump-Host:** `ssh -J bastion zielserver` – über einen Zwischenrechner, in der config mit `ProxyJump bastion`.
+
+    **Server härten** in `/etc/ssh/sshd_config`: `PasswordAuthentication no`, `PermitRootLogin no` – danach
+    `sudo systemctl reload ssh` und **eine zweite Sitzung offen lassen**, bis der neue Login klappt.
+  - |
+    **Wie die Anmeldung funktioniert:** Der Server schickt eine Herausforderung, der Client **signiert** sie mit
+    dem privaten Schlüssel, der Server prüft mit dem öffentlichen. Der private Schlüssel wird nie übertragen.
+
+    **Host-Schlüssel:** Beim ersten Verbinden fragt SSH, ob du dem Fingerabdruck des Servers vertraust; danach
+    steht er in `~/.ssh/known_hosts`. Die Warnung „REMOTE HOST IDENTIFICATION HAS CHANGED“ heißt: neu installierter
+    Server – oder jemand dazwischen. Nach Neuinstallation: `ssh-keygen -R host`.
+
+    **ssh-agent** hält entschlüsselte Schlüssel im Speicher (Passphrase nur einmal), `ForwardAgent yes` reicht ihn
+    an einen Server weiter – bequem, aber wer dort root ist, kann ihn benutzen. `ProxyJump` ist sicherer.
+
+    **Weitere Tunnel:** `-R` (Rückwärts-Tunnel: ein Port auf dem Server führt zu dir), `-D 1080` (SOCKS-Proxy).
+    `ControlMaster`/`ControlPersist` in der config lässt mehrere Sitzungen eine Verbindung teilen – schneller bei
+    vielen `ssh`/`rsync`-Aufrufen.
+
+steps:
+  - type: choice
+    id: which-key-where
+    question: Welcher Schlüssel kommt auf den Server?
+    options: ['der öffentliche (`id_ed25519.pub`)', 'der private (`id_ed25519`)', 'beide', 'keiner, nur das Passwort']
+    answer: 'der öffentliche (`id_ed25519.pub`)'
+    explain: Der öffentliche Schlüssel ist das Schloss – er darf überall hängen. Der private verlässt nie deinen Rechner.
+
+  - type: command
+    id: keygen
+    task: Erzeuge ein neues Schlüsselpaar vom modernen Typ **ed25519**.
+    accept:
+      - 'ssh-keygen -t ed25519'
+    hint: '`ssh-keygen` mit dem Schalter für den Typ.'
+    solution: ssh-keygen -t ed25519
+
+  - type: command
+    id: copy-id
+    task: Hinterlege deinen öffentlichen Schlüssel auf dem Server `abyss` für den Benutzer `wolfgang`.
+    accept:
+      - 'ssh-copy-id wolfgang@abyss'
+      - 'ssh-copy-id -i ~/.ssh/id_ed25519.pub wolfgang@abyss'
+    hint: Es gibt ein eigenes Werkzeug zum Kopieren der ID.
+    solution: ssh-copy-id wolfgang@abyss
+    explain: Es hängt den Schlüssel an `~/.ssh/authorized_keys` auf dem Server an und setzt die Rechte richtig.
+
+  - type: fix
+    id: config
+    task: Lege in `~/.ssh/config` einen Eintrag an, damit `ssh abyss` zu **192.168.1.20** auf Port **2222** als Benutzer **wolfgang** verbindet. Zwei Zeilen fehlen.
+    language: text
+    file: ~/.ssh/config
+    broken: |
+      Host abyss
+          HostName 192.168.1.20
+    accept:
+      - regex: '(?mi)^\s*Port\s+2222\s*$'
+        contains: ['Host abyss', 'HostName 192.168.1.20', 'User wolfgang']
+    hint: Die Schlüsselwörter heißen `Port` und `User`.
+    solution: |
+      Host abyss
+          HostName 192.168.1.20
+          Port 2222
+          User wolfgang
+    explain: Einrückung ist nur Optik – SSH ordnet alles dem vorangehenden `Host` zu.
+
+  - type: spot
+    id: permissions
+    question: SSH ignoriert deinen Schlüssel mit „UNPROTECTED PRIVATE KEY FILE!“. Welche Zeile zeigt das Problem?
+    language: text
+    file: ls -l ~/.ssh
+    code: |
+      -rw-r--r--  1 wolfgang wolfgang   95 Dez  5 10:02 config
+      -rw-r--r--  1 wolfgang wolfgang  411 Dez  5 10:01 id_ed25519
+      -rw-r--r--  1 wolfgang wolfgang   99 Dez  5 10:01 id_ed25519.pub
+      -rw-r--r--  1 wolfgang wolfgang  978 Dez  5 09:40 known_hosts
+    answer: 2
+    hint: Welche Datei dürfen andere auf keinen Fall lesen?
+    explain: Der private Schlüssel ist für alle lesbar (`r--` am Ende). `chmod 600 ~/.ssh/id_ed25519` behebt es.
+
+  - type: command
+    id: tunnel
+    task: Die Admin-Oberfläche lauscht auf dem Server `abyss` nur auf `localhost:8080`. Leite deinen lokalen Port **8080** dorthin weiter.
+    accept:
+      - 'ssh -L 8080:localhost:8080 abyss'
+      - 'ssh -L 8080:127.0.0.1:8080 abyss'
+      - 'ssh -N -L 8080:localhost:8080 abyss'
+      - 'ssh -N -L 8080:127.0.0.1:8080 abyss'
+    hint: '`-L lokalerPort:Ziel:Zielport` – das Ziel aus Sicht des Servers.'
+    solution: ssh -L 8080:localhost:8080 abyss
+    explain: Danach öffnest du bei dir `http://localhost:8080`. `localhost` meint dabei den Server, weil der Tunnel dort endet.
+
+  - type: command
+    id: rsync
+    task: Kopiere den lokalen Ordner `backup/` **mit Unterordnern und Rechten** nach `abyss:/srv/backup/`, komprimiert übertragen.
+    accept:
+      - 'rsync -avz backup/ abyss:/srv/backup/'
+      - 'rsync -az backup/ abyss:/srv/backup/'
+    hint: Die üblichen drei Schalter – Archiv, gesprächig, komprimiert.
+    solution: rsync -avz backup/ abyss:/srv/backup/
+    explain: '`rsync` überträgt beim nächsten Mal nur Geändertes. Der Schrägstrich hinter `backup/` heißt: den **Inhalt** kopieren, nicht den Ordner selbst.'
+
+  - type: choice
+    id: harden
+    question: Du stellst in `sshd_config` `PasswordAuthentication no` ein. Was solltest du vor dem Neuladen unbedingt tun?
+    options:
+      - Prüfen, dass der Login per Schlüssel klappt, und eine zweite Sitzung offen lassen
+      - Den Server neu starten
+      - Den privaten Schlüssel auf den Server kopieren
+      - known_hosts löschen
+    answer: Prüfen, dass der Login per Schlüssel klappt, und eine zweite Sitzung offen lassen
+    explain: Sonst sperrst du dich womöglich aus. Die offene Sitzung bleibt bestehen und rettet dich, falls etwas schiefgeht.

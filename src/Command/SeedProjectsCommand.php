@@ -79,6 +79,15 @@ class SeedProjectsCommand extends Command
             'requiresLogin' => true,
             'position' => 110,
         ],
+        [
+            'name' => 'Shellcraft',
+            'description' => 'Terminal, Git, Docker, Web-Wissen und Mathe spielerisch lernen – in kurzen Lektionen, mit Streak und Wiederholung. Mitmachen mit Einladungscode.',
+            'icon' => 'lucide:terminal',
+            // Willkommensseite: Gäste sehen „Mit Einladungscode mitmachen“, Angemeldete werden zur Übersicht geleitet
+            'route' => 'app_shellcraft_welcome',
+            'requiresLogin' => false,
+            'position' => 120,
+        ],
     ];
 
     public function __construct(

@@ -1,0 +1,11 @@
+{# Sonderzeichen, die auf Handy-Tastaturen tief versteckt sind. Nur auf Touch-Geräten sichtbar (_shellcraft.scss).
+   pointerdown statt click, damit das Eingabefeld den Fokus (und die Tastatur) behält. Optional: chars, tab (Taste
+   für die Tab-Vervollständigung, braucht shellcraft-complete im Umfeld). #}
+<div class="sc-symbols{{ tab ?? false ? ' sc-symbols--tab' : '' }}" role="toolbar" aria-label="Sonderzeichen einfügen">
+    {% if tab ?? false %}
+        <button type="button" class="sc-symbols__key sc-symbols__key--tab" data-action="pointerdown->shellcraft-complete#tab" aria-label="Vervollständigen (Tab)">⇥</button>
+    {% endif %}
+    {% for c in chars ?? ['|', '-', '~', '/', '>', '"', "'", '$', '&'] %}
+        <button type="button" class="sc-symbols__key" data-action="pointerdown->shellcraft-player#insert:prevent" data-shellcraft-player-char-param="{{ c }}" aria-label="{{ c }} einfügen">{{ c }}</button>
+    {% endfor %}
+</div>

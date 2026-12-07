@@ -1,0 +1,356 @@
+{# Lektions-Player (src/Tool/Shellcraft/Component/ShellcraftPlayer.php). Ein Schritt pro Bildschirm, unten die
+   Rückmeldeleiste. Tastatur über data-sc-key (shellcraft_keys_controller.js), Fokus und Terminal-Verlauf über
+   shellcraft_player_controller.js. #}
+{% import 'tool/shellcraft/_macros.html.twig' as sc %}
+{% set step = this.step %}
+{% set lesson = this.lesson %}
+{% set stepLesson = this.stepLesson %}
+{% set done = this.done %}
+{% set finished = this.status == 'finished' %}
+{% set color = this.moduleColor %}
+{% set history = this.terminal|map(l => l.in) %}
+{% set rich = this.moduleArea != 'terminal' %}{# Markdown/Formeln in Antworttexten (order, match), nicht bei Befehlen #}
+<div {{ attributes.defaults({class: 'sc-player sc-player--' ~ this.moduleArea, style: '--c: ' ~ color}).defaults(stimulus_controller('shellcraft-player', {history: history})) }}>
+
+    {# ------------------------------------------------------------ Kopfleiste #}
+    <header class="sc-ptop">
+        <a class="sc-close" href="{{ lesson ? path('app_shellcraft_module', {module: lesson.moduleId}) : path('app_shellcraft_index') }}" aria-label="{{ finished ? 'Schließen' : 'Lektion beenden' }}" data-sc-key="esc">{{ ux_icon('lucide:x') }}</a>
+        {% if this.steps|length > 0 %}
+            <div class="sc-segs" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="{{ this.steps|length }}" aria-valuenow="{{ finished ? this.steps|length : this.index }}" style="--n: {{ this.steps|length }}">
+                {% for seg in this.segments %}<span class="sc-seg sc-seg--{{ finished and seg == 'now' ? 'ok' : seg }}"></span>{% endfor %}
+            </div>
+        {% else %}
+            <div class="sc-segs"></div>
+        {% endif %}
+        {% if this.combo >= 2 and not finished %}
+            <span class="sc-combo sc-pop">{{ ux_icon('lucide:flame') }} {{ this.combo }} in Folge</span>
+        {% endif %}
+        <span class="sc-xp" aria-label="{{ this.sessionXp }} XP in dieser Lektion">{{ ux_icon('lucide:zap') }} {{ this.sessionXp }} XP</span>
+    </header>
+
+    <main class="sc-stage">
+    {% if finished %}
+        {{ include('tool/shellcraft/components/_summary.html.twig') }}
+    {% elseif step %}
+        <p class="sc-crumb">
+            {% if this.mode == 'review' %}<span class="sc-crumb__mode">Wiederholung {{ this.index + 1 }}/{{ this.steps|length }}</span> · {% endif %}
+            {{ this.moduleTitle }} <span class="sc-crumb__sep">/</span> {{ stepLesson.title }}
+        </p>
+
+        <section class="sc-step" id="sc-step-{{ this.index }}" {% if step.type != 'levels' %}aria-live="polite"{% endif %}
+                 {% if step.type in ['command', 'terminal'] %}{{ stimulus_controller('shellcraft-complete', {words: this.completionWords}) }}{% endif %}>
+
+        {# ------------------------------------------------ Vier Erklär-Stufen #}
+        {% if step.type == 'levels' %}
+            <h1 class="sc-title">{{ stepLesson.title }}</h1>
+            <p class="sc-lead">Worum geht’s? Such dir aus, wie tief die Erklärung sein soll – du kannst jederzeit wechseln.</p>
+            <div class="sc-levels" role="tablist" aria-label="Erklär-Stufe">
+                {% for n, name in this.levelNames %}
+                    <button type="button" role="tab" id="sc-level-{{ n }}" aria-controls="sc-level-panel" aria-selected="{{ this.level == n ? 'true' : 'false' }}"
+                            class="sc-levels__tab{{ this.level == n ? ' is-active' : '' }}"
+                            data-action="live#action" data-live-action-param="chooseLevel" data-live-level-param="{{ n }}" data-sc-key="{{ n }}">
+                        <span class="sc-levels__pips" aria-hidden="true">{% for i in 1..4 %}<i class="{{ i <= n ? 'is-on' : '' }}"></i>{% endfor %}</span>
+                        <span class="sc-levels__name">{{ name }}</span>
+                    </button>
+                {% endfor %}
+            </div>
+            <div class="sc-levels__panel sc-prose" id="sc-level-panel" role="tabpanel" aria-labelledby="sc-level-{{ this.level }}">
+                <p class="sc-levels__hint">{{ this.levelHints[this.level] }}</p>
+                {{ stepLesson.levels[this.level]|sc_markdown }}
+            </div>
+
+        {# ------------------------------------------------ Erklärung #}
+        {% elseif step.type == 'explain' %}
+            {% if step.title %}<h1 class="sc-title">{{ step.title }}</h1>{% endif %}
+            <div class="sc-prose">{{ step.text|sc_markdown }}</div>
+            {% if step.code %}
+                {{ ("```terminal\n" ~ step.code ~ "\n```")|sc_markdown }}
+            {% endif %}
+            {{ sc_graph(step.graph) }}
+
+        {# ------------------------------------------------ Ablauf (mit oder ohne Frage) #}
+        {% elseif step.type == 'flow' %}
+            {% if step.title %}<h1 class="sc-title">{{ step.title }}</h1>{% endif %}
+            {% if step.text %}<div class="sc-prose">{{ step.text|sc_markdown }}</div>{% endif %}
+            {{ include('tool/shellcraft/components/_flow.html.twig') }}
+            {% if step.flowQuestion %}
+                <h2 class="sc-title sc-title--q">{{ step.question|sc_inline }}</h2>
+                {{ include('tool/shellcraft/components/_options.html.twig') }}
+                {{ include('tool/shellcraft/components/_hint.html.twig') }}
+            {% endif %}
+
+        {# ------------------------------------------------ Reihenfolge #}
+        {% elseif step.type == 'order' %}
+            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
+            {% set placed = this.orderPlaced %}
+            <ol class="sc-order" aria-label="Deine Reihenfolge">
+                {% for p in placed %}
+                    <li>
+                        <button type="button" class="sc-order__item{{ p.state ? ' is-' ~ p.state : '' }}"
+                                data-action="live#action" data-live-action-param="place" data-live-item-param="{{ p.index }}"
+                                {% if done %}disabled{% endif %} aria-label="{{ loop.index }}. {{ p.label }}{{ done ? '' : ' – zurücklegen' }}">
+                            <span class="sc-order__pos">{{ loop.index }}</span>
+                            <span class="sc-order__label">{{ rich ? p.label|sc_inline : p.label }}</span>
+                            {% if p.state == 'wrong' %}<span class="sc-option__mark">{{ ux_icon('lucide:x') }}</span>
+                            {% elseif p.state == 'right' %}<span class="sc-option__mark">{{ ux_icon('lucide:check') }}</span>
+                            {% elseif not done %}<span class="sc-order__undo" aria-hidden="true">{{ ux_icon('lucide:undo-2') }}</span>{% endif %}
+                        </button>
+                    </li>
+                {% endfor %}
+                {% for i in placed|length..(step.items|length - 1) %}
+                    {% if i >= placed|length %}<li class="sc-order__slot" aria-hidden="true"><span class="sc-order__pos">{{ i + 1 }}</span></li>{% endif %}
+                {% endfor %}
+            </ol>
+            {% if not done and this.orderPool %}
+                <p class="sc-small sc-muted">Tippe an, was als Nächstes kommt:</p>
+                <div class="sc-options sc-options--long">
+                    {% for p in this.orderPool %}
+                        <button type="button" class="sc-option" data-action="live#action" data-live-action-param="place" data-live-item-param="{{ p.index }}" data-sc-key="{{ loop.index }}">
+                            <kbd class="sc-kbd">{{ loop.index }}</kbd>
+                            <span class="sc-option__label sc-option__label--text">{{ rich ? p.label|sc_inline : p.label }}</span>
+                        </button>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {{ include('tool/shellcraft/components/_hint.html.twig') }}
+
+        {# ------------------------------------------------ Zuordnen #}
+        {% elseif step.type == 'match' %}
+            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
+            {% set match = this.match %}
+            {% set letters = ['a', 'b', 'c', 'd', 'e', 'f'] %}
+            <div class="sc-match">
+                {% for side in ['left', 'right'] %}
+                    <div class="sc-match__col">
+                        {% for item in match[side] %}
+                            {% set key = side == 'left' ? loop.index : letters[loop.index0] %}
+                            <button type="button" class="sc-match__item{{ item.state ? ' is-' ~ item.state : '' }}{{ item.pending ?? false ? ' is-pending' : '' }}"
+                                    data-action="live#action" data-live-action-param="pair" data-live-side-param="{{ side }}" data-live-index-param="{{ item.index }}"
+                                    data-sc-key="{{ key }}" aria-pressed="{{ item.number or (item.pending ?? false) ? 'true' : 'false' }}" {% if done %}disabled{% endif %}>
+                                <kbd class="sc-kbd">{{ key }}</kbd>
+                                <span class="sc-match__label">{{ rich ? item.label|sc_inline : item.label }}</span>
+                                {% if item.number %}<span class="sc-match__num" aria-label="Paar {{ item.number }}">{{ item.number }}</span>{% endif %}
+                            </button>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+            {{ include('tool/shellcraft/components/_hint.html.twig') }}
+
+        {# ------------------------------------------------ Fehler finden #}
+        {% elseif step.type == 'spot' %}
+            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
+            <div class="sc-editor sc-spot{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ this.status == 'right' ? ' is-right' : '' }}">
+                <div class="sc-editor__bar">{{ ux_icon('lucide:file-code') }}<span>{{ step.file ?? 'datei.txt' }}</span><span class="sc-muted sc-small">Zeile anklicken</span></div>
+                <ol class="sc-spot__lines">
+                    {% for line in step.codeLines %}
+                        {% set no = loop.index ~ '' %}
+                        {% set state = done and no in step.answers ? 'is-right' : (no in this.selected and this.status == 'wrong' ? 'is-wrong' : '') %}
+                        <li>
+                            <button type="button" class="sc-spot__line {{ state }}" data-action="live#action" data-live-action-param="pick" data-live-option-param="{{ loop.index0 }}" {% if done %}disabled{% endif %} aria-label="Zeile {{ loop.index }}: {{ line }}">
+                                <span class="sc-spot__no">{{ loop.index }}</span><code>{{ line ?: ' ' }}</code>
+                                {% if state == 'is-right' %}<span class="sc-option__mark sc-pop">{{ ux_icon('lucide:check') }}</span>{% endif %}
+                                {% if state == 'is-wrong' %}<span class="sc-option__mark sc-pop">{{ ux_icon('lucide:x') }}</span>{% endif %}
+                            </button>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </div>
+            {{ include('tool/shellcraft/components/_hint.html.twig') }}
+
+        {# ------------------------------------------------ Auswahl / Was gibt das aus? #}
+        {% elseif step.choice %}
+            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
+            {% if step.code %}
+                {{ ("```terminal\n" ~ step.code ~ "\n```")|sc_markdown }}
+            {% endif %}
+            {{ sc_graph(step.graph) }}
+            {% if step.multiple %}<p class="sc-small sc-muted">Mehrere Antworten sind richtig – wähle alle aus und prüfe dann.</p>{% endif %}
+            {{ include('tool/shellcraft/components/_options.html.twig') }}
+
+        {# ------------------------------------------------ Rechnen: Zahl(en) oder Term eingeben #}
+        {% elseif step.type == 'number' %}
+            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
+            {{ sc_graph(step.graph) }}
+            <form class="sc-calc{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ this.status == 'right' ? ' is-right' : '' }}" data-action="live#action:prevent" data-live-action-param="check">
+                <label class="sc-calc__line">
+                    <span class="sc-calc__eq" aria-hidden="true">=</span>
+                    <input class="sc-calc__input" type="text" name="answer" value="{{ this.answer }}" data-model="norender|answer"
+                           inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ergebnis eingeben"
+                           aria-describedby="sc-calc-help" placeholder="{{ done ? '' : 'Ergebnis …' }}" {% if done %}readonly{% endif %} data-sc-focus>
+                    {% if step.unit %}<span class="sc-calc__unit">{{ step.unit|sc_inline }}</span>{% endif %}
+                </label>
+            </form>
+            <p class="sc-calc__help sc-small sc-muted" id="sc-calc-help">
+                {% if step.answers|length > 1 %}<strong class="sc-ink">{{ step.answers|length }} Lösungen</strong> – mit {{ sc.kbd(';') }} trennen. {% endif %}
+                Rechnen geht: <code>3/4</code> <code>sqrt(2)</code> <code>2pi</code> <code>x^2</code> <code>1,5</code>
+            </p>
+            {% if not done %}{{ include('tool/shellcraft/components/_symbols.html.twig', {chars: ['√', 'π', '^', '/', '(', ')', ';', '-', 'x']}) }}{% endif %}
+            {{ include('tool/shellcraft/components/_hint.html.twig') }}
+
+        {# ------------------------------------------------ Befehl tippen #}
+        {% elseif step.type == 'command' %}
+            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
+            <div class="sc-term sc-term--live{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ this.status == 'right' ? ' is-right' : '' }}">
+                <div class="sc-term__bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ step.prompt|split(':')|last|trim('$# ') ?: '~' }}</span></div>
+                <form class="sc-term__body" data-action="live#action:prevent" data-live-action-param="check">
+                    <label class="sc-term__line">
+                        <span class="sc-term__prompt">{{ step.prompt }}</span>
+                        <input class="sc-term__input" type="text" name="answer" value="{{ this.answer }}" data-model="norender|answer"
+                               autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Befehl eingeben"
+                               placeholder="{{ done ? '' : 'Befehl eingeben …' }}" {% if done %}readonly{% endif %} data-sc-focus
+                               data-shellcraft-complete-target="input" data-action="keydown->shellcraft-complete#key">
+                    </label>
+                    <pre class="sc-complete" data-shellcraft-complete-target="list" hidden></pre>
+                </form>
+            </div>
+            {% if not done %}{{ include('tool/shellcraft/components/_symbols.html.twig', {tab: true}) }}{% endif %}
+            {{ include('tool/shellcraft/components/_hint.html.twig') }}
+
+        {# ------------------------------------------------ Übungsterminal #}
+        {% elseif step.type == 'terminal' %}
+            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
+            <div class="sc-term sc-term--live sc-term--tall{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ this.status == 'right' ? ' is-right' : '' }}" data-shellcraft-player-target="terminal">
+                <div class="sc-term__bar" aria-hidden="true"><i></i><i></i><i></i><span>Übungsterminal · help für Hilfe</span></div>
+                <div class="sc-term__body">
+                    {% for line in this.terminal %}
+                        <div class="sc-term__entry sc-term__entry--{{ line.kind }}">
+                            <div class="sc-term__in"><span class="sc-term__prompt">{{ step.prompt }}</span> {{ line.in }}</div>
+                            {% if line.out %}<pre class="sc-term__out">{{ line.out }}</pre>{% endif %}
+                        </div>
+                    {% endfor %}
+                    {% if not done %}
+                        <form data-action="live#action:prevent" data-live-action-param="check">
+                            <label class="sc-term__line">
+                                <span class="sc-term__prompt">{{ step.prompt }}</span>
+                                <input class="sc-term__input" type="text" name="answer" value="" data-model="norender|answer"
+                                       autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Befehl eingeben"
+                                       data-sc-focus data-shellcraft-complete-target="input"
+                                       data-action="keydown->shellcraft-player#history keydown->shellcraft-complete#key">
+                            </label>
+                            <pre class="sc-complete" data-shellcraft-complete-target="list" hidden></pre>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% if not done %}{{ include('tool/shellcraft/components/_symbols.html.twig', {tab: true}) }}{% endif %}
+            {{ include('tool/shellcraft/components/_hint.html.twig') }}
+
+        {# ------------------------------------------------ Datei reparieren #}
+        {% elseif step.type == 'fix' %}
+            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
+            <div class="sc-editor{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ this.status == 'right' ? ' is-right' : '' }}" data-controller="shellcraft-editor" data-shellcraft-editor-tabs-value="{{ step.language == 'make' ? 'true' : 'false' }}"
+                 data-shellcraft-editor-language-value="{{ step.language }}" data-shellcraft-editor-key-value="{{ this.index }}-{{ done ? 'done' : 'edit' }}">
+                <div class="sc-editor__bar">
+                    {{ ux_icon('lucide:file-code') }}
+                    <span>{{ step.file ?? {yaml: 'compose.yaml', make: 'Makefile', ini: 'wg0.conf', dockerfile: 'Dockerfile', sh: 'script.sh'}[step.language] ?? 'datei.txt' }}</span>
+                    <span class="sc-muted sc-small">{{ sc.kbd('Strg') }}+{{ sc.kbd('Enter') }} prüfen</span>
+                </div>
+                <div class="sc-editor__body">
+                    <pre class="sc-editor__gutter" aria-hidden="true" data-shellcraft-editor-target="gutter">{{ range(1, max(1, this.answer|split("\n")|length))|join("\n") }}</pre>
+                    <textarea class="sc-editor__text" name="answer" data-model="norender|answer" data-shellcraft-editor-target="text"
+                              data-action="input->shellcraft-editor#sync keydown->shellcraft-editor#key scroll->shellcraft-editor#scroll"
+                              spellcheck="false" autocapitalize="off" aria-label="Dateiinhalt" rows="{{ max(6, this.answer|split("\n")|length + 1) }}"
+                              {% if done %}readonly{% endif %} data-sc-focus>{{ this.answer }}</textarea>
+                </div>
+                {# CodeMirror hängt sich hier ein (shellcraft_editor_controller.js); bis dahin gilt das Textfeld #}
+                <div class="sc-editor__cm" data-shellcraft-editor-target="host"></div>
+            </div>
+            {{ include('tool/shellcraft/components/_hint.html.twig') }}
+        {% endif %}
+        </section>
+    {% endif %}
+    </main>
+
+    {# ------------------------------------------------------------ Rückmeldeleiste #}
+    {% if step and not finished %}
+        {% set exercise = step.exercise %}
+        <div class="sc-feedback sc-feedback--{{ this.status }}" aria-live="polite">
+            <div class="sc-feedback__inner">
+            {% if this.status == 'idle' and this.notice %}
+                <p class="sc-feedback__text sc-feedback__notice">{{ ux_icon('lucide:circle-help') }} {{ this.notice }}</p>
+                <button type="button" class="sc-btn sc-btn--primary sc-btn--big" data-action="live#action" data-live-action-param="check" data-sc-key="enter">Prüfen</button>
+            {% elseif this.status == 'idle' %}
+                <p class="sc-feedback__text sc-muted">
+                    {% if step.type == 'levels' %}Lies dich ein – mit {{ sc.kbd('1') }}–{{ sc.kbd('4') }} wechselst du die Stufe.
+                    {% elseif step.type == 'explain' %}Lies in Ruhe – weiter mit {{ sc.kbd('Enter') }}.
+                    {% elseif step.type == 'flow' and not exercise %}Schau dir den Ablauf an – weiter mit {{ sc.kbd('Enter') }}.
+                    {% elseif step.type == 'order' %}Tippe die Schritte der Reihe nach an ({{ sc.kbd('1') }}–{{ sc.kbd(this.orderPool|length ?: 1) }}), dann prüfen.
+                    {% elseif step.type == 'match' %}Links einen Begriff ({{ sc.kbd('1') }}…), dann rechts den passenden ({{ sc.kbd('a') }}…).
+                    {% elseif step.type == 'spot' %}Klicke die Zeile an, die nicht stimmt.
+                    {% elseif step.choice and not step.multiple %}Wähle eine Antwort – oder drücke {{ sc.kbd('1') }}–{{ sc.kbd(step.options|length) }}.
+                    {% elseif step.choice %}Wähle alle richtigen Antworten.
+                    {% elseif step.type == 'fix' %}Korrigiere die Datei und prüfe mit {{ sc.kbd('Strg') }}+{{ sc.kbd('Enter') }}.
+                    {% elseif step.type == 'number' %}Rechne in Ruhe – {{ sc.kbd('Enter') }} prüft.
+                    {% elseif step.type == 'terminal' %}Tippe Befehle – {{ sc.kbd('Enter') }} führt sie aus, {{ sc.kbd('Tab') }} ergänzt.
+                    {% else %}Tippe den Befehl und drücke {{ sc.kbd('Enter') }} – {{ sc.kbd('Tab') }} ergänzt.{% endif %}
+                </p>
+                {% if not exercise %}
+                    <button type="button" class="sc-btn sc-btn--primary sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
+                        {{ step.type == 'levels' ? 'Los geht’s' : 'Weiter' }}
+                    </button>
+                {% elseif step.multiple or step.type in ['command', 'fix', 'number'] or (step.type == 'order' and this.selected|length == step.items|length) or (step.type == 'match' and this.pairs|length == step.pairs|length) %}
+                    <button type="button" class="sc-btn sc-btn--primary sc-btn--big" data-action="live#action" data-live-action-param="check" data-sc-key="enter">Prüfen</button>
+                {% endif %}
+
+            {% elseif this.status == 'right' %}
+                <span class="sc-feedback__icon sc-pop">{{ ux_icon('lucide:check') }}</span>
+                <div class="sc-feedback__body">
+                    <p class="sc-feedback__title">
+                        {{ ['Richtig!', 'Genau!', 'Sauber!', 'Stark!', 'Läuft!']|slice(this.index % 5, 1)|first }}
+                        {% if this.lastXp > 0 %}<span class="sc-feedback__xp">+{{ this.lastXp }} XP</span>{% endif %}
+                    </p>
+                    {% if step.explain %}<div class="sc-feedback__text">{{ step.explain|sc_inline }}</div>{% endif %}
+                    <p class="sc-feedback__note">
+                        {% if not this.lastDue %}Schon gelernt – das war Übung, Punkte gibt es wieder, wenn die Aufgabe fällig ist.
+                        {% elseif this.lastBox %}Kasten {{ this.lastBox }} · kommt in {{ constant('App\\Tool\\Shellcraft\\Entity\\ShellcraftCard::INTERVALS')[this.lastBox] }} {{ this.lastBox == 1 ? 'Tag' : 'Tagen' }} wieder.{% endif %}
+                    </p>
+                </div>
+                <button type="button" class="sc-btn sc-btn--ok sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
+                    {{ this.index + 1 >= this.steps|length ? (this.mode == 'review' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
+                </button>
+
+            {% elseif this.status == 'wrong' %}
+                <span class="sc-feedback__icon sc-pop">{{ ux_icon('lucide:x') }}</span>
+                <div class="sc-feedback__body">
+                    <p class="sc-feedback__title">Noch nicht ganz.</p>
+                    <div class="sc-feedback__text">
+                        {% if step.hint and (this.tries >= 2 or this.hintShown) %}{{ step.hint|sc_inline }}
+                        {% elseif step.type == 'terminal' %}Schau dir die Ausgabe an und versuch es noch einmal.
+                        {% elseif step.type == 'order' %}Ab dem ersten roten Schritt stimmt die Reihenfolge nicht – der richtige Anfang bleibt stehen.
+                        {% elseif step.type == 'match' %}Die roten Paare passen nicht – die richtigen bleiben verbunden.
+                        {% elseif step.type == 'spot' %}Das ist nicht die gesuchte Zeile.
+                        {% elseif step.type == 'number' %}Das Ergebnis stimmt noch nicht – rechne noch einmal nach.
+                        {% elseif step.choice %}Versuch es noch einmal.
+                        {% else %}Vergleiche noch einmal mit der Aufgabe.{% endif %}
+                    </div>
+                </div>
+                <div class="sc-feedback__actions">
+                    <button type="button" class="sc-btn sc-btn--ghost-bad" data-action="live#action" data-live-action-param="reveal">Lösung zeigen</button>
+                    <button type="button" class="sc-btn sc-btn--bad sc-btn--big" data-action="live#action" data-live-action-param="retry" data-sc-key="enter">Nochmal</button>
+                </div>
+
+            {% elseif this.status == 'revealed' %}
+                <span class="sc-feedback__icon">{{ ux_icon('lucide:rotate-ccw') }}</span>
+                <div class="sc-feedback__body">
+                    <p class="sc-feedback__title">Lösung:
+                        {% if step.type == 'spot' %}Zeile {{ step.answers|join(', ') }}.
+                        {% elseif step.type == 'order' %}steht jetzt in der richtigen Reihenfolge.
+                        {% elseif step.type == 'match' %}die richtigen Paare sind verbunden.
+                        {% elseif step.type == 'number' %}{{ step.solution|sc_inline }}
+                        {% elseif step.choice and rich %}{{ step.answers|join(' · ')|sc_inline }}
+                        {% elseif step.choice %}<code>{{ step.answers|join(', ') }}</code>
+                        {% elseif step.type == 'fix' %}steht jetzt im Editor.
+                        {% else %}<code>{{ step.solution }}</code>{% endif %}
+                    </p>
+                    {% if step.explain %}<div class="sc-feedback__text">{{ step.explain|sc_inline }}</div>{% endif %}
+                    <p class="sc-feedback__note">Kein Problem – die Aufgabe kommt morgen zur Wiederholung.</p>
+                </div>
+                <button type="button" class="sc-btn sc-btn--info sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
+                    {{ this.index + 1 >= this.steps|length ? (this.mode == 'review' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
+                </button>
+            {% endif %}
+            </div>
+        </div>
+    {% endif %}
+</div>

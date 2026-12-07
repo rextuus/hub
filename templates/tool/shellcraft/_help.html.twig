@@ -1,0 +1,15 @@
+{# Tastatur-Hilfe, öffnet mit „?“ (assets/controllers/shellcraft_keys_controller.js). #}
+{% import 'tool/shellcraft/_macros.html.twig' as sc %}
+<dialog class="sc-help" data-shellcraft-keys-target="help" aria-labelledby="sc-help-title">
+    <h2 id="sc-help-title">Tastatur</h2>
+    <dl>
+        <dt>{{ sc.kbd('Enter') }}</dt><dd>prüfen bzw. weiter</dd>
+        <dt>{{ sc.kbd('1') }}–{{ sc.kbd('6') }}</dt><dd>Antwort wählen</dd>
+        <dt>{{ sc.kbd('h') }}</dt><dd>Hinweis</dd>
+        <dt>{{ sc.kbd('Strg') }}+{{ sc.kbd('Enter') }}</dt><dd>im Editor prüfen</dd>
+        <dt>{{ sc.kbd('↑') }} {{ sc.kbd('↓') }}</dt><dd>frühere Eingaben im Terminal</dd>
+        <dt>{{ sc.kbd('Esc') }}</dt><dd>Lektion verlassen</dd>
+        <dt>{{ sc.kbd('?') }}</dt><dd>diese Hilfe</dd>
+    </dl>
+    <form method="dialog"><button class="sc-btn sc-btn--ghost" type="submit">Schließen</button></form>
+</dialog>

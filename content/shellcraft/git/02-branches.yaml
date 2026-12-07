@@ -1,0 +1,174 @@
+id: git.branches
+title: Branches, Merge und Rebase
+summary: Neben der Hauptlinie arbeiten, Änderungen zusammenführen, Konflikte lösen – und wann man rebased.
+
+levels:
+  - |
+    Ein **Branch** ist eine **Abzweigung**: Du probierst etwas Neues aus, ohne die funktionierende Fassung
+    anzufassen. Die Hauptlinie heißt meistens `main`. Für ein neues Feature legst du eine Abzweigung an,
+    arbeitest dort in Ruhe und machst Commits – `main` bleibt davon unberührt.
+
+    Ist das Feature fertig, **führst du die Abzweigung zurück** in die Hauptlinie: Das heißt **Merge**.
+
+    Haben beide Seiten an derselben Stelle derselben Datei etwas geändert, weiß Git nicht, welche Fassung gilt.
+    Dann gibt es einen **Konflikt**, und du entscheidest von Hand.
+  - |
+    **Die wichtigsten Befehle:**
+
+    - `git switch -c feature/login` – neuen Branch anlegen und wechseln (älter: `git checkout -b …`)
+    - `git switch main` – zurück zur Hauptlinie
+    - `git branch` – alle lokalen Branches, der aktuelle mit `*`
+    - `git merge feature/login` – den genannten Branch **in den aktuellen** holen
+
+    **Fast-forward:** Hat sich `main` seit der Abzweigung nicht bewegt, schiebt Git den Zeiger einfach nach vorn –
+    kein Merge-Commit nötig. Sonst entsteht ein **Merge-Commit** mit zwei Eltern.
+
+    **Konflikt lösen:** Git markiert die Stelle in der Datei mit `<<<<<<<`, `=======` und `>>>>>>>`. Du bringst die
+    Datei in die gewünschte Form, löschst die Markierungen, dann `git add` und `git commit`.
+  - |
+    **Rebase statt Merge:** `git rebase main` (auf dem Feature-Branch) nimmt deine Commits und spielt sie **auf
+    das aktuelle `main` neu auf**. Ergebnis: eine gerade Geschichte ohne Merge-Commit – als hättest du erst jetzt
+    angefangen.
+
+    **Die goldene Regel:** Rebase **nur** Commits, die noch niemand anderes hat. Rebase erzeugt neue Commits (neue
+    Hashes); wer die alten schon gezogen hat, bekommt ein Durcheinander. Bereits gepushte, geteilte Branches also
+    mergen, nicht rebasen.
+
+    **Alltag:** `git pull --rebase` statt `git pull` vermeidet unnötige Merge-Commits, wenn nur du lokal etwas
+    Neues hast. `git log --oneline --graph --all` zeigt, wie Branches zusammenlaufen.
+  - |
+    **Was ein Branch technisch ist:** eine Datei in `.git/refs/heads/` mit **einem Commit-Hash** – ein beweglicher
+    Zeiger. `HEAD` zeigt auf den aktuellen Branch. Einen Branch anzulegen kostet daher praktisch nichts.
+
+    **Merge-Strategien:** Der Standard (`ort`) findet die gemeinsame Basis und führt drei Fassungen zusammen
+    (*Three-Way-Merge*). `--no-ff` erzwingt einen Merge-Commit auch bei möglichem Fast-forward – nützlich, um ein
+    Feature als Einheit in der Geschichte zu sehen. `--squash` fasst alles zu einem Commit zusammen, ohne
+    Merge-Beziehung.
+
+    **Rebase-Werkzeuge:** `git rebase -i` zum Umsortieren, Zusammenfassen (`squash`/`fixup`) und Umbenennen von
+    Commits; `git rebase --onto` zum Umhängen eines Teilstücks. Bei Konflikten: lösen, `git add`,
+    `git rebase --continue` – oder `git rebase --abort`, um alles zurückzudrehen.
+
+    **Konflikte vermeiden:** kleine Branches, oft `main` hereinholen, und `git rerere` merkt sich einmal gelöste
+    Konflikte.
+
+steps:
+  - type: command
+    id: new-branch
+    task: Lege einen neuen Branch `feature/login` an und wechsle direkt dorthin.
+    accept:
+      - 'git switch -c feature/login'
+      - 'git checkout -b feature/login'
+      - 'git switch --create feature/login'
+    hint: '`git switch` mit einem Schalter für „neu anlegen“.'
+    solution: git switch -c feature/login
+    explain: '`git checkout -b` macht dasselbe – `switch` ist die neuere, eindeutigere Form.'
+
+  - type: predict
+    id: branch-list
+    question: Welcher Branch trägt in der Ausgabe von `git branch` den Stern?
+    code: |
+      $ git switch -c feature/login
+      $ git switch main
+      $ git branch
+    options: ['main', 'feature/login', 'beide', 'keiner – der Stern markiert neue Branches']
+    answer: 'main'
+    explain: Der Stern markiert den aktuellen Branch – nach `git switch main` ist das wieder `main`, `feature/login` steht ohne Stern darüber.
+
+  - type: terminal
+    id: merge
+    task: Du stehst auf `main`. Hol den fertigen Branch `feature/login` herein. Schau dich ruhig erst mit `git branch` und `git log --oneline` um.
+    scenario:
+      'git branch': |2
+          feature/login
+        * main
+      'git log --oneline': |
+        a1c9e02 (HEAD -> main) Startseite: Kacheln
+        77b0f3d Erste Version
+      'git log --oneline feature/login': |
+        e4d2a10 (feature/login) Login-Formular
+        a1c9e02 (main) Startseite: Kacheln
+        77b0f3d Erste Version
+      'git status': |
+        Auf Branch main
+        nichts zu committen, Arbeitsverzeichnis unverändert
+    goal:
+      - 'git merge feature/login'
+    goal_output: |
+      Aktualisiere a1c9e02..e4d2a10
+      Fast-forward
+       templates/login.html.twig | 24 ++++++++++++++++++++++++
+       1 file changed, 24 insertions(+)
+    hint: Der Befehl heißt wie das, was du tun willst – und braucht den Namen des Branches.
+    solution: git merge feature/login
+    explain: '`main` hatte sich seit der Abzweigung nicht bewegt – Git schiebt den Zeiger nur vor (Fast-forward).'
+
+  - type: choice
+    id: fast-forward
+    question: Wann entsteht beim Merge **kein** Merge-Commit?
+    options:
+      - Wenn der Ziel-Branch seit der Abzweigung keine eigenen Commits bekommen hat
+      - Wenn es keine Konflikte gibt
+      - Wenn der Branch weniger als drei Commits hat
+      - Wenn man `git merge` ohne Branchnamen aufruft
+    answer: Wenn der Ziel-Branch seit der Abzweigung keine eigenen Commits bekommen hat
+    explain: Dann reicht ein Fast-forward. Auch ohne Konflikte gibt es sonst einen Merge-Commit – mit zwei Eltern.
+
+  - type: fix
+    id: conflict
+    task: Beim Merge gab es einen Konflikt in der `.env`. Behalte den Port **8197** und entferne die Konfliktmarkierungen.
+    language: sh
+    file: .env
+    broken: |
+      APP_ENV=dev
+      <<<<<<< HEAD
+      APP_PORT=8197
+      =======
+      APP_PORT=8080
+      >>>>>>> feature/login
+      APP_DEBUG=1
+    accept:
+      - contains: ['APP_PORT=8197', 'APP_ENV=dev', 'APP_DEBUG=1']
+        not_contains: ['<<<<<<<', '=======', '>>>>>>>', 'APP_PORT=8080']
+    hint: Alles zwischen den Markierungen ist die Auswahl – lass eine Fassung stehen und lösche die Zeilen mit `<<<`, `===` und `>>>`.
+    solution: |
+      APP_ENV=dev
+      APP_PORT=8197
+      APP_DEBUG=1
+    explain: Danach `git add .env` und `git commit` – damit ist der Merge abgeschlossen.
+
+  - type: order
+    id: conflict-steps
+    question: Ein Merge meldet einen Konflikt. Was tust du in welcher Reihenfolge?
+    items:
+      - Mit `git status` nachsehen, welche Dateien betroffen sind
+      - Die Dateien bearbeiten und die Konfliktmarkierungen entfernen
+      - Die gelösten Dateien mit `git add` vormerken
+      - Mit `git commit` den Merge abschließen
+
+  - type: command
+    id: rebase
+    task: Du bist auf `feature/login`. Spiele deine Commits auf den aktuellen Stand von `main` neu auf (statt zu mergen).
+    accept:
+      - 'git rebase main'
+    hint: Der Befehl heißt wie „neue Basis“ auf Englisch.
+    solution: git rebase main
+    explain: Danach sieht die Geschichte aus, als hättest du erst vom neuesten `main` abgezweigt.
+
+  - type: choice
+    id: golden-rule
+    question: Dein Kollege hat `feature/payment` schon gezogen und arbeitet darauf. Darfst du den Branch jetzt rebasen und mit `--force` pushen?
+    options:
+      - Besser nicht – Rebase erzeugt neue Commits, sein Stand passt dann nicht mehr
+      - Ja, Rebase ändert nur die Reihenfolge, nicht die Commits
+      - Ja, solange es keine Konflikte gibt
+      - Nein, Rebase ist auf Feature-Branches grundsätzlich verboten
+    answer: Besser nicht – Rebase erzeugt neue Commits, sein Stand passt dann nicht mehr
+    explain: Goldene Regel – rebase nur, was noch niemand anderes hat. Geteilte Branches mergt man.
+
+  - type: choice
+    id: pull-rebase
+    question: Du hast lokal einen Commit, auf dem Server kam inzwischen ein anderer dazu. Welcher Befehl holt den neuen Stand, ohne einen Merge-Commit zu erzeugen?
+    options: ['git pull --rebase', 'git pull', 'git fetch', 'git push --force']
+    answer: 'git pull --rebase'
+    explain: '`git fetch` holt nur, ohne einzuarbeiten. `git pull --rebase` holt und setzt deinen Commit obendrauf.'

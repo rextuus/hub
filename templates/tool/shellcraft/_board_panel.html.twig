@@ -1,0 +1,36 @@
+{# Kleine Rangliste (diese Woche) für die Seitenspalte. Braucht `board` aus LeaderboardService::board(). #}
+<section class="sc-panel">
+    <div class="sc-panel__head">
+        <h2 class="sc-panel__title">{{ ux_icon('lucide:trophy') }} Rangliste</h2>
+        <span class="sc-small sc-muted">diese Woche</span>
+    </div>
+    {% if board.rows %}
+        <ol class="sc-board">
+            {% for row in board.rows %}
+                <li class="sc-board__row{{ row.isMe ? ' is-me' : '' }}">
+                    <span class="sc-board__rank sc-rank-{{ row.rank }}">{{ row.rank }}</span>
+                    <span class="sc-avatar" style="--c: {{ row.color }}">{{ row.initials }}</span>
+                    <span class="sc-board__name">{{ row.name }}{% if row.isMe %} <span class="sc-muted">(du)</span>{% endif %}</span>
+                    <span class="sc-board__xp">{{ row.xp }}</span>
+                </li>
+            {% endfor %}
+            {% if board.me %}
+                <li class="sc-board__gap" aria-hidden="true">⋯</li>
+                <li class="sc-board__row is-me">
+                    <span class="sc-board__rank">{{ board.me.rank }}</span>
+                    <span class="sc-avatar" style="--c: {{ board.me.color }}">{{ board.me.initials }}</span>
+                    <span class="sc-board__name">{{ board.me.name }} <span class="sc-muted">(du)</span></span>
+                    <span class="sc-board__xp">{{ board.me.xp }}</span>
+                </li>
+            {% endif %}
+        </ol>
+        {% if board.gapToNext %}
+            <p class="sc-small sc-muted">Noch <strong class="sc-ink">{{ board.gapToNext }} XP</strong> bis zum nächsten Platz.</p>
+        {% endif %}
+    {% elseif board.meHidden %}
+        <p class="sc-small sc-muted">Du hast dich aus der Rangliste ausgeblendet.</p>
+    {% else %}
+        <p class="sc-small sc-muted">Diese Woche hat noch niemand Punkte. Deine Chance!</p>
+    {% endif %}
+    <a class="sc-link" href="{{ path('app_shellcraft_leaderboard') }}">Ganze Rangliste</a>
+</section>

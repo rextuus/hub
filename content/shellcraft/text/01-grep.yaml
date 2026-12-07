@@ -1,0 +1,130 @@
+id: text.grep
+title: grep – Text finden
+summary: Zeilen finden, die zu einem Muster passen – in Dateien, Ordnern und Pipes.
+
+levels:
+  - |
+    Stell dir vor, du hast einen **riesigen Stapel Briefe** und suchst den einen, in dem „Mietvertrag“ steht.
+    Du könntest jeden Brief lesen – oder du hast einen Helfer, der blitzschnell alle Briefe überfliegt und dir
+    nur die Zeilen hinlegt, in denen das Wort vorkommt.
+
+    Dieser Helfer heißt `grep`. Du sagst ihm **was** du suchst und **wo**:
+
+    `grep Mietvertrag briefe.txt`
+
+    Er zeigt dir dann alle Zeilen mit dem Wort. Mehr muss man am Anfang nicht wissen.
+  - |
+    `grep MUSTER DATEI` gibt jede Zeile aus, die das Muster enthält. Ohne Datei liest grep aus einer Pipe:
+
+    ```terminal
+    $ grep APP_SECRET .env
+    APP_SECRET=change-me
+    $ docker ps | grep hub
+    3f2a…  hub-app  hub-app-1
+    ```
+
+    Die wichtigsten Schalter:
+
+    - `-i` ignoriert Groß-/Kleinschreibung
+    - `-r` sucht rekursiv in einem ganzen Ordner
+    - `-n` zeigt Zeilennummern
+    - `-v` dreht es um: nur Zeilen **ohne** das Muster
+  - |
+    Für den Alltag im Homelab:
+
+    - `-l` listet nur die **Dateinamen** mit Treffern, `-c` zählt Treffer pro Datei
+    - `-w` passt nur auf **ganze Wörter** (`-w port` findet nicht `export`)
+    - `-A 3` / `-B 3` / `-C 3` zeigen 3 Zeilen **nach**/**vor**/**um** jeden Treffer – Gold wert in Logs
+    - `-E` schaltet erweiterte reguläre Ausdrücke ein: `grep -E 'ERROR|CRITICAL' var/log/prod.log`
+    - `--include='*.yaml'` beschränkt eine rekursive Suche auf bestimmte Dateien
+
+    Muster mit Leerzeichen oder Sonderzeichen gehören in **einfache Anführungszeichen**, damit die Shell sie nicht
+    vorher verändert.
+  - |
+    grep kennt drei Regex-Dialekte: **BRE** (Standard; `+ ? | ( )` müssen mit `\` geschützt werden), **ERE** (`-E`)
+    und **PCRE** (`-P`, mit `\d`, Lookarounds und non-greedy). `-F` behandelt das Muster als festen Text – schneller und
+    sicher bei Mustern voller Punkte wie IP-Adressen.
+
+    Der Exit-Code ist skriptfreundlich: **0** = Treffer, **1** = keine Treffer, **2** = Fehler. `grep -q` gibt nichts aus
+    und eignet sich für `if grep -q …; then`. `-o` gibt nur den passenden Teil aus (z. B. zum Extrahieren von IDs),
+    `-z` arbeitet mit Null-Bytes als Zeilenende (passt zu `find -print0`). Für große Codebasen ist `ripgrep` (`rg`)
+    schneller und respektiert `.gitignore` – die Schalter sind aber größtenteils dieselben.
+
+steps:
+  - type: choice
+    id: flag-i
+    question: Welcher Schalter macht grep unabhängig von Groß- und Kleinschreibung?
+    options: ['-i', '-v', '-c', '-l']
+    answer: '-i'
+    hint: Der Schalter steht für *ignore case*.
+    explain: '`-v` kehrt die Suche um, `-c` zählt, `-l` zeigt nur Dateinamen.'
+
+  - type: explain
+    title: Mehrere Schalter, ein Befehl
+    body: |
+      Kurze Schalter darfst du zusammenziehen: `-r -n` ist dasselbe wie `-rn`. So sucht grep in einem ganzen Ordner
+      und sagt dir gleich, in welcher Zeile der Treffer steht.
+    code: |
+      $ grep -rn APP_SECRET config/
+      config/packages/framework.yaml:3:    secret: '%env(APP_SECRET)%'
+
+  - type: command
+    id: recursive
+    task: Suche rekursiv im Ordner `config/` nach `DATABASE_URL` und zeige die Zeilennummern.
+    accept:
+      - 'grep -rn DATABASE_URL config/'
+      - 'grep -Rn DATABASE_URL config/'
+    hint: Zwei Schalter – einer für rekursiv, einer für Zeilennummern. Erst das Muster, dann der Ordner.
+    solution: grep -rn DATABASE_URL config/
+    explain: Reihenfolge der Schalter und Anführungszeichen um das Muster sind egal.
+
+  - type: command
+    id: invert
+    task: Zeige alle Zeilen aus `.env`, die **keine** Kommentare sind – also nicht mit `#` beginnen.
+    accept:
+      - "grep -v '^#' .env"
+      - "grep -v ^# .env"
+    hint: 'Umkehren mit `-v`. `^` steht für den Zeilenanfang.'
+    solution: grep -v '^#' .env
+    explain: '`^#` passt auf Zeilen, die mit `#` beginnen – `-v` zeigt alle anderen.'
+
+  - type: predict
+    id: count
+    code: |
+      $ cat fehler.log
+      INFO start
+      ERROR db down
+      INFO retry
+      ERROR db down
+      $ grep -c ERROR fehler.log
+    options: ['2', '4', 'ERROR db down', '1']
+    answer: '2'
+    explain: '`-c` gibt nur die **Anzahl** passender Zeilen aus, nicht die Zeilen selbst.'
+
+  - type: terminal
+    id: pipe-hub
+    task: Zeige nur die laufenden Container, deren Name **hub** enthält. Schau dir ruhig erst an, was `docker ps` ausgibt.
+    scenario:
+      'docker ps': |
+        CONTAINER ID  IMAGE           NAMES
+        3f2a91c0d1e2  hub-app         hub-app-1
+        9c1d4e5f6a7b  caddy:2         caddy
+        7b44c2a1e9f0  mysql:8.4       hub-database-1
+        1a2b3c4d5e6f  komodo/core     komodo-core-1
+      'ls': |
+        compose.yaml  config  src
+    goal:
+      - 'docker ps | grep hub'
+    goal_output: |
+      3f2a91c0d1e2  hub-app         hub-app-1
+      7b44c2a1e9f0  mysql:8.4       hub-database-1
+    hint: '`docker ps` liefert die Liste – leite sie per `|` an `grep` weiter.'
+    solution: docker ps | grep hub
+    explain: Die Kopfzeile fliegt raus, weil sie kein „hub“ enthält. Mit `grep -i` wäre auch „HUB“ dabei.
+
+  - type: choice
+    id: context
+    question: Ein Fehler steht in `prod.log`. Wie siehst du zusätzlich die **3 Zeilen davor**, um die Ursache zu finden?
+    options: ['grep -B 3 ERROR prod.log', 'grep -A 3 ERROR prod.log', 'grep -n 3 ERROR prod.log', 'grep -3v ERROR prod.log']
+    answer: 'grep -B 3 ERROR prod.log'
+    explain: '`-B` = *before*, `-A` = *after*, `-C` = beides (*context*).'

@@ -1,0 +1,115 @@
+{% extends 'tool/shellcraft/layout.html.twig' %}
+
+{% block sc_title %}Statistik{% endblock %}
+
+{% block content %}
+<div class="sc-narrow sc-narrow--wide">
+    <p class="sc-eyebrow">$ history | wc -l</p>
+    <h1 class="sc-h1">Statistik</h1>
+
+    <div class="sc-statrow">
+        <div class="sc-stat"><span class="sc-stat__value">{{ profile.xp }}</span><span class="sc-stat__label">XP gesamt</span></div>
+        <div class="sc-stat"><span class="sc-stat__value">{{ heatmap.total }}</span><span class="sc-stat__label">richtig (26 Wochen)</span></div>
+        <div class="sc-stat"><span class="sc-stat__value">{{ hud.streak }}</span><span class="sc-stat__label">Streak · Rekord {{ profile.longestStreak }}</span></div>
+        <div class="sc-stat"><span class="sc-stat__value">{{ heatmap.activeDays }}</span><span class="sc-stat__label">Lerntage</span></div>
+    </div>
+
+    <section class="sc-panel">
+        <h2 class="sc-panel__title">{{ ux_icon('lucide:calendar-days') }} Aktivität</h2>
+        <div class="sc-heatmap-wrap">
+            <div class="sc-heatmap" role="img" aria-label="Aktivität der letzten 26 Wochen: {{ heatmap.total }} richtige Antworten an {{ heatmap.activeDays }} Tagen">
+                {% for week in heatmap.weeks %}
+                    <div class="sc-heatmap__week">
+                        {% for day in week %}
+                            <span class="sc-heat" data-level="{{ day.future ? 'future' : day.level }}" title="{{ day.date|date('d.m.Y') }}: {{ day.count }}"></span>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <p class="sc-heatmap__legend sc-small sc-muted">weniger {% for l in 0..4 %}<span class="sc-heat" data-level="{{ l }}"></span>{% endfor %} mehr</p>
+    </section>
+
+    <div class="sc-cards">
+        <section class="sc-panel">
+            <h2 class="sc-panel__title">{{ ux_icon('lucide:target') }} Trefferquote je Modul</h2>
+            {% if accuracy %}
+                <ul class="sc-bars">
+                    {% for a in accuracy %}
+                        <li style="--c: {{ a.module.color }}">
+                            <span class="sc-bars__label">{{ a.module.title }}</span>
+                            <span class="sc-bars__track"><span style="width: {{ a.percent }}%"></span></span>
+                            <span class="sc-bars__value">{{ a.percent }}%</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <p class="sc-small sc-muted">Anteil richtiger Antworten an allen Versuchen. Die schwächsten Module stehen oben.</p>
+            {% else %}
+                <p class="sc-muted">Noch keine Antworten.</p>
+            {% endif %}
+        </section>
+
+        <section class="sc-panel">
+            <h2 class="sc-panel__title">{{ ux_icon('lucide:bug') }} Schwächste Aufgaben</h2>
+            {% if weakest %}
+                <ol class="sc-weak">
+                    {% for w in weakest %}
+                        <li>
+                            <a href="{{ path('app_shellcraft_lesson', {module: w.lesson.moduleId, lesson: w.lesson.slug}) }}">
+                                <span class="sc-weak__task">{% set t = w.step.text|replace({'`': '', '**': ''}) %}{{ t|length > 70 ? t|slice(0, 70) ~ '…' : t }}</span>
+                                <span class="sc-small sc-muted">{{ w.lesson.title }} · {{ w.misses }}× daneben</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ol>
+                <a class="sc-link" href="{{ path('app_shellcraft_review') }}">Jetzt wiederholen</a>
+            {% else %}
+                <p class="sc-muted">Bisher nichts daneben gegangen. Respekt.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <section class="sc-panel">
+        <h2 class="sc-panel__title">{{ ux_icon('lucide:archive') }} Leitner-Kästen</h2>
+        <div class="sc-leitner">
+            {% for box, n in boxes %}
+                <div class="sc-leitner__box sc-leitner__box--{{ box }}">
+                    <span class="sc-leitner__n">{{ n }}</span>
+                    <span class="sc-leitner__label">Kasten {{ box }}</span>
+                    <span class="sc-small sc-muted">alle {{ constant('App\\Tool\\Shellcraft\\Entity\\ShellcraftCard::INTERVALS')[box] }} {{ box == 1 ? 'Tag' : 'Tage' }}</span>
+                </div>
+            {% endfor %}
+        </div>
+        <p class="sc-small sc-muted">Auf Anhieb richtig: ein Kasten weiter. Daneben: zurück in Kasten 1.</p>
+    </section>
+
+    <section class="sc-panel" id="abzeichen">
+        <h2 class="sc-panel__title">{{ ux_icon('lucide:award') }} Abzeichen <span class="sc-muted sc-small">{{ badges|filter(b => b.earned)|length }}/{{ badges|length }}</span></h2>
+        <div class="sc-badges sc-badges--all">
+            {% for b in badges %}
+                <div class="sc-badge{{ b.earned ? '' : ' is-locked' }}" style="--c: {{ b.color }}">
+                    <span class="sc-badge__icon">{{ ux_icon(b.earned ? b.icon : 'lucide:lock') }}</span>
+                    <span class="sc-badge__name">{{ b.title }}</span>
+                    <span class="sc-badge__desc">{{ b.earned ? b.description : b.todo }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <form class="sc-panel sc-settings" method="post" action="{{ path('app_shellcraft_settings') }}">
+        <h2 class="sc-panel__title">{{ ux_icon('lucide:settings-2') }} Einstellungen</h2>
+        <input type="hidden" name="_token" value="{{ csrf_token('shellcraft-settings') }}">
+        <input type="hidden" name="back" value="app_shellcraft_stats">
+        <label class="sc-field">
+            <span>Tagesziel (Aufgaben pro Tag)</span>
+            <input type="number" name="dailyGoal" min="1" max="100" value="{{ profile.dailyGoal }}">
+        </label>
+        <label class="sc-switch">
+            <input type="checkbox" name="showOnLeaderboard" value="1" {% if profile.showOnLeaderboard %}checked{% endif %}>
+            <span class="sc-switch__track" aria-hidden="true"></span>
+            <span>In der Rangliste erscheinen</span>
+        </label>
+        <button class="sc-btn sc-btn--outline" type="submit">Speichern</button>
+    </form>
+</div>
+{% endblock %}

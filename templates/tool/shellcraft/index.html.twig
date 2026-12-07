@@ -1,0 +1,180 @@
+{% extends 'tool/shellcraft/layout.html.twig' %}
+{% import 'tool/shellcraft/_macros.html.twig' as sc %}
+
+{% block sc_title %}Übersicht{% endblock %}
+
+{% block content %}
+<div class="sc-grid">
+    <div class="sc-col-main">
+        <div class="sc-intro">
+            <p class="sc-eyebrow"><span class="sc-green">{{ hud.name }}@shellcraft</span>:<span class="sc-blue">~</span>$ status</p>
+            {% set hour = 'now'|date('G', 'Europe/Berlin') %}
+            <h1 class="sc-h1">{{ hour < 5 ? 'Noch wach?' : (hour < 11 ? 'Guten Morgen!' : (hour < 18 ? 'Schön, dass du da bist.' : 'Guten Abend!')) }}</h1>
+            <p class="sc-lead">
+                {% if hud.today >= hud.goal %}
+                    Tagesziel geschafft – alles Weitere ist Bonus.
+                {% elseif hud.today > 0 %}
+                    Noch {{ hud.goal - hud.today }} {{ hud.goal - hud.today == 1 ? 'Aufgabe' : 'Aufgaben' }} bis zum Tagesziel.
+                {% elseif hud.streak > 0 %}
+                    Dein Streak steht bei {{ hud.streak }} {{ hud.streak == 1 ? 'Tag' : 'Tagen' }} – eine Aufgabe heute hält ihn am Leben.
+                {% else %}
+                    Fünf Minuten am Tag reichen. Such dir unten ein Modul aus.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="sc-cards">
+            {% if continue %}
+                {% set lesson = continue.lesson %}
+                {% set mod = (modules|filter(m => m.module.id == lesson.moduleId)|first).module %}
+                <section class="sc-card" style="--c: {{ mod.color }}">
+                    <span class="sc-chip">{{ mod.title }}</span>
+                    <div>
+                        <p class="sc-card__label">Weiter, wo du warst</p>
+                        <h2 class="sc-card__title">{{ lesson.title }}</h2>
+                    </div>
+                    <div>
+                        <div class="sc-mini-steps" style="--n: {{ continue.total }}">
+                            {% for i in 0..(continue.total - 1) %}<span class="{{ i < continue.step ? 'is-done' : '' }}"></span>{% endfor %}
+                        </div>
+                        <span class="sc-small sc-muted">Schritt {{ continue.step + 1 }} von {{ continue.total }} · ~{{ lesson.minutes }} Min.</span>
+                    </div>
+                    <a class="sc-btn sc-btn--primary" href="{{ path('app_shellcraft_lesson', {module: lesson.moduleId, lesson: lesson.slug}) }}" data-sc-key="enter">{{ ux_icon('lucide:play') }} Weiter lernen</a>
+                </section>
+            {% elseif recommended %}
+                {% set mod = (modules|filter(m => m.module.id == recommended.moduleId)|first).module %}
+                <section class="sc-card" style="--c: {{ mod.color }}">
+                    <span class="sc-chip">{{ mod.title }}</span>
+                    <div>
+                        <p class="sc-card__label">{{ modules|filter(m => m.completed > 0)|length ? 'Empfohlen als Nächstes' : 'Los geht’s' }}</p>
+                        <h2 class="sc-card__title">{{ recommended.title }}</h2>
+                    </div>
+                    <p class="sc-small sc-muted">{{ recommended.summary }} · ~{{ recommended.minutes }} Min.</p>
+                    <a class="sc-btn sc-btn--primary" href="{{ path('app_shellcraft_lesson', {module: recommended.moduleId, lesson: recommended.slug}) }}" data-sc-key="enter">{{ ux_icon('lucide:play') }} Starten</a>
+                </section>
+            {% else %}
+                <section class="sc-card">
+                    <span class="sc-chip">Alles erledigt</span>
+                    <h2 class="sc-card__title">Du hast alle Lektionen abgeschlossen.</h2>
+                    <p class="sc-small sc-muted">Jetzt hilft nur noch Wiederholen – oder warten, bis neue Module kommen.</p>
+                </section>
+            {% endif %}
+
+            <section class="sc-card">
+                <div class="sc-card__split">
+                    <div>
+                        <p class="sc-card__label">Heute fällig</p>
+                        <p class="sc-bignum">{{ due }} <span>{{ due == 1 ? 'Aufgabe' : 'Aufgaben' }}</span></p>
+                    </div>
+                    <span class="sc-card__icon">{{ ux_icon('lucide:rotate-ccw') }}</span>
+                </div>
+                {% set maxBox = max(boxes|merge([1])) %}
+                <div class="sc-boxes" role="img" aria-label="Leitner-Kästen: {% for box, n in boxes %}Kasten {{ box }}: {{ n }}{{ not loop.last ? ', ' }}{% endfor %}">
+                    {% for box, n in boxes %}
+                        <div class="sc-boxes__col">
+                            <div class="sc-boxes__bar sc-boxes__bar--{{ box }}" style="height: {{ max(4, (n / maxBox * 48)|round) }}px"></div>
+                            <span>{{ box }} · {{ n }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% if due > 0 %}
+                    <a class="sc-btn sc-btn--outline" href="{{ path('app_shellcraft_review') }}">Wiederholen</a>
+                {% else %}
+                    <p class="sc-small sc-muted">Nichts fällig. Gelöste Aufgaben kommen nach 1, 2, 4, 8 und 16 Tagen wieder.</p>
+                {% endif %}
+            </section>
+        </div>
+
+        {% set areas = {
+            terminal: {label: 'Terminal', icon: 'lucide:terminal', prompt: 'ls', path: 'module/', lead: 'Befehle zum Mittippen – empfohlene Reihenfolge, du kannst überall einsteigen.'},
+            wissen: {label: 'Wissen', icon: 'lucide:book-open', prompt: 'man', path: 'wissen', lead: 'Konzepte verstehen, ohne etwas auszuführen – wie funktioniert das eigentlich?'},
+            mathe: {label: 'Mathe', icon: 'lucide:sigma', prompt: 'bc', path: '-l', lead: 'Oberstufen-Mathe zum Wieder-fit-Werden – mit Formeln, Graphen und Rechenaufgaben.'},
+        } %}
+        {% set usedAreas = areas|filter((head, area) => modules|filter(m => m.module.area == area)|length > 0) %}
+        {% if usedAreas|length > 1 %}
+            <nav class="sc-areas" aria-label="Bereiche">
+                {% for area, head in usedAreas %}
+                    <a class="sc-areas__link" href="#bereich-{{ area }}">{{ ux_icon(head.icon) }} {{ head.label }}</a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+        {% for area, head in usedAreas %}
+        {% set areaModules = modules|filter(m => m.module.area == area) %}
+        {% if areaModules %}
+        {% set rec = recommendedByArea[area] %}
+        <section class="sc-section" id="bereich-{{ area }}">
+            <div class="sc-section__head">
+                <h2 class="sc-h2 sc-h2--prompt"><span class="sc-muted">$ {{ head.prompt }}</span> {{ head.path }}</h2>
+                <p class="sc-muted">{{ head.lead }}</p>
+            </div>
+            <div class="sc-modules" {{ stimulus_controller('shellcraft-tiles') }}>
+                {% for m in areaModules %}
+                    {% set mod = m.module %}
+                    {% set isRec = rec and rec.moduleId == mod.id %}
+                    {% if m.lessons == 0 %}
+                        <div class="sc-tile is-empty" style="--c: {{ mod.color }}; --i: {{ loop.index0 }}" data-action="pointermove->shellcraft-tiles#track">
+                            {{ include('tool/shellcraft/_module_anim.html.twig', {module: mod}) }}
+                            <div class="sc-tile__body">
+                                <div>
+                                    <span class="sc-tile__name">{{ ux_icon(mod.icon, {class: 'sc-tile__ico'}) }}{{ mod.title }}</span>
+                                    <span class="sc-tile__meta">{{ mod.description }}</span>
+                                </div>
+                                <span class="sc-tag">bald</span>
+                            </div>
+                        </div>
+                    {% else %}
+                        <a class="sc-tile{{ isRec ? ' is-recommended' : '' }}" style="--c: {{ mod.color }}; --i: {{ loop.index0 }}" href="{{ path('app_shellcraft_module', {module: mod.id}) }}" data-action="pointermove->shellcraft-tiles#track">
+                            {{ include('tool/shellcraft/_module_anim.html.twig', {module: mod}) }}
+                            <div class="sc-tile__body">
+                                <div>
+                                    {% if isRec %}<span class="sc-tile__flag">Empfohlen</span>{% endif %}
+                                    <span class="sc-tile__name">{{ ux_icon(mod.icon, {class: 'sc-tile__ico'}) }}{{ mod.title }}</span>
+                                    <span class="sc-tile__meta">{{ m.completed }}/{{ m.lessons }} {{ m.lessons == 1 ? 'Lektion' : 'Lektionen' }}{% if m.mastered %} · {{ m.mastered }} gemeistert{% endif %}</span>
+                                    {% if m.completed > 0 %}
+                                        <span class="sc-stars" aria-label="{{ m.mastered }} von {{ m.lessons }} Lektionen gemeistert">
+                                            {% for i in 1..m.lessons %}<span class="{{ i <= m.mastered ? 'is-on' : '' }}">{{ ux_icon('lucide:star') }}</span>{% endfor %}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                                {% if m.percent == 100 %}
+                                    <span class="sc-tile__done" aria-label="abgeschlossen">{{ ux_icon('lucide:circle-check') }}</span>
+                                {% elseif m.started %}
+                                    {{ sc.ring(m.percent, '#3fb950', 36, m.percent ~ ' Prozent', m.percent ~ '%') }}
+                                {% else %}
+                                    <span class="sc-tag">neu</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <aside class="sc-col-side">
+        {{ include('tool/shellcraft/_board_panel.html.twig', {board: board}) }}
+
+        <section class="sc-panel">
+            <h2 class="sc-panel__title">{{ ux_icon('lucide:award') }} Abzeichen <span class="sc-muted sc-small">{{ badgeCount }}/{{ badgeTotal }}</span></h2>
+            {% if badges %}
+                <div class="sc-badges">
+                    {% for b in badges %}
+                        <div class="sc-badge" style="--c: {{ b.color }}" title="{{ b.description }}">
+                            <span class="sc-badge__icon">{{ ux_icon(b.icon) }}</span>
+                            <span class="sc-badge__name">{{ b.title }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% if not allBadges %}
+                <p class="sc-small sc-muted">Als Nächstes: <strong class="sc-ink">{{ nextBadge.title }}</strong> – {{ nextBadge.todo }}</p>
+            {% endif %}
+            <a class="sc-link" href="{{ path('app_shellcraft_stats') }}#abzeichen">Alle Abzeichen</a>
+        </section>
+
+        <p class="sc-keys">Tastatur: {{ sc.kbd('Enter') }} weiter {{ sc.kbd('?') }} Hilfe</p>
+    </aside>
+</div>
+{% endblock %}

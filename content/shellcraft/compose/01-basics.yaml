@@ -1,0 +1,153 @@
+id: compose.basics
+title: compose.yaml lesen & reparieren
+summary: Ports, Volumes und Abhängigkeiten – und die typischen Fehler darin.
+
+levels:
+  - |
+    Wenn Docker die einzelnen **Schiffscontainer** sind, ist Docker Compose die **Ladeliste des Kapitäns**: Ein Zettel,
+    auf dem steht, welche Container an Bord kommen, wie sie verbunden sind und wo die Türen nach draußen liegen.
+
+    Statt jeden Container einzeln zu starten, sagst du nur: „Mach alles so, wie es auf dem Zettel steht.“
+
+    `docker compose up -d` – und fertig. Der Zettel heißt `compose.yaml`.
+  - |
+    Eine `compose.yaml` beschreibt **Services** (Container), ihre **Ports**, **Volumes** und **Umgebungsvariablen**:
+
+    ```yaml
+    services:
+      web:
+        image: nginx
+        ports:
+          - "8080:80"
+        volumes:
+          - ./html:/usr/share/nginx/html:ro
+    ```
+
+    - `ports: "HOST:CONTAINER"` – links der Port auf deinem Rechner, rechts der im Container
+    - `volumes: "QUELLE:ZIEL"` – links Ordner auf dem Host (oder benanntes Volume), rechts der Pfad im Container
+    - `docker compose up -d` startet im Hintergrund, `down` stoppt und entfernt, `logs -f` folgt den Logs
+  - |
+    - **YAML ist pingelig**: Einrückung mit Leerzeichen (keine Tabs!), Listen mit `- `. Ports immer in Anführungszeichen,
+      sonst liest YAML `22:22` womöglich als Zahl im 60er-System.
+    - `depends_on` legt nur die **Startreihenfolge** fest. Damit die App wartet, bis die DB wirklich bereit ist:
+      `depends_on: { database: { condition: service_healthy } }` plus `healthcheck` bei der DB.
+    - **Benannte Volumes** (`db_data:/var/lib/mysql` plus `volumes: { db_data: {} }` unten) überleben `down` – nur
+      `down -v` löscht sie.
+    - `.env` neben der compose.yaml liefert Variablen für `${VAR}`; `compose.override.yaml` wird automatisch
+      dazugeladen (gut für lokale Entwicklung).
+  - |
+    Compose legt pro Projekt ein eigenes **Netz** an; Services erreichen sich über ihren Servicenamen per internem
+    DNS (`database:3306`). Ein `ports`-Eintrag ist nur für den Zugriff **von außen** nötig – und bindet standardmäßig
+    auf `0.0.0.0`, also auf alle Interfaces. Docker schreibt dafür eigene iptables-Regeln **an ufw vorbei**; auf einem
+    öffentlichen Server deshalb `127.0.0.1:8080:80` oder eine bestimmte IP binden.
+
+    Der Projektname (`-p` bzw. Ordnername) ist Präfix für Container, Netze und Volumes – zwei Stacks mit gleichem
+    Namen teilen sich ihre Volumes. `docker compose config` zeigt die endgültige, zusammengeführte Konfiguration mit
+    eingesetzten Variablen; `${VAR:?Fehlermeldung}` bricht ab, wenn eine Pflichtvariable fehlt. Mit `profiles` startet
+    man optionale Services nur bei Bedarf.
+
+steps:
+  - type: choice
+    id: port-direction
+    question: 'In `ports: - "8443:443"` – auf welchem Port erreichst du den Dienst von deinem Rechner aus?'
+    options: ['8443', '443', 'beiden', 'keinem – dafür braucht es expose']
+    answer: '8443'
+    explain: Links steht der Host-Port, rechts der Port im Container.
+
+  - type: fix
+    id: fix-ports
+    task: nginx soll auf dem Host unter Port **8080** erreichbar sein – ist es aber nicht. Korrigiere die Datei.
+    language: yaml
+    broken: |
+      services:
+        web:
+          image: nginx
+          ports:
+            - "80:8080"
+    accept:
+      - contains: '8080:80'
+        not_contains: '80:8080'
+    hint: Die beiden Zahlen sind vertauscht. Was lauscht im Container auf welchem Port?
+    solution: |
+      services:
+        web:
+          image: nginx
+          ports:
+            - "8080:80"
+    explain: nginx lauscht im Container auf 80. Host-Port links, Container-Port rechts.
+
+  - type: fix
+    id: fix-volume
+    task: Die Datenbank verliert bei jedem `docker compose down` ihre Daten. Gib ihr ein **benanntes Volume** `db_data` für `/var/lib/mysql`.
+    language: yaml
+    broken: |
+      services:
+        database:
+          image: mysql:8.4
+          environment:
+            MYSQL_ROOT_PASSWORD: geheim
+    accept:
+      - contains: ['db_data:/var/lib/mysql', 'volumes:']
+    hint: 'Unter dem Service: `volumes:` mit `- db_data:/var/lib/mysql`. Ganz unten auf oberster Ebene das Volume anmelden.'
+    solution: |
+      services:
+        database:
+          image: mysql:8.4
+          environment:
+            MYSQL_ROOT_PASSWORD: geheim
+          volumes:
+            - db_data:/var/lib/mysql
+
+      volumes:
+        db_data:
+    explain: Benannte Volumes überleben `down`. Erst `down -v` würde sie löschen.
+
+  - type: predict
+    id: depends-on
+    code: |
+      services:
+        app:
+          image: hub-app
+          depends_on:
+            - database
+        database:
+          image: mysql:8.4
+    options:
+      - app startet nach database – wartet aber nicht, bis MySQL bereit ist
+      - app wartet, bis MySQL Verbindungen annimmt
+      - app startet nur, wenn database gesund ist
+      - Die Reihenfolge ist zufällig
+    answer: app startet nach database – wartet aber nicht, bis MySQL bereit ist
+    explain: 'Für „bereit“ braucht es einen `healthcheck` bei der DB und `condition: service_healthy` bei der App.'
+
+  - type: command
+    id: up-d
+    task: Starte alle Services aus der `compose.yaml` **im Hintergrund**.
+    accept:
+      - 'docker compose up -d'
+      - 'docker compose up --detach'
+    hint: '`up` startet, ein Schalter schickt alles in den Hintergrund (*detached*).'
+    solution: docker compose up -d
+    explain: Danach siehst du mit `docker compose ps` den Zustand und mit `docker compose logs -f` die Ausgaben.
+
+  - type: fix
+    id: fix-indent
+    task: '`docker compose up` meldet: *services.web Additional property image is not allowed*. Finde den Fehler.'
+    language: yaml
+    broken: |
+      services:
+        web:
+        image: nginx
+          ports:
+            - "8080:80"
+    accept:
+      # image und ports gleich weit eingerückt, und weiter als web
+      - regex: 'web:\n( {4,8})image: nginx\n\1ports:'
+    hint: Alles, was zu `web` gehört, muss weiter eingerückt sein als `web` selbst – und untereinander gleich weit.
+    solution: |
+      services:
+        web:
+          image: nginx
+          ports:
+            - "8080:80"
+    explain: In YAML entscheidet allein die Einrückung, was wozu gehört.

@@ -1,0 +1,166 @@
+id: docker.volumes-networks
+title: Volumes, Netze und Aufräumen
+summary: Wo Containerdaten wirklich liegen, wie Container einander finden, und wie man die Platte wieder freibekommt.
+
+levels:
+  - |
+    Ein Container ist wie ein **Hotelzimmer**: Beim Auschecken wird alles zurückgesetzt. Was du im Zimmer liegen
+    lässt, ist weg. Wer etwas behalten will, legt es in ein **Schließfach** außerhalb des Zimmers – das ist ein
+    **Volume**. Der nächste Container (das nächste Zimmer) bekommt dasselbe Schließfach wieder.
+
+    Container können außerdem miteinander reden, wenn sie im selben **Netz** hängen – wie Zimmer auf demselben
+    Flur. Dort rufen sie sich einfach beim Namen: Die App erreicht die Datenbank unter dem Namen `db`.
+
+    Mit der Zeit sammeln sich alte Images und gestoppte Container an. Docker hat dafür einen eigenen
+    **Aufräum-Befehl**.
+  - |
+    **Zwei Arten, Daten zu behalten:**
+
+    - **Benanntes Volume:** `-v db_data:/var/lib/mysql` – Docker verwaltet den Ort selbst
+      (`/var/lib/docker/volumes/…`). Gut für Datenbanken.
+    - **Bind-Mount:** `-v ./config:/etc/app` – ein Ordner vom Host wird hineingehängt. Gut für Konfiguration,
+      die du selbst bearbeitest.
+
+    `docker volume ls` listet Volumes, `docker volume inspect db_data` zeigt, wo es liegt.
+
+    **Netze:** `docker network ls`. Container im selben benutzerdefinierten Netz finden sich **per Name** (Docker
+    bringt einen eigenen DNS mit). Compose legt pro Projekt automatisch ein Netz an.
+
+    **Aufräumen:** `docker system df` zeigt, was wie viel Platz belegt; `docker image prune` löscht ungenutzte
+    Images, `docker system prune` gestoppte Container, unbenutzte Netze und hängende Images.
+  - |
+    **Volumes überleben vieles – aber nicht alles:** `docker compose down` lässt benannte Volumes stehen,
+    `docker compose down -v` löscht sie mit. `docker system prune --volumes` löscht **alle** Volumes, die gerade
+    kein Container benutzt – auch die Datenbank eines gestoppten Projekts!
+
+    **Bind-Mount-Fallen:** Ein Pfad, den es auf dem Host nicht gibt, legt Docker als **leeren Ordner** an (gehört
+    `root`). Und ein Bind-Mount **überdeckt** den Inhalt, der im Image an dieser Stelle lag.
+
+    **Ports vs. Netz:** `ports:` braucht man nur für Zugriffe **von außen**. Container untereinander reden über das
+    interne Netz auf dem Container-Port – ohne Veröffentlichung. Die Datenbank sollte daher meist gar keinen
+    `ports:`-Eintrag haben.
+
+    **Hängende Images** (`<none>`) entstehen, wenn ein neuer Build den Namen übernimmt; `docker image prune` räumt
+    genau die weg, `-a` zusätzlich alle, die kein Container nutzt.
+  - |
+    **Volume-Treiber und Rechte:** Benannte Volumes werden beim ersten Einhängen mit dem Inhalt aus dem Image
+    gefüllt (Bind-Mounts nicht). Läuft der Prozess im Container nicht als root, müssen UID/GID zu den Dateien
+    passen – sonst `Permission denied`. `:ro` hängt schreibgeschützt ein.
+
+    **Netz-Treiber:** `bridge` (Standard, eigenes Subnetz, NAT nach außen), `host` (teilt den Netz-Stack des
+    Hosts, keine Port-Abbildung), `none`, und für mehrere Hosts `overlay`. Das Standard-Netz `bridge` hat **keinen
+    Namensdienst** – deshalb immer eigene Netze verwenden (Compose tut das).
+
+    **Ports und Firewall:** Veröffentlichte Ports umgehen auf vielen Systemen `ufw`, weil Docker eigene
+    iptables-Regeln vor die Firewall setzt. Nur auf localhost veröffentlichen: `127.0.0.1:8080:80`.
+
+    **Backups von Volumes:** nicht die Dateien unter `/var/lib/docker` im laufenden Betrieb kopieren, sondern die
+    Anwendung selbst sichern lassen (z. B. `mysqldump`) oder den Container kurz stoppen.
+
+steps:
+  - type: choice
+    id: why-volume
+    question: Du startest einen MySQL-Container ohne Volume, legst Daten an und ersetzt den Container später durch einen neuen. Was passiert mit den Daten?
+    options:
+      - Sie sind weg – sie lagen nur im Container
+      - Sie werden automatisch ins neue Image übernommen
+      - Docker fragt beim Löschen nach
+      - Sie liegen in /tmp auf dem Host
+    answer: Sie sind weg – sie lagen nur im Container
+    explain: Ohne Volume lebt alles in der beschreibbaren Schicht des Containers – und die stirbt mit ihm.
+
+  - type: match
+    id: mount-kinds
+    question: Was passt wozu?
+    pairs:
+      - ['`-v db_data:/var/lib/mysql`', 'benanntes Volume, Docker verwaltet den Ort']
+      - ['`-v ./caddy:/etc/caddy`', 'Bind-Mount eines Host-Ordners']
+      - ['`-v ./caddy:/etc/caddy:ro`', 'Bind-Mount, im Container nur lesbar']
+      - ['ohne `-v`', 'Daten verschwinden mit dem Container']
+
+  - type: command
+    id: volume-ls
+    task: Zeige alle Docker-Volumes auf diesem Host.
+    accept:
+      - 'docker volume ls'
+      - 'docker volume list'
+    hint: '`docker volume` hat einen Unterbefehl zum Auflisten.'
+    solution: docker volume ls
+
+  - type: choice
+    id: dns
+    question: Die App läuft im selben Compose-Projekt wie die Datenbank (Service `db`, Port 3306). Welcher Host gehört in die `DATABASE_URL` der App?
+    options: ['db:3306', 'localhost:3306', '127.0.0.1:3306', 'host.docker.internal:3306']
+    answer: 'db:3306'
+    hint: Container im selben Netz finden sich per Servicename.
+    explain: '`localhost` wäre der App-Container selbst. Über das Projekt-Netz ist die Datenbank unter ihrem Servicenamen erreichbar.'
+
+  - type: spot
+    id: exposed-db
+    question: Welche Zeile ist hier unnötig und ein Sicherheitsrisiko?
+    language: yaml
+    file: compose.yaml
+    code: |
+      services:
+        app:
+          image: hub-app
+          ports:
+            - "8197:80"
+        db:
+          image: mysql:8.4
+          ports:
+            - "3306:3306"
+          volumes:
+            - db_data:/var/lib/mysql
+    answer: 9
+    hint: Wer muss die Datenbank von außen erreichen?
+    explain: Die App erreicht `db` über das interne Netz. Der veröffentlichte Port macht die Datenbank (je nach Firewall) von außen erreichbar.
+
+  - type: terminal
+    id: disk-full
+    task: Die Platte ist fast voll. Schau nach, was Docker belegt, und räume dann **ungenutzte Images** auf.
+    scenario:
+      'docker system df': |
+        TYPE            TOTAL   ACTIVE  SIZE      RECLAIMABLE
+        Images          41      9       18.2GB    14.7GB (80%)
+        Containers      12      9       310MB     12MB (3%)
+        Local Volumes   7       6       2.1GB     150MB (7%)
+        Build Cache     88      0       3.4GB     3.4GB
+      'df -h /': |
+        Dateisystem    Größe Benutzt Verf. Verw% Eingehängt auf
+        /dev/sda1        50G     47G  2,9G   95% /
+      'docker image ls': |
+        REPOSITORY   TAG      IMAGE ID       SIZE
+        hub-app      latest   3f2a91c0d1e2   612MB
+        <none>       <none>   9c1d4e5f6a7b   598MB
+        <none>       <none>   7b44c2a1e9f0   601MB
+    goal:
+      - 'docker image prune -a'
+      - 'docker image prune'
+      - 'docker image prune -af'
+      - 'docker image prune -a -f'
+      - 'docker image prune -f'
+    goal_output: |
+      WARNING! This will remove all images without at least one container associated to them.
+      Total reclaimed space: 14.7GB
+    hint: Erst `docker system df`, dann der Unterbefehl `prune` von `docker image`.
+    solution: docker image prune -a
+    explain: Ohne `-a` nur hängende `<none>`-Images, mit `-a` alle, die kein Container benutzt. Den Build-Cache leert `docker builder prune`.
+
+  - type: choice
+    id: prune-volumes
+    question: Warum ist `docker system prune --volumes` auf einem Server gefährlich?
+    options:
+      - Es löscht alle Volumes, die gerade kein Container nutzt – auch die eines gestoppten Projekts
+      - Es stoppt alle laufenden Container
+      - Es löscht Images, die gerade laufen
+      - Es setzt die Docker-Konfiguration zurück
+    answer: Es löscht alle Volumes, die gerade kein Container nutzt – auch die eines gestoppten Projekts
+    explain: Ist ein Projekt gerade gestoppt (z. B. für ein Update), hängen seine Volumes an keinem Container – und sind nach dem Prune samt Datenbank weg.
+
+  - type: choice
+    id: localhost-port
+    question: Ein Admin-Tool soll nur vom Server selbst (z. B. über einen SSH-Tunnel) erreichbar sein. Welcher Port-Eintrag ist richtig?
+    options: ['"127.0.0.1:8081:80"', '"8081:80"', '"80:8081"', '"0.0.0.0:8081:80"']
+    answer: '"127.0.0.1:8081:80"'
+    explain: Mit vorangestellter IP lauscht Docker nur auf dieser Adresse. Ohne IP (oder mit `0.0.0.0`) ist der Port von überall erreichbar – oft an der Firewall vorbei.

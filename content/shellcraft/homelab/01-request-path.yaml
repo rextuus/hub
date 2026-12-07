@@ -1,0 +1,188 @@
+id: homelab.request-path
+title: Der Weg einer Anfrage
+summary: Vom Browser über Caddy auf dem VPS und den WireGuard-Tunnel bis in den Container auf abyss – und die Schutzregeln unterwegs.
+
+levels:
+  - |
+    Der Hub läuft nicht in einem Rechenzentrum, sondern auf einem kleinen Rechner zu Hause – er heißt **abyss**.
+    Trotzdem ist er aus dem Internet erreichbar, ohne dass der Router zu Hause irgendeine Tür öffnet. Wie geht das?
+
+    Im Internet steht ein winziger gemieteter Server, der **VPS**. Er ist der **Pförtner**: Alle Besucher klingeln
+    bei ihm. Zwischen VPS und abyss gibt es einen **privaten Tunnel** (WireGuard), den abyss selbst von innen nach
+    außen aufbaut. Der Pförtner nimmt die Anfrage an und reicht sie durch den Tunnel nach Hause weiter.
+
+    Zu Hause angekommen, landet die Anfrage bei genau **einem** Container des Projekts. Die Datenbank dahinter ist
+    von außen gar nicht erreichbar.
+  - |
+    **Die Stationen:**
+
+    1. **DNS** zeigt für alle Domains auf den **VPS** – nie auf das Heimnetz.
+    2. **Caddy** auf dem VPS (Port 443) hält die Zertifikate, beendet HTTPS und schlägt im Caddyfile nach, wohin
+       die Domain gehört – z. B. `10.0.0.2:8197` für den Hub.
+    3. **WireGuard:** Der VPS ist im Tunnel `10.0.0.1`, abyss ist `10.0.0.2`.
+    4. Auf abyss lauscht der **Web-Container** des Projekts – nur auf der Tunnel-Adresse `10.0.0.2`.
+    5. **App und Datenbank** haben keine Host-Ports, sie sind nur im Docker-Netz des Projekts erreichbar.
+
+    Jedes Projekt hat seinen eigenen Port: `8190`, `8191`, … – der Hub hat `8197`.
+  - |
+    **Die Schutzregeln auf abyss:**
+
+    - Container-Ports nur auf `10.0.0.2`, **nie auf `0.0.0.0`** – Docker würde sonst an der Firewall vorbei
+      veröffentlichen. Ausnahmen nur für Verwaltung auf `127.0.0.1` (Komodo auf `9120`, per SSH-Tunnel).
+    - Datenbanken haben gar keinen Host-Port.
+    - WireGuard spricht nur mit dem VPS: `AllowedIPs = 10.0.0.1/32`.
+    - **Docker startet erst nach WireGuard** (systemd-Abhängigkeit) – sonst gibt es beim Booten die Adresse
+      `10.0.0.2` noch nicht, und Container mit Ports darauf können nicht starten.
+
+    **Die Quelle der Wahrheit** ist die `inventory.yaml` im homelab-Repo: Aus ihr wird der Caddyfile-Block
+    erzeugt, und ein täglicher Check vergleicht Inventar, Caddy, Komodo und die tatsächlich offenen Ports.
+  - |
+    **Warum der Tunnel von innen aufgebaut wird:** abyss steht hinter NAT, die Fritzbox hat keine Portfreigaben.
+    abyss kennt den VPS als festen `Endpoint` und hält die Verbindung mit `PersistentKeepalive` offen – der VPS
+    braucht abyss' Adresse nie zu kennen. Fällt der Tunnel aus, liefert Caddy **502**, obwohl alles zu Hause läuft.
+
+    **HTTP im Tunnel:** Hinter Caddy läuft unverschlüsseltes HTTP – aber nur innerhalb des WireGuard-Tunnels, der
+    selbst verschlüsselt ist. Die App muss Caddy als *trusted proxy* kennen, damit sie Schema und Client-IP aus den
+    `X-Forwarded-*`-Headern übernimmt.
+
+    **Fernwartung:** Von unterwegs geht SSH über den VPS als Sprungrechner (`ProxyJump`) nach `10.0.0.2`; die
+    privaten Schlüssel bleiben auf dem Arbeitsrechner. Komodo und die Homelab-Doku öffnen sich per `LocalForward`
+    nur, solange eine SSH-Sitzung läuft.
+
+    **Neuer Dienst, die Reihenfolge:** freien Port ins Inventar → Caddy-Block erzeugen und committen → Stack
+    deployen → Caddy-Änderung erst prüfen, dann anwenden → Check muss grün sein.
+
+steps:
+  - type: flow
+    title: Eine Anfrage an den Hub
+    body: Jemand öffnet `https://wh-company.com`. So reist die Anfrage – und die Antwort denselben Weg zurück.
+    actors: [Browser, Caddy (VPS), WireGuard, Hub (abyss)]
+    messages:
+      - from: Browser
+        to: Caddy (VPS)
+        label: HTTPS-Anfrage an wh-company.com
+        note: DNS zeigt auf den VPS, nie auf das Heimnetz
+      - from: Caddy (VPS)
+        to: WireGuard
+        label: HTTP an 10.0.0.2:8197
+        note: Caddy hat HTTPS beendet und im Caddyfile nachgeschlagen
+      - [WireGuard, Hub (abyss), verschlüsselt durch den Tunnel]
+      - [Hub (abyss), WireGuard, Antwort]
+      - [WireGuard, Caddy (VPS), Antwort zurück durch den Tunnel]
+      - [Caddy (VPS), Browser, HTTPS-Antwort]
+
+  - type: order
+    id: stations
+    question: Bring die Stationen einer Anfrage in die richtige Reihenfolge.
+    items:
+      - DNS liefert die Adresse des VPS
+      - Caddy beendet HTTPS und sucht den Port zur Domain
+      - Die Anfrage reist durch den WireGuard-Tunnel nach Hause
+      - Der Web-Container auf `10.0.0.2` nimmt sie an
+      - Die App fragt im Docker-Netz die Datenbank
+
+  - type: match
+    id: addresses
+    question: Wer lauscht wo?
+    pairs:
+      - ['Caddy auf dem VPS', 'Port 443 im Internet']
+      - ['Web-Container des Hubs', '`10.0.0.2:8197`, nur im Tunnel']
+      - ['Komodo-Oberfläche', '`127.0.0.1:9120`, nur per SSH-Tunnel']
+      - ['Datenbank des Hubs', 'gar kein Host-Port, nur im Docker-Netz']
+
+  - type: spot
+    id: wrong-bind
+    question: Welche Zeile verstößt gegen die Schutzregeln auf abyss?
+    language: yaml
+    file: compose.prod.yaml
+    code: |
+      services:
+        web:
+          image: hub-web:prod
+          ports:
+            - "10.0.0.2:8197:80"
+        app:
+          image: hub-app:prod
+        db:
+          image: mysql:8.4
+          ports:
+            - "0.0.0.0:3306:3306"
+    answer: 11
+    hint: Zwei Regeln auf einmal – welche Ports dürfen gar nicht nach außen?
+    explain: Die Datenbank bekommt keinen Host-Port – und `0.0.0.0` wäre sowieso tabu, weil Docker damit an der Firewall vorbei veröffentlicht.
+
+  - type: choice
+    id: why-tunnel-outbound
+    question: Warum muss die Fritzbox für den Hub keinen Port freigeben?
+    options:
+      - abyss baut den WireGuard-Tunnel selbst nach außen zum VPS auf
+      - Der VPS kennt das Fritzbox-Passwort
+      - Die Anfragen gehen per UPnP automatisch durch
+      - DNS zeigt direkt auf abyss
+    answer: abyss baut den WireGuard-Tunnel selbst nach außen zum VPS auf
+    explain: Ausgehende Verbindungen sind erlaubt. Mit `PersistentKeepalive` bleibt der Tunnel offen, und der VPS kann Anfragen hineinschicken.
+
+  - type: choice
+    id: allowedips
+    question: 'Auf abyss steht beim VPS-Peer `AllowedIPs = 10.0.0.1/32`. Was folgt daraus?'
+    options:
+      - Über den Tunnel nimmt abyss nur Pakete vom VPS an und schickt nur Pakete an ihn
+      - abyss schickt seinen gesamten Internetverkehr über den VPS
+      - Der VPS darf das ganze Heimnetz erreichen
+      - Nur Port 1 ist im Tunnel offen
+    answer: Über den Tunnel nimmt abyss nur Pakete vom VPS an und schickt nur Pakete an ihn
+    explain: AllowedIPs filtert in beide Richtungen. Selbst wenn der VPS übernommen würde, käme er nur an das, was auf `10.0.0.2` lauscht.
+
+  - type: flow
+    id: boot-order
+    title: Der Neustart um 04:30
+    body: abyss startet nach automatischen Updates neu. Was passiert, wenn Docker **vor** WireGuard startet?
+    actors: [systemd, Docker, WireGuard]
+    messages:
+      - [systemd, Docker, starte Docker]
+      - from: Docker
+        to: systemd
+        label: 'Fehler: Adresse 10.0.0.2 nicht verfügbar'
+        note: Der Web-Container will auf 10.0.0.2 lauschen – die gibt es noch nicht
+      - [systemd, WireGuard, starte wg-quick@wg0]
+    ask:
+      at: 2
+      question: Docker startet als Erstes und will die Container hochfahren. Was meldet Docker?
+      options:
+        - 'Fehler: Adresse 10.0.0.2 nicht verfügbar'
+        - Alle Container laufen
+        - Docker wartet automatisch auf WireGuard
+      answer: 'Fehler: Adresse 10.0.0.2 nicht verfügbar'
+    hint: Ohne Tunnel hat abyss die Adresse 10.0.0.2 noch nicht.
+    explain: Deshalb gibt es auf abyss eine systemd-Abhängigkeit – Docker startet erst nach `wg-quick@wg0`.
+
+  - type: terminal
+    id: diagnose-502
+    task: Alle Seiten liefern **502** vom VPS. Du bist per SSH auf abyss. Prüfe, ob der Tunnel steht, und starte ihn neu, wenn nicht.
+    scenario:
+      'docker ps': |
+        CONTAINER ID  IMAGE          STATUS                NAMES
+        3f2a91c0d1e2  hub-web:prod   Up 2 days (healthy)   hub-web-1
+        8d1e4b7c2a90  hub-app:prod   Up 2 days (healthy)   hub-app-1
+        7b44c2a1e9f0  mysql:8.4.13   Up 2 days (healthy)   hub-database-1
+      'sudo wg show': |
+        interface: wg0
+          public key: (gekürzt)
+          listening port: 41894
+
+        peer: (VPS)
+          endpoint: (VPS):51820
+          allowed ips: 10.0.0.1/32
+          latest handshake: 3 hours, 12 minutes ago
+          transfer: 1.21 GiB received, 3.88 GiB sent
+      'ping -c3 10.0.0.1': |
+        PING 10.0.0.1 (10.0.0.1) 56(84) bytes of data.
+
+        --- 10.0.0.1 ping statistics ---
+        3 packets transmitted, 0 received, 100% packet loss
+    goal:
+      - 'sudo systemctl restart wg-quick@wg0'
+      - 'systemctl restart wg-quick@wg0'
+    hint: 'Die Container laufen, aber der letzte Handshake ist Stunden her und ping auf 10.0.0.1 geht nicht. Der Tunnel ist ein systemd-Dienst namens `wg-quick@wg0`.'
+    solution: sudo systemctl restart wg-quick@wg0
+    explain: Danach sollte `sudo wg show` einen frischen Handshake zeigen und `ping 10.0.0.1` antworten. Die Container waren nie das Problem.

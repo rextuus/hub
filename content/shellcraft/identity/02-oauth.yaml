@@ -1,0 +1,254 @@
+id: identity.oauth
+title: OAuth 2 – Erlaubnis statt Passwort
+summary: Wie eine App an deine Daten kommt, ohne je dein Passwort zu sehen – und warum OAuth keine Anmeldung ist.
+
+levels:
+  - |
+    Stell dir vor, du fährst ins Hotel und gibst dein Auto beim **Parkservice** ab. Du gibst dem Mitarbeiter aber
+    nicht deinen ganzen Schlüsselbund mit Haustür und Briefkasten, sondern einen **Extra-Schlüssel**: Der startet
+    das Auto, öffnet aber weder Kofferraum noch Handschuhfach. Wenn du abreist, ist er wertlos.
+
+    Genau das ist **OAuth**. Eine App (zum Beispiel ein Kalender-Programm) möchte an deine Termine bei Google. Früher
+    hättest du ihr dafür dein Google-Passwort gegeben – damit hätte sie *alles* gekonnt: Mails lesen, Passwort
+    ändern, für immer. Mit OAuth bekommt die App nur einen **eingeschränkten Schlüssel** (man sagt *Token*): „darf
+    Termine lesen“, mehr nicht. Dein Passwort sieht sie nie, und du kannst ihr den Schlüssel jederzeit wieder
+    wegnehmen.
+
+    Du kennst das sicher: Eine Seite schickt dich kurz zu Google, dort steht „Die App möchte deine Termine sehen –
+    Erlauben?“, du klickst *Erlauben*, und schon bist du zurück. Das war OAuth.
+  - |
+    OAuth 2 regelt, wie eine App **im Namen eines Menschen** auf dessen Daten bei einem anderen Dienst zugreift.
+    Es gibt vier Rollen:
+
+    - **Resource Owner** – du, dem die Daten gehören.
+    - **Client** – die App, die zugreifen will (z. B. der Hub).
+    - **Authorization Server** – der Login-Dienst, der dich kennt und Erlaubnisse vergibt (z. B. `accounts.google.com`).
+    - **Resource Server** – die API mit den Daten (z. B. die Google-Kalender-API).
+
+    Der übliche Ablauf heißt **Authorization Code Flow**:
+
+    1. Die App schickt dich zum Login-Server – mit ihrer `client_id`, den gewünschten Rechten (`scope`) und der
+       Adresse, an die du zurück sollst (`redirect_uri`).
+    2. Du meldest dich dort an und klickst *Erlauben*.
+    3. Der Login-Server schickt dich mit einem einmaligen **Code** zurück zur App.
+    4. Die App tauscht den Code beim Login-Server gegen einen **Access-Token**.
+    5. Mit dem Token ruft die App die API auf: `Authorization: Bearer <token>`.
+
+    Der **Scope** legt fest, was der Token darf – zum Beispiel nur „Kalender lesen“.
+  - |
+    **Warum erst ein Code und nicht gleich der Token?** Alles, was über deinen Browser läuft (Weiterleitungen,
+    Adresszeile), ist der *Front-Channel*: Es landet im Verlauf, in Logs, vielleicht in Browser-Erweiterungen. Der
+    Code ist dort nur Minuten gültig und nur einmal einlösbar. Der eigentliche Tausch Code → Token läuft im
+    *Back-Channel*, direkt von Server zu Server, und die App weist sich dabei mit ihrem `client_secret` aus.
+
+    **Tokens sind „Bearer“-Tokens:** Wer ihn hat, darf. Deshalb sind Access-Tokens kurzlebig (oft eine Stunde). Für
+    länger gibt es den **Refresh-Token**: Mit ihm holt sich die App neue Access-Tokens, ohne dich erneut zu fragen.
+    Er geht nur an den Login-Server, nie an die API.
+
+    **Der wichtigste Aha-Moment: OAuth ist Erlaubnis, keine Anmeldung.** Ein Access-Token sagt „der Inhaber darf
+    Termine lesen“ – nicht, *wer* du bist. Wer „Mit Google anmelden“ baut, braucht **OpenID Connect**: eine
+    Schicht auf OAuth, die zusätzlich einen **ID-Token** liefert („das ist Wolfgang, E-Mail …“).
+  - |
+    - **PKCE** („Pixie“, RFC 7636): Die App erzeugt pro Anmeldung einen geheimen Zufallswert `code_verifier` und
+      schickt anfangs nur dessen Hash als `code_challenge` (`S256`) mit. Beim Code-Tausch muss sie den
+      `code_verifier` vorzeigen. Wer den Code abfängt, kann ihn ohne Verifier nicht einlösen. Pflicht für Apps ohne
+      sicheres Secret (Handy, Single-Page-Apps) und in **OAuth 2.1** für alle empfohlen.
+    - **`state`** ist ein Zufallswert, den die App vor der Weiterleitung speichert und beim Zurückkommen
+      vergleicht – Schutz gegen CSRF (jemand schiebt dir seinen eigenen Code unter). Bei OpenID Connect kommt
+      `nonce` gegen wiederholte ID-Tokens dazu.
+    - **`redirect_uri` exakt prüfen:** Wildcards oder Präfix-Vergleiche öffnen Code-Diebstahl über offene
+      Weiterleitungen. OAuth 2.1 verlangt exakten Vergleich.
+    - **Abgeschafft** sind in OAuth 2.1 der *Implicit Flow* (Token direkt in der URL) und der *Password Grant*
+      (App nimmt das Passwort entgegen).
+    - **Weitere Flows:** *Client Credentials* (Maschine zu Maschine, kein Mensch beteiligt), *Device Flow*
+      (Fernseher/CLI: „Gib diesen Code auf dem Handy ein“).
+    - **Token-Formate:** undurchsichtige Zufallsstrings (die API fragt per *Introspection* nach) oder **JWT** (die
+      API prüft Signatur, `iss`, `aud`, `exp` selbst). `aud` verhindert, dass ein Token für API A bei API B
+      funktioniert. Gegen gestohlene Tokens helfen *sender-constrained tokens* (DPoP, mTLS).
+    - **Im Browser:** Tokens nicht in `localStorage` – besser das *Backend-for-Frontend*-Muster: Der Server hält
+      die Tokens, der Browser bekommt nur ein Session-Cookie.
+
+steps:
+  - type: explain
+    title: Das Problem mit dem Passwort
+    body: |
+      Eine Kalender-App möchte deine Termine bei Google anzeigen. Der naive Weg: Die App fragt nach deinem
+      Google-Passwort und meldet sich selbst als du an.
+
+      Das funktioniert – ist aber eine schlechte Idee. Die App kann dann **alles**, was du kannst, sie kann das
+      Passwort speichern, und du wirst sie nur los, indem du dein Passwort änderst (und damit alle anderen Apps
+      aussperrst).
+
+      OAuth löst das mit einem **Token**: einem Schlüssel, der nur für bestimmte Dinge gilt, abläuft und sich
+      einzeln widerrufen lässt.
+
+  - type: choice
+    id: why-not-password
+    question: Warum sollte man einer fremden App nicht das eigene Passwort geben? Wähle alle zutreffenden Gründe.
+    options:
+      - Die App bekommt alle Rechte, nicht nur die nötigen
+      - Man kann ihr den Zugriff nicht einzeln wieder entziehen
+      - Die App kann das Passwort speichern oder weitergeben
+      - Passwörter sind zu kurz für das Internet
+    answer:
+      - Die App bekommt alle Rechte, nicht nur die nötigen
+      - Man kann ihr den Zugriff nicht einzeln wieder entziehen
+      - Die App kann das Passwort speichern oder weitergeben
+    explain: Ein Token löst alle drei Probleme – eingeschränkt (Scope), widerrufbar und ohne dass die App je dein Passwort sieht.
+
+  - type: flow
+    title: Der Ablauf im Ganzen
+    body: Der Hub möchte deinen Google-Kalender lesen. So läuft der **Authorization Code Flow** ab – schau dir an, welche Nachricht wohin geht.
+    actors: [Du (Browser), Hub, Google-Login, Google-API]
+    messages:
+      - [Du (Browser), Hub, Klick auf „Mit Google verbinden“]
+      - from: Hub
+        to: Du (Browser)
+        label: Weiterleitung zu Google
+        note: mit client_id, scope, redirect_uri und state
+      - from: Du (Browser)
+        to: Google-Login
+        label: Anmelden und „Erlauben“
+        note: Dein Passwort tippst du nur bei Google ein.
+      - from: Google-Login
+        to: Du (Browser)
+        label: Weiterleitung zurück mit ?code=…
+      - [Du (Browser), Hub, bringt den Code mit]
+      - from: Hub
+        to: Google-Login
+        label: Code + client_secret tauschen
+        note: direkt von Server zu Server – dein Browser sieht das nicht
+      - [Google-Login, Hub, Access-Token (+ Refresh-Token)]
+      - from: Hub
+        to: Google-API
+        label: 'Authorization: Bearer <token>'
+      - [Google-API, Hub, deine Termine]
+
+  - type: match
+    id: roles
+    question: Wer ist wer, wenn der Hub deinen Google-Kalender liest?
+    pairs:
+      - [Resource Owner, du]
+      - [Client, der Hub]
+      - [Authorization Server, accounts.google.com]
+      - [Resource Server, die Google-Kalender-API]
+    hint: Der Client ist die App, die zugreifen will. Der Resource Server hat die Daten, der Authorization Server vergibt die Erlaubnis.
+    explain: Die Namen klingen sperrig, aber du findest sie in jeder OAuth-Doku wieder – merk dir „Owner, Client, Auth-Server, API“.
+
+  - type: flow
+    id: after-code
+    title: Wie geht’s weiter?
+    actors: [Du (Browser), Hub, Google-Login, Google-API]
+    messages:
+      - [Hub, Du (Browser), Weiterleitung zu Google]
+      - [Du (Browser), Google-Login, Anmelden und „Erlauben“]
+      - [Google-Login, Du (Browser), Weiterleitung zurück mit ?code=…]
+      - [Du (Browser), Hub, bringt den Code mit]
+      - from: Hub
+        to: Google-Login
+        label: Code + client_secret tauschen
+        note: Server zu Server
+      - [Google-Login, Hub, Access-Token]
+    ask:
+      at: 5
+      question: Der Hub hat jetzt den Code. Was macht er damit?
+      options:
+        - Er tauscht ihn direkt bei Google gegen einen Access-Token
+        - Er ruft damit sofort die Google-Kalender-API auf
+        - Er speichert ihn als dein neues Passwort
+        - Er schickt ihn an deinen Browser zurück
+      answer: Er tauscht ihn direkt bei Google gegen einen Access-Token
+    hint: Mit dem Code allein darf man noch nichts – er ist nur ein Gutschein.
+    explain: Der Code ist ein kurzlebiger, einmaliger Gutschein. Erst der Tausch im Back-Channel (mit client_secret bzw. PKCE) bringt den Token.
+
+  - type: explain
+    title: Warum der Umweg über den Code?
+    body: |
+      Alles, was über deinen Browser läuft, ist der **Front-Channel**: Weiterleitungen und Adresszeile landen im
+      Verlauf, in Server-Logs und manchmal bei Browser-Erweiterungen. Würde dort gleich der Token stehen, könnte ihn
+      jeder benutzen, der ihn sieht – Tokens sind **Bearer**-Tokens: *Wer ihn hat, darf.*
+
+      Deshalb kommt über den Browser nur ein **Code**: Minuten gültig, nur einmal einlösbar, und nur zusammen mit
+      dem Geheimnis der App. Der Tausch gegen den Token läuft im **Back-Channel**, direkt zwischen Hub und Google.
+
+  - type: order
+    id: flow-order
+    question: Bring den Authorization Code Flow in die richtige Reihenfolge.
+    items:
+      - Die App leitet dich zum Login-Server weiter
+      - Du meldest dich an und klickst „Erlauben“
+      - Der Login-Server leitet dich mit einem Code zurück
+      - Die App tauscht den Code gegen einen Access-Token
+      - Die App ruft mit dem Token die API auf
+    hint: Erst muss der Mensch erlauben, dann gibt es einen Code, dann einen Token.
+    explain: Merkhilfe – Weiterleiten, Erlauben, Code, Token, API.
+
+  - type: explain
+    title: OAuth ist Erlaubnis, keine Anmeldung
+    body: |
+      Ein Access-Token sagt: „Der Inhaber darf Termine lesen.“ Er sagt **nicht**, wer du bist – so wie eine
+      Hotel-Schlüsselkarte die Tür öffnet, ohne deinen Namen zu verraten.
+
+      Für „Mit Google anmelden“ braucht man deshalb **OpenID Connect** (OIDC): eine Schicht auf OAuth. Mit dem
+      Scope `openid` liefert der Login-Server zusätzlich einen **ID-Token** – ein signiertes Dokument mit
+      „das ist Person X, E-Mail …, angemeldet um …“. Darum geht es in der nächsten Lektion.
+
+  - type: choice
+    id: oauth-vs-oidc
+    question: Der Hub will nur wissen, **wer** du bist – an deine Google-Daten will er gar nicht. Was braucht er?
+    options:
+      - OpenID Connect mit dem Scope openid (ID-Token)
+      - Nur einen Access-Token, der verrät den Namen
+      - Dein Google-Passwort
+      - Einen Refresh-Token
+    answer: OpenID Connect mit dem Scope openid (ID-Token)
+    explain: Der ID-Token ist für die App gedacht und sagt, wer du bist. Der Access-Token ist für die API und sagt nur, was erlaubt ist.
+
+  - type: spot
+    id: redirect-wildcard
+    question: So ist der Hub beim Login-Server eingetragen. Welche Zeile ist gefährlich?
+    language: yaml
+    file: oauth-client.yaml
+    code: |
+      client_id: hub
+      client_secret: ${HUB_OAUTH_SECRET}
+      redirect_uris:
+        - https://hub.example.org/connect/google/check
+        - https://*.example.org/*
+      grant_types: [authorization_code, refresh_token]
+      scopes: [openid, email, calendar.readonly]
+    answer: 5
+    hint: Wohin darf der Login-Server den Code schicken?
+    explain: Mit einer Wildcard darf der Code an jede Subdomain und jeden Pfad gehen – eine einzige offene Weiterleitung dort reicht, um Codes abzufangen. Redirect-URIs immer exakt eintragen.
+
+  - type: choice
+    id: state
+    question: Die App hängt bei der Weiterleitung `state=a8f3…` an und prüft ihn beim Zurückkommen. Wozu?
+    options:
+      - Damit niemand dir seinen eigenen Code unterschieben kann (CSRF)
+      - Damit der Login-Server weiß, welche App fragt
+      - Damit der Token länger gültig ist
+      - Damit der Browser die Seite schneller lädt
+    answer: Damit niemand dir seinen eigenen Code unterschieben kann (CSRF)
+    explain: Die App merkt sich den Zufallswert vor der Weiterleitung. Kommt eine Antwort ohne passenden state zurück, hat sie die Anmeldung nicht selbst begonnen – und wird verworfen.
+
+  - type: choice
+    id: pkce
+    question: Eine Handy-App kann kein client_secret geheim halten – jeder kann die App auseinandernehmen. Was schützt dann den Code?
+    options:
+      - PKCE – ein Zufallswert pro Anmeldung, den nur die App kennt
+      - Ein längerer Code
+      - Den Code einfach per E-Mail schicken
+      - Gar nichts, Handy-Apps dürfen kein OAuth
+    answer: PKCE – ein Zufallswert pro Anmeldung, den nur die App kennt
+    explain: Die App schickt anfangs nur den Hash (code_challenge) und muss beim Tausch das Original (code_verifier) vorzeigen. Ein abgefangener Code ist ohne ihn wertlos. OAuth 2.1 empfiehlt PKCE für alle Apps.
+
+  - type: match
+    id: tokens
+    question: Welcher Schnipsel ist wofür?
+    pairs:
+      - [Code, 'einmalig, Minuten gültig, wird eingetauscht']
+      - [Access-Token, 'kurzlebig, geht an die API']
+      - [Refresh-Token, 'langlebig, holt neue Access-Tokens']
+      - [ID-Token, 'sagt der App, wer du bist (OIDC)']
+    explain: Der Refresh-Token geht nur an den Login-Server, nie an die API – deshalb darf er länger leben.

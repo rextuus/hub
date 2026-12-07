@@ -1,0 +1,118 @@
+id: shell.navigation
+title: Wo bin ich? – pwd, ls, cd
+summary: Im Dateisystem zurechtfinden, ohne Maus.
+
+levels:
+  - |
+    Stell dir deinen Computer wie ein riesiges **Bürogebäude** vor: Es gibt Stockwerke, Flure und Räume, und in den
+    Räumen stehen Aktenschränke mit Ordnern. Ordner können wieder Ordner enthalten.
+
+    Normalerweise läufst du mit der Maus durch dieses Gebäude und klickst Türen auf. Im **Terminal** hast du keine
+    Maus – du sagst dem Computer mit kurzen Wörtern, wohin du willst:
+
+    - `pwd` heißt so viel wie **„Wo stehe ich gerade?“**
+    - `ls` heißt **„Was ist hier im Raum?“**
+    - `cd` heißt **„Geh in diesen Raum.“**
+
+    Mehr ist es am Anfang wirklich nicht. Das Terminal ist nur eine Unterhaltung in kurzen Sätzen.
+  - |
+    Die Shell hat immer ein **aktuelles Verzeichnis** – den Ordner, in dem du gerade „stehst“. Alle Befehle beziehen
+    sich darauf, solange du nichts anderes sagst.
+
+    - `pwd` (*print working directory*) zeigt den vollständigen Pfad, z. B. `/home/wolfgang/hub`.
+    - `ls` listet den Inhalt des aktuellen Ordners, `ls config` den Inhalt von `config`.
+    - `cd config` wechselt hinein, `cd ..` eine Ebene nach oben, `cd` ganz ohne Ziel nach Hause (`~`).
+
+    ```terminal
+    $ pwd
+    /home/wolfgang
+    $ cd hub
+    $ ls
+    bin  config  public  src  templates
+    ```
+  - |
+    **Absolute Pfade** beginnen mit `/` und gelten von überall: `/etc/caddy/Caddyfile`. **Relative Pfade** gehen vom
+    aktuellen Ordner aus: `config/packages`. Dazu ein paar Abkürzungen:
+
+    - `~` ist dein Home-Verzeichnis, `.` der aktuelle Ordner, `..` der darüber
+    - `cd -` springt zurück in den vorherigen Ordner – praktisch zum Hin- und Herwechseln
+
+    `ls` wird mit Schaltern gesprächig: `-l` zeigt Details (Rechte, Besitzer, Größe, Datum), `-a` auch versteckte
+    Dateien (die mit `.` beginnen, z. B. `.env`), `-h` macht Größen lesbar (`4.0K` statt `4096`). Zusammen: `ls -lah`.
+  - |
+    `cd` ist kein Programm, sondern ein **Shell-Builtin** – ein externes Programm könnte das Arbeitsverzeichnis der
+    Shell gar nicht ändern, weil jeder Prozess sein eigenes hat. Deshalb wirkt `cd` in einem Skript auch nicht auf
+    dein Terminal zurück.
+
+    Die Shell merkt sich den vorherigen Ordner in `$OLDPWD` (daher `cd -`) und den aktuellen in `$PWD`. `pwd -P` löst
+    symbolische Links auf und zeigt den echten Pfad. Mit `pushd`/`popd` baust du dir einen Stapel von Ordnern, und
+    `CDPATH` legt fest, wo `cd` zusätzlich nach Zielen sucht. Und: `ls` ist für Menschen gedacht – in Skripten lieber
+    über Globs (`for f in *.yaml`) oder `find` gehen, weil `ls`-Ausgabe bei Leerzeichen und Sonderzeichen bricht.
+
+steps:
+  - type: explain
+    title: Das Terminal liest mit
+    body: |
+      Vor jeder Eingabe steht der **Prompt**, z. B. `wolfgang@abyss:~/hub$`. Er verrät dir schon viel:
+      **wer** du bist (`wolfgang`), auf **welchem Rechner** (`abyss`) und **wo** (`~/hub`). Das `$` am Ende heißt:
+      normaler Benutzer. Bei `#` bist du root – dann doppelt aufpassen.
+
+  - type: choice
+    id: pwd
+    question: Mit welchem Befehl findest du heraus, in welchem Ordner du gerade bist?
+    options: ['pwd', 'where', 'ls', 'cd']
+    answer: 'pwd'
+    explain: '`pwd` = *print working directory*. `ls` zeigt den Inhalt, `cd` wechselt den Ordner, `where` gibt es so nicht.'
+
+  - type: command
+    id: cd-up
+    task: Du bist in `~/hub/config/packages`. Wechsle **eine Ebene nach oben**.
+    prompt: 'wolfgang@abyss:~/hub/config/packages$'
+    accept:
+      - 'cd ..'
+      - 'cd ../'
+    hint: Zwei Punkte stehen für den Ordner darüber.
+    solution: cd ..
+    explain: '`..` ist immer der übergeordnete Ordner, `.` der aktuelle.'
+
+  - type: command
+    id: ls-all
+    task: Zeige **alle** Dateien im aktuellen Ordner an – auch die versteckten wie `.env` – mit **Details**.
+    accept:
+      - 'ls -la'
+      - 'ls -lah'
+      - 'ls -al .'
+      - 'ls -la .'
+      - 'ls -lA'
+    hint: '`-l` für Details, `-a` für versteckte Dateien. Man kann sie zusammenziehen.'
+    solution: ls -la
+    explain: Versteckte Dateien beginnen mit einem Punkt. `-h` macht die Größen zusätzlich lesbar.
+
+  - type: predict
+    id: cd-home
+    code: |
+      $ cd /etc/caddy
+      $ cd
+      $ pwd
+    options: ['/home/wolfgang', '/etc/caddy', '/', '/etc']
+    answer: '/home/wolfgang'
+    explain: '`cd` ohne Ziel führt immer ins Home-Verzeichnis – genau wie `cd ~`.'
+
+  - type: command
+    id: cd-absolute
+    task: Springe von überall aus direkt in den Ordner `/etc/caddy`.
+    accept:
+      - 'cd /etc/caddy'
+    hint: Ein absoluter Pfad beginnt mit `/`.
+    solution: cd /etc/caddy
+
+  - type: choice
+    id: cd-dash
+    question: Was macht `cd -`?
+    options:
+      - Springt zurück in den vorherigen Ordner
+      - Geht eine Ebene nach oben
+      - Geht ins Home-Verzeichnis
+      - Löscht den aktuellen Ordner
+    answer: Springt zurück in den vorherigen Ordner
+    explain: 'Die Shell merkt sich den letzten Ordner in `$OLDPWD`. Ideal, um zwischen zwei Orten zu pendeln.'

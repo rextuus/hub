@@ -1,0 +1,93 @@
+id: make.basics
+title: Makefiles – Targets und der Tab
+summary: Kurze Kommandos für lange Befehle, und warum ein Leerzeichen alles kaputt macht.
+
+levels:
+  - |
+    Ein Makefile ist ein **Rezeptbuch** für die Küche. Statt jedes Mal alle Schritte aufzuzählen („Wasser kochen,
+    Nudeln rein, 9 Minuten warten, abgießen …“) sagst du nur: **„Mach Nudeln!“** – und der Koch schlägt im Buch nach.
+
+    Im Terminal heißt das: `make test` statt eines langen, komplizierten Befehls. Das Rezept steht in der Datei
+    `Makefile`. Jedes Rezept hat einen **Namen** (das *Target*) und darunter die **Schritte**.
+  - |
+    Aufbau eines Rezepts:
+
+    ```
+    test:
+    	docker compose exec php bin/phpunit
+    ```
+
+    - Links vom Doppelpunkt steht das **Target**, aufgerufen mit `make test`.
+    - Die Zeilen darunter sind die **Befehle**. Sie müssen mit einem echten **Tab** beginnen – nicht mit Leerzeichen!
+    - `make` ohne Target führt das erste Target in der Datei aus.
+
+    Fehlt der Tab, kommt die berühmte Meldung `Makefile:2: *** missing separator.  Stop.`
+  - |
+    - **Abhängigkeiten** stehen rechts vom Doppelpunkt: `deploy: test build` führt erst `test`, dann `build` aus.
+    - **Variablen**: `PORT ?= 8197` (Standardwert, von außen überschreibbar: `make up PORT=9000`), Nutzung mit `$(PORT)`.
+    - **.PHONY**: `.PHONY: test up down` sagt make, dass diese Targets keine Dateien sind. Sonst würde `make test` nichts
+      tun, sobald zufällig eine Datei `test` existiert.
+    - Ein `@` vor dem Befehl unterdrückt das Ausgeben der Zeile selbst; `make -n target` zeigt, was passieren würde.
+  - |
+    make wurde gebaut, um **Dateien aus Dateien** zu erzeugen: Ein Target wird nur neu gebaut, wenn eine Voraussetzung
+    neuer ist (Zeitstempel). Daher `.PHONY` für Befehls-Targets. Jede Rezeptzeile läuft in einer **eigenen Shell** –
+    `cd ordner` in Zeile 1 gilt in Zeile 2 nicht mehr (Abhilfe: `cd ordner && befehl` oder `.ONESHELL:`).
+
+    `$` muss im Rezept als `$$` geschrieben werden, damit es die Shell und nicht make sieht (`$$HOME`). `=` wird bei
+    jeder Nutzung neu ausgewertet, `:=` sofort; `?=` setzt nur, wenn noch nichts gesetzt ist. `export VAR` reicht
+    Variablen an die Befehle weiter. Ein beliebtes Muster für `make help`: Kommentare mit `##` hinter Targets und ein
+    `grep`/`awk`, das sie auflistet – genau so wie im Makefile dieses Hubs.
+
+steps:
+  - type: choice
+    id: run-target
+    question: Im Makefile steht ein Target `test:`. Wie rufst du es auf?
+    options: ['make test', 'make run test', './Makefile test', 'make -t test']
+    answer: 'make test'
+    explain: Einfach `make` und der Name des Targets.
+
+  - type: fix
+    id: fix-tab
+    task: '`make up` meldet `Makefile:2: *** missing separator.  Stop.` – repariere das Makefile.'
+    language: make
+    broken: "up:\n    docker compose up -d\n"
+    accept:
+      # regex statt contains: contains fasst Leerraum zusammen und könnte Tab und Leerzeichen nicht unterscheiden
+      - regex: '(?m)^up:\n\tdocker compose up -d$'
+    hint: 'Die Zeile unter dem Target beginnt mit vier Leerzeichen. make verlangt etwas anderes. (Die Tab-Taste fügt hier einen echten Tab ein.)'
+    solution: "up:\n\tdocker compose up -d\n"
+    explain: Rezeptzeilen müssen mit einem Tab beginnen. Viele Editoren machen aus Tabs heimlich Leerzeichen – in Makefiles abschalten!
+
+  - type: predict
+    id: depends
+    code: |
+      $ cat Makefile
+      deploy: test
+      	@echo deploy
+      test:
+      	@echo test
+      $ make deploy
+    options: ["test\ndeploy", "deploy\ntest", "deploy", "test"]
+    answer: "test\ndeploy"
+    explain: Erst werden die Voraussetzungen rechts vom Doppelpunkt gebaut, dann das Target selbst.
+
+  - type: command
+    id: override-var
+    task: 'Im Makefile steht `PORT ?= 8197`. Starte `make up`, aber mit **Port 9000**.'
+    accept:
+      - 'make up PORT=9000'
+      - 'PORT=9000 make up'
+    hint: Variablen kann man make direkt hinter dem Target mitgeben.
+    solution: make up PORT=9000
+    explain: '`?=` setzt den Wert nur, wenn er nicht schon von außen kommt.'
+
+  - type: choice
+    id: phony
+    question: 'Wozu dient `.PHONY: test`?'
+    options:
+      - make soll test immer ausführen, auch wenn es eine Datei namens test gibt
+      - test wird beim Aufruf von make ohne Argument ausgeführt
+      - test wird versteckt und taucht in make help nicht auf
+      - test läuft parallel zu anderen Targets
+    answer: make soll test immer ausführen, auch wenn es eine Datei namens test gibt
+    explain: Ohne `.PHONY` hält make das Target für erledigt, sobald eine gleichnamige Datei existiert.

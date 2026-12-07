@@ -1,0 +1,13 @@
+{# Hinweis-Knopf und -Text unter einer Aufgabe. #}
+{% if step.hint and not done %}
+    <div class="sc-hintrow">
+        {% if this.hintShown %}
+            <p class="sc-hint sc-pop">{{ ux_icon('lucide:lightbulb') }} {{ step.hint|sc_inline }}</p>
+        {% else %}
+            <button type="button" class="sc-btn sc-btn--hint" data-action="live#action" data-live-action-param="hint" data-sc-key="h">
+                {{ ux_icon('lucide:lightbulb') }} Hinweis <kbd class="sc-kbd">h</kbd>
+            </button>
+            <span class="sc-small sc-muted">kostet 5 XP</span>
+        {% endif %}
+    </div>
+{% endif %}

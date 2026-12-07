@@ -1,0 +1,147 @@
+id: linux.filesystem
+title: Wofür welcher Ordner da ist
+summary: /etc, /var, /home, /usr, /opt, /srv, /tmp, /proc, /dev – die Landkarte eines Linux-Systems, und wo du was findest.
+
+levels:
+  - |
+    Unter Windows gibt es Laufwerke: `C:`, `D:`. Unter Linux gibt es **einen einzigen Baum**, und ganz oben steht
+    die **Wurzel** `/`. Alles hängt darunter – auch eine zweite Festplatte oder ein USB-Stick bekommt einfach einen
+    Ordner irgendwo im Baum.
+
+    Die Ordner direkt unter `/` haben feste Aufgaben, wie Zimmer in einem Haus:
+
+    - `/home` – die Wohnzimmer: hier hat jeder Benutzer seinen Ordner, z. B. `/home/anna`
+    - `/etc` – der Schaltschrank: alle **Einstellungen** des Systems und der Programme
+    - `/var` – der Keller: Dinge, die sich **ständig ändern** – Logs, Datenbanken, Warteschlangen
+    - `/usr` – die Werkstatt: die installierten **Programme**
+    - `/tmp` – die Ablage im Flur: **Wegwerf-Dateien**, die beim Neustart verschwinden dürfen
+
+    Wenn du weißt, welches Zimmer wofür ist, findest du fast alles, ohne zu suchen.
+  - |
+    Der Aufbau folgt dem **Filesystem Hierarchy Standard** (FHS):
+
+    - `/etc` – Konfiguration als Textdateien: `/etc/ssh/sshd_config`, `/etc/hosts`, `/etc/fstab`
+    - `/var/log` – Logdateien (soweit nicht im systemd-Journal); `/var/lib` – Programmdaten wie
+      `/var/lib/docker` oder `/var/lib/mysql`
+    - `/home/<name>` – persönliche Dateien und Einstellungen (Punktdateien wie `~/.ssh`, `~/.bashrc`);
+      `/root` ist das Zuhause des Administrators
+    - `/usr/bin` – Programme für alle; `/usr/lib` – Bibliotheken; `/usr/local` – selbst installiertes außerhalb des
+      Paketmanagers
+    - `/opt` – große Fremdpakete in einem eigenen Ordner; `/srv` – Daten, die der Server **ausliefert**
+    - `/tmp` – temporär, oft im Arbeitsspeicher
+    - `/boot` – Kernel und Bootloader
+    - `/mnt`, `/media` – eingehängte Laufwerke
+
+    `~` ist eine Abkürzung für dein Home-Verzeichnis.
+  - |
+    **Nicht alles ist eine echte Datei auf der Platte.** Linux zeigt vieles als Datei an, damit man es mit
+    denselben Werkzeugen (`cat`, `ls`, `echo`) bedienen kann – „alles ist eine Datei“:
+
+    - `/proc` – Fenster in den Kernel: `/proc/cpuinfo`, `/proc/meminfo`, und für jeden Prozess ein Ordner
+      `/proc/<PID>`
+    - `/sys` – Geräte und Treiber-Einstellungen
+    - `/dev` – Gerätedateien: `/dev/sda` (Festplatte), `/dev/null` (schluckt alles), `/dev/random`
+    - `/run` – Laufzeitdaten seit dem letzten Start (PID-Dateien, Sockets wie `/run/docker.sock`)
+
+    **Im Homelab:** Konfiguration in `/etc`, Containerdaten in `/var/lib/docker`, eigene Compose-Projekte oft unter
+    `/opt/<name>` oder `/srv/<name>`. Backups brauchen vor allem `/etc`, `/home`, `/var/lib` (Datenbanken!) und die
+    Projektordner – `/proc`, `/sys`, `/dev`, `/run` und `/tmp` nie.
+  - |
+    **usrmerge:** Früher gab es `/bin` und `/usr/bin`, `/lib` und `/usr/lib` getrennt (aus der Zeit kleiner
+    Festplatten, als `/usr` auf einer zweiten Platte lag). Heute sind `/bin`, `/sbin` und `/lib` auf den meisten
+    Distributionen nur noch **Symlinks** nach `/usr`.
+
+    **Mountpunkte und Dateisysteme:** `/proc` (procfs), `/sys` (sysfs), `/dev` (devtmpfs), `/run` und oft `/tmp`
+    (tmpfs) sind virtuelle Dateisysteme. `findmnt` zeigt den Baum mit allem, was eingehängt ist; dauerhafte Mounts
+    stehen in `/etc/fstab` oder in systemd-`.mount`-Units.
+
+    **Container** sehen ihren eigenen `/` (eigener Mount-Namespace): `/etc/nginx` im Container ist nicht `/etc/nginx`
+    auf dem Host. Volumes hängen Host-Ordner gezielt hinein – deshalb liegen Daten außerhalb des Containers in
+    `/var/lib/docker/volumes` oder im gemounteten Projektordner.
+
+    **Paketverwaltung:** `dpkg -S /usr/bin/ssh` verrät, zu welchem Paket eine Datei gehört; geänderte
+    Konfigurationen in `/etc` bleiben bei Updates erhalten (`.dpkg-dist`-Dateien neben der eigenen Fassung).
+
+steps:
+  - type: match
+    id: rooms
+    question: Welcher Ordner ist wofür da?
+    pairs:
+      - ['`/etc`', 'Einstellungen des Systems und der Programme']
+      - ['`/var/log`', 'Logdateien']
+      - ['`/home`', 'persönliche Ordner der Benutzer']
+      - ['`/usr/bin`', 'installierte Programme']
+      - ['`/tmp`', 'Wegwerf-Dateien, dürfen beim Neustart weg']
+
+  - type: choice
+    id: sshd-config
+    question: Du willst den SSH-Server so einstellen, dass er keine Passwörter mehr annimmt. Wo suchst du die Datei?
+    options: ['`/etc/ssh/sshd_config`', '`/home/anna/.ssh/config`', '`/var/log/ssh`', '`/usr/bin/sshd`']
+    answer: '`/etc/ssh/sshd_config`'
+    hint: Systemweite Einstellungen eines Dienstes …
+    explain: Systemweite Konfiguration liegt in `/etc`. `~/.ssh/config` ist dagegen deine persönliche Einstellung für den SSH-**Client**.
+
+  - type: choice
+    id: database-files
+    question: Wo liegen die Daten einer MySQL-Datenbank, die direkt (ohne Docker) installiert ist?
+    options: ['`/var/lib/mysql`', '`/etc/mysql`', '`/usr/lib/mysql`', '`/tmp/mysql`']
+    answer: '`/var/lib/mysql`'
+    explain: Veränderliche Programmdaten gehören nach `/var/lib`. In `/etc/mysql` liegt nur die Konfiguration.
+
+  - type: choice
+    id: proc
+    question: Was ist `/proc/meminfo`?
+    options:
+      - Eine vom Kernel erzeugte Ansicht des Arbeitsspeichers – keine Datei auf der Platte
+      - Eine Logdatei über den Speicherverbrauch der letzten Tage
+      - Die Konfiguration, wie viel RAM Programme nutzen dürfen
+      - Ein Backup des Arbeitsspeichers beim Herunterfahren
+    answer: Eine vom Kernel erzeugte Ansicht des Arbeitsspeichers – keine Datei auf der Platte
+    explain: '`/proc` ist ein virtuelles Dateisystem. Beim Lesen erzeugt der Kernel den Inhalt frisch – deshalb ist es auch sinnlos, `/proc` zu sichern.'
+
+  - type: choice
+    id: backup
+    question: Welche Ordner gehören in ein Server-Backup? Wähle alle passenden.
+    options: ['`/etc`', '`/home`', '`/var/lib`', '`/proc`', '`/tmp`', '`/dev`']
+    answer: ['`/etc`', '`/home`', '`/var/lib`']
+    hint: Was ist echt und lässt sich nicht einfach neu erzeugen?
+    explain: Konfiguration, persönliche Dateien und Programmdaten. `/proc` und `/dev` werden beim Start erzeugt, `/tmp` ist Wegwerf.
+
+  - type: spot
+    id: tmp-data
+    question: Nach einem Neustart ist die Datenbank leer. Welche Zeile ist schuld?
+    language: yaml
+    file: compose.yaml
+    code: |
+      services:
+        db:
+          image: mysql:8.4
+          volumes:
+            - /tmp/hub-db:/var/lib/mysql
+          environment:
+            MYSQL_DATABASE: hub
+    answer: 5
+    hint: Welcher Ordner auf dem Host darf beim Neustart geleert werden?
+    explain: '`/tmp` wird beim Neustart oft geleert (oder liegt im RAM). Daten gehören z. B. nach `/srv/hub/db` oder in ein benanntes Volume.'
+
+  - type: choice
+    id: dev-null
+    question: Was passiert bei `befehl > /dev/null`?
+    options:
+      - Die Ausgabe wird verworfen
+      - Die Ausgabe landet in einer Datei namens null
+      - Der Befehl wird abgebrochen
+      - Die Ausgabe wird an alle Benutzer geschickt
+    answer: Die Ausgabe wird verworfen
+    explain: '`/dev/null` ist eine Gerätedatei, die alles schluckt. Klassiker – `cron`-Jobs mit `> /dev/null 2>&1` stumm schalten.'
+
+  - type: choice
+    id: container-etc
+    question: Du schaust auf dem Host in `/etc/caddy/Caddyfile`, aber Caddy läuft im Container. Was ist richtig?
+    options:
+      - Der Container hat sein eigenes `/etc` – du siehst nur, was per Volume hineingemountet ist
+      - Container und Host teilen sich immer `/etc`
+      - Container haben kein `/etc`
+      - Die Datei auf dem Host ist automatisch eine Kopie aus dem Container
+    answer: Der Container hat sein eigenes `/etc` – du siehst nur, was per Volume hineingemountet ist
+    explain: Jeder Container hat einen eigenen Dateibaum. Damit die Host-Datei gilt, muss sie in der `compose.yaml` als Volume eingehängt sein.

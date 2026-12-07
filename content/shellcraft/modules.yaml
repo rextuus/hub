@@ -1,0 +1,132 @@
+# Shellcraft – Module in empfohlener Reihenfolge (docs/shellcraft/concept.md).
+# id = Ordnername der Lektionen; nie mehr ändern, sobald jemand damit gelernt hat (der Fortschritt hängt daran).
+# area = terminal (Standard) oder wissen (zweite Reihe „Wissen“, Konzepte statt Befehle).
+# icon = Lucide-Icon (https://lucide.dev/icons), color = gedeckte Modulfarbe (Player, Schimmer der Kachel) – keine Neonfarben, kein Orange.
+modules:
+  - id: shell
+    title: Shell-Grundlagen
+    description: Navigieren, Dateien, Pipes und Umleitungen – das Fundament für alles andere.
+    icon: lucide:terminal
+    color: '#3fb950'
+
+  - id: text
+    title: Text durchsuchen
+    description: grep, find, sort, uniq – Nadeln in Heuhaufen aus Logs und Konfigurationen finden.
+    icon: lucide:search
+    color: '#6cb8b4'
+
+  - id: git
+    title: Git
+    description: Status, Commits, Branches und wie man sich aus jeder Lage wieder rettet.
+    icon: lucide:git-branch
+    color: '#d48a84'
+
+  - id: docker
+    title: Docker
+    description: Container starten, anschauen, hineinspringen und aufräumen.
+    icon: lucide:container
+    color: '#7ea6d6'
+
+  - id: compose
+    title: Docker Compose
+    description: compose.yaml lesen und reparieren – Ports, Volumes, Abhängigkeiten.
+    icon: lucide:layers
+    color: '#a596cf'
+
+  - id: make
+    title: Makefiles
+    description: Targets, Abhängigkeiten und der berühmte Tab.
+    icon: lucide:hammer
+    color: '#c9b27a'
+
+  - id: ssh
+    title: SSH
+    description: Schlüssel, ~/.ssh/config, Tunnel und Dateien kopieren.
+    icon: lucide:key-round
+    color: '#c591ad'
+
+  - id: wireguard
+    title: WireGuard
+    description: wg0.conf lesen und schreiben, AllowedIPs verstehen.
+    icon: lucide:shield
+    color: '#93bd9a'
+
+  - id: systemd
+    title: systemd & Logs
+    description: Dienste steuern, journalctl lesen, Timer statt cron.
+    icon: lucide:activity
+    color: '#b0a8c8'
+
+  - id: network
+    title: Netzwerk-Diagnose
+    description: ip, ss, curl, dig – herausfinden, warum etwas nicht erreichbar ist.
+    icon: lucide:globe
+    color: '#8fb3cf'
+
+  # ---------------------------------------------------------------- Bereich „Wissen“ (area: wissen)
+  - id: identity
+    area: wissen
+    title: Wer bist du, was darfst du?
+    description: Sessions, OAuth, OpenID Connect und JWT – wie Anmeldung und Erlaubnis im Web wirklich funktionieren.
+    icon: lucide:key-round
+    color: '#9fb3d9'
+
+  - id: linux
+    area: wissen
+    title: Linux-Systemaufbau
+    description: Wofür welcher Ordner da ist, Benutzer und Rechte, Prozesse – wie ein Linux-Server innen aussieht.
+    icon: lucide:folder-tree
+    color: '#9cc3b5'
+
+  # Homelab-Lektionen (entschieden 03.12.2026): echte Struktur aus dem homelab-Repo, aber keine Secrets, keine
+  # öffentlichen IPs und keine Kunden-Domains – alle Shellcraft-Nutzer sehen sie (siehe rueckfragen.md).
+  - id: homelab
+    area: wissen
+    title: Das Homelab hinter dem Hub
+    description: Wie eine Anfrage vom Browser über VPS, WireGuard und Docker bis zur Datenbank kommt – am echten Aufbau.
+    icon: lucide:house
+    color: '#b8b09a'
+
+  # ---------------------------------------------------------------- Bereich „Mathe“ (area: mathe)
+  # Oberstufe zum Wieder-fit-Werden. Formeln in LaTeX ($…$), Graphen über graph:, Aufgabentyp number (inhalte.md).
+  - id: algebra
+    area: mathe
+    title: Werkzeugkasten
+    description: Potenzen, Wurzeln, Gleichungen, Logarithmus und Rechentricks – das Handwerkszeug, ohne das in der Oberstufe nichts geht.
+    icon: lucide:calculator
+    color: '#a8bfa0'
+
+  - id: functions
+    area: mathe
+    title: Funktionen
+    description: Geraden, Parabeln, Exponential- und Sinusfunktionen – lesen, zeichnen, verschieben.
+    icon: lucide:chart-spline
+    color: '#8fb8c9'
+
+  - id: derivative
+    area: mathe
+    title: Ableitungen
+    description: Steigung, Ableitungsregeln und Kurvendiskussion – wie sich eine Funktion verändert.
+    icon: lucide:trending-up
+    color: '#c7a6b9'
+
+  - id: integral
+    area: mathe
+    title: Integrale
+    description: Flächen, Stammfunktionen und der Hauptsatz – Ableiten rückwärts.
+    icon: lucide:chart-area
+    color: '#b9ad8a'
+
+  - id: vectors
+    area: mathe
+    title: Vektoren & Geometrie
+    description: Pfeile im Raum, Geraden und Ebenen, Abstände und Winkel.
+    icon: lucide:move-3d
+    color: '#a2a9d0'
+
+  - id: stochastics
+    area: mathe
+    title: Stochastik
+    description: Baumdiagramme, bedingte Wahrscheinlichkeit und Binomialverteilung.
+    icon: lucide:dices
+    color: '#c9a99a'

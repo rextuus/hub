@@ -1,0 +1,110 @@
+id: git.basics
+title: Git-Alltag – status, add, commit, log
+summary: Änderungen ansehen, vormerken, festhalten und die Geschichte lesen.
+
+levels:
+  - |
+    Git ist wie ein **Fotoalbum für deine Dateien**. Immer wenn du an einem Projekt etwas geschafft hast, machst du
+    ein Foto vom aktuellen Stand – mit einer kleinen Notiz darunter („Login-Seite fertig“).
+
+    Später kannst du im Album blättern, sehen, was sich wann geändert hat, und notfalls zu einem alten Foto
+    zurückkehren. So geht nie etwas verloren, selbst wenn du dich verschlimmbesserst.
+
+    - `git status` – **Was hat sich seit dem letzten Foto geändert?**
+    - `git add` – **Was soll mit aufs nächste Foto?**
+    - `git commit` – **Klick! Foto machen, Notiz drunter.**
+    - `git log` – **Im Album blättern.**
+  - |
+    Git kennt drei Orte: dein **Arbeitsverzeichnis** (die Dateien, wie sie gerade sind), die **Staging Area** (was
+    in den nächsten Commit soll) und das **Repository** (alle Commits).
+
+    ```terminal
+    $ git status
+    modified:   src/Kernel.php
+    $ git add src/Kernel.php
+    $ git commit -m "Kernel aufgeräumt"
+    $ git log --oneline
+    8d75987 Kernel aufgeräumt
+    ```
+
+    `git diff` zeigt, was sich geändert hat, aber noch **nicht** vorgemerkt ist; `git diff --staged` zeigt, was im
+    nächsten Commit landen wird.
+  - |
+    Praktische Varianten für jeden Tag:
+
+    - `git add -p` – Änderungen **stückweise** vormerken und dabei noch mal drüberschauen
+    - `git commit --amend` – den letzten Commit korrigieren (nur, solange er noch nicht gepusht ist!)
+    - `git restore datei` – lokale Änderungen an einer Datei verwerfen, `git restore --staged datei` – aus dem Staging nehmen
+    - `git log --oneline --graph --all` – die Geschichte als kompakten Baum
+    - `git log -p datei` – jede Änderung an einer Datei mit Diff
+
+    Gute Commit-Nachrichten sagen **warum**, nicht nur was: „Login: Weiterleitung für Nicht-Admins“ statt „fix“.
+  - |
+    Unter der Haube ist Git ein **inhaltsadressierter Objektspeicher**: Blobs (Dateiinhalte), Trees (Verzeichnisse) und
+    Commits (Tree + Eltern + Metadaten), jeweils über ihren Hash adressiert. Branches und `HEAD` sind nur Zeiger auf
+    Commits – deshalb sind Branches billig. Die Staging Area ist die Datei `.git/index`.
+
+    Weil Commits unveränderlich sind, „ändert“ `--amend` nichts, sondern erzeugt einen neuen Commit; der alte ist
+    weiter über `git reflog` erreichbar – deine Rettungsleine nach fast jedem Unfall (`git reset --hard HEAD@{1}`).
+    `git log -S 'text'` (Pickaxe) findet Commits, die einen String hinzufügen oder entfernen, `git bisect` sucht den
+    Commit, der einen Fehler eingeführt hat, per Binärsuche.
+
+steps:
+  - type: choice
+    id: status
+    question: Du hast an ein paar Dateien gearbeitet. Welcher Befehl zeigt dir, was sich geändert hat und was schon vorgemerkt ist?
+    options: ['git status', 'git log', 'git commit', 'git show']
+    answer: 'git status'
+    explain: '`git status` ist der wichtigste Befehl überhaupt – im Zweifel immer zuerst.'
+
+  - type: command
+    id: add-one
+    task: Merke die Datei `src/Kernel.php` für den nächsten Commit vor.
+    accept:
+      - 'git add src/Kernel.php'
+    hint: Vormerken heißt in Git *hinzufügen*.
+    solution: git add src/Kernel.php
+
+  - type: command
+    id: commit-m
+    task: Mach einen Commit mit der Nachricht `Kernel aufgeräumt` – direkt in der Befehlszeile, ohne Editor.
+    accept:
+      - "git commit -m 'Kernel aufgeräumt'"
+    hint: 'Die Nachricht kommt hinter `-m`, in Anführungszeichen.'
+    solution: git commit -m "Kernel aufgeräumt"
+    explain: Ohne `-m` öffnet Git einen Editor für die Nachricht.
+
+  - type: predict
+    id: diff-staged
+    code: |
+      $ git add compose.yaml
+      $ git diff
+    options:
+      - Nichts von compose.yaml – die Änderungen sind schon vorgemerkt
+      - Alle Änderungen an compose.yaml
+      - Den letzten Commit
+      - Einen Fehler
+    answer: Nichts von compose.yaml – die Änderungen sind schon vorgemerkt
+    explain: '`git diff` zeigt nur, was **nicht** vorgemerkt ist. Für den Rest: `git diff --staged`.'
+
+  - type: command
+    id: log-oneline
+    task: Zeige die Geschichte kompakt – **eine Zeile pro Commit**.
+    accept:
+      - 'git log --oneline'
+      - 'git log --oneline --graph'
+      - 'git log --pretty=oneline'
+    hint: Es gibt eine Option, deren Name genau das beschreibt.
+    solution: git log --oneline
+    explain: Mit `--graph --all` siehst du zusätzlich, wie Branches zusammenlaufen.
+
+  - type: choice
+    id: restore
+    question: Du hast `config/services.yaml` verbastelt und willst zurück zum Stand des letzten Commits. Was tust du?
+    options:
+      - git restore config/services.yaml
+      - git commit config/services.yaml
+      - git add config/services.yaml
+      - git log config/services.yaml
+    answer: git restore config/services.yaml
+    explain: '`git restore` verwirft lokale Änderungen. Vorsicht: Die sind danach wirklich weg.'

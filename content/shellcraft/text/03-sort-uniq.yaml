@@ -1,0 +1,126 @@
+id: text.sort-uniq
+title: Zählen & Ranglisten – sort, uniq, head
+summary: Aus Logzeilen eine Top-10 machen. Der Klassiker unter den Pipelines.
+
+levels:
+  - |
+    Stell dir eine **Wahl im Verein** vor. Jeder wirft einen Zettel mit einem Namen in die Urne. Am Ende kippst du alle
+    Zettel auf den Tisch und willst wissen: Wer hat gewonnen?
+
+    1. Du **sortierst** die Zettel, damit gleiche Namen nebeneinander liegen (`sort`).
+    2. Du **zählst** jeden Stapel (`uniq -c`).
+    3. Du legst die Stapel nach Größe hin, der größte zuerst (`sort -rn`).
+    4. Du schaust nur auf die **ersten drei** (`head -3`).
+
+    Genau so zählt man im Terminal, welche IP-Adresse am häufigsten auf deinen Server zugreift.
+  - |
+    - `sort` sortiert Zeilen alphabetisch, `sort -n` nach Zahlen, `sort -r` umgekehrt
+    - `uniq` fasst **aufeinanderfolgende** gleiche Zeilen zusammen, `uniq -c` schreibt die Anzahl davor
+    - `head -n 5` (oder kurz `head -5`) zeigt die ersten 5 Zeilen, `tail` die letzten
+
+    ```terminal
+    $ cat ips.txt | sort | uniq -c | sort -rn | head -3
+         42 10.0.0.1
+         17 192.168.1.20
+          3 10.0.0.7
+    ```
+
+    Wichtig: `uniq` erkennt Duplikate nur, wenn sie **direkt untereinander** stehen – darum vorher `sort`.
+  - |
+    Ein paar Abkürzungen und Feinheiten:
+
+    - `sort -u` sortiert und entfernt Duplikate in einem Schritt (zählt aber nicht)
+    - `sort -k2` sortiert nach der **zweiten Spalte**, `-t,` legt das Trennzeichen fest (für CSV)
+    - `sort -h` versteht menschliche Größen wie `4K`, `1.2G` – ideal mit `du -sh * | sort -h`
+    - `cut -d' ' -f1` schneidet die erste Spalte heraus, z. B. die IP aus einer Access-Log-Zeile
+    - `tail -f datei` folgt einer Datei live – das Standardwerkzeug für Logs
+  - |
+    `sort` arbeitet locale-abhängig: Mit `LC_ALL=C sort` wird byteweise sortiert – schneller und reproduzierbar, was
+    für `comm` und `join` (die sortierte Eingaben erwarten) wichtig ist. `sort -s` ist stabil, mehrere `-k` bilden
+    Sortierschlüssel (`-k3,3n -k1,1`). Große Dateien sortiert `sort` extern mit Temp-Dateien (`-S` für den Puffer,
+    `--parallel`).
+
+    `uniq -d` zeigt nur Duplikate, `uniq -u` nur Einzelstücke, `-f`/`-s` überspringen Felder bzw. Zeichen. Für echte
+    Auswertungen ist irgendwann `awk` die bessere Wahl: `awk '{n[$1]++} END {for (ip in n) print n[ip], ip}'` zählt in
+    einem Durchgang ohne vorheriges Sortieren.
+
+steps:
+  - type: predict
+    id: uniq-unsorted
+    code: |
+      $ cat farben.txt
+      rot
+      blau
+      rot
+      $ uniq farben.txt
+    options:
+      - "rot\nblau\nrot"
+      - "rot\nblau"
+      - "blau\nrot"
+      - "2 rot\n1 blau"
+    answer: "rot\nblau\nrot"
+    explain: '`uniq` fasst nur **direkt aufeinanderfolgende** Duplikate zusammen. Erst `sort`, dann `uniq`.'
+
+  - type: command
+    id: count-sorted
+    task: Zähle, wie oft jede Zeile in `farben.txt` vorkommt – erst sortieren, dann zählen.
+    accept:
+      - 'sort farben.txt | uniq -c'
+      - 'cat farben.txt | sort | uniq -c'
+    hint: '`sort` in eine Pipe zu `uniq` mit dem Schalter fürs Zählen.'
+    solution: sort farben.txt | uniq -c
+    explain: '`uniq -c` setzt vor jede Zeile, wie oft sie vorkam.'
+
+  - type: choice
+    id: sort-rn
+    question: Du hast Zeilen wie `42 10.0.0.1`. Wie sortierst du sie so, dass die **größte Zahl oben** steht?
+    options: ['sort -rn', 'sort -r', 'sort -n', 'sort -u']
+    answer: 'sort -rn'
+    explain: '`-n` vergleicht als Zahl (sonst käme 9 nach 42), `-r` dreht die Reihenfolge um.'
+
+  - type: terminal
+    id: top-ips
+    task: In `ips.txt` steht pro Zeile eine IP-Adresse. Finde die **3 häufigsten** – mit Anzahl, häufigste zuerst.
+    scenario:
+      'cat ips.txt': |
+        10.0.0.1
+        192.168.1.20
+        10.0.0.1
+        10.0.0.7
+        10.0.0.1
+        192.168.1.20
+      'sort ips.txt': |
+        10.0.0.1
+        10.0.0.1
+        10.0.0.1
+        10.0.0.7
+        192.168.1.20
+        192.168.1.20
+      'sort ips.txt | uniq -c': |
+              3 10.0.0.1
+              1 10.0.0.7
+              2 192.168.1.20
+    goal:
+      - 'sort ips.txt | uniq -c | sort -rn | head -3'
+      - 'sort ips.txt | uniq -c | sort -rn | head -n 3'
+      - 'sort ips.txt | uniq -c | sort -nr | head -n3'
+      - 'cat ips.txt | sort | uniq -c | sort -rn | head -3'
+      - 'cat ips.txt | sort | uniq -c | sort -rn | head -n 3'
+    goal_output: |
+            3 10.0.0.1
+            2 192.168.1.20
+            1 10.0.0.7
+    hint: 'Vier Stationen: sortieren → zählen → nach Zahl absteigend sortieren → die ersten 3.'
+    solution: sort ips.txt | uniq -c | sort -rn | head -3
+    explain: Diese Pipeline ist ein echter Klassiker – mit `cut` davor funktioniert sie auf jedem Access-Log.
+
+  - type: command
+    id: du-sort
+    task: Zeige die Größe aller Einträge im aktuellen Ordner mit `du -sh *` – sortiert nach Größe, **lesbar** (also 4K, 1.2G …).
+    accept:
+      - 'du -sh * | sort -h'
+      - 'du -sh * | sort -rh'
+      - 'du -sh * | sort -hr'
+    hint: '`sort` hat einen Schalter, der menschenlesbare Größen versteht.'
+    solution: du -sh * | sort -h
+    explain: '`sort -h` (*human-numeric*) weiß, dass 1G größer ist als 900M.'

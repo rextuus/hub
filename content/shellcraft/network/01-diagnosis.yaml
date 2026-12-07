@@ -1,0 +1,156 @@
+id: network.diagnosis
+title: Warum ist das nicht erreichbar?
+summary: Schicht für Schicht von unten nach oben prüfen – ip, ping, dig, ss und curl.
+
+levels:
+  - |
+    „Die Seite geht nicht“ kann viele Ursachen haben: Ist der Rechner überhaupt im Netz? Findet er den Namen?
+    Läuft der Dienst? Lässt die Firewall durch? Antwortet die Anwendung mit einem Fehler?
+
+    Gute Fehlersuche geht wie beim Wasserrohr **von der Quelle zum Wasserhahn**: Man prüft Stück für Stück, wo es
+    noch fließt und wo nicht mehr. Für jede Stelle gibt es ein kleines Werkzeug:
+
+    - **ping** – ist der andere Rechner überhaupt da?
+    - **dig** – welche Adresse gehört zu diesem Namen?
+    - **ss** – lauscht auf diesem Rechner ein Programm auf dem Port?
+    - **curl** – was antwortet der Webserver wirklich?
+  - |
+    **Die Reihenfolge, von unten nach oben:**
+
+    1. **Eigene Adresse und Route:** `ip a` (Adressen), `ip r` (Routen, Standard-Gateway)
+    2. **Erreichbarkeit:** `ping 192.168.1.1` (Router), `ping 1.1.1.1` (Internet ohne DNS)
+    3. **Namensauflösung:** `dig hub.example.com` oder kurz `dig +short hub.example.com`
+    4. **Lauscht der Dienst?** `sudo ss -tlnp` – alle TCP-Ports im Zustand LISTEN, mit Programmname
+    5. **Antwort der Anwendung:** `curl -I https://hub.example.com` (nur Kopfzeilen) oder `curl -v` (alles)
+
+    Klappt `ping 1.1.1.1`, aber `ping google.com` nicht, ist es fast immer **DNS**.
+  - |
+    **ss lesen:** `0.0.0.0:80` oder `*:80` lauscht auf allen Adressen, `127.0.0.1:8197` nur lokal – von außen
+    nicht erreichbar, auch wenn die Firewall offen ist. Bei Docker zeigt `ss` oft `docker-proxy` als Programm.
+
+    **curl-Antworten deuten:**
+
+    - `Connection refused` – Rechner erreichbar, aber auf dem Port lauscht nichts
+    - `Connection timed out` – Paket kommt nie an oder Antwort nie zurück: Firewall, Routing, falsche IP
+    - `Could not resolve host` – DNS
+    - `502 Bad Gateway` – der Reverse Proxy (Caddy) läuft, aber der Dienst dahinter antwortet nicht
+    - Zertifikatsfehler – Name passt nicht zum Zertifikat oder es ist abgelaufen
+
+    **ping ist kein Beweis:** Manche Server beantworten ICMP nicht. Dann lieber direkt den Port testen:
+    `curl -v telnet://host:22` oder `nc -zv host 22`.
+  - |
+    **DNS genauer:** `dig @1.1.1.1 hub.example.com` fragt einen bestimmten Server – so unterscheidet man „mein
+    lokaler Resolver hängt“ von „der Eintrag ist falsch“. `dig +trace` folgt der Kette von der Wurzel bis zum
+    zuständigen Server; die **TTL** in der Antwort sagt, wie lange alte Werte noch in Caches stehen können.
+    `/etc/hosts` gewinnt vor DNS – ein vergessener Eintrag dort ist ein Klassiker.
+
+    **Pfad:** `traceroute` bzw. `mtr` zeigt jeden Router auf dem Weg und wo Pakete verloren gehen.
+
+    **curl als Schweizer Messer:** `--resolve hub.example.com:443:203.0.113.7` testet einen Server unter seinem
+    richtigen Namen, bevor DNS umgestellt ist; `-H 'Host: …'` testet virtuelle Hosts; `-w '%{http_code} %{time_total}'`
+    misst.
+
+    **Paketebene:** `sudo tcpdump -ni any port 51820` zeigt, ob überhaupt Pakete ankommen – die letzte Instanz,
+    wenn sich alle Schichten darüber widersprechen.
+
+steps:
+  - type: order
+    id: bottom-up
+    question: Der Hub ist nicht erreichbar. In welcher Reihenfolge prüfst du sinnvollerweise?
+    items:
+      - Hat der Rechner eine Adresse und eine Route? (`ip a`, `ip r`)
+      - Erreiche ich das Internet ohne Namen? (`ping 1.1.1.1`)
+      - Wird der Name aufgelöst? (`dig hub.example.com`)
+      - Was antwortet der Webserver? (`curl -I https://hub.example.com`)
+
+  - type: choice
+    id: dns-or-not
+    question: '`ping 1.1.1.1` klappt, `ping github.com` meldet „Temporary failure in name resolution“. Wo liegt das Problem?'
+    options: ['bei der Namensauflösung (DNS)', 'an der Netzwerkkarte', 'an der Firewall von GitHub', 'am Standard-Gateway']
+    answer: 'bei der Namensauflösung (DNS)'
+    explain: IP-Verbindungen klappen, nur Namen nicht – das ist DNS. Nächster Blick auf `/etc/resolv.conf` bzw. `resolvectl status`.
+
+  - type: command
+    id: dig-short
+    task: Zeige **nur** die IP-Adresse(n), die zu `hub.example.com` gehören – ohne die ausführliche Ausgabe.
+    accept:
+      - 'dig +short hub.example.com'
+      - 'dig hub.example.com +short'
+    hint: '`dig` kennt eine Option, die alles außer der Antwort weglässt.'
+    solution: dig +short hub.example.com
+
+  - type: command
+    id: ss-listen
+    task: Zeige alle **TCP**-Ports, auf denen dieser Rechner **lauscht** – als Zahlen und mit dem zugehörigen Programm.
+    accept:
+      - 'sudo ss -tlnp'
+      - 'ss -tlnp'
+      - 'sudo ss -tulnp'
+      - 'ss -tulnp'
+    hint: 't = TCP, l = lauschend, n = Zahlen statt Namen, p = Programm.'
+    solution: sudo ss -tlnp
+    explain: Ohne `sudo` fehlt bei fremden Prozessen der Programmname.
+
+  - type: spot
+    id: localhost-only
+    question: Der Dienst auf Port 8197 ist von anderen Rechnern aus nicht erreichbar, obwohl die Firewall offen ist. Welche Zeile erklärt es?
+    language: text
+    file: sudo ss -tlnp
+    code: |
+      State   Local Address:Port   Process
+      LISTEN  0.0.0.0:22            users:(("sshd",pid=611))
+      LISTEN  0.0.0.0:443           users:(("caddy",pid=812))
+      LISTEN  127.0.0.1:8197        users:(("docker-proxy",pid=1420))
+      LISTEN  [::]:22               users:(("sshd",pid=611))
+    answer: 4
+    hint: Auf welcher Adresse lauscht 8197?
+    explain: '`127.0.0.1` heißt – nur lokal. Hier ist das sogar gewollt, weil Caddy (Port 443) davor sitzt und weiterleitet.'
+
+  - type: match
+    id: curl-errors
+    question: Was bedeutet die Meldung wahrscheinlich?
+    pairs:
+      - ['`Connection refused`', 'Rechner erreichbar, aber auf dem Port lauscht nichts']
+      - ['`Connection timed out`', 'Pakete kommen nicht an – Firewall, Route oder falsche IP']
+      - ['`Could not resolve host`', 'der Name lässt sich nicht auflösen']
+      - ['`502 Bad Gateway`', 'der Reverse Proxy läuft, der Dienst dahinter antwortet nicht']
+
+  - type: terminal
+    id: find-502
+    task: '`https://hub.example.com` liefert **502 Bad Gateway**. Finde heraus, warum – prüfe die Antwort und, ob der Hub-Container läuft. Die Aufgabe ist gelöst, sobald du den abgestürzten Container in der Liste aller Container gefunden hast.'
+    scenario:
+      'curl -I https://hub.example.com': |
+        HTTP/2 502
+        server: Caddy
+        content-length: 0
+      'docker ps': |
+        CONTAINER ID  IMAGE      STATUS        NAMES
+        9c1d4e5f6a7b  caddy:2    Up 3 days     caddy
+        7b44c2a1e9f0  mysql:8.4  Up 3 days     hub-database-1
+      'sudo ss -tlnp': |
+        LISTEN  0.0.0.0:443  users:(("caddy",pid=812))
+      'dig +short hub.example.com': |
+        203.0.113.7
+    goal:
+      - 'docker ps -a'
+      - 'docker ps --all'
+      - 'docker container ls -a'
+    goal_output: |
+      CONTAINER ID  IMAGE      STATUS                      NAMES
+      3f2a91c0d1e2  hub-app    Exited (255) 12 minutes ago hub-app-1
+      9c1d4e5f6a7b  caddy:2    Up 3 days                   caddy
+      7b44c2a1e9f0  mysql:8.4  Up 3 days                   hub-database-1
+    hint: '`docker ps` zeigt nur laufende Container. Es gibt einen Schalter für **alle**.'
+    solution: docker ps -a
+    explain: Caddy antwortet (502), DNS stimmt – aber `hub-app-1` ist abgestürzt. Nächster Schritt wäre `docker logs hub-app-1`.
+
+  - type: choice
+    id: ping-blocked
+    question: '`ping server.example.com` bekommt keine Antwort, aber `ssh server.example.com` funktioniert. Wie kann das sein?'
+    options:
+      - Der Server oder eine Firewall beantwortet ICMP (ping) nicht
+      - SSH braucht kein Netzwerk
+      - ping funktioniert nur im lokalen Netz
+      - Der Name wird für ping anders aufgelöst
+    answer: Der Server oder eine Firewall beantwortet ICMP (ping) nicht
+    explain: ping ist ein eigenes Protokoll (ICMP), das oft gesperrt ist. Für einen bestimmten Dienst besser direkt dessen Port testen.

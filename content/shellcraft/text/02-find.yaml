@@ -1,0 +1,100 @@
+id: text.find
+title: find – Dateien aufspüren
+summary: Dateien nach Name, Alter, Größe und Typ finden – und gleich etwas mit ihnen tun.
+
+levels:
+  - |
+    `grep` sucht **in** Briefen nach Wörtern. `find` dagegen ist der Hausmeister, der durch **alle Räume** geht und
+    nach **Gegenständen** sucht: „Bring mir alle Ordner, die *Rechnungen* heißen“ oder „alle Kisten, die älter als
+    ein Jahr sind“.
+
+    Du sagst ihm, **wo** er anfangen soll, und **woran** er die Dinge erkennt:
+
+    `find . -name 'urlaub.jpg'`
+
+    Der Punkt heißt „hier, in diesem Raum – und in allen Räumen dahinter“.
+  - |
+    Die Form ist **find ORT BEDINGUNGEN**:
+
+    ```terminal
+    $ find . -name '*.yaml'
+    ./compose.yaml
+    ./config/packages/doctrine.yaml
+    $ find /var/log -type f -name '*.log'
+    ```
+
+    - `-name 'muster'` – nach Dateiname, `*` als Platzhalter (Anführungszeichen nicht vergessen!)
+    - `-iname` – dasselbe ohne Groß-/Kleinschreibung
+    - `-type f` nur Dateien, `-type d` nur Ordner
+  - |
+    Nach Alter und Größe:
+
+    - `-mtime -7` – in den letzten 7 Tagen geändert, `-mtime +30` – vor mehr als 30 Tagen
+    - `-size +100M` – größer als 100 MB (ideal, wenn die Platte voll ist)
+    - `-maxdepth 2` – nicht tiefer als 2 Ebenen suchen
+
+    Mit Treffern etwas tun:
+
+    - `-delete` löscht sie (vorher immer ohne `-delete` testen!)
+    - `-exec befehl {} \;` führt einen Befehl pro Treffer aus, `{}` steht für den Pfad
+    - `-exec befehl {} +` sammelt viele Treffer in **einen** Aufruf – deutlich schneller
+  - |
+    Bedingungen werden von links nach rechts ausgewertet und standardmäßig mit **UND** verknüpft; `-o` ist ODER,
+    `!` verneint, Klammern müssen escaped werden: `find . \( -name '*.log' -o -name '*.tmp' \) -mtime +7`.
+    Die **Reihenfolge** ist Performance: billige Tests (`-name`, `-type`) vor teuren (`-exec`). `-prune` schneidet
+    ganze Teilbäume ab: `find . -path ./vendor -prune -o -name '*.php' -print`.
+
+    Dateinamen mit Leerzeichen oder Zeilenumbrüchen? `find … -print0 | xargs -0 …` trennt mit Null-Bytes und ist
+    absolut sicher. `-newer referenz` vergleicht mit einer anderen Datei, `-perm`/`-user` finden Rechte-Probleme,
+    und GNU find kann mit `-printf '%s %p\n'` beliebige Ausgaben formatieren.
+
+steps:
+  - type: command
+    id: by-name
+    task: Finde ab dem aktuellen Ordner alle Dateien, die auf `.yaml` enden.
+    accept:
+      - "find . -name '*.yaml'"
+      - "find -name '*.yaml'"
+      - "find . -type f -name '*.yaml'"
+    hint: "Ort ist `.`, die Bedingung heißt `-name`. Das Muster in einfache Anführungszeichen setzen."
+    solution: find . -name '*.yaml'
+    explain: Ohne Anführungszeichen würde die Shell `*.yaml` schon vorher ersetzen – mit den Dateien im aktuellen Ordner.
+
+  - type: choice
+    id: type-d
+    question: Wie findest du nur **Ordner** namens `cache`?
+    options: ["find . -type d -name cache", "find . -type f -name cache", "find . -dir cache", "find cache -type d"]
+    answer: "find . -type d -name cache"
+    explain: '`-type d` = directory, `-type f` = file. Die letzte Variante sucht *innerhalb* von `cache`.'
+
+  - type: command
+    id: big-files
+    task: Die Platte ist voll. Finde unter `/var` alle Dateien, die **größer als 500 MB** sind.
+    accept:
+      - 'find /var -size +500M'
+      - 'find /var -type f -size +500M'
+    hint: Der Test heißt `-size`, das Plus bedeutet „größer als“, `M` steht für Megabyte.
+    solution: find /var -size +500M
+    explain: '`+500M` = mehr als 500 MB, `-500M` = weniger. Mit `-exec ls -lh {} +` siehst du gleich die Größen.'
+
+  - type: predict
+    id: mtime
+    code: |
+      $ find backups -name '*.sql' -mtime +14
+    options:
+      - Alle .sql-Dateien in backups, die vor mehr als 14 Tagen geändert wurden
+      - Alle .sql-Dateien der letzten 14 Tage
+      - Die 14 neuesten .sql-Dateien
+      - Alle .sql-Dateien, die größer als 14 KB sind
+    answer: Alle .sql-Dateien in backups, die vor mehr als 14 Tagen geändert wurden
+    explain: '`+14` = älter als 14 Tage, `-14` = jünger. Perfekt, um alte Backups aufzuräumen.'
+
+  - type: command
+    id: delete-old
+    task: Lösche in `backups` alle `.sql`-Dateien, die **älter als 14 Tage** sind – direkt mit find.
+    accept:
+      - "find backups -name '*.sql' -mtime +14 -delete"
+      - "find backups -type f -name '*.sql' -mtime +14 -delete"
+    hint: Die Bedingungen aus der letzten Aufgabe, plus eine Aktion am Ende.
+    solution: find backups -name '*.sql' -mtime +14 -delete
+    explain: '`-delete` gehört ans **Ende** – davor erst einmal ohne laufen lassen und schauen, was getroffen wird.'

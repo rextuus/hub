@@ -1,0 +1,23 @@
+{# Antwortkarten für choice, predict und flow mit Frage. Braucht step, done, this. #}
+<div class="sc-options{{ step.options|filter(o => o|length > 28)|length ? ' sc-options--long' : '' }}">
+    {% for o in this.options %}
+        {% set state = '' %}
+        {% if done and o.correct %}{% set state = 'is-right' %}
+        {% elseif o.chosen and this.status == 'wrong' %}{% set state = 'is-wrong' %}
+        {% elseif o.chosen %}{% set state = 'is-chosen' %}
+        {% elseif done %}{% set state = 'is-dim' %}{% endif %}
+        <button type="button" class="sc-option {{ state }}"
+                data-action="live#action" data-live-action-param="pick" data-live-option-param="{{ o.index }}"
+                data-sc-key="{{ loop.index }}" aria-pressed="{{ o.chosen ? 'true' : 'false' }}"
+                {% if done %}disabled{% endif %}>
+            <kbd class="sc-kbd">{{ loop.index }}</kbd>
+            {% if this.moduleArea != 'terminal' %}
+                <span class="sc-option__label sc-option__label--text">{{ o.label|sc_inline }}</span>
+            {% else %}
+                <code class="sc-option__label">{{ o.label }}</code>
+            {% endif %}
+            {% if state == 'is-right' %}<span class="sc-option__mark sc-pop">{{ ux_icon('lucide:check') }} richtig</span>{% endif %}
+            {% if state == 'is-wrong' %}<span class="sc-option__mark sc-pop">{{ ux_icon('lucide:x') }} falsch</span>{% endif %}
+        </button>
+    {% endfor %}
+</div>

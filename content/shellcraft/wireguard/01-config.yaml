@@ -1,0 +1,187 @@
+id: wireguard.config
+title: WireGuard – wg0.conf und AllowedIPs
+summary: Ein privater Tunnel zwischen Rechnern – Schlüssel, Peers, die doppelte Bedeutung von AllowedIPs, und wg show.
+
+levels:
+  - |
+    **WireGuard** baut einen **privaten, verschlüsselten Tunnel** zwischen Rechnern – zum Beispiel zwischen deinem
+    Homelab zu Hause und einem kleinen Server im Rechenzentrum. Durch den Tunnel sehen sich die Rechner, als
+    stünden sie im selben Raum, obwohl dazwischen das ganze Internet liegt.
+
+    Jeder Rechner hat ein **Schlüsselpaar** (wie bei SSH). Jeder kennt die öffentlichen Schlüssel der anderen –
+    die nennt WireGuard **Peers**. Wer keinen passenden Schlüssel hat, bekommt nicht einmal eine Antwort: Für
+    Fremde sieht es so aus, als wäre gar nichts da.
+  - |
+    Eine Konfiguration `/etc/wireguard/wg0.conf` hat zwei Teile:
+
+    ```ini
+    [Interface]
+    PrivateKey = <privater Schlüssel dieses Rechners>
+    Address = 10.8.0.1/24
+    ListenPort = 51820
+
+    [Peer]
+    PublicKey = <öffentlicher Schlüssel der Gegenseite>
+    AllowedIPs = 10.8.0.2/32
+    Endpoint = vps.example.com:51820
+    ```
+
+    - **[Interface]** – dieser Rechner: sein privater Schlüssel, seine Adresse **im Tunnel**, sein Port
+    - **[Peer]** – je Gegenstelle ein Block: ihr öffentlicher Schlüssel, welche Adressen zu ihr gehören, wo sie
+      erreichbar ist
+
+    Starten mit `sudo wg-quick up wg0`, dauerhaft mit `sudo systemctl enable --now wg-quick@wg0`. Den Zustand zeigt
+    `sudo wg show`.
+  - |
+    **AllowedIPs hat zwei Bedeutungen** – das ist der Knackpunkt:
+
+    1. **Beim Senden** (Routing): Pakete an diese Adressen schickt WireGuard zu **diesem** Peer.
+    2. **Beim Empfangen** (Filter): Pakete von diesem Peer werden nur angenommen, wenn ihre Absenderadresse in
+       seinen AllowedIPs liegt.
+
+    Deshalb: Ein einzelner Peer bekommt seine eigene Tunnel-Adresse als `/32`. Soll ein ganzes Netz hinter einem
+    Peer erreichbar sein (z. B. das Heimnetz `192.168.1.0/24`), gehört es zusätzlich in dessen AllowedIPs.
+    `0.0.0.0/0` heißt „**alles** über diesen Peer“ – ein Vollkanal-VPN.
+
+    **Keepalive:** Steht ein Peer hinter NAT (Router zu Hause), schläft die Verbindung ein. `PersistentKeepalive =
+    25` beim Peer, der hinter NAT sitzt, hält sie offen.
+
+    **Schlüssel:** `wg genkey | tee privat | wg pubkey > oeffentlich`. Der private Schlüssel gehört nur in die
+    eigene `wg0.conf` (Rechte `600`).
+  - |
+    **Cryptokey Routing:** WireGuard hat keine Sitzungen, Zertifikate oder Benutzer – die Zuordnung „öffentlicher
+    Schlüssel ↔ erlaubte Adressen“ **ist** die ganze Zugriffskontrolle. Darum dürfen sich AllowedIPs zweier Peers
+    auf demselben Interface nicht überschneiden (der spezifischere Eintrag gewinnt).
+
+    **Roaming:** Der `Endpoint` wird aktualisiert, sobald ein gültiges Paket von einer neuen Adresse kommt – Handy
+    wechselt von WLAN auf Mobilfunk, der Tunnel bleibt.
+
+    **Routing ins Heimnetz:** Der Peer im Heimnetz braucht `net.ipv4.ip_forward=1` und meist eine NAT- oder
+    Routing-Regel, damit Antworten aus `192.168.1.0/24` den Weg zurück finden.
+
+    **Diagnose:** `wg show` – steht bei einem Peer kein `latest handshake`, kommt nichts an (Firewall/Port,
+    falscher Schlüssel, falscher Endpoint). Gibt es einen Handshake, aber keine Daten, stimmen meist AllowedIPs oder
+    Routen nicht. `MTU` zu groß äußert sich als „Ping geht, große Seiten hängen“.
+
+steps:
+  - type: choice
+    id: which-key
+    question: Was steht im `[Peer]`-Block?
+    options:
+      - Der öffentliche Schlüssel der Gegenseite
+      - Der private Schlüssel der Gegenseite
+      - Der eigene private Schlüssel
+      - Ein gemeinsames Passwort
+    answer: Der öffentliche Schlüssel der Gegenseite
+    explain: Private Schlüssel verlassen nie ihren Rechner. Der eigene steht in `[Interface]`, von den anderen kennt man nur die öffentlichen.
+
+  - type: match
+    id: sections
+    question: Wohin gehört welche Angabe?
+    pairs:
+      - ['`[Interface]` → `Address`', 'Adresse dieses Rechners im Tunnel']
+      - ['`[Interface]` → `ListenPort`', 'UDP-Port, auf dem dieser Rechner lauscht']
+      - ['`[Peer]` → `Endpoint`', 'wo die Gegenseite im Internet erreichbar ist']
+      - ['`[Peer]` → `AllowedIPs`', 'welche Adressen zu diesem Peer gehören']
+
+  - type: choice
+    id: allowedips-double
+    question: Der Peer hat `AllowedIPs = 10.8.0.2/32`. Von ihm kommt ein Paket mit Absender `192.168.1.50`. Was passiert?
+    options:
+      - WireGuard verwirft es – der Absender liegt nicht in seinen AllowedIPs
+      - Es wird angenommen, weil der Schlüssel stimmt
+      - Es wird an 10.8.0.2 umgeleitet
+      - WireGuard baut die Verbindung neu auf
+    answer: WireGuard verwirft es – der Absender liegt nicht in seinen AllowedIPs
+    hint: AllowedIPs filtert auch beim Empfangen.
+    explain: Soll das Heimnetz hinter dem Peer erreichbar sein, muss `192.168.1.0/24` zusätzlich in dessen AllowedIPs.
+
+  - type: fix
+    id: home-net
+    task: Vom VPS aus soll außer dem Tunnel-Rechner `10.8.0.2` auch das **ganze Heimnetz** `192.168.1.0/24` hinter diesem Peer erreichbar sein. Passe AllowedIPs an.
+    language: ini
+    file: /etc/wireguard/wg0.conf
+    broken: |
+      [Interface]
+      PrivateKey = YAb3…(gekürzt)
+      Address = 10.8.0.1/24
+      ListenPort = 51820
+
+      [Peer]
+      # homelab
+      PublicKey = kX9q…(gekürzt)
+      AllowedIPs = 10.8.0.2/32
+    accept:
+      - regex: '(?m)^\s*AllowedIPs\s*=\s*(10\.8\.0\.2/32\s*,\s*192\.168\.1\.0/24|192\.168\.1\.0/24\s*,\s*10\.8\.0\.2/32)\s*$'
+    hint: Mehrere Netze trennt man mit Komma.
+    solution: |
+      [Interface]
+      PrivateKey = YAb3…(gekürzt)
+      Address = 10.8.0.1/24
+      ListenPort = 51820
+
+      [Peer]
+      # homelab
+      PublicKey = kX9q…(gekürzt)
+      AllowedIPs = 10.8.0.2/32, 192.168.1.0/24
+    explain: Jetzt routet der VPS Pakete fürs Heimnetz in den Tunnel – und nimmt Antworten aus dem Heimnetz an. Im Homelab muss dazu IP-Forwarding an sein.
+
+  - type: spot
+    id: full-tunnel
+    question: Nach dem Start ist der VPS nicht mehr per SSH erreichbar und hat kein Internet. Welche Zeile ist schuld?
+    language: ini
+    file: /etc/wireguard/wg0.conf (auf dem VPS)
+    code: |
+      [Interface]
+      PrivateKey = YAb3…(gekürzt)
+      Address = 10.8.0.1/24
+      ListenPort = 51820
+
+      [Peer]
+      PublicKey = kX9q…(gekürzt)
+      AllowedIPs = 0.0.0.0/0
+    answer: 8
+    hint: Welche Adressen schickt der VPS jetzt in den Tunnel?
+    explain: '`0.0.0.0/0` leitet **jeden** Verkehr des VPS zum Homelab-Peer – auch die Antworten an deinen SSH-Client. Das gehört nur auf Clients, die alles durchs VPN schicken sollen.'
+
+  - type: command
+    id: up
+    task: Starte die Schnittstelle `wg0` aus `/etc/wireguard/wg0.conf` (einmalig, ohne Autostart).
+    accept:
+      - 'sudo wg-quick up wg0'
+      - 'wg-quick up wg0'
+    hint: Das Hilfsprogramm heißt `wg-quick`.
+    solution: sudo wg-quick up wg0
+    explain: Für den Autostart beim Booten – `sudo systemctl enable --now wg-quick@wg0`.
+
+  - type: predict
+    id: no-handshake
+    question: Was sagt diese Ausgabe über den Peer?
+    code: |
+      $ sudo wg show
+      interface: wg0
+        public key: 3uQ1…
+        listening port: 51820
+
+      peer: kX9q…
+        endpoint: 203.0.113.7:51820
+        allowed ips: 10.8.0.2/32
+        transfer: 0 B received, 3.12 KiB sent
+    options:
+      - Es kam nie eine Antwort – kein Handshake, nichts empfangen
+      - Die Verbindung steht und überträgt Daten
+      - Der Peer ist absichtlich deaktiviert
+      - Die AllowedIPs sind zu groß
+    answer: Es kam nie eine Antwort – kein Handshake, nichts empfangen
+    explain: 'Es fehlt die Zeile `latest handshake`, und empfangen wurde 0 B. Typisch – Port in der Firewall zu, falscher Endpoint oder falscher Schlüssel.'
+
+  - type: choice
+    id: keepalive
+    question: Das Homelab sitzt hinter dem Router zu Hause, der VPS hat eine feste Adresse. Nach einigen Minuten ohne Verkehr ist das Homelab vom VPS aus nicht mehr erreichbar. Was hilft?
+    options:
+      - '`PersistentKeepalive = 25` im Peer-Block des Homelabs (für den VPS)'
+      - '`PersistentKeepalive = 25` auf dem VPS'
+      - Einen größeren ListenPort wählen
+      - '`AllowedIPs = 0.0.0.0/0` auf dem VPS'
+    answer: '`PersistentKeepalive = 25` im Peer-Block des Homelabs (für den VPS)'
+    explain: Wer hinter NAT sitzt, muss die Verbindung offen halten – sonst vergisst der Router die Zuordnung, und der VPS kann nicht von sich aus anklopfen.

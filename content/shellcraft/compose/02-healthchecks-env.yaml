@@ -1,0 +1,180 @@
+id: compose.healthchecks-env
+title: Healthchecks, .env und Overrides
+summary: Erst starten, wenn die Datenbank wirklich bereit ist, Geheimnisse aus der .env, und eine Datei für dev und prod.
+
+levels:
+  - |
+    `depends_on: [db]` sorgt nur dafür, dass der Datenbank-Container **zuerst gestartet** wird. Ob die Datenbank
+    darin schon **bereit** ist, weiß Docker nicht – wie ein Restaurant, das die Tür aufschließt, bevor der Koch da
+    ist. Die App klopft an und bekommt „Verbindung abgelehnt“.
+
+    Ein **Healthcheck** ist eine kleine Probe, die Docker regelmäßig ausführt: „Antwortest du?“ Erst wenn die Probe
+    klappt, gilt der Container als **gesund** – und abhängige Dienste können warten, bis es so weit ist.
+
+    Passwörter und Einstellungen, die sich je nach Rechner unterscheiden, gehören nicht fest in die
+    `compose.yaml`, sondern in eine **`.env`-Datei** daneben.
+  - |
+    **Healthcheck und Warten darauf:**
+
+    ```yaml
+    db:
+      image: mysql:8.4
+      healthcheck:
+        test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+        interval: 5s
+        retries: 10
+    app:
+      depends_on:
+        db:
+          condition: service_healthy
+    ```
+
+    `docker compose ps` zeigt den Zustand: `starting`, `healthy` oder `unhealthy`.
+
+    **Variablen:** In der `compose.yaml` steht `${DB_PASSWORD}`, in der `.env` daneben `DB_PASSWORD=geheim`.
+    Compose setzt den Wert beim Start ein. Mit `${APP_PORT:-8080}` gibt es einen Standardwert.
+  - |
+    **Zwei Arten von „env“ – nicht verwechseln:**
+
+    - Die **`.env` neben der compose.yaml** füllt die `${…}`-Platzhalter **in der Datei selbst**.
+    - `env_file:` bzw. `environment:` bei einem Service setzen Umgebungsvariablen **im Container**.
+
+    **Overrides:** `compose.override.yaml` wird automatisch dazugeladen und überschreibt bzw. ergänzt die
+    `compose.yaml` – typisch für Entwicklungs-Extras (Bind-Mount des Codes, Debug-Ports). Für die Produktion lädt
+    man gezielt: `docker compose -f compose.yaml -f compose.prod.yaml up -d`.
+
+    `docker compose config` zeigt die **fertig zusammengesetzte** Konfiguration mit eingesetzten Variablen – das
+    beste Werkzeug, wenn etwas nicht so ankommt wie gedacht.
+
+    **Neustart-Politik:** `restart: unless-stopped` startet Dienste nach Absturz oder Server-Neustart wieder.
+  - |
+    **Healthcheck-Feinheiten:** `start_period` gibt langsamen Diensten eine Schonfrist, in der Fehlschläge nicht
+    zählen. `CMD-SHELL` statt `CMD` lässt die Probe durch eine Shell laufen (für `||`, Variablen). Ein Healthcheck
+    darf nichts brauchen, was im Image fehlt – `curl` ist in schlanken Images oft nicht drin.
+
+    **Weitere Bedingungen:** `condition: service_completed_successfully` wartet auf einen Einmal-Job (z. B.
+    Migrationen), `service_started` entspricht dem alten Verhalten.
+
+    **Merge-Regeln bei Overrides:** Einfache Werte werden ersetzt, Listen wie `ports` oder `volumes` werden
+    **zusammengeführt**. Entfernen geht mit `!reset` (`ports: !reset []`).
+
+    **Profile:** `profiles: [debug]` an einem Service blendet ihn aus, bis man `--profile debug` angibt –
+    praktisch für Admin-Werkzeuge wie phpMyAdmin.
+
+    **Geheimnisse:** `.env` gehört nicht ins Git (`.gitignore`), besser eine `.env.example` mit Platzhaltern
+    einchecken. Für mehr Schutz gibt es `secrets:` – die landen als Datei unter `/run/secrets/`, nicht in der
+    Umgebung, die `docker inspect` jedem zeigt.
+
+steps:
+  - type: choice
+    id: depends-on-limit
+    question: 'Die App hat `depends_on: [db]` und meldet beim Start trotzdem „Connection refused“. Warum?'
+    options:
+      - '`depends_on` wartet nur auf den Start des Containers, nicht darauf, dass MySQL bereit ist'
+      - 'Die Datenbank muss zusätzlich einen `ports:`-Eintrag haben'
+      - '`depends_on` funktioniert nur mit `restart: always`'
+      - 'Die App muss vor der Datenbank starten'
+    answer: '`depends_on` wartet nur auf den Start des Containers, nicht darauf, dass MySQL bereit ist'
+    explain: 'MySQL braucht nach dem Container-Start noch einige Sekunden. Abhilfe ist ein Healthcheck plus `condition: service_healthy`.'
+
+  - type: fix
+    id: wait-healthy
+    task: Die Datenbank hat schon einen Healthcheck. Sorge dafür, dass `app` erst startet, wenn `db` **gesund** ist.
+    language: yaml
+    broken: |
+      services:
+        app:
+          image: hub-app
+          depends_on:
+            - db
+        db:
+          image: mysql:8.4
+          healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+            interval: 5s
+            retries: 10
+    accept:
+      - regex: '(?s)depends_on:\s*\n\s+db:\s*\n\s+condition:\s*service_healthy'
+    hint: 'Statt der Liste braucht `depends_on` eine Zuordnung – unter `db:` kommt `condition: service_healthy`.'
+    solution: |
+      services:
+        app:
+          image: hub-app
+          depends_on:
+            db:
+              condition: service_healthy
+        db:
+          image: mysql:8.4
+          healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+            interval: 5s
+            retries: 10
+    explain: Die Listenform `- db` kennt keine Bedingungen. Mit der langen Form wartet Compose auf `healthy`.
+
+  - type: predict
+    id: ps-health
+    question: Was steht direkt nach dem Start in der Spalte STATUS bei `db`?
+    code: |
+      $ docker compose up -d
+      $ docker compose ps
+    options: ['Up 2 seconds (health: starting)', 'Up 2 seconds (healthy)', 'Exited (0)', 'Restarting']
+    answer: 'Up 2 seconds (health: starting)'
+    explain: 'Bis der erste Healthcheck klappt, steht dort `health: starting`, danach `healthy`.'
+
+  - type: match
+    id: env-kinds
+    question: Was macht was?
+    pairs:
+      - ['`.env` neben der compose.yaml', 'füllt `${…}`-Platzhalter in der compose.yaml']
+      - ['`environment:` beim Service', 'setzt Umgebungsvariablen im Container']
+      - ['`${APP_PORT:-8080}`', 'Platzhalter mit Standardwert 8080']
+      - ['`docker compose config`', 'zeigt die fertig zusammengesetzte Konfiguration']
+
+  - type: fix
+    id: password-from-env
+    task: Das Datenbank-Passwort steht im Klartext in der Datei. Ersetze es durch den Platzhalter für die Variable `DB_PASSWORD` aus der `.env`.
+    language: yaml
+    broken: |
+      services:
+        db:
+          image: mysql:8.4
+          environment:
+            MYSQL_ROOT_PASSWORD: hunter2
+    accept:
+      - contains: ['MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}']
+        not_contains: ['hunter2']
+      - contains: ['MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}"']
+        not_contains: ['hunter2']
+    hint: Platzhalter schreibt man mit Dollar und geschweiften Klammern.
+    solution: |
+      services:
+        db:
+          image: mysql:8.4
+          environment:
+            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    explain: In die `.env` daneben kommt `DB_PASSWORD=…` – und die `.env` gehört in die `.gitignore`.
+
+  - type: command
+    id: config
+    task: Ein Wert aus der `.env` kommt anscheinend nicht an. Lass dir die fertig zusammengesetzte Konfiguration anzeigen.
+    accept:
+      - 'docker compose config'
+    hint: Der Unterbefehl heißt wie die Konfiguration selbst.
+    solution: docker compose config
+
+  - type: command
+    id: prod-files
+    task: Starte den Stack im Hintergrund mit `compose.yaml` **und** `compose.prod.yaml` (in dieser Reihenfolge).
+    accept:
+      - 'docker compose -f compose.yaml -f compose.prod.yaml up -d'
+      - 'docker compose --file compose.yaml --file compose.prod.yaml up -d'
+    hint: Jede Datei mit einem eigenen `-f`, dann `up -d`.
+    solution: docker compose -f compose.yaml -f compose.prod.yaml up -d
+    explain: Spätere Dateien überschreiben frühere. `compose.override.yaml` wird nur ohne `-f` automatisch geladen.
+
+  - type: choice
+    id: override-merge
+    question: 'In `compose.yaml` hat `app` die Ports `["8197:80"]`, in `compose.override.yaml` die Ports `["9003:9003"]`. Welche Ports sind veröffentlicht?'
+    options: ['beide, 8197 und 9003', 'nur 9003', 'nur 8197', 'keiner – Compose meldet einen Fehler']
+    answer: 'beide, 8197 und 9003'
+    explain: Listen wie `ports` und `volumes` werden zusammengeführt, einfache Werte (z. B. `image`) ersetzt.

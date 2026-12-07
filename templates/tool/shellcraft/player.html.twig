@@ -1,0 +1,9 @@
+{# Lektion bzw. Wiederholung im Vollbild: keine Statusleiste, der Player hat seine eigene schmale Leiste. #}
+{% extends 'tool/shellcraft/layout.html.twig' %}
+
+{% block sc_title %}{{ title }}{% endblock %}
+{% block statusbar %}{% endblock %}
+
+{% block main %}
+    {{ component('ShellcraftPlayer', {lessonId: lessonId, mode: mode}) }}
+{% endblock %}

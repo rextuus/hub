@@ -1,0 +1,22 @@
+{# Shellcraft: schlicht und dunkel (assets/styles/_shellcraft.scss), ohne Hub-Kopfzeile. #}
+{% extends 'base.html.twig' %}
+
+{% set show_header = false %}
+{% set show_footer = false %}
+
+{% block title %}{% block sc_title %}Shellcraft{% endblock %} · Shellcraft{% endblock %}
+{% block meta %}
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0c0d0f">
+{% endblock %}
+{% block body_class %}sc-page{% endblock %}
+
+{% block body %}
+    <div class="sc-shell" {{ stimulus_controller('shellcraft-keys')|stimulus_controller('shellcraft-math', {css: asset('lib/katex/katex.min.css')}) }}>
+        {% block statusbar %}{{ include('tool/shellcraft/_statusbar.html.twig') }}{% endblock %}
+        {% block main %}
+            <main class="sc-main" id="sc-main">{% block content %}{% endblock %}</main>
+        {% endblock %}
+        {{ include('tool/shellcraft/_help.html.twig') }}
+    </div>
+{% endblock %}

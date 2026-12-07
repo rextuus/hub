@@ -1,0 +1,139 @@
+id: functions.lines-parabolas
+title: Geraden und Parabeln
+summary: Steigung und y-Achsenabschnitt, Scheitelpunktform, Nullstellen – und wie Verschieben und Strecken den Graphen verändern.
+
+levels:
+  - |
+    Eine **Funktion** ist eine Rechenvorschrift: Du steckst eine Zahl $x$ hinein und bekommst genau eine Zahl
+    $f(x)$ heraus. Zeichnet man alle Paare $(x \mid f(x))$ als Punkte, entsteht der **Graph**.
+
+    Die einfachste Sorte ist die **Gerade**, $f(x) = 2x + 1$: Man startet bei 1 auf der y-Achse und geht pro Schritt
+    nach rechts 2 nach oben. Taxi-Preis: 1 € Grundgebühr plus 2 € pro Kilometer.
+
+    Die nächste ist die **Parabel**, $f(x) = x^2$ – ein U, das unten im Nullpunkt seinen tiefsten Punkt hat, den
+    **Scheitel**. Wirft man einen Ball, fliegt er auf einer (umgedrehten) Parabel.
+  - |
+    **Geraden:** $f(x) = m x + b$
+
+    - $m$ = **Steigung**: pro Schritt nach rechts geht es $m$ nach oben (bei negativem $m$ nach unten).
+      Aus zwei Punkten: $m = \frac{y_2 - y_1}{x_2 - x_1}$
+    - $b$ = **y-Achsenabschnitt**: dort schneidet die Gerade die y-Achse.
+    - **Nullstelle:** $mx + b = 0 \Rightarrow x = -\frac{b}{m}$
+
+    **Parabeln:** $f(x) = a x^2 + b x + c$. Das Vorzeichen von $a$ sagt, ob sie nach oben ($a > 0$) oder unten
+    ($a < 0$) geöffnet ist; $|a| > 1$ macht sie schmaler, $|a| < 1$ breiter. $c$ ist der y-Achsenabschnitt.
+  - |
+    **Scheitelpunktform:** $f(x) = a(x - d)^2 + e$ hat den Scheitel $S(d \mid e)$ – man liest ihn direkt ab.
+    Vorsicht mit dem Vorzeichen: $(x - 2)^2$ verschiebt nach **rechts**, $(x + 2)^2$ nach **links**.
+
+    **Von der Normalform zur Scheitelpunktform** mit quadratischer Ergänzung:
+    $x^2 - 4x + 1 = (x - 2)^2 - 4 + 1 = (x - 2)^2 - 3$, also $S(2 \mid -3)$.
+
+    **Nullstellen** einer Parabel: $f(x) = 0$ setzen und lösen (pq-Formel, Ausklammern). Aus der faktorisierten
+    Form $f(x) = a(x - x_1)(x - x_2)$ liest man sie direkt ab. Der Scheitel liegt genau in der Mitte zwischen
+    den Nullstellen.
+
+    **Verschieben und Strecken allgemein:** $f(x) + e$ hebt den Graphen um $e$; $f(x - d)$ schiebt ihn um $d$ nach
+    rechts; $a \cdot f(x)$ streckt ihn in y-Richtung; $-f(x)$ spiegelt ihn an der x-Achse.
+  - |
+    **Orthogonale Geraden:** Zwei Geraden stehen senkrecht aufeinander, wenn $m_1 \cdot m_2 = -1$. Die
+    **Normale** zur Tangente mit Steigung $m$ hat also die Steigung $-\frac{1}{m}$.
+
+    **Parabel aus drei Punkten:** Drei Bedingungen, drei Unbekannte $a$, $b$, $c$ – ein lineares Gleichungssystem.
+    Kennt man Scheitel und einen Punkt, reicht die Scheitelpunktform mit einer Unbekannten.
+
+    **Scheitel ohne Ergänzen:** $x_S = -\frac{b}{2a}$ – das ist genau die Stelle, an der die Ableitung
+    $f'(x) = 2ax + b$ null wird.
+
+    **Symmetrie:** Jede Parabel ist achsensymmetrisch zur senkrechten Geraden durch den Scheitel. Funktionen mit
+    nur geraden Potenzen ($x^4 - 2x^2$) sind symmetrisch zur y-Achse, mit nur ungeraden ($x^3 - x$) punktsymmetrisch
+    zum Ursprung.
+
+steps:
+  - type: explain
+    title: Eine Gerade ablesen
+    body: |
+      $f(x) = \frac{1}{2}x + 1$ – sie schneidet die y-Achse bei 1 und steigt pro Schritt nach rechts um $\frac12$.
+      Ihre Nullstelle liegt bei $x = -2$.
+    graph:
+      x: [-4, 4]
+      y: [-2, 4]
+      functions:
+        - { f: 0.5x + 1, label: f }
+      points: [[0, 1, 'b = 1'], [-2, 0, 'N(−2|0)']]
+
+  - type: number
+    id: read-line
+    question: Welche Steigung $m$ hat diese Gerade?
+    graph:
+      x: [-2, 5]
+      y: [-4, 4]
+      functions:
+        - { f: -x + 3, label: g }
+      points: [[0, 3], [3, 0]]
+    answer: -1
+    hint: Von $(0 \mid 3)$ nach $(3 \mid 0)$ – wie weit runter pro Schritt nach rechts?
+    explain: $m = \frac{0 - 3}{3 - 0} = -1$. Die Gerade lautet $g(x) = -x + 3$.
+
+  - type: number
+    id: line-zero
+    question: Wo hat $f(x) = 3x - 6$ ihre Nullstelle?
+    answer: 2
+    hint: Setze $3x - 6 = 0$.
+
+  - type: number
+    id: two-points
+    question: Eine Gerade geht durch $(1 \mid 2)$ und $(3 \mid 8)$. Wie lautet ihre Gleichung? Gib $f(x)$ als Term ein.
+    answer: 3x - 1
+    solution: $f(x) = 3x - 1$
+    hint: Erst $m = \frac{8 - 2}{3 - 1}$, dann einen Punkt einsetzen, um $b$ zu finden.
+    explain: $m = 3$; aus $2 = 3 \cdot 1 + b$ folgt $b = -1$.
+
+  - type: choice
+    id: which-parabola
+    question: Welche Funktion gehört zu diesem Graphen?
+    graph:
+      x: [-2, 6]
+      y: [-3, 5]
+      functions:
+        - { f: (x-2)^2 - 1, label: p }
+    options: ['$p(x) = (x - 2)^2 - 1$', '$p(x) = (x + 2)^2 - 1$', '$p(x) = (x - 1)^2 - 2$', '$p(x) = -(x - 2)^2 - 1$']
+    answer: '$p(x) = (x - 2)^2 - 1$'
+    hint: Lies den Scheitel ab. Achtung beim Vorzeichen in der Klammer.
+    explain: Scheitel bei $(2 \mid -1)$, nach oben offen, normal breit – also $(x - 2)^2 - 1$.
+
+  - type: match
+    id: transformations
+    question: Was macht die Änderung mit dem Graphen von $f$?
+    pairs:
+      - ['$f(x) + 3$', 'um 3 nach oben']
+      - ['$f(x - 3)$', 'um 3 nach rechts']
+      - ['$f(x + 3)$', 'um 3 nach links']
+      - ['$3 \cdot f(x)$', 'in y-Richtung um 3 gestreckt']
+      - ['$-f(x)$', 'an der x-Achse gespiegelt']
+
+  - type: number
+    id: vertex-form
+    question: Bringe $f(x) = x^2 - 6x + 5$ in Scheitelpunktform. Wie lautet die y-Koordinate des Scheitels?
+    answer: -4
+    hint: $x^2 - 6x = (x - 3)^2 - 9$
+    explain: $f(x) = (x - 3)^2 - 9 + 5 = (x - 3)^2 - 4$, Scheitel $S(3 \mid -4)$.
+
+  - type: number
+    id: parabola-zeros
+    question: Wo schneidet $f(x) = (x - 3)^2 - 4$ die x-Achse? Gib beide Stellen an.
+    answer: [1, 5]
+    graph:
+      x: [-1, 7]
+      y: [-5, 5]
+      functions:
+        - { f: (x-3)^2 - 4, label: f }
+    hint: $(x - 3)^2 = 4$ – also ist $x - 3 = 2$ oder $x - 3 = -2$.
+    explain: $x = 5$ oder $x = 1$ – symmetrisch um den Scheitel bei $x = 3$.
+
+  - type: choice
+    id: open-down
+    question: Welche Parabel ist nach unten geöffnet und schmaler als die Normalparabel?
+    options: ['$f(x) = -2x^2 + 1$', '$f(x) = 2x^2 - 1$', '$f(x) = -\frac{1}{2}x^2$', '$f(x) = x^2 - 2$']
+    answer: '$f(x) = -2x^2 + 1$'
+    explain: Negatives $a$ öffnet nach unten, $|a| = 2 > 1$ macht sie schmaler.

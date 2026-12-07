@@ -1,0 +1,186 @@
+id: systemd.services-logs
+title: Dienste steuern und Logs lesen
+summary: systemctl für Start, Stopp und Autostart, journalctl für die Logs – und Timer statt cron.
+
+levels:
+  - |
+    Auf einem Linux-Server laufen viele Programme dauerhaft im Hintergrund: der SSH-Server, Docker, ein Webserver.
+    Man nennt sie **Dienste**. Der **Hausmeister**, der sie startet, überwacht und nach einem Absturz neu startet,
+    heißt **systemd**.
+
+    Mit `systemctl` sprichst du mit dem Hausmeister: „Starte Docker“, „Wie geht es SSH?“, „Starte das bitte auch
+    nach jedem Neustart automatisch“. Und alles, was die Dienste unterwegs melden, schreibt systemd in ein
+    zentrales Tagebuch – das **Journal**. Lesen kannst du es mit `journalctl`.
+  - |
+    **systemctl:**
+
+    - `systemctl status docker` – läuft er? seit wann? die letzten Logzeilen
+    - `sudo systemctl start|stop|restart docker`
+    - `sudo systemctl enable docker` – beim Booten automatisch starten (`--now` startet zusätzlich sofort)
+    - `sudo systemctl reload caddy` – Konfiguration neu lesen, ohne zu stoppen (wenn der Dienst das kann)
+    - `systemctl --failed` – alle Dienste, die gerade fehlgeschlagen sind
+
+    **journalctl:**
+
+    - `journalctl -u docker` – nur die Logs eines Dienstes (`-u` = Unit)
+    - `journalctl -u docker -f` – live mitlesen
+    - `journalctl -u docker --since "1 hour ago"` – zeitlich eingrenzen
+    - `journalctl -b` – alles seit dem letzten Booten
+  - |
+    **Unit-Dateien** beschreiben einen Dienst. Eigene gehören nach `/etc/systemd/system/`:
+
+    ```ini
+    [Unit]
+    Description=Backup-Skript
+    After=network-online.target
+
+    [Service]
+    Type=oneshot
+    ExecStart=/usr/local/bin/backup.sh
+
+    [Install]
+    WantedBy=multi-user.target
+    ```
+
+    Nach jeder Änderung: `sudo systemctl daemon-reload`.
+
+    **Timer statt cron:** Eine `backup.timer` mit `OnCalendar=*-*-* 03:00` startet die gleichnamige
+    `backup.service` jede Nacht um 3 Uhr. Vorteile: Logs landen im Journal, `Persistent=true` holt verpasste
+    Läufe nach, und `systemctl list-timers` zeigt, wann was zuletzt und als Nächstes läuft.
+
+    **Neustart bei Absturz:** `Restart=on-failure` (mit `RestartSec=5`) im `[Service]`-Teil.
+  - |
+    **Overrides statt Paketdateien ändern:** `sudo systemctl edit docker` legt
+    `/etc/systemd/system/docker.service.d/override.conf` an – überlebt Paket-Updates. `systemctl cat docker` zeigt
+    die zusammengesetzte Unit.
+
+    **Abhängigkeiten:** `Requires=` (hart), `Wants=` (weich), `After=`/`Before=` regeln **nur die Reihenfolge**,
+    nicht, ob etwas gestartet wird – ein häufiger Irrtum. `network-online.target` statt `network.target`, wenn
+    wirklich eine Verbindung bestehen muss.
+
+    **Härtung:** `ProtectSystem=strict`, `PrivateTmp=yes`, `NoNewPrivileges=yes`, `User=` – `systemd-analyze
+    security dienst` bewertet, wie gut ein Dienst eingesperrt ist.
+
+    **Journal-Größe:** `journalctl --disk-usage`, aufräumen mit `journalctl --vacuum-time=2weeks`; dauerhaft über
+    `SystemMaxUse=` in `/etc/systemd/journald.conf`. Ausgabe als JSON: `-o json`, Priorität filtern: `-p err`.
+
+steps:
+  - type: command
+    id: status
+    task: Schau nach, ob der Dienst `docker` läuft.
+    accept:
+      - 'systemctl status docker'
+      - 'systemctl status docker.service'
+      - 'sudo systemctl status docker'
+    hint: '`systemctl` mit dem Unterbefehl für den Zustand.'
+    solution: systemctl status docker
+
+  - type: predict
+    id: active-failed
+    question: Was ist mit dem Dienst los?
+    code: |
+      $ systemctl status backup
+      × backup.service - Backup-Skript
+           Loaded: loaded (/etc/systemd/system/backup.service; static)
+           Active: failed (Result: exit-code) since Sat 2026-12-05 03:00:04 CET
+          Process: 4711 ExecStart=/usr/local/bin/backup.sh (code=exited, status=1/FAILURE)
+    options:
+      - Das Skript ist mit einem Fehler (Exit-Code 1) beendet worden
+      - Der Dienst läuft gerade
+      - Die Unit-Datei wurde nicht gefunden
+      - Der Dienst wurde von Hand gestoppt
+    answer: Das Skript ist mit einem Fehler (Exit-Code 1) beendet worden
+    explain: '`failed` mit `status=1/FAILURE` heißt – das Programm hat sich mit Fehlercode beendet. Warum, steht im Journal.'
+
+  - type: command
+    id: journal-unit
+    task: Zeige die Logs **nur** des Dienstes `backup`.
+    accept:
+      - 'journalctl -u backup'
+      - 'journalctl -u backup.service'
+      - 'journalctl --unit backup'
+      - 'journalctl --unit=backup'
+      - 'sudo journalctl -u backup'
+    hint: Der Schalter für die Unit ist ein einzelner Buchstabe.
+    solution: journalctl -u backup
+
+  - type: terminal
+    id: follow
+    task: Caddy liefert Fehler aus. Lies die Caddy-Logs **live mit**, während du die Seite neu lädst.
+    scenario:
+      'systemctl status caddy': |
+        ● caddy.service - Caddy
+             Active: active (running) since Fri 2026-12-04 21:14:52 CET; 13h ago
+      'journalctl -u caddy': |
+        Dez 05 09:58:01 abyss caddy[812]: {"level":"info","msg":"served","status":200}
+        Dez 05 10:02:44 abyss caddy[812]: {"level":"error","msg":"dial tcp 127.0.0.1:8197: connect: connection refused"}
+    goal:
+      - 'journalctl -u caddy -f'
+      - 'journalctl -fu caddy'
+      - 'journalctl -u caddy --follow'
+      - 'sudo journalctl -u caddy -f'
+    goal_output: |
+      Dez 05 10:05:12 abyss caddy[812]: {"level":"error","msg":"dial tcp 127.0.0.1:8197: connect: connection refused"}
+      Dez 05 10:05:13 abyss caddy[812]: {"level":"error","msg":"dial tcp 127.0.0.1:8197: connect: connection refused"}
+    hint: '`journalctl -u caddy` plus der Schalter, den du auch von `tail` kennst.'
+    solution: journalctl -u caddy -f
+    explain: '„connection refused“ auf 8197 heißt – Caddy läuft, aber der Hub dahinter nicht. Nächster Blick also auf `docker ps`.'
+
+  - type: match
+    id: verbs
+    question: Was bewirkt der Befehl?
+    pairs:
+      - ['`systemctl enable caddy`', 'startet Caddy künftig beim Booten']
+      - ['`systemctl restart caddy`', 'stoppt und startet Caddy sofort neu']
+      - ['`systemctl reload caddy`', 'liest die Konfiguration neu, ohne zu stoppen']
+      - ['`systemctl daemon-reload`', 'liest geänderte Unit-Dateien neu ein']
+
+  - type: command
+    id: enable-now
+    task: Der neue Dienst `homelab-check` soll **ab sofort laufen und nach jedem Neustart automatisch starten** – mit einem einzigen Befehl.
+    accept:
+      - 'sudo systemctl enable --now homelab-check'
+      - 'systemctl enable --now homelab-check'
+      - 'sudo systemctl enable --now homelab-check.service'
+    hint: '`enable` hat einen Schalter, der zusätzlich sofort startet.'
+    solution: sudo systemctl enable --now homelab-check
+
+  - type: fix
+    id: timer
+    task: Der Timer soll das Backup **jeden Tag um 3 Uhr** starten und verpasste Läufe (Server war aus) nachholen. Ergänze die fehlenden Zeilen.
+    language: ini
+    file: /etc/systemd/system/backup.timer
+    broken: |
+      [Unit]
+      Description=Backup jede Nacht
+
+      [Timer]
+
+      [Install]
+      WantedBy=timers.target
+    accept:
+      - regex: '(?ms)\[Timer\].*^\s*OnCalendar\s*=\s*\*-\*-\* 0?3:00(:00)?\s*$'
+        contains: ['Persistent=true']
+    hint: '`OnCalendar=` legt die Zeit fest (Format `*-*-* 03:00`), `Persistent=true` holt Verpasstes nach.'
+    solution: |
+      [Unit]
+      Description=Backup jede Nacht
+
+      [Timer]
+      OnCalendar=*-*-* 03:00
+      Persistent=true
+
+      [Install]
+      WantedBy=timers.target
+    explain: '`daily` hieße Mitternacht. Prüfen mit `systemd-analyze calendar "*-*-* 03:00"`, danach `systemctl enable --now backup.timer`.'
+
+  - type: choice
+    id: after-vs-requires
+    question: '`After=network-online.target` steht in deiner Unit. Was bewirkt das?'
+    options:
+      - Nur die Reihenfolge – falls beide starten, startet dein Dienst danach
+      - Es startet das Netzwerk, falls es noch nicht läuft
+      - Dein Dienst startet nur, wenn das Netzwerk erreichbar ist
+      - Dein Dienst stoppt, wenn das Netzwerk wegfällt
+    answer: Nur die Reihenfolge – falls beide starten, startet dein Dienst danach
+    explain: Für „bitte auch starten“ braucht es zusätzlich `Wants=` oder `Requires=`. After/Before ordnen nur.

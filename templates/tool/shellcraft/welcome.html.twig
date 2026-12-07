@@ -1,0 +1,52 @@
+{# Öffentliche Willkommensseite für Gäste (ShellcraftWelcomeController): was Shellcraft ist, Einladungscode, Anmeldung. #}
+{% extends 'tool/shellcraft/layout.html.twig' %}
+
+{% block sc_title %}Willkommen{% endblock %}
+
+{% block statusbar %}
+    <header class="sc-bar">
+        <a class="sc-brand" href="{{ path('app_landing_page') }}" aria-label="Zur Startseite des Hubs">
+            <span class="sc-brand__tilde">~/</span>shellcraft<span class="sc-cursor" aria-hidden="true"></span>
+        </a>
+        <a class="sc-btn sc-btn--outline sc-welcome__login" href="{{ path('app_login') }}">Anmelden</a>
+    </header>
+{% endblock %}
+
+{% block content %}
+{% set heads = {
+    terminal: {label: 'Terminal', text: 'Shell, grep, Git, Docker, Compose, Make – Befehle tippen, im Übungsterminal ausprobieren, kaputte Dateien reparieren.'},
+    wissen: {label: 'Wissen', text: 'Wie funktioniert das eigentlich? Anmeldung, OAuth, Tokens – mit animierten Abläufen statt Textwänden.'},
+    mathe: {label: 'Mathe', text: 'Oberstufen-Mathe zum Wieder-fit-Werden: Formeln, Graphen und Rechenaufgaben, die man wirklich ausrechnet.'},
+} %}
+<div class="sc-welcome">
+    <section class="sc-welcome__hero">
+        <p class="sc-eyebrow"><span class="sc-green">gast@shellcraft</span>:<span class="sc-blue">~</span>$ man shellcraft</p>
+        <h1 class="sc-h1">Lernen in fünf Minuten am Tag.</h1>
+        <p class="sc-lead">
+            Kurze Lektionen mit vier Erklär-Stufen – von „ganz ohne Vorwissen“ bis „Experte“. Falsche Antworten kommen
+            später zur Wiederholung, ein Streak hält dich bei der Stange. {{ lessons }} Lektionen und es werden mehr.
+        </p>
+        <div class="sc-welcome__actions">
+            <a class="sc-btn sc-btn--primary sc-btn--big" href="{{ path('app_register') }}">Mit Einladungscode mitmachen</a>
+            <a class="sc-link" href="{{ path('app_login') }}">Ich habe schon ein Konto</a>
+        </div>
+        <p class="sc-small sc-muted">Den Einladungscode bekommst du von dem, der diesen Hub betreibt – ohne Code gibt es kein Konto.</p>
+    </section>
+
+    <section class="sc-modules sc-welcome__areas" {{ stimulus_controller('shellcraft-tiles') }}>
+        {% for area, modules in areas %}
+            {% set mod = modules|first %}
+            <div class="sc-tile" style="--c: {{ mod.color }}; --i: {{ loop.index0 }}" data-action="pointermove->shellcraft-tiles#track">
+                {{ include('tool/shellcraft/_module_anim.html.twig', {module: mod}) }}
+                <div class="sc-tile__body">
+                    <div>
+                        <span class="sc-tile__name">{{ heads[area].label ?? area }}</span>
+                        <span class="sc-tile__meta">{{ heads[area].text ?? '' }}</span>
+                        <span class="sc-tile__meta">{{ modules|map(m => m.title)|join(' · ') }}</span>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

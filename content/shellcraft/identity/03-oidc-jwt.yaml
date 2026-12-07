@@ -1,0 +1,169 @@
+id: identity.oidc-jwt
+title: OpenID Connect und JWT – wer bist du?
+summary: Wie aus „darf Kalender lesen“ ein „das ist Anna“ wird, wie ein JWT aufgebaut ist und was man prüfen muss, bevor man ihm glaubt.
+
+levels:
+  - |
+    OAuth hat dir einen Schlüssel für deinen Kalender gegeben. Aber ein Schlüssel sagt nicht, **wem** er gehört –
+    der Parkservice weiß nicht, wie du heißt. Wenn eine Seite „**Mit Google anmelden**“ anbietet, will sie genau
+    das wissen: Wer bist du?
+
+    Dafür gibt es **OpenID Connect** (kurz OIDC). Es ist eine kleine Erweiterung von OAuth: Zusätzlich zum Schlüssel
+    bekommt die App einen **Ausweis** – den **ID-Token**. Darauf steht, wer du bist, wer den Ausweis ausgestellt
+    hat (z. B. Google) und bis wann er gilt.
+
+    Damit niemand einen Ausweis fälschen kann, ist er **unterschrieben**. Die App prüft die Unterschrift, bevor sie
+    dem Ausweis glaubt – wie ein Türsteher, der ein Hologramm prüft.
+  - |
+    **OIDC = OAuth 2 + Identität.** Die App fragt mit `scope=openid` (oft plus `profile email`) und bekommt beim
+    Code-Tausch zusätzlich zum Access-Token einen **ID-Token**.
+
+    Der ID-Token ist ein **JWT** (JSON Web Token, gesprochen „Jot“) – drei Base64-Teile, getrennt durch Punkte:
+
+    ```text
+    eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjMiLCJpc3MiOi4uLn0.Sfl8…
+         Header                  Payload (Claims)        Signatur
+    ```
+
+    - **Header:** Algorithmus (`alg`, z. B. `RS256`) und Schlüssel-ID (`kid`)
+    - **Payload:** die **Claims** – `sub` (eindeutige Benutzer-ID), `iss` (Aussteller), `aud` (für welche App),
+      `exp` (Ablauf), `iat` (ausgestellt um), dazu z. B. `email`, `name`
+    - **Signatur:** über Header und Payload, mit dem privaten Schlüssel des Ausstellers
+
+    Wichtig: Base64 ist **keine Verschlüsselung**. Jeder kann den Inhalt lesen – geschützt ist nur, dass niemand
+    ihn **ändern** kann.
+  - |
+    **Bevor eine App einem ID-Token glaubt, prüft sie:**
+
+    1. **Signatur** – mit dem öffentlichen Schlüssel des Ausstellers. Den holt sie über die **JWKS**-Adresse aus
+       dem Discovery-Dokument (`/.well-known/openid-configuration`), passend zur `kid` im Header.
+    2. **`iss`** – stammt der Token vom erwarteten Aussteller?
+    3. **`aud`** – ist er **für diese App** ausgestellt (ihre `client_id`)? Sonst könnte eine andere App einen
+       Token, den sie für sich bekommen hat, bei dir einlösen.
+    4. **`exp`** – ist er noch gültig (etwas Toleranz für Uhrabweichung)?
+    5. **`nonce`** – passt der Zufallswert zu dem, den die App vor der Anmeldung mitgeschickt hat?
+
+    **ID-Token vs. Access-Token:** Der ID-Token ist für die **App** („wer hat sich angemeldet?“) und wird nie an
+    eine API geschickt. Der Access-Token ist für die **API**. Den Benutzer erkennt man an **`iss` + `sub`** – nicht an
+    der E-Mail, die kann sich ändern.
+  - |
+    **Algorithmen:** `RS256`/`ES256` (asymmetrisch: privat signieren, öffentlich prüfen) für alles, was mehrere
+    Parteien prüfen. `HS256` (gemeinsames Geheimnis) nur, wenn Aussteller und Prüfer dieselbe Partei sind.
+    Klassische Lücken in JWT-Bibliotheken: `alg: none` akzeptiert oder Algorithmus-Verwechslung (öffentlicher
+    RSA-Schlüssel als HMAC-Geheimnis) – darum **den erwarteten Algorithmus fest vorgeben**, nie dem Header glauben.
+
+    **Widerruf:** Ein JWT ist bis `exp` gültig, egal was passiert – der Prüfer fragt niemanden. Deshalb kurze
+    Laufzeiten (Minuten) und Refresh-Tokens, oder undurchsichtige Tokens mit Introspection.
+
+    **Abmelden** in OIDC ist eigentlich zwei Dinge: Session in der App beenden und optional beim Anbieter
+    (*RP-Initiated Logout*, `end_session_endpoint`). Andere Apps derselben Anmeldung bekommen das nur über
+    *Front-/Back-Channel-Logout* mit.
+
+    **Discovery** macht OIDC bequem: Aus der Aussteller-URL holt sich eine Bibliothek alle Endpunkte und Schlüssel
+    selbst – bei Schlüsselwechsel (`kid` neu) einfach JWKS neu laden.
+
+steps:
+  - type: choice
+    id: oauth-vs-oidc
+    question: Eine Seite bietet „Mit Google anmelden“ an. Was braucht sie dafür zusätzlich zu OAuth 2?
+    options:
+      - OpenID Connect mit einem ID-Token
+      - Einen längeren Access-Token
+      - Das Google-Passwort des Benutzers
+      - Einen zweiten Refresh-Token
+    answer: OpenID Connect mit einem ID-Token
+    explain: Ein Access-Token sagt nur, was man darf. Wer man ist, steht im ID-Token von OpenID Connect.
+
+  - type: match
+    id: claims
+    question: Was bedeuten die wichtigsten Claims?
+    pairs:
+      - ['`sub`', 'eindeutige ID des Benutzers beim Aussteller']
+      - ['`iss`', 'wer den Token ausgestellt hat']
+      - ['`aud`', 'für welche App der Token gedacht ist']
+      - ['`exp`', 'bis wann der Token gilt']
+      - ['`nonce`', 'Zufallswert der App gegen wiederverwendete Tokens']
+
+  - type: choice
+    id: base64
+    question: Ein Kollege sagt, im JWT dürfe ruhig die private Adresse stehen, „der ist ja verschlüsselt“. Stimmt das?
+    options:
+      - Nein – Base64 kann jeder dekodieren, die Signatur schützt nur vor Änderungen
+      - Ja – ohne den privaten Schlüssel kann niemand den Inhalt lesen
+      - Ja – Base64 ist eine starke Verschlüsselung
+      - Nur wenn der Token mit RS256 signiert ist
+    answer: Nein – Base64 kann jeder dekodieren, die Signatur schützt nur vor Änderungen
+    explain: Ein signiertes JWT (JWS) ist lesbar wie eine Postkarte mit Siegel. Für Geheimes gäbe es verschlüsselte JWTs (JWE) – meist ist die Antwort aber, es gar nicht erst hineinzuschreiben.
+
+  - type: predict
+    id: expired
+    question: Jetzt ist es 1.733.000.000 Sekunden nach 1970 (Unix-Zeit). Gilt dieser Token noch?
+    code: |
+      {
+        "iss": "https://accounts.google.com",
+        "sub": "110169484474386276334",
+        "aud": "hub-client-id",
+        "iat": 1732996000,
+        "exp": 1732999600
+      }
+    options:
+      - Nein, er ist seit 400 Sekunden abgelaufen
+      - Ja, er gilt noch 400 Sekunden
+      - Ja, er gilt noch eine Stunde
+      - Das kann man ohne Signatur nicht sagen
+    answer: Nein, er ist seit 400 Sekunden abgelaufen
+    hint: Vergleiche `exp` mit der aktuellen Zeit.
+    explain: 1.733.000.000 − 1.732.999.600 = 400 – `exp` liegt 400 Sekunden in der Vergangenheit. Ausgestellt wurde er für genau eine Stunde (`exp` − `iat` = 3600).
+
+  - type: order
+    id: validate
+    question: In welcher Reihenfolge prüft eine App einen ID-Token sinnvollerweise?
+    items:
+      - Öffentlichen Schlüssel zur `kid` aus der JWKS des Ausstellers holen
+      - Signatur mit dem fest erwarteten Algorithmus prüfen
+      - '`iss` und `aud` mit Aussteller und eigener `client_id` vergleichen'
+      - '`exp` und `nonce` prüfen'
+      - Benutzer über `iss` + `sub` finden oder anlegen
+    hint: Erst muss feststehen, dass der Inhalt echt ist – vorher ist jeder Claim wertlos.
+
+  - type: spot
+    id: alg-none
+    question: Eine selbstgebaute Prüfung akzeptiert diesen Token. Welche Zeile hätte sie ablehnen müssen?
+    language: json
+    file: token-header-und-payload.json
+    code: |
+      {
+        "alg": "none",
+        "typ": "JWT"
+      }
+      {
+        "iss": "https://login.example.com",
+        "sub": "42",
+        "aud": "hub-client-id",
+        "exp": 1924988400
+      }
+    answer: 2
+    hint: Womit wurde dieser Token unterschrieben?
+    explain: '`alg: none` heißt – gar nicht signiert. Jeder kann so einen Token bauen. Den Algorithmus gibt die App fest vor, nie der Token selbst.'
+
+  - type: choice
+    id: id-vs-access
+    question: Die App will die Kalender-API aufrufen. Welchen Token schickt sie mit?
+    options:
+      - Den Access-Token
+      - Den ID-Token
+      - Beide zusammen
+      - Den Refresh-Token
+    answer: Den Access-Token
+    explain: Der ID-Token ist der Ausweis für die App selbst und geht nie an eine API. APIs bekommen Access-Tokens – mit passender `aud`.
+
+  - type: choice
+    id: identify-user
+    question: Woran erkennt die App einen Benutzer zuverlässig wieder, wenn er sich nächste Woche erneut anmeldet?
+    options:
+      - An `iss` + `sub`
+      - An der E-Mail-Adresse im Token
+      - Am Namen im Token
+      - Am Access-Token
+    answer: An `iss` + `sub`
+    explain: Die E-Mail kann sich ändern oder bei einem anderen Anbieter jemand anderem gehören. `sub` ist pro Aussteller eindeutig und bleibt gleich.

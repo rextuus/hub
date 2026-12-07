@@ -1,0 +1,114 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tool\Shellcraft\Content;
+
+/**
+ * Ein Schritt einer Lektion: eine Erklärung oder eine Aufgabe. Aufgaben haben eine stabile ID
+ * (`<lesson-id>.<name>`), an der Fortschritt und Wiederholung hängen.
+ */
+final readonly class Step
+{
+    public const string LEVELS = 'levels';
+    public const string EXPLAIN = 'explain';
+    public const string CHOICE = 'choice';
+    public const string PREDICT = 'predict';
+    public const string COMMAND = 'command';
+    public const string TERMINAL = 'terminal';
+    public const string FIX = 'fix';
+    // Bereich „Wissen“
+    public const string FLOW = 'flow';
+    public const string ORDER = 'order';
+    public const string MATCH = 'match';
+    public const string SPOT = 'spot';
+    // Bereich „Mathe“
+    public const string NUMBER = 'number';
+
+    /** Typen, die immer geprüft werden; flow nur mit Frage (askAt). */
+    public const array EXERCISE_TYPES = [self::CHOICE, self::PREDICT, self::COMMAND, self::TERMINAL, self::FIX, self::ORDER, self::MATCH, self::SPOT, self::NUMBER];
+
+    /**
+     * @param list<string>                     $options  choice/predict: Antwortmöglichkeiten
+     * @param list<string>                     $answers  choice/predict: richtige Antwort(en)
+     * @param list<array<string, mixed>>       $accept   command/fix: Alternativen, je eine Liste von Bedingungen
+     * @param array<string, string>            $scenario terminal: Eingabe → Ausgabe
+     * @param list<array<string, mixed>>       $goal     terminal: wie $accept, für den lösenden Befehl
+     * @param list<string>                     $items    order: Schritte in richtiger Reihenfolge
+     * @param list<array{0: string, 1: string}> $pairs   match: [links, rechts] in richtiger Zuordnung
+     * @param list<string>                     $actors   flow: Akteure (Spalten)
+     * @param list<array{from: int, to: int, label: string, note: ?string}> $messages flow: Nachrichten (Index in $actors)
+     * @param array<string, mixed>|null        $graph    Funktionsgraph (Math\Graph::normalize), für explain/choice/number
+     * @param list<string>                     $files    command/terminal: Datei- und Ordnernamen für die Tab-Vervollständigung
+     */
+    public function __construct(
+        public string $type,
+        public string $lessonId,
+        public ?string $id = null,
+        public string $text = '',
+        public ?string $title = null,
+        public ?string $code = null,
+        public array $options = [],
+        public array $answers = [],
+        public array $accept = [],
+        public ?string $hint = null,
+        public ?string $solution = null,
+        public ?string $explain = null,
+        public string $prompt = 'wolfgang@abyss:~$',
+        public array $scenario = [],
+        public array $goal = [],
+        public ?string $goalOutput = null,
+        public string $language = 'text',
+        public string $broken = '',
+        public array $items = [],
+        public array $pairs = [],
+        public array $actors = [],
+        public array $messages = [],
+        public ?int $askAt = null,
+        public ?string $file = null,
+        public ?string $question = null,
+        public ?float $tolerance = null,
+        public ?string $unit = null,
+        public ?array $graph = null,
+        public array $files = [],
+    ) {
+    }
+
+    public function isExercise(): bool
+    {
+        return \in_array($this->type, self::EXERCISE_TYPES, true) || $this->isFlowQuestion();
+    }
+
+    /** Auswahl aus Optionen: choice, predict und flow mit Frage „Was kommt als Nächstes?“. */
+    public function isChoice(): bool
+    {
+        return self::CHOICE === $this->type || self::PREDICT === $this->type || $this->isFlowQuestion();
+    }
+
+    public function isFlowQuestion(): bool
+    {
+        return self::FLOW === $this->type && null !== $this->askAt;
+    }
+
+    /** spot: die Zeilen des Codes (1-basiert gezählt in $answers). */
+    public function codeLines(): array
+    {
+        return explode("\n", rtrim((string) $this->code, "\n"));
+    }
+
+    public function isMultiple(): bool
+    {
+        return $this->isChoice() && \count($this->answers) > 1;
+    }
+
+    /** Der Teil der ID nach der Lektion, z. B. „flag-i“. */
+    public function shortId(): string
+    {
+        return substr((string) $this->id, \strlen($this->lessonId) + 1);
+    }
+
+    public function moduleId(): string
+    {
+        return strstr($this->lessonId, '.', true) ?: $this->lessonId;
+    }
+}

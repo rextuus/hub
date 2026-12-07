@@ -1,0 +1,72 @@
+# Shellcraft – neu zum Gegenlesen (05.12.2026)
+
+Was seit dem OAuth-Piloten dazugekommen ist und worauf du beim Durchklicken achten solltest. Nichts ist committet.
+Offene Fragen stehen getrennt in [rueckfragen.md](rueckfragen.md).
+
+Lokal ausprobieren: <http://localhost:8197/shellcraft> (`demo@shellcraft.local` / `shellcraft-demo`). Oben auf der
+Übersicht springst du mit „Terminal · Wissen · Mathe“ direkt zu den Bereichen.
+
+## Neue Lektionen
+
+| Bereich | Lektion | Aufgaben | Worauf achten |
+| --- | --- | --- | --- |
+| Wissen | `identity/01-sessions` – Sessions und Cookies | 7 | Stufe 4 beschreibt die zustandslose CSRF-Prüfung des Hubs – stimmt das so, wie du es kennst? |
+| Wissen | `identity/03-oidc-jwt` – OpenID Connect und JWT | 8 | `predict` mit Unix-Zeit (Rechnen im Kopf ok?) |
+| Wissen | `linux/01-filesystem` – Wofür welcher Ordner da ist | 8 | Homelab-Bezug (`/opt`, `/srv`, `/var/lib/docker`) |
+| Mathe | `algebra/01-powers` – Potenzen und Wurzeln | 10 | |
+| Mathe | `algebra/02-equations` – Gleichungen lösen | 10 | pq-Formel; Substitution ist schon Stufe-3-Stoff |
+| Mathe | `algebra/03-logarithms` – Logarithmus | 10 | eine Aufgabe mit Rundung (Toleranz 0,006) |
+| Mathe | `functions/01-lines-parabolas` – Geraden und Parabeln | 8 | Graphen ablesen |
+| Mathe | `derivative/01-slope` – Steigung und Ableitung | 8 | Graph mit Tangente, „Welche Kurve ist f'?“ |
+| Mathe | `derivative/02-rules` – Ableitungsregeln | 10 | Term-Eingabe: probier ruhig andere Schreibweisen aus |
+| Mathe | `integral/01-area` – Fläche und Stammfunktion | 8 | markierte Flächen im Graphen |
+| Mathe | `stochastics/01-probability` – Wahrscheinlichkeit | 8 | Klassiker „falsch-positiver Test“ am Ende |
+| Mathe | `vectors/01-basics` – Vektoren | 8 | Vektoren als Spalten in den Antwortkarten |
+| Terminal | `git/02-branches` – Branches, Merge und Rebase | 9 | Konflikt im Editor lösen; Übungsterminal mit Fast-forward |
+| Terminal | `git/03-rescue` – stash, reset, revert, reflog | 8 | Reflog-Rettung im Übungsterminal |
+| Terminal | `docker/02-volumes-networks` – Volumes, Netze, Aufräumen | 8 | `prune`-Warnungen; Port nur auf 127.0.0.1 |
+| Terminal | `compose/02-healthchecks-env` – Healthchecks, .env, Overrides | 8 | zwei fix-Aufgaben in der compose.yaml |
+| Terminal | `ssh/01-keys-config` – Schlüssel, config, Tunnel | 8 | nutzt deinen Host-Alias `abyss` aus den bisherigen Lektionen |
+| Terminal | `systemd/01-services-logs` – Dienste und Logs | 8 | Timer-Datei im Editor |
+| Terminal | `wireguard/01-config` – wg0.conf und AllowedIPs | 8 | Beispiel-Adressen 10.8.0.0/24 und 192.168.1.0/24 – nicht dein echtes Netz |
+| Terminal | `network/01-diagnosis` – Warum ist das nicht erreichbar? | 8 | 502 hinter Caddy im Übungsterminal |
+| Wissen | `homelab/01-request-path` – Der Weg einer Anfrage | 7 | **echter Aufbau aus dem homelab-Repo** – bitte fachlich prüfen, und Rückfrage M2 |
+- **Mathe, Werkzeugkasten 4 – Rechentricks: Kürzen und Umschreiben** (`content/shellcraft/algebra/04-tricks.yaml`,
+  nachträglich am 06.12.): nur Faktoren kürzen, Teilen durch Brüche, binomische Formeln rückwärts und als
+  Kopfrechentrick (98 · 102, 41²), Faktorisieren, Kürzen mit Variablen bis zum Grenzwert, Wurzeln vereinfachen und
+  aus dem Nenner holen, Potenzschreibweise, quadratische Ergänzung, Prozent-Tausch. 14 Aufgaben.
+
+## Neu in der Bedienung
+
+- **Mathe-Eingabe (`number`):** Ergebnisse eintippen, auch als Rechnung (`3/4`, `sqrt(2)`, `2pi`, `1,5`). Mehrere
+  Lösungen mit `;`. Terme (`3x^2 - 2`) werden an mehreren Stellen verglichen, Umformungen sind egal. Tippfehler wie
+  `2, 3` zählen nicht als Fehlversuch, du bekommst einen Hinweis.
+- **Tab-Vervollständigung** in Befehls- und Terminal-Aufgaben: erstes Wort = Befehle, danach Namen aus Aufgabe und
+  Ausgaben. Zweimal Tab zeigt die Kandidaten. Auf dem Handy gibt es eine ⇥-Taste in der Zeichenleiste.
+- **Übungsterminal nachsichtiger:** Fremde Befehle (`ls`, `rm …`) bekommen einen Hinweis und kosten keinen
+  Versuch. Nur ein erkennbarer Lösungsversuch (gleicher Befehl bzw. Unterbefehl wie die Lösung) zählt.
+- **Dateiname über dem Editor:** fix-Aufgaben können jetzt `file:` angeben (z. B. `.env`, `~/.ssh/config`).
+- **CodeMirror** im Datei-Editor mit Syntaxfarben. **In Makefiles sind Tabs und Leerzeichen sichtbar** (Punkte =
+  Leerzeichen). Das hilft beim Lernen, verrät aber in `make/01-basics` die Lösung schneller als vorher. Wenn dir
+  das zu leicht ist, nehme ich die Markierung wieder heraus.
+- **Streak-Schutz** als kleines Schild neben der Flamme: bereit, diese Woche verbraucht, oder gelb mit
+  „Schutz aktiv“, wenn er gerade einen verpassten Tag überbrückt.
+- **Gäste:** <http://localhost:8197/shellcraft/willkommen> (in einem privaten Fenster öffnen). Die
+  Startseiten-Kachel zeigt jetzt für alle dorthin; Angemeldete werden direkt zur Übersicht weitergeleitet.
+
+## Technik, kurz
+
+- KaTeX liegt selbst gehostet in `assets/lib/katex/` (MIT-Lizenz) und wird nur geladen, wenn eine Seite Formeln hat.
+- CodeMirror kam per `importmap:require` dazu. Dabei hat Symfony `importmap.php` in die kompakte Einzeilen-Form
+  umgeschrieben, inhaltlich hat sich sonst nichts geändert.
+- Neue Klassen: `src/Tool/Shellcraft/Math/` (`Expression`, `NumberAnswer`, `Graph`) und
+  `Controller/ShellcraftWelcomeController.php`. Neue Tests: `tests/Tool/Shellcraft/MathTest.php` sowie Ergänzungen
+  in den bestehenden Tests.
+- Die Untertitel unter den vier Erklär-Stufen hängen jetzt vom Bereich ab (vorher sprachen auch Mathe-Lektionen
+  von „nie ein Terminal gesehen“).
+- `security.yaml`: eine zusätzliche Zeile, die `/shellcraft/willkommen` für Gäste öffnet.
+
+## Vor dem nächsten Deploy
+
+- `app:projects:seed` ausführen, damit die Shellcraft-Kachel auf die Willkommensseite zeigt und für Gäste sichtbar
+  wird (bisher nur für Angemeldete).

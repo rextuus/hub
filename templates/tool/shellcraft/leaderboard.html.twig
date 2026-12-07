@@ -1,0 +1,74 @@
+{% extends 'tool/shellcraft/layout.html.twig' %}
+
+{% block sc_title %}Rangliste{% endblock %}
+
+{% block content %}
+<div class="sc-narrow">
+    <div class="sc-section__head">
+        <div>
+            <p class="sc-eyebrow">$ sort -rn xp.txt | head</p>
+            <h1 class="sc-h1">Rangliste</h1>
+        </div>
+        <nav class="sc-toggle" aria-label="Zeitraum">
+            <a href="{{ path('app_shellcraft_leaderboard') }}" {% if scope == 'week' %}class="is-active" aria-current="page"{% endif %}>Diese Woche</a>
+            <a href="{{ path('app_shellcraft_leaderboard', {scope: 'total'}) }}" {% if scope == 'total' %}class="is-active" aria-current="page"{% endif %}>Gesamt</a>
+        </nav>
+    </div>
+    <p class="sc-lead">{{ scope == 'week' ? 'XP seit Montag, 0 Uhr. Jede Woche beginnt das Rennen neu.' : 'Alle XP seit dem ersten Tag.' }}</p>
+
+    {% set rows = board.rows %}
+    {% if rows|length >= 2 %}
+        <div class="sc-podium">
+            {% for place in [2, 1, 3] %}
+                {% set row = rows|filter(r => r.rank == place)|first %}
+                {% if row %}
+                    <div class="sc-podium__place sc-podium__place--{{ place }}{{ row.isMe ? ' is-me' : '' }}">
+                        <span class="sc-avatar sc-avatar--big" style="--c: {{ row.color }}">{{ row.initials }}</span>
+                        <span class="sc-podium__name">{{ row.name }}</span>
+                        <span class="sc-podium__xp">{{ row.xp }} XP</span>
+                        <div class="sc-podium__block"><span>{{ place }}</span></div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if rows %}
+        <ol class="sc-table">
+            {% for row in rows %}
+                <li class="sc-table__row{{ row.isMe ? ' is-me' : '' }}">
+                    <span class="sc-board__rank sc-rank-{{ row.rank }}">{{ row.rank }}</span>
+                    <span class="sc-avatar" style="--c: {{ row.color }}">{{ row.initials }}</span>
+                    <span class="sc-table__name"><span>{{ row.name }}{% if row.isMe %} <span class="sc-muted">(du)</span>{% endif %}</span>
+                        <span class="sc-table__sub">Lvl {{ row.level }}{% if row.streak > 0 %} · {{ ux_icon('lucide:flame') }} {{ row.streak }}{% endif %}</span>
+                    </span>
+                    <span class="sc-table__xp">{{ row.xp }} <span class="sc-muted">XP</span></span>
+                </li>
+            {% endfor %}
+            {% if board.me %}
+                <li class="sc-board__gap" aria-hidden="true">⋯</li>
+                <li class="sc-table__row is-me">
+                    <span class="sc-board__rank">{{ board.me.rank }}</span>
+                    <span class="sc-avatar" style="--c: {{ board.me.color }}">{{ board.me.initials }}</span>
+                    <span class="sc-table__name"><span>{{ board.me.name }} <span class="sc-muted">(du)</span></span></span>
+                    <span class="sc-table__xp">{{ board.me.xp }} <span class="sc-muted">XP</span></span>
+                </li>
+            {% endif %}
+        </ol>
+        {% if board.gapToNext %}<p class="sc-muted">Noch <strong class="sc-ink">{{ board.gapToNext }} XP</strong> bis zum nächsten Platz.</p>{% endif %}
+    {% else %}
+        <p class="sc-muted">{{ board.meHidden ? 'Du hast dich ausgeblendet – die anderen siehst du trotzdem, sobald sie Punkte haben.' : 'Noch keine Punkte in diesem Zeitraum.' }}</p>
+    {% endif %}
+
+    <form class="sc-panel sc-settings" method="post" action="{{ path('app_shellcraft_settings') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('shellcraft-settings') }}">
+        <input type="hidden" name="back" value="app_shellcraft_leaderboard">
+        <label class="sc-switch">
+            <input type="checkbox" name="showOnLeaderboard" value="1" {% if profile.showOnLeaderboard %}checked{% endif %} onchange="this.form.requestSubmit()">
+            <span class="sc-switch__track" aria-hidden="true"></span>
+            <span>In der Rangliste erscheinen <span class="sc-muted sc-small">(nur Anzeigename, XP und Streak – nie deine E-Mail)</span></span>
+        </label>
+        <noscript><button class="sc-btn sc-btn--ghost" type="submit">Speichern</button></noscript>
+    </form>
+</div>
+{% endblock %}

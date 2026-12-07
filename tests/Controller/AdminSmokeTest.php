@@ -84,7 +84,7 @@ final class AdminSmokeTest extends WebTestCase
             }
         }
 
-        foreach (['/admin/project', '/admin/project/new', '/admin/advent-answer'] as $url) {
+        foreach (['/admin/project', '/admin/project/new', '/admin/advent-answer', '/admin/shellcraft-profile'] as $url) {
             $this->client->request('GET', $url);
             self::assertResponseIsSuccessful($url);
         }

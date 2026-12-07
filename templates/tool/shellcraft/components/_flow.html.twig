@@ -1,0 +1,30 @@
+{# Ablauf-Diagramm (flow): Akteure als Spalten, Nachrichten als Pfeile, die nacheinander erscheinen. Mit Frage
+   (askAt) endet es vor der gesuchten Nachricht mit einem „?“; nach der Antwort erscheint der Rest.
+   Braucht step, done. Animation: _shellcraft.scss „Ablauf“, Nochmal-Abspielen: shellcraft_flow_controller.js #}
+{% set ask = step.askAt %}
+{% set shown = ask is null or done ? step.messages|length : ask + 1 %}
+<figure class="sc-flow" style="--n: {{ step.actors|length }}" {{ stimulus_controller('shellcraft-flow') }}>
+    <div class="sc-flow__actors" aria-hidden="true">
+        {% for actor in step.actors %}<span>{{ actor }}</span>{% endfor %}
+    </div>
+    <ol class="sc-flow__msgs">
+        {% for m in step.messages|slice(0, shown) %}
+            {% set i = loop.index0 %}
+            {% set mystery = ask is not null and not done and i == ask %}
+            {# Die gesuchte Nachricht verrät weder Absender noch Richtung: eine neutrale Zeile über alle Akteure #}
+            {% set left = mystery ? 0 : min(m.from, m.to) %}
+            {% set width = mystery ? step.actors|length - 1 : max(m.from, m.to) - left %}
+            <li class="sc-flow__msg{{ m.to < m.from and not mystery ? ' is-back' : '' }}{{ mystery ? ' is-mystery' : '' }}{{ ask is not null and done and i < ask ? ' is-static' : '' }}"
+                style="--l: {{ left }}; --w: {{ width }}; --t: {{ ask is not null and done ? i - ask : i }}">
+                <span class="sc-flow__num" aria-hidden="true">{{ i + 1 }}</span>
+                <span class="sc-flow__span" aria-hidden="true">
+                    <span class="sc-flow__label">{{ mystery ? '?' : m.label }}</span>
+                    <span class="sc-flow__arrow"></span>
+                    {% if m.note and not mystery %}<span class="sc-flow__note">{{ m.note|sc_inline }}</span>{% endif %}
+                </span>
+                <span class="visually-hidden">{% if mystery %}{{ i + 1 }}. Was passiert hier?{% else %}{{ i + 1 }}. {{ step.actors[m.from] }} an {{ step.actors[m.to] }}: {{ m.label }}{% if m.note %} ({{ m.note }}){% endif %}{% endif %}</span>
+            </li>
+        {% endfor %}
+    </ol>
+    <button type="button" class="sc-flow__replay" data-action="shellcraft-flow#replay">{{ ux_icon('lucide:rotate-ccw') }} Nochmal abspielen</button>
+</figure>

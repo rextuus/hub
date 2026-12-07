@@ -1,0 +1,148 @@
+id: algebra.powers
+title: Potenzen und Wurzeln
+summary: Potenzgesetze, negative und gebrochene Exponenten – und die Fallen, in die fast alle einmal tappen.
+
+levels:
+  - |
+    Eine **Potenz** ist abgekürztes Malnehmen. Statt $2 \cdot 2 \cdot 2$ schreibt man $2^3$ – „zwei hoch drei“.
+    Die untere Zahl (die **Basis**) wird so oft mit sich selbst malgenommen, wie die kleine obere Zahl (der
+    **Exponent**) sagt: $2^3 = 8$.
+
+    Eine **Wurzel** fragt rückwärts: Welche Zahl mit sich selbst malgenommen ergibt 9? Das ist 3, also
+    $\sqrt{9} = 3$. Die dritte Wurzel fragt nach drei gleichen Faktoren: $\sqrt[3]{8} = 2$, weil $2 \cdot 2 \cdot 2 = 8$.
+
+    Du brauchst beides ständig: bei Flächen ($a^2$), Volumen ($a^3$), Zinsen, Wachstum – und später bei jeder
+    Ableitung.
+  - |
+    Die **Potenzgesetze** – alle folgen daraus, dass man Faktoren zählt:
+
+    - gleiche Basis malnehmen → Exponenten **addieren**: $a^m \cdot a^n = a^{m+n}$
+    - gleiche Basis teilen → Exponenten **subtrahieren**: $\frac{a^m}{a^n} = a^{m-n}$
+    - Potenz einer Potenz → Exponenten **multiplizieren**: $(a^m)^n = a^{m \cdot n}$
+    - gleicher Exponent: $a^n \cdot b^n = (a \cdot b)^n$
+
+    Dazu zwei Festlegungen, die sich aus dem Teilen ergeben: $a^0 = 1$ und $a^{-n} = \frac{1}{a^n}$
+    (für $a \neq 0$). Also $2^{-3} = \frac{1}{8}$.
+
+    Wurzeln sind Potenzen mit Bruch im Exponenten: $\sqrt{a} = a^{\frac{1}{2}}$ und $\sqrt[n]{a} = a^{\frac{1}{n}}$.
+  - |
+    **Gebrochene Exponenten** lesen: $a^{\frac{m}{n}} = \sqrt[n]{a^m}$. Am leichtesten rechnet man erst die Wurzel,
+    dann die Potenz: $8^{\frac{2}{3}} = (\sqrt[3]{8})^2 = 2^2 = 4$.
+
+    **Die klassischen Fallen:**
+
+    - $-2^2 = -4$, aber $(-2)^2 = 4$ – der Exponent gehört nur zur 2, nicht zum Minus.
+    - $(a+b)^2 \neq a^2 + b^2$ – richtig ist $a^2 + 2ab + b^2$ (binomische Formel).
+    - $\sqrt{a+b} \neq \sqrt{a} + \sqrt{b}$ – Beispiel: $\sqrt{16+9} = 5$, nicht $7$.
+    - $\sqrt{x^2} = |x|$, nicht einfach $x$ – für $x = -3$ kommt $3$ heraus.
+
+    **Teilweise Wurzel ziehen:** $\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt{2}$. Man sucht den größten Quadratfaktor.
+  - |
+    **Warum $a^0 = 1$?** Damit die Gesetze ohne Ausnahme gelten: $\frac{a^3}{a^3} = a^{3-3} = a^0$, und links steht 1.
+    Genauso erzwingt $a^{\frac12} \cdot a^{\frac12} = a^1$, dass $a^{\frac12}$ die Wurzel sein muss. Exponenten
+    werden also nicht „erfunden“, sondern so festgelegt, dass das Rechnen weiter funktioniert.
+
+    **Beliebige reelle Exponenten** wie $2^{\sqrt{2}}$ definiert man über die e-Funktion: $a^x = e^{x \ln a}$ (für
+    $a > 0$). Das ist auch der Grund, warum Potenzen mit negativer Basis und krummem Exponenten nicht definiert sind
+    – $(-8)^{\frac13} = -2$ ist eine Konvention für ungerade Wurzeln, $(-4)^{\frac12}$ gibt es in $\mathbb{R}$ nicht
+    (in den komplexen Zahlen schon: $2i$).
+
+    **Nenner rational machen:** $\frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$ – früher wichtig fürs Rechnen von Hand,
+    heute vor allem, um Ergebnisse vergleichen zu können.
+
+steps:
+  - type: explain
+    title: Die Gesetze auf einen Blick
+    body: |
+      Alles beruht aufs Faktorenzählen. $a^3 \cdot a^2$ sind drei $a$ und noch zwei $a$ – zusammen fünf:
+
+      $$a^3 \cdot a^2 = (a \cdot a \cdot a) \cdot (a \cdot a) = a^5$$
+
+      **Gleiche Basis?** Dann wird nur noch mit den Exponenten gerechnet – aus Malnehmen wird Plus, aus Teilen
+      wird Minus, aus Potenzieren wird Mal.
+
+      $$a^{-n} = \frac{1}{a^n} \qquad a^{\frac{1}{n}} = \sqrt[n]{a} \qquad a^0 = 1$$
+
+  - type: number
+    id: two-to-five
+    question: Wie viel ist $2^5$?
+    answer: 32
+    hint: Fünfmal die 2 malnehmen – oder $2^4 = 16$ verdoppeln.
+
+  - type: choice
+    id: same-base
+    question: Vereinfache $a^3 \cdot a^4$.
+    options: ['$a^7$', '$a^{12}$', '$2a^7$', '$a^{34}$']
+    answer: '$a^7$'
+    hint: Gleiche Basis, malnehmen – was passiert mit den Exponenten?
+    explain: Drei $a$ und vier $a$ sind sieben $a$. Multipliziert werden die Exponenten erst bei $(a^3)^4 = a^{12}$.
+
+  - type: number
+    id: quotient
+    question: Berechne $\dfrac{5^7}{5^5}$ – ohne $5^7$ auszurechnen.
+    answer: 25
+    hint: Gleiche Basis, teilen → Exponenten subtrahieren.
+    explain: $\frac{5^7}{5^5} = 5^{7-5} = 5^2 = 25$.
+
+  - type: number
+    id: negative-exponent
+    question: Wie viel ist $4^{-2}$? (Ein Bruch wie `1/7` ist als Eingabe in Ordnung.)
+    answer: 1/16
+    hint: Ein negativer Exponent heißt „eins durch …“.
+    explain: $4^{-2} = \frac{1}{4^2} = \frac{1}{16} = 0{,}0625$.
+
+  - type: choice
+    id: minus-squared
+    question: Welche Aussage stimmt?
+    options:
+      - '$-3^2 = -9$ und $(-3)^2 = 9$'
+      - '$-3^2 = 9$ und $(-3)^2 = 9$'
+      - '$-3^2 = -9$ und $(-3)^2 = -9$'
+      - '$-3^2 = 9$ und $(-3)^2 = -9$'
+    answer: '$-3^2 = -9$ und $(-3)^2 = 9$'
+    hint: Wozu gehört der Exponent, wenn keine Klammer da ist?
+    explain: Ohne Klammer gehört die 2 nur zur 3, also $-3^2 = -(3 \cdot 3)$. Mit Klammer wird das Minus mit quadriert.
+
+  - type: number
+    id: cube-root
+    question: Wie viel ist $27^{\frac{1}{3}}$?
+    answer: 3
+    hint: Hoch ein Drittel ist die dritte Wurzel. Welche Zahl dreimal mit sich selbst ergibt 27?
+
+  - type: number
+    id: fractional
+    question: Berechne $8^{\frac{2}{3}}$.
+    answer: 4
+    hint: Erst die dritte Wurzel ziehen, dann quadrieren.
+    explain: $8^{\frac23} = \left(\sqrt[3]{8}\right)^2 = 2^2 = 4$.
+
+  - type: match
+    id: same-thing
+    question: Was ist jeweils dasselbe? ($a > 0$)
+    pairs:
+      - ['$\sqrt{a}$', '$a^{\frac{1}{2}}$']
+      - ['$\frac{1}{a^2}$', '$a^{-2}$']
+      - ['$\sqrt[3]{a^2}$', '$a^{\frac{2}{3}}$']
+      - ['$a^0$', '$1$']
+      - ['$(a^2)^3$', '$a^6$']
+    hint: Wurzel = Bruch im Exponenten, „eins durch“ = negativer Exponent.
+
+  - type: spot
+    id: root-of-sum
+    question: In welcher Zeile steckt der Fehler?
+    file: rechnung.txt
+    code: |
+      √(16 + 9)
+      = √16 + √9
+      = 4 + 3
+      = 7
+    answer: 2
+    hint: Darf man die Wurzel auf die Summanden verteilen?
+    explain: Die Wurzel einer Summe ist nicht die Summe der Wurzeln. Richtig ist $\sqrt{16+9} = \sqrt{25} = 5$.
+
+  - type: number
+    id: partial-root
+    question: Schreibe $\sqrt{50}$ als $a\sqrt{2}$. Wie groß ist $a$?
+    answer: 5
+    hint: Zerlege 50 in eine Quadratzahl mal 2.
+    explain: $\sqrt{50} = \sqrt{25 \cdot 2} = \sqrt{25} \cdot \sqrt{2} = 5\sqrt{2}$.
