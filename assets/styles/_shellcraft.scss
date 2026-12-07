@@ -2360,3 +2360,193 @@ body.sc-page {
 @media (prefers-reduced-motion: reduce) {
     .sc-popup[open] { animation: none; }
 }
+
+// ---------------------------------------------------------------- Bereich „Natur“: Animationen (anim: …)
+// templates/tool/shellcraft/anims/. SVG mit viewBox, bewegt per CSS (px in transform = SVG-Einheiten).
+$sc-q1: #a596cf;   // Quarks
+$sc-lep: #93bd9a;  // Leptonen
+$sc-bos: #7ea6d6;  // Botenteilchen
+$sc-hig: #c9b27a;  // Higgs
+
+.sc-sci {
+    margin: 4px 0;
+    padding: 16px;
+    border: 1px solid $sc-line;
+    border-radius: 14px;
+    background: $sc-bg-deep;
+
+    svg { display: block; width: 100%; height: auto; max-height: 300px; overflow: visible; }
+    figcaption { margin-top: 12px; color: $sc-ink-2; font-size: 0.9rem; line-height: 1.5; b { color: $sc-ink; } }
+
+    &__label { fill: $sc-ink; font-family: $sc-sans; font-size: 13px; font-weight: 600; text-anchor: middle; }
+    &__tiny { fill: $sc-muted; font-family: $sc-sans; font-size: 10px; text-anchor: middle; }
+    &__micro { fill: $sc-bg; font-family: $sc-sans; font-size: 6.5px; font-weight: 700; text-anchor: middle; }
+    &__orbit { fill: none; stroke: $sc-line-2; stroke-dasharray: 3 4; }
+    &__body { fill: #2c3a4a; stroke: #5b7896; }
+    &__moon { fill: $sc-ink-2; }
+    &__plus { fill: rgba(#d48a84, 0.35); stroke: #d48a84; }
+    &__minus { fill: rgba($sc-bos, 0.35); stroke: $sc-bos; }
+    &__photon { fill: none; stroke: $sc-amber; stroke-width: 2; stroke-linecap: round; }
+    &__gluon { fill: none; stroke: $sc-muted; stroke-width: 1.4; stroke-linejoin: round; }
+    &__q1 { fill: rgba(#d48a84, 0.45); stroke: #d48a84; }
+    &__q2 { fill: rgba($sc-lep, 0.45); stroke: $sc-lep; }
+    &__q3 { fill: rgba($sc-bos, 0.45); stroke: $sc-bos; }
+    &__mirror { stroke: $sc-ink-2; stroke-width: 3; stroke-linecap: round; }
+    &__trace { fill: none; stroke: $sc-line-2; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    &__light { fill: $sc-amber; filter: drop-shadow(0 0 4px rgba($sc-amber, 0.8)); }
+    &__cl { fill: rgba($sc-lep, 0.3); stroke: $sc-lep; }
+    &__o { fill: rgba(#d48a84, 0.3); stroke: #d48a84; }
+    &__h { fill: $sc-surface-2; stroke: $sc-ink-2; }
+    &__h--hot { fill: $sc-ink; stroke: $sc-ink; }
+    &__bond { stroke: $sc-muted; stroke-width: 2; }
+    &__wire { fill: none; stroke: $sc-muted; stroke-width: 2; }
+    &__lamp { fill: $sc-surface-2; stroke: $sc-ink-2; }
+    &__lamp-glow { fill: rgba($sc-amber, 0.5); filter: blur(4px); }
+    &__electron { fill: $sc-bos; }
+    &__electrolyte { fill: rgba($sc-bos, 0.06); }
+    &__separator { stroke: $sc-muted; stroke-dasharray: 3 3; }
+    &__anode { fill: #24262b; stroke: $sc-line-2; }
+    &__cathode { fill: rgba($sc-q1, 0.18); stroke: rgba($sc-q1, 0.6); }
+    &__layer { stroke: #3a3c42; }
+    &__ion { fill: $sc-lep; }
+}
+
+// Bewegungen
+.sc-sci-spin { animation: sc-sci-spin 6s linear infinite; }
+@keyframes sc-sci-spin { to { transform: rotate(360deg); } }
+.sc-sci-pull-l { animation: sc-sci-pull-l 2.4s ease-in-out infinite; }
+.sc-sci-pull-r { animation: sc-sci-pull-r 2.4s ease-in-out infinite; }
+@keyframes sc-sci-pull-l { 50% { transform: translateX(10px); } }
+@keyframes sc-sci-pull-r { 50% { transform: translateX(-10px); } }
+.sc-sci-fly { animation: sc-sci-fly 2.4s linear infinite; }
+@keyframes sc-sci-fly { 0% { transform: translate(56px, 30px); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translate(84px, 30px); opacity: 0; } }
+.sc-sci-breathe { transform-box: fill-box; transform-origin: center; animation: sc-sci-breathe 1.6s ease-in-out infinite; }
+@keyframes sc-sci-breathe { 50% { transform: scale(1.1); } }
+.sc-sci-out { animation: sc-sci-out 4s infinite; }
+.sc-sci-in { animation: sc-sci-in 4s infinite; }
+@keyframes sc-sci-out { 0%, 50% { opacity: 1; } 58%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes sc-sci-in { 0%, 50% { opacity: 0; } 58%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.sc-sci--forces .sc-sci-out, .sc-sci--forces .sc-sci-in { animation-duration: 3s; }
+.sc-sci-emit-a { animation: sc-sci-emit-a 3s infinite; }
+.sc-sci-emit-b { animation: sc-sci-emit-b 3s infinite; }
+@keyframes sc-sci-emit-a { 0%, 45% { transform: none; opacity: 0; } 50% { opacity: 1; } 90% { transform: translate(70px, -30px); opacity: 1; } 100% { transform: translate(78px, -34px); opacity: 0; } }
+@keyframes sc-sci-emit-b { 0%, 45% { transform: none; opacity: 0; } 50% { opacity: 1; } 90% { transform: translate(72px, 32px); opacity: 1; } 100% { transform: translate(80px, 36px); opacity: 0; } }
+.sc-sci-tick-a { animation: sc-sci-tick 2s linear infinite; }
+.sc-sci-tick-b { animation: sc-sci-tick 2.5s linear infinite; }
+@keyframes sc-sci-tick { 50% { transform: translateY(-104px); } }
+.sc-sci-ride { animation: sc-sci-ride 2.5s linear infinite; }
+@keyframes sc-sci-ride { from { transform: none; } to { transform: translateX(150px); } }
+.sc-sci-hop { animation: sc-sci-hop 4s ease-in-out infinite; }
+.sc-sci-hop2 { animation: sc-sci-hop2 4s ease-in-out infinite; }
+@keyframes sc-sci-hop { 0%, 20% { transform: none; opacity: 1; } 55%, 90% { transform: translate(170px, 22px); opacity: 1; } 96% { transform: translate(170px, 22px); opacity: 0; } 100% { opacity: 0; } }
+@keyframes sc-sci-hop2 { 0%, 20% { transform: none; opacity: 1; } 55%, 90% { transform: translate(190px, -30px); opacity: 1; } 96% { transform: translate(190px, -30px); opacity: 0; } 100% { opacity: 0; } }
+.sc-sci-electron { animation: sc-sci-electron 3s linear infinite; }
+@keyframes sc-sci-electron {
+    0% { transform: none; }
+    15% { transform: translate(0, -52px); }
+    85% { transform: translate(260px, -52px); }
+    100% { transform: translate(260px, 0); }
+}
+.sc-sci-ion { animation: sc-sci-ion 3s linear infinite; }
+@keyframes sc-sci-ion { 0% { transform: none; opacity: 0; } 10%, 85% { opacity: 1; } 100% { transform: translateX(196px); opacity: 0; } }
+.sc-sci-glow { animation: sc-sci-glow 1.5s ease-in-out infinite; }
+@keyframes sc-sci-glow { 50% { opacity: 0.55; } }
+
+// Vier Kräfte
+.sc-forces {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    @media (max-width: 720px) { grid-template-columns: repeat(2, 1fr); }
+
+    &__cell {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px;
+        border: 1px solid $sc-line;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        svg { max-height: 110px; margin-bottom: 4px; }
+        strong { color: $sc-ink; font-size: 0.9rem; }
+        > span { color: $sc-ink-2; line-height: 1.4; }
+        dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 6px 0 0; color: $sc-muted; font-size: 0.75rem; }
+        dt { color: $sc-muted; }
+        dd { margin: 0; color: $sc-ink-2; }
+    }
+}
+
+// Standardmodell
+.sc-sm {
+    &__head, &__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    &__head { margin-bottom: 6px; color: $sc-muted; font-family: $sc-mono; font-size: 0.7rem; text-align: center; }
+    &__grid { grid-auto-flow: row; }
+    &__cell {
+        --k: #{$sc-muted};
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px 4px 6px;
+        border: 1px solid color-mix(in srgb, var(--k) 45%, transparent);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--k) 10%, transparent);
+        animation: sc-sm-in 0.4s $sc-ease both;
+        animation-delay: calc(var(--i) * 45ms);
+        b { color: var(--k); font-size: 1.25rem; line-height: 1.2; }
+        &--quark { --k: #{$sc-q1}; }
+        &--lepton { --k: #{$sc-lep}; }
+        &--boson { --k: #{$sc-bos}; }
+        &--higgs { --k: #{$sc-hig}; grid-column: 5; grid-row: 1 / span 4; justify-content: center; }
+    }
+    &__grid > .sc-sm__cell:not(.sc-sm__cell--higgs) { }
+    &__charge { position: absolute; top: 3px; left: 5px; color: $sc-muted; font-size: 0.62rem; }
+    &__name { color: $sc-ink-2; font-size: 0.68rem; text-align: center; line-height: 1.2; }
+    &__mass { color: $sc-muted; font-size: 0.62rem; }
+    &__legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 0.75rem; color: $sc-ink-2; }
+    &__key::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; background: var(--k); }
+    &__key--quark { --k: #{$sc-q1}; } &__key--lepton { --k: #{$sc-lep}; } &__key--boson { --k: #{$sc-bos}; } &__key--higgs { --k: #{$sc-hig}; }
+}
+@keyframes sc-sm-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
+
+// pH-Skala
+.sc-ph {
+    position: relative;
+    padding: 46px 8px 30px;
+
+    &__bar { height: 14px; border-radius: 7px; background: linear-gradient(90deg, #c96a63, #d48a84 20%, #c9b27a 38%, #8e8e93 50%, #93bd9a 62%, #7ea6d6 80%, #a596cf); }
+    &__ticks { position: relative; height: 16px; margin-top: 4px; span { position: absolute; z-index: 1; left: calc(var(--x) * 1%); padding: 0 2px; transform: translateX(-50%); background: $sc-bg-deep; color: $sc-muted; font-family: $sc-mono; font-size: 0.65rem; } }
+    &__mark {
+        position: absolute;
+        left: calc(8px + (100% - 16px) * var(--x) / 100);
+        transform: translateX(-50%);
+        color: $sc-ink-2;
+        font-size: 0.7rem;
+        white-space: nowrap;
+        animation: sc-sm-in 0.4s $sc-ease both;
+        animation-delay: calc(var(--i) * 120ms);
+        em { color: $sc-muted; font-style: normal; }
+        i { position: absolute; left: 50%; width: 1px; background: $sc-muted; }
+        &--up { top: 8px; i { top: 18px; height: 20px; } }
+        &--down { top: 82px; i { bottom: 18px; height: 22px; } }
+    }
+    &__ends { display: flex; justify-content: space-between; margin-top: 30px; color: $sc-muted; font-size: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-sci *, .sc-sm__cell, .sc-ph__mark { animation: none !important; }
+    .sc-sci-in, .sc-sci-emit-a, .sc-sci-emit-b { opacity: 0; }
+}
+
+// Kachel-Szenen Physik (Atom) und Chemie (Becherglas)
+.sc-atom, .sc-beaker { position: absolute; left: 50%; bottom: 4px; width: 70%; max-width: 220px; height: auto; transform: translateX(-50%); overflow: visible; }
+.sc-atom__orbit { fill: none; stroke: #34363c; }
+.sc-atom__e { fill: var(--c); }
+.sc-atom__p { fill: #d48a84; }
+.sc-atom__n { fill: #8e8e93; }
+@keyframes sc-atom-run { to { transform: rotate(360deg); } }
+.sc-atom .sc-a { transform-origin: 60px 38px; animation-timing-function: linear; }
+.sc-beaker__glass { fill: none; stroke: #5a5b61; stroke-width: 1.5; }
+.sc-beaker__liquid { fill: color-mix(in srgb, var(--c) 35%, transparent); }
+.sc-beaker__bubble { fill: none; stroke: var(--c); }
+@keyframes sc-bubble { 0% { transform: none; opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-24px); opacity: 0; } }

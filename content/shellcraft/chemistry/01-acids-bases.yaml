@@ -1,0 +1,169 @@
+id: chemistry.acids-bases
+title: Säuren und Basen
+summary: Was eine Säure ausmacht, was der pH-Wert misst und warum Natron gegen Sodbrennen hilft.
+
+levels:
+  - |
+    Zitrone, Essig und Cola schmecken sauer – sie sind **Säuren**. Seife fühlt sich glitschig an, Abflussreiniger
+    löst Haare auf – sie sind **Basen** (auch *Laugen* genannt).
+
+    Das Geheimnis steckt in einem winzigen Teilchen: dem **Wasserstoff-Ion**, einem einzelnen Proton (H⁺).
+
+    - Eine **Säure** gibt solche Protonen ab.
+    - Eine **Base** fängt sie ein.
+
+    Kippt man beides zusammen, fangen die Basen die Protonen der Säuren weg – übrig bleibt etwas Harmloses, oft
+    einfach Wasser und Salz. Das heißt **Neutralisation**. Genau das passiert, wenn du bei Sodbrennen eine
+    Tablette gegen Magensäure nimmst.
+
+    Wie sauer etwas ist, misst der **pH-Wert**: unter 7 sauer, 7 neutral (reines Wasser), über 7 basisch.
+  - |
+    **Säure-Base nach Brønsted:** Eine Säure ist ein **Protonen-Donator**, eine Base ein **Protonen-Akzeptor**.
+    Salzsäure in Wasser:
+
+    $$\mathrm{HCl + H_2O \rightarrow Cl^- + H_3O^+}$$
+
+    Das Proton landet am Wasser, es entsteht das **Oxonium-Ion** H₃O⁺. Je mehr H₃O⁺ in einer Lösung, desto saurer
+    ist sie. Basen bilden in Wasser **Hydroxid-Ionen** OH⁻ (Natronlauge: NaOH → Na⁺ + OH⁻).
+
+    **Neutralisation:** $\mathrm{H_3O^+ + OH^- \rightarrow 2\,H_2O}$ – zum Beispiel
+    HCl + NaOH → NaCl + H₂O: Salzsäure und Natronlauge ergeben Kochsalzlösung.
+
+    **pH-Wert:** $\mathrm{pH} = -\log_{10} c(\mathrm{H_3O^+})$. Eine Stufe bedeutet **Faktor 10**. Beispiele:
+    Magensaft pH 1–2, Zitrone ≈ 2, Cola ≈ 2,5, Kaffee ≈ 5, Wasser 7, Blut 7,4, Natron-Lösung ≈ 8, Seifenlauge
+    ≈ 10, Abflussreiniger ≈ 13–14.
+  - |
+    **Starke und schwache Säuren:** Salzsäure gibt praktisch **alle** Protonen ab (starke Säure). Essigsäure nur
+    einen kleinen Teil, der Rest bleibt als Molekül (schwache Säure). Gleich viel Essigsäure ist deshalb viel
+    weniger sauer als Salzsäure. Gemessen wird das mit dem **pKs-Wert**: je kleiner, desto stärker.
+
+    **Wasser ist beides (amphoter):** Es kann ein Proton aufnehmen (→ H₃O⁺) oder abgeben (→ OH⁻). Ein winziger
+    Teil reagiert sogar mit sich selbst (*Autoprotolyse*): In reinem Wasser sind $c(\mathrm{H_3O^+}) =
+    c(\mathrm{OH^-}) = 10^{-7}$ mol/l – daher pH 7.
+
+    **Alltag:**
+
+    - **Natron gegen Sodbrennen:** Natriumhydrogencarbonat (NaHCO₃) fängt Protonen der Magensäure; dabei entsteht
+      CO₂ – darum muss man danach aufstoßen.
+    - **Entkalken:** Kalk (CaCO₃) löst sich in Essig oder Zitronensäure, es sprudelt CO₂.
+    - **Backpulver:** Natron plus eine Säure – das CO₂ lässt den Teig aufgehen.
+
+    **Missverständnis:** „Säure ätzt, Base nicht“ – falsch. Starke Basen sind mindestens so gefährlich, sie
+    lösen Fette und Eiweiße auf (deshalb wirkt Abflussreiniger gegen Haare). Bei Augen sind Laugen sogar
+    gefährlicher als Säuren.
+  - |
+    **Puffer:** Eine Mischung aus schwacher Säure und ihrer Base fängt Säure **und** Base ab, ohne dass sich der
+    pH-Wert stark ändert. Dein **Blut** hält so den pH-Wert zwischen 7,35 und 7,45 – vor allem mit dem
+    Kohlensäure-Hydrogencarbonat-Puffer:
+
+    $$\mathrm{CO_2 + H_2O \rightleftharpoons H_2CO_3 \rightleftharpoons H^+ + HCO_3^-}$$
+
+    Die Lunge regelt mit: Wer hyperventiliert, atmet zu viel CO₂ ab, der pH steigt (*respiratorische Alkalose*)
+    – daher das Kribbeln in den Fingern.
+
+    **Andere Definitionen:** Die ältere Definition nach **Arrhenius** (Säure bildet H⁺, Base bildet OH⁻) gilt nur
+    in Wasser. Brønsted ist allgemeiner, **Lewis** noch allgemeiner: Eine Lewis-Säure nimmt ein Elektronenpaar
+    auf (z. B. Metall-Ionen in Enzymen).
+
+    **Enzyme und pH:** Pepsin arbeitet im Magen am besten bei pH 2, Trypsin im Dünndarm bei pH 8 – der pH-Wert
+    entscheidet über die Ladungen an den Aminosäuren und damit über die Form des Proteins.
+
+    **Ozeanversauerung:** Das Meer nimmt CO₂ auf, sein pH ist seit der Industrialisierung von etwa 8,2 auf 8,1
+    gesunken – das klingt wenig, sind aber gut 25 % mehr H₃O⁺. Muscheln und Korallen fällt es schwerer, Kalk zu bilden.
+
+steps:
+  - type: explain
+    title: Ein Proton wechselt den Besitzer
+    body: 'Oben gibt Salzsäure ein Proton an Wasser ab, unten neutralisieren sich Säure und Base zu Wasser.'
+    anim: proton-hop
+
+  - type: choice
+    id: bronsted
+    question: Was ist eine Säure nach Brønsted?
+    options:
+      - ein Stoff, der Protonen (H⁺) abgibt
+      - ein Stoff, der Protonen aufnimmt
+      - alles, was sauer schmeckt
+      - ein Stoff, der Elektronen abgibt
+    answer: ein Stoff, der Protonen (H⁺) abgibt
+    explain: Säure = Protonen-Spender, Base = Protonen-Fänger. Elektronen abgeben ist etwas anderes – Oxidation (kommt beim Akku).
+
+  - type: explain
+    title: Die pH-Skala
+    body: Von Magensäure bis Abflussreiniger – und alles dazwischen.
+    anim: ph-scale
+
+  - type: order
+    id: order-ph
+    question: Sortiere von sauer nach basisch.
+    items:
+      - Magensaft
+      - Cola
+      - Kaffee
+      - Blut
+      - Seifenlauge
+    hint: Blut ist ganz leicht basisch (7,4).
+
+  - type: number
+    id: ph-factor
+    question: Saft A hat pH 3, Saft B pH 5. Wie viel Mal mehr H₃O⁺-Ionen enthält Saft A?
+    answer: 100
+    unit: mal so viele
+    hint: Jede pH-Stufe ist ein Faktor 10.
+    explain: Zwei Stufen, also $10 \cdot 10 = 100$.
+
+  - type: number
+    id: ph-hcl
+    question: Salzsäure mit $c(\mathrm{H_3O^+}) = 0{,}001$ mol/l = $10^{-3}$ mol/l. Welchen pH-Wert hat sie?
+    answer: 3
+    hint: $\mathrm{pH} = -\log_{10} c$ – schau auf den Exponenten.
+    explain: $-\log_{10}(10^{-3}) = 3$.
+
+  - type: cloze
+    id: cloze-neutral
+    text: Wenn eine Säure und eine Base sich gegenseitig aufheben und Wasser und Salz entstehen, nennt man das ___.
+    answer: [Neutralisation, Neutralisierung]
+    hint: Am Ende ist die Lösung (fast) neutral.
+    explain: $\mathrm{H_3O^+ + OH^- \rightarrow 2\,H_2O}$.
+
+  - type: choice
+    id: heartburn
+    question: Du nimmst Natron gegen Sodbrennen und musst danach aufstoßen. Warum?
+    options:
+      - Natron fängt Protonen der Magensäure – dabei entsteht CO₂-Gas.
+      - Natron ist selbst eine Säure und reizt den Magen.
+      - Natron bindet Wasser und bläht dadurch auf.
+      - Aufstoßen ist nur Einbildung.
+    answer: Natron fängt Protonen der Magensäure – dabei entsteht CO₂-Gas.
+    explain: $\mathrm{HCO_3^- + H_3O^+ \rightarrow CO_2 + 2\,H_2O}$. Dasselbe Gas lässt Backpulver-Teig aufgehen.
+
+  - type: choice
+    id: strong-weak
+    question: Gleich viel Salzsäure und Essigsäure in Wasser – warum ist die Salzsäure viel saurer?
+    options:
+      - Salzsäure gibt fast alle Protonen ab, Essigsäure nur einen kleinen Teil.
+      - Essigsäure enthält keine Wasserstoffatome.
+      - Salzsäure ist schwerer.
+      - Essigsäure ist eigentlich eine Base.
+    answer: Salzsäure gibt fast alle Protonen ab, Essigsäure nur einen kleinen Teil.
+    explain: Starke Säure = vollständig dissoziiert, schwache Säure = nur teilweise. Maß dafür ist der pKs-Wert.
+
+  - type: match
+    id: match-terms
+    question: Was gehört zusammen?
+    pairs:
+      - ['H₃O⁺', 'Oxonium-Ion – macht eine Lösung sauer']
+      - ['OH⁻', 'Hydroxid-Ion – macht eine Lösung basisch']
+      - ['amphoter', 'kann Säure und Base sein, wie Wasser']
+      - ['Puffer', 'hält den pH-Wert fast konstant, wie im Blut']
+
+  - type: choice
+    id: blood
+    question: Warum kribbeln beim Hyperventilieren die Finger?
+    options:
+      - Man atmet zu viel CO₂ ab, der Blut-pH steigt – das verändert die Erregbarkeit der Nerven.
+      - Zu viel Sauerstoff macht das Blut sauer.
+      - Die Lunge produziert Säure.
+      - Die Finger bekommen zu wenig Blut, weil das Herz zu schnell schlägt.
+    answer: Man atmet zu viel CO₂ ab, der Blut-pH steigt – das verändert die Erregbarkeit der Nerven.
+    explain: Weniger CO₂ heißt weniger Kohlensäure im Puffer, das Blut wird basischer (*respiratorische Alkalose*). In eine Tüte atmen holt CO₂ zurück.

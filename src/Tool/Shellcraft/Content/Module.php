@@ -11,7 +11,8 @@ final readonly class Module
     public const string WISSEN = 'wissen';
     public const string MATHE = 'mathe';
     public const string SPRACHE = 'sprache';
-    public const array AREAS = [self::TERMINAL, self::WISSEN, self::MATHE, self::SPRACHE];
+    public const string NATUR = 'natur';
+    public const array AREAS = [self::TERMINAL, self::WISSEN, self::MATHE, self::SPRACHE, self::NATUR];
 
     /** @param list<Lesson> $lessons */
     public function __construct(

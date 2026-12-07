@@ -17,7 +17,8 @@ als „bald“. Die Modul-ID ist der Ordnername; `review`, `leaderboard`, `stats
 reserviert.
 
 `area: wissen` stellt ein Modul in die zweite Reihe **„Wissen“** (Konzepte verstehen statt Befehle tippen),
-`area: mathe` in die dritte Reihe **„Mathe“**, `area: sprache` in die vierte Reihe **„Sprache“** (Fremdwörter;
+`area: mathe` in die dritte Reihe **„Mathe“**, `area: natur` in die Reihe **„Natur“** (Naturwissenschaft),
+`area: sprache` in die Reihe **„Sprache“** (Fremdwörter;
 alle Aufgaben dieses Bereichs speisen das Popup „Fremdwort des Tages“); ohne `area` ist es ein Terminal-Modul. Jedes Modul bekommt in `templates/tool/shellcraft/_module_anim.html.twig` eine
 eigene kleine Szene für die Kachel (ohne Szene steht das Icon groß da).
 
@@ -276,6 +277,26 @@ graph:
     - { f: 2x - 2, label: t, dashed: true }
   points: [[2, 2, 'P(2|2)']]       # optional, mit Beschriftung
   area: { f: 1, from: 0, to: 2 }   # optional, Fläche zwischen Funktion Nr. 1 und x-Achse
+```
+
+## Bereich „Natur“ (Naturwissenschaft)
+
+Jede Lektion hängt an **Alltagsbeispielen** (Stuhl, GPS, Natron, Handy-Akku); Stufe 3 bringt Zahlen und typische
+Missverständnisse, Stufe 4 den Stand der Forschung und offene Fragen. Formeln wie im Bereich Mathe (`$…$`),
+kleine Rechnungen als `number`.
+
+### anim – Animation
+
+An `explain` und `choice`: `anim: light-clock` bindet eine fertige Szene aus
+`templates/tool/shellcraft/anims/_<name>.html.twig` ein (SVG/CSS, läuft in Schleife, Stile in `_shellcraft.scss`
+→ „Natur-Animationen“). Vorhanden: `forces`, `standard-model`, `light-clock`, `proton-hop`, `ph-scale`,
+`battery`. Eine neue Szene: Template anlegen, Namen in `Step::ANIMS` eintragen – `validate` kennt nur diese Liste.
+
+```yaml
+- type: explain
+  title: Die Lichtuhr
+  body: Links ruht die Uhr, rechts fährt sie mit 0,6 c.
+  anim: light-clock
 ```
 
 ## Bereich „Sprache“ (Fremdwörter)

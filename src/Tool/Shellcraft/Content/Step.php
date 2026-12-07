@@ -28,6 +28,9 @@ final readonly class Step
     public const string CLOZE = 'cloze';
     public const string WRITE = 'write';
 
+    /** Animationen für `anim:` (templates/tool/shellcraft/anims/_<name>.html.twig). */
+    public const array ANIMS = ['forces', 'standard-model', 'light-clock', 'proton-hop', 'ph-scale', 'battery'];
+
     /** Lücke in einem cloze-Text. */
     public const string GAP = '___';
 
@@ -80,6 +83,7 @@ final readonly class Step
         public array $files = [],
         public array $stems = [],
         public int $minWords = 0,
+        public ?string $anim = null,
     ) {
     }
 

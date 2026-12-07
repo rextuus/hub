@@ -1,0 +1,161 @@
+id: physics.forces
+title: Die vier Grundkräfte
+summary: Gravitation, Elektromagnetismus, starke und schwache Kraft – mehr braucht das Universum nicht.
+
+levels:
+  - |
+    Alles, was im Universum passiert, lässt sich auf **vier Kräfte** zurückführen. Wirklich alles: ein fallender
+    Apfel, ein Magnet am Kühlschrank, die Sonne, die scheint.
+
+    - **Gravitation** – alles, was Masse hat, zieht sich an. Deshalb fällt der Apfel, deshalb kreist der Mond.
+    - **Elektromagnetismus** – Plus und Minus ziehen sich an, Gleiches stößt sich ab. Klingt klein, ist aber fast
+      alles im Alltag: Licht, Strom, Magnete, Chemie – und dass deine Hand nicht durch den Tisch geht.
+    - **Starke Kraft** – der stärkste Kleber der Natur. Sie hält die winzigen Bausteine im Atomkern zusammen.
+    - **Schwache Kraft** – die Verwandlungskünstlerin. Sie kann ein Teilchen in ein anderes umwandeln. Ohne sie
+      würde die Sonne nicht brennen.
+
+    Das Verrückte: Die Kraft, die wir am deutlichsten spüren – die Schwerkraft –, ist mit großem Abstand die
+    **schwächste**.
+  - |
+    Jede Kraft wirkt auf etwas Bestimmtes, wird von einem **Botenteilchen** übertragen und hat eine Reichweite:
+
+    - **Gravitation** wirkt auf alles mit Masse (und Energie). Reichweite unendlich, wird aber mit dem Abstand
+      schwächer. *Beispiel:* Erde und Mond, Ebbe und Flut.
+    - **Elektromagnetismus** wirkt auf elektrische Ladungen. Reichweite unendlich. Botenteilchen ist das
+      **Photon** – Licht ist also eine elektromagnetische Welle. *Beispiel:* Dass du auf dem Stuhl sitzt, statt
+      hindurchzufallen, liegt an den Elektronenhüllen der Atome, die sich gegenseitig abstoßen.
+    - **Starke Kraft** wirkt zwischen **Quarks**, Botenteilchen sind die **Gluonen** (von englisch *glue*,
+      Kleber). Reichweite nur etwa so groß wie ein Atomkern (10⁻¹⁵ m). *Beispiel:* Im Heliumkern sitzen zwei
+      Protonen, die sich elektrisch heftig abstoßen – die starke Kraft hält sie trotzdem zusammen.
+    - **Schwache Kraft** wandelt Teilchen um, Botenteilchen sind **W⁺, W⁻ und Z⁰**. Reichweite noch tausendmal
+      kleiner. *Beispiel:* Der **Beta-Zerfall** – ein Neutron wird zum Proton und spuckt ein Elektron und ein
+      Antineutrino aus. So zerfällt das C-14, mit dem man das Alter von Knochen bestimmt.
+  - |
+    **Warum spüren wir die schwächste Kraft am meisten?**
+
+    Die Gravitation ist rund 10³⁶-mal schwächer als die elektrische Kraft zwischen zwei Protonen. Ein kleiner
+    Magnet hebt eine Büroklammer gegen die Anziehung der **ganzen Erde**. Trotzdem beherrscht die Gravitation
+    Planeten und Galaxien, weil sie
+
+    1. **nur anzieht** – es gibt keine negative Masse, also hebt sich nichts auf, und
+    2. **unendlich weit reicht** und sich über riesige Massen aufaddiert.
+
+    Elektrische Ladungen dagegen gleichen sich fast immer aus: Ein Stein hat gleich viele Protonen wie Elektronen
+    und ist nach außen neutral. Starke und schwache Kraft reichen nicht einmal über einen Atomkern hinaus.
+
+    **Missverständnis:** Die starke Kraft heißt nicht „stark“, weil sie Atombomben antreibt, sondern weil sie auf
+    kurze Distanz alles andere übertrifft. Die Energie bei Kernspaltung und -fusion stammt aus ihr – aber auch
+    der Elektromagnetismus spielt mit: Er drückt die Spaltstücke eines Urankerns auseinander.
+
+    **Die Sonne braucht alle vier:** Gravitation presst das Gas zusammen, Elektromagnetismus stößt die Protonen
+    ab, die schwache Kraft verwandelt eines davon in ein Neutron (sonst entsteht kein Deuterium), die starke
+    Kraft verschmilzt die Kerne.
+  - |
+    **Vereinigung:** Bei sehr hohen Energien (wie kurz nach dem Urknall, oder im Teilchenbeschleuniger) werden
+    Elektromagnetismus und schwache Kraft **eine** Kraft, die *elektroschwache Wechselwirkung* – dafür gab es
+    1979 den Nobelpreis (Glashow, Salam, Weinberg), bestätigt durch die Entdeckung von W und Z 1983 am CERN.
+
+    **Offene Fragen:**
+
+    - *Große vereinheitlichte Theorien (GUT)* versuchen, auch die starke Kraft dazuzunehmen – bisher ohne Beweis.
+      Eine Vorhersage wäre der Zerfall des Protons; gemessen wurde er nie (Lebensdauer > 10³⁴ Jahre).
+    - Die **Gravitation** passt gar nicht ins Bild: Die anderen drei beschreibt die Quantenfeldtheorie, die
+      Gravitation die Allgemeine Relativitätstheorie als Krümmung der Raumzeit. Ein **Graviton** ist vorhergesagt,
+      aber unbeobachtbar schwach. Eine Theorie der *Quantengravitation* (Stringtheorie, Schleifenquantengravitation)
+      ist der große offene Wunsch der Physik.
+    - Manche Experimente suchen eine **fünfte Kraft** – bisher hat sich jeder Hinweis wieder aufgelöst.
+
+steps:
+  - type: explain
+    title: Vier Kräfte auf einen Blick
+    body: Achte auf zwei Dinge – wie weit jede Kraft reicht, und wie stark sie ist.
+    anim: forces
+
+  - type: match
+    id: match-messenger
+    question: Welches Botenteilchen gehört zu welcher Kraft?
+    pairs:
+      - ['Elektromagnetismus', 'Photon']
+      - ['Starke Kraft', 'Gluon']
+      - ['Schwache Kraft', 'W- und Z-Bosonen']
+      - ['Gravitation', 'Graviton (nur vermutet)']
+    explain: Das Graviton wurde nie nachgewiesen – es wäre viel zu schwach, um es einzeln zu messen.
+
+  - type: order
+    id: order-strength
+    question: Sortiere die vier Kräfte von der stärksten zur schwächsten (auf Atomkern-Abstand).
+    items:
+      - Starke Kraft
+      - Elektromagnetismus
+      - Schwache Kraft
+      - Gravitation
+    hint: Die Kraft, die du jeden Tag spürst, ist die schwächste.
+
+  - type: choice
+    id: chair
+    question: Warum fällst du nicht durch deinen Stuhl?
+    options:
+      - Die Elektronenhüllen deiner Atome und die des Stuhls stoßen sich elektrisch ab.
+      - Die starke Kraft hält dich am Stuhl fest.
+      - Die Gravitation des Stuhls drückt dich nach oben.
+      - Die schwache Kraft verwandelt die Teilchen an der Oberfläche.
+    answer: Die Elektronenhüllen deiner Atome und die des Stuhls stoßen sich elektrisch ab.
+    explain: Fast alles, was du anfassen kannst, ist Elektromagnetismus – Reibung, Härte, Kleben, Chemie.
+
+  - type: choice
+    id: dominant
+    question: Die Gravitation ist die schwächste Kraft. Warum bestimmt sie trotzdem, wie sich Planeten und Galaxien bewegen?
+    options:
+      - Sie zieht nur an und reicht unendlich weit – nichts hebt sie auf, alles addiert sich.
+      - Im Weltall ist sie stärker als auf der Erde.
+      - Die anderen Kräfte gibt es im Weltall nicht.
+      - Planeten bestehen aus Gravitonen.
+    answer: Sie zieht nur an und reicht unendlich weit – nichts hebt sie auf, alles addiert sich.
+    explain: Plus- und Minusladungen gleichen sich in großen Körpern aus. Masse ist immer positiv – sie summiert sich.
+
+  - type: cloze
+    id: cloze-beta
+    text: Beim Beta-Zerfall verwandelt sich ein Neutron in ein Proton – verantwortlich ist die ___ Kraft.
+    answer: [schwache, Schwache]
+    hint: Die „Verwandlungskünstlerin“ unter den vier.
+    explain: Die schwache Kraft kann die Sorte von Quarks ändern – aus einem Down- wird ein Up-Quark, aus dem Neutron (udd) ein Proton (uud).
+
+  - type: choice
+    id: helium
+    question: Im Heliumkern sitzen zwei Protonen dicht beieinander – beide positiv geladen. Warum fliegen sie nicht auseinander?
+    options:
+      - Die starke Kraft ist auf diese kurze Distanz viel stärker als die elektrische Abstoßung.
+      - Die Gravitation der Protonen hält sie zusammen.
+      - Gleiche Ladungen ziehen sich im Kern an.
+      - Die Elektronen kleben sie zusammen.
+    answer: Die starke Kraft ist auf diese kurze Distanz viel stärker als die elektrische Abstoßung.
+    explain: Die Neutronen helfen dabei – sie tragen zur starken Kraft bei, ohne elektrisch abzustoßen. Deshalb brauchen schwere Kerne mehr Neutronen als Protonen.
+
+  - type: choice
+    id: sun
+    question: Welche Kräfte braucht die Sonne, um zu leuchten?
+    options:
+      - alle vier
+      - nur die starke Kraft (Kernfusion)
+      - Gravitation und starke Kraft
+      - nur Elektromagnetismus (Licht)
+    answer: alle vier
+    explain: Gravitation drückt zusammen, Elektromagnetismus stößt ab und trägt das Licht hinaus, die schwache Kraft macht aus einem Proton ein Neutron, die starke Kraft verschmilzt die Kerne.
+
+  - type: cloze
+    id: cloze-gluon
+    text: Die Botenteilchen der starken Kraft heißen ___ – nach dem englischen Wort für Kleber.
+    answer: [Gluonen, Gluon]
+    hint: Englisch *glue*.
+    explain: Acht verschiedene Gluonen gibt es; anders als Photonen tragen sie selbst die „Farbladung“ der starken Kraft.
+
+  - type: choice
+    id: unification
+    question: Welche zwei Kräfte verschmelzen bei sehr hohen Energien nachweislich zu einer?
+    options:
+      - Elektromagnetismus und schwache Kraft
+      - Gravitation und starke Kraft
+      - Gravitation und Elektromagnetismus
+      - starke und schwache Kraft
+    answer: Elektromagnetismus und schwache Kraft
+    explain: Die *elektroschwache* Kraft – Nobelpreis 1979, bestätigt 1983 durch die W- und Z-Bosonen am CERN. Die Gravitation lässt sich bis heute mit keiner anderen vereinen.

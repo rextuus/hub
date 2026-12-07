@@ -17,8 +17,8 @@ final class LessonParser
     public const string ID_PATTERN = '/^[a-z0-9][a-z0-9-]*$/';
 
     private const array STEP_KEYS = [
-        Step::EXPLAIN => ['type', 'title', 'body', 'code', 'graph'],
-        Step::CHOICE => ['type', 'id', 'question', 'code', 'graph', 'options', 'answer', 'hint', 'explain'],
+        Step::EXPLAIN => ['type', 'title', 'body', 'code', 'graph', 'anim'],
+        Step::CHOICE => ['type', 'id', 'question', 'code', 'graph', 'anim', 'options', 'answer', 'hint', 'explain'],
         Step::PREDICT => ['type', 'id', 'question', 'code', 'options', 'answer', 'hint', 'explain'],
         Step::COMMAND => ['type', 'id', 'task', 'accept', 'hint', 'solution', 'explain', 'prompt', 'files'],
         Step::TERMINAL => ['type', 'id', 'task', 'scenario', 'goal', 'goal_output', 'hint', 'solution', 'explain', 'prompt', 'files'],
@@ -115,6 +115,7 @@ final class LessonParser
                 title: $this->string($s, 'title', $at, required: false),
                 code: $this->string($s, 'code', $at, required: false),
                 graph: isset($s['graph']) ? Graph::normalize($s['graph'], $at) : null,
+                anim: $this->anim($s, $at),
             );
         }
 
@@ -407,6 +408,17 @@ final class LessonParser
         );
     }
 
+    /** anim: Name einer fertigen Szene aus Step::ANIMS. */
+    private function anim(array $s, string $at): ?string
+    {
+        $anim = $this->string($s, 'anim', $at, required: false);
+        if (null !== $anim && !\in_array($anim, Step::ANIMS, true)) {
+            throw new ContentException(\sprintf('%s: anim „%s“ gibt es nicht (%s).', $at, $anim, implode(', ', Step::ANIMS)));
+        }
+
+        return $anim;
+    }
+
     /** @return list<string> */
     private function texts(mixed $list, int $min, int $max, string $at): array
     {
@@ -434,6 +446,7 @@ final class LessonParser
             text: $this->string($s, 'question', $at, required: Step::CHOICE === $type) ?? 'Was gibt dieser Befehl aus?',
             code: $code,
             graph: isset($s['graph']) ? Graph::normalize($s['graph'], $at) : null,
+            anim: $this->anim($s, $at),
             options: $options,
             answers: $answers,
             hint: $common['hint'],

@@ -24,6 +24,24 @@ M2. **Homelab-Lektionen – wer darf sie sehen?** Shellcraft sehen alle, die ein
 
 ---
 
+## Offen (07.12.2026) – Naturwissenschaft
+
+Was neu ist: [neu-zum-gegenlesen.md](neu-zum-gegenlesen.md) → „Naturwissenschaft“.
+
+N1. **Biologie – auf welchem Niveau?** Du hast Bio studiert, Grundlagen wären also eher langweilig. Das Modul
+    `biology` steht schon als „bald“ auf der Übersicht.
+    - (a) **Auffrischen auf Studiumsniveau**: Zellbiologie, Genetik und Epigenetik, Immunsystem, Neurobiologie,
+      Evolution – mit dem Stand der Forschung in Stufe 4 (**mein Vorschlag**)
+    - (b) „Was ist seit deinem Studium neu?“: CRISPR, mRNA-Impfstoffe, AlphaFold, Mikrobiom, Gen-Drives
+    - (c) Allgemeinbildung wie bei Physik und Chemie – eher für andere Nutzer gedacht
+
+N2. **Welche Themen als Nächstes?** Ideen: Physik – Quantenmechanik (Doppelspalt, Verschränkung),
+    Thermodynamik (Entropie, warum der Kühlschrank warm hinten ist), Halbleiter und Transistor (passt zum
+    Homelab), Kernspaltung und -fusion. Chemie – Redox im Alltag (Rost, Verbrennung), Katalysatoren, Kunststoffe.
+    Neue Bereiche wie Astronomie (Sterne, Schwarze Löcher, Urknall) oder Geowissenschaften (Klima, Plattentektonik).
+    Sag einfach, was dich reizt – sonst mache ich in dieser Reihenfolge weiter: Quantenmechanik → Thermodynamik →
+    Halbleiter.
+
 ## Geklärt (07.12.2026) – Fremdwörter
 
 ✅ S1 Popup nur in Shellcraft · ✅ S2 einmal am Tag · ✅ S3 weitere Wörter wählt Claude nach dem Muster

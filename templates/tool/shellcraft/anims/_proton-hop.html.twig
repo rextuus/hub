@@ -1,0 +1,26 @@
+{# Säure-Base nach Brønsted (anim: proton-hop): oben gibt Salzsäure ein Proton an Wasser ab, unten neutralisieren
+   sich H₃O⁺ und OH⁻ zu Wasser. #}
+<figure class="sc-sci sc-sci--hop">
+    <svg viewBox="0 0 420 210" role="img" aria-label="Oben: HCl gibt ein Proton an Wasser ab, es entstehen Chlorid und Oxonium. Unten: Oxonium gibt ein Proton an Hydroxid ab, es entstehen zwei Wassermoleküle.">
+        {# Reihe 1: HCl + H2O -> Cl- + H3O+ #}
+        <circle cx="70" cy="55" r="22" class="sc-sci__cl"/><text x="70" y="60" class="sc-sci__label">Cl</text>
+        <line x1="262" y1="55" x2="250" y2="38" class="sc-sci__bond"/><line x1="278" y1="55" x2="290" y2="38" class="sc-sci__bond"/>
+        <circle cx="250" cy="36" r="8" class="sc-sci__h"/><circle cx="290" cy="36" r="8" class="sc-sci__h"/>
+        <circle cx="270" cy="58" r="17" class="sc-sci__o"/><text x="270" y="63" class="sc-sci__label">O</text>
+        <g class="sc-sci-hop"><circle cx="100" cy="55" r="8" class="sc-sci__h sc-sci__h--hot"/><text x="100" y="40" class="sc-sci__tiny">H⁺</text></g>
+        <text x="70" y="96" class="sc-sci__label sc-sci-out">HCl</text><text x="70" y="96" class="sc-sci__label sc-sci-in">Cl⁻</text>
+        <text x="270" y="106" class="sc-sci__label sc-sci-out">H₂O</text><text x="270" y="106" class="sc-sci__label sc-sci-in">H₃O⁺</text>
+        <text x="370" y="60" class="sc-sci__tiny">Säure gibt H⁺</text><text x="370" y="74" class="sc-sci__tiny">Base nimmt H⁺</text>
+
+        {# Reihe 2: H3O+ + OH- -> 2 H2O #}
+        <circle cx="70" cy="160" r="17" class="sc-sci__o"/><text x="70" y="165" class="sc-sci__label">O</text>
+        <circle cx="50" cy="142" r="8" class="sc-sci__h"/><circle cx="90" cy="142" r="8" class="sc-sci__h"/>
+        <circle cx="270" cy="160" r="17" class="sc-sci__o"/><text x="270" y="165" class="sc-sci__label">O</text>
+        <circle cx="250" cy="142" r="8" class="sc-sci__h"/>
+        <g class="sc-sci-hop2"><circle cx="100" cy="172" r="8" class="sc-sci__h sc-sci__h--hot"/></g>
+        <text x="70" y="200" class="sc-sci__label sc-sci-out">H₃O⁺</text><text x="70" y="200" class="sc-sci__label sc-sci-in">H₂O</text>
+        <text x="270" y="200" class="sc-sci__label sc-sci-out">OH⁻</text><text x="270" y="200" class="sc-sci__label sc-sci-in">H₂O</text>
+        <text x="370" y="165" class="sc-sci__tiny">Neutralisation</text>
+    </svg>
+    <figcaption>Eine Säure ist ein <b>Protonen-Spender</b>, eine Base ein <b>Protonen-Fänger</b>. Treffen H₃O⁺ und OH⁻ aufeinander, bleibt einfach Wasser übrig.</figcaption>
+</figure>

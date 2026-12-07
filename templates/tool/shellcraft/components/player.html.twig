@@ -82,6 +82,7 @@
                 {{ ("```terminal\n" ~ step.code ~ "\n```")|sc_markdown }}
             {% endif %}
             {{ sc_graph(step.graph) }}
+            {% if step.anim %}{{ include('tool/shellcraft/anims/_' ~ step.anim ~ '.html.twig') }}{% endif %}
 
         {# ------------------------------------------------ Ablauf (mit oder ohne Frage) #}
         {% elseif step.type == 'flow' %}
@@ -180,6 +181,7 @@
                 {{ ("```terminal\n" ~ step.code ~ "\n```")|sc_markdown }}
             {% endif %}
             {{ sc_graph(step.graph) }}
+            {% if step.anim %}{{ include('tool/shellcraft/anims/_' ~ step.anim ~ '.html.twig') }}{% endif %}
             {% if step.multiple %}<p class="sc-small sc-muted">Mehrere Antworten sind richtig – wähle alle aus und prüfe dann.</p>{% endif %}
             {{ include('tool/shellcraft/components/_options.html.twig') }}
 

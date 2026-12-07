@@ -1,0 +1,32 @@
+{# Das Standardmodell der Teilchenphysik (anim: standard-model): die Tabelle baut sich Spalte für Spalte auf. #}
+{% set cells = [
+    ['quark', 'u', 'Up', '+⅔', '2,2 MeV'], ['quark', 'c', 'Charm', '+⅔', '1,3 GeV'], ['quark', 't', 'Top', '+⅔', '173 GeV'], ['boson', 'g', 'Gluon', '0', '0'],
+    ['quark', 'd', 'Down', '−⅓', '4,7 MeV'], ['quark', 's', 'Strange', '−⅓', '93 MeV'], ['quark', 'b', 'Bottom', '−⅓', '4,2 GeV'], ['boson', 'γ', 'Photon', '0', '0'],
+    ['lepton', 'e', 'Elektron', '−1', '0,511 MeV'], ['lepton', 'μ', 'Myon', '−1', '106 MeV'], ['lepton', 'τ', 'Tau', '−1', '1,8 GeV'], ['boson', 'Z', 'Z-Boson', '0', '91 GeV'],
+    ['lepton', 'νₑ', 'Elektron-Neutrino', '0', '< 1 eV'], ['lepton', 'ν_μ', 'Myon-Neutrino', '0', '< 1 eV'], ['lepton', 'ν_τ', 'Tau-Neutrino', '0', '< 1 eV'], ['boson', 'W', 'W-Boson', '±1', '80 GeV'],
+] %}
+<figure class="sc-sci sc-sci--sm">
+    <div class="sc-sm">
+        <div class="sc-sm__head"><span>I</span><span>II</span><span>III</span><span>Kräfte</span><span></span></div>
+        <div class="sc-sm__grid">
+            {% for c in cells %}
+                <div class="sc-sm__cell sc-sm__cell--{{ c[0] }}" style="--i: {{ (loop.index0 % 4) * 4 + loop.index0 // 4 }}">
+                    <span class="sc-sm__charge">{{ c[3] }}</span>
+                    <b>{{ c[1]|replace({'ν_μ': 'νμ', 'ν_τ': 'ντ'}) }}</b>
+                    <span class="sc-sm__name">{{ c[2] }}</span>
+                    <span class="sc-sm__mass">{{ c[4] }}</span>
+                </div>
+            {% endfor %}
+            <div class="sc-sm__cell sc-sm__cell--higgs" style="--i: 17">
+                <span class="sc-sm__charge">0</span><b>H</b><span class="sc-sm__name">Higgs</span><span class="sc-sm__mass">125 GeV</span>
+            </div>
+        </div>
+        <div class="sc-sm__legend">
+            <span class="sc-sm__key sc-sm__key--quark">Quarks</span>
+            <span class="sc-sm__key sc-sm__key--lepton">Leptonen</span>
+            <span class="sc-sm__key sc-sm__key--boson">Botenteilchen</span>
+            <span class="sc-sm__key sc-sm__key--higgs">Higgs</span>
+        </div>
+    </div>
+    <figcaption>Oben links Ladung, unten Masse (1 GeV ≈ Masse eines Protons). Alles um dich herum besteht nur aus der ersten Spalte: Up, Down und Elektron.</figcaption>
+</figure>

@@ -1,0 +1,22 @@
+{# Lichtuhr (anim: light-clock): links ruhend, rechts mit 0,6 c bewegt. Gleiche Lichtgeschwindigkeit, längerer Weg –
+   die bewegte Uhr braucht für einen Tick 2,5 statt 2 Sekunden (Faktor 1,25). #}
+<figure class="sc-sci sc-sci--clock">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Lichtuhr: Ein Lichtpuls läuft zwischen zwei Spiegeln hin und her. Bewegt sich die Uhr, wird sein Weg schräg und länger – sie tickt langsamer.">
+        <text x="75" y="14" class="sc-sci__tiny">im Zug (Uhr ruht)</text>
+        <line x1="50" y1="28" x2="100" y2="28" class="sc-sci__mirror"/>
+        <line x1="50" y1="142" x2="100" y2="142" class="sc-sci__mirror"/>
+        <line x1="75" y1="32" x2="75" y2="138" class="sc-sci__trace"/>
+        <circle cx="75" cy="137" r="5" class="sc-sci__light sc-sci-tick-a"/>
+
+        <text x="300" y="14" class="sc-sci__tiny">vom Bahnsteig aus (Zug fährt 0,6 c)</text>
+        <polyline points="210,137 285,33 360,137" class="sc-sci__trace"/>
+        <g class="sc-sci-ride">
+            <line x1="185" y1="28" x2="235" y2="28" class="sc-sci__mirror"/>
+            <line x1="185" y1="142" x2="235" y2="142" class="sc-sci__mirror"/>
+            <circle cx="210" cy="137" r="5" class="sc-sci__light sc-sci-tick-b"/>
+        </g>
+        <text x="75" y="170" class="sc-sci__tiny">1 Tick = 2 s</text>
+        <text x="285" y="170" class="sc-sci__tiny">1 Tick = 2,5 s</text>
+    </svg>
+    <figcaption>Licht ist für alle gleich schnell. Von außen gesehen läuft der Puls schräg, also weiter – jeder Tick dauert länger. Die bewegte Uhr geht langsamer: <b>Zeitdilatation</b>.</figcaption>
+</figure>

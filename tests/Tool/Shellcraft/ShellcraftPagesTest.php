@@ -96,6 +96,21 @@ final class ShellcraftPagesTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    /** Jede Animation (anim:) hat ein Template, und jede Lektion mit Animation zeigt sie im Player. */
+    public function testScienceAnimationsRender(): void
+    {
+        $twig = self::getContainer()->get('twig');
+        foreach (\App\Tool\Shellcraft\Content\Step::ANIMS as $anim) {
+            self::assertTrue($twig->getLoader()->exists('tool/shellcraft/anims/_'.$anim.'.html.twig'), $anim);
+            self::assertStringContainsString('sc-sci', $twig->render('tool/shellcraft/anims/_'.$anim.'.html.twig'), $anim);
+        }
+        $this->client->loginUser($this->user);
+        foreach (['/shellcraft/physics', '/shellcraft/chemistry', '/shellcraft/biology'] as $url) {
+            $this->client->request('GET', $url);
+            self::assertResponseIsSuccessful($url);
+        }
+    }
+
     public function testSettingsAreSaved(): void
     {
         $this->client->loginUser($this->user);

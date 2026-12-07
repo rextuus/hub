@@ -97,7 +97,7 @@ final class WordPopupTest extends WebTestCase
         self::assertSame(Module::SPRACHE, self::getContainer()->get(ContentRepository::class)->module($first->moduleId())?->area);
 
         // eine fällige Karte aus dem Bereich Sprache kommt vor allem Neuen
-        $cloze = array_values(array_filter(self::getContainer()->get(ContentRepository::class)->exercises(), static fn (Step $s): bool => Step::CLOZE === $s->type))[0];
+        $cloze = array_values(array_filter(self::getContainer()->get(ContentRepository::class)->exercises(), static fn (Step $s): bool => Step::CLOZE === $s->type && 'words' === $s->moduleId()))[0];
         $card = new ShellcraftCard($this->em->find(User::class, $this->user->getId()), (string) $cloze->id, new \DateTimeImmutable('2026-12-01'));
         $this->em->persist($card);
         $this->em->flush();

@@ -1,0 +1,53 @@
+{# Die vier Grundkräfte nebeneinander (anim: forces). Stile: _shellcraft.scss „Natur-Animationen“. #}
+<figure class="sc-sci sc-sci--forces">
+    <div class="sc-forces">
+        <div class="sc-forces__cell">
+            <svg viewBox="0 0 160 110" role="img" aria-label="Gravitation: der Mond kreist um die Erde">
+                <circle cx="80" cy="55" r="40" class="sc-sci__orbit"/>
+                <circle cx="80" cy="55" r="17" class="sc-sci__body"/>
+                <g class="sc-sci-spin" style="transform-origin: 80px 55px"><circle cx="120" cy="55" r="5" class="sc-sci__moon"/></g>
+            </svg>
+            <strong>Gravitation</strong>
+            <span>hält dich auf dem Boden und den Mond auf seiner Bahn</span>
+            <dl><dt>Bote</dt><dd>Graviton (nur vermutet)</dd><dt>Reichweite</dt><dd>unendlich</dd><dt>Stärke</dt><dd>≈ 10⁻³⁸</dd></dl>
+        </div>
+        <div class="sc-forces__cell">
+            <svg viewBox="0 0 160 110" role="img" aria-label="Elektromagnetismus: Plus und Minus ziehen sich an, ein Photon fliegt">
+                <g class="sc-sci-pull-l"><circle cx="38" cy="55" r="15" class="sc-sci__plus"/><text x="38" y="60" class="sc-sci__label">+</text></g>
+                <g class="sc-sci-pull-r"><circle cx="122" cy="55" r="15" class="sc-sci__minus"/><text x="122" y="60" class="sc-sci__label">−</text></g>
+                <path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-fly" transform="translate(56 30)"/>
+            </svg>
+            <strong>Elektromagnetismus</strong>
+            <span>Licht, Strom, Magnete – und warum du nicht durch den Stuhl fällst</span>
+            <dl><dt>Bote</dt><dd>Photon</dd><dt>Reichweite</dt><dd>unendlich</dd><dt>Stärke</dt><dd>≈ 1/137</dd></dl>
+        </div>
+        <div class="sc-forces__cell">
+            <svg viewBox="0 0 160 110" role="img" aria-label="Starke Kraft: drei Quarks im Proton, durch Gluonen wie mit Federn verbunden">
+                <g class="sc-sci-breathe">
+                    <path d="M80 26 l-4 7 l8 4 l-8 4 l8 4 l-8 4 l8 4 l-4 7 L56 80" class="sc-sci__gluon"/>
+                    <path d="M80 26 l4 7 l-8 4 l8 4 l-8 4 l8 4 l-8 4 l4 7 L104 80" class="sc-sci__gluon"/>
+                    <path d="M56 80 l7 -4 l4 8 l4 -8 l4 8 l4 -8 l4 8 l4 -8 l4 8 l7 -4" class="sc-sci__gluon"/>
+                    <circle cx="80" cy="26" r="11" class="sc-sci__q1"/><text x="80" y="30" class="sc-sci__label">u</text>
+                    <circle cx="56" cy="80" r="11" class="sc-sci__q2"/><text x="56" y="84" class="sc-sci__label">u</text>
+                    <circle cx="104" cy="80" r="11" class="sc-sci__q3"/><text x="104" y="84" class="sc-sci__label">d</text>
+                </g>
+            </svg>
+            <strong>Starke Kraft</strong>
+            <span>klebt Quarks zu Protonen und Neutronen – und die zu Atomkernen</span>
+            <dl><dt>Bote</dt><dd>Gluon</dd><dt>Reichweite</dt><dd>≈ 10⁻¹⁵ m</dd><dt>Stärke</dt><dd>1</dd></dl>
+        </div>
+        <div class="sc-forces__cell">
+            <svg viewBox="0 0 160 110" role="img" aria-label="Schwache Kraft: ein Neutron zerfällt in ein Proton, ein Elektron und ein Antineutrino">
+                <circle cx="62" cy="55" r="17" class="sc-sci__body"/>
+                <text x="62" y="60" class="sc-sci__label sc-sci-out">n</text>
+                <text x="62" y="60" class="sc-sci__label sc-sci-in">p⁺</text>
+                <g class="sc-sci-emit-a"><circle cx="70" cy="50" r="5" class="sc-sci__minus"/><text x="70" y="40" class="sc-sci__tiny">e⁻</text></g>
+                <g class="sc-sci-emit-b"><circle cx="70" cy="60" r="3" class="sc-sci__moon"/><text x="70" y="76" class="sc-sci__tiny">ν̄</text></g>
+            </svg>
+            <strong>Schwache Kraft</strong>
+            <span>verwandelt Teilchen: radioaktiver Zerfall, Kernfusion in der Sonne</span>
+            <dl><dt>Bote</dt><dd>W⁺, W⁻, Z⁰</dd><dt>Reichweite</dt><dd>≈ 10⁻¹⁸ m</dd><dt>Stärke</dt><dd>≈ 10⁻⁶</dd></dl>
+        </div>
+    </div>
+    <figcaption>Stärke im Vergleich zur starken Kraft, grob und auf Atomkern-Abstand gemessen – je nach Abstand und Energie verschieben sich die Zahlen.</figcaption>
+</figure>

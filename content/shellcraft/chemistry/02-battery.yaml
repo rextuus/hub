@@ -1,0 +1,162 @@
+id: chemistry.battery
+title: Wie ein Akku funktioniert
+summary: Redoxreaktionen, Anode und Kathode, Lithium-Ionen auf Wanderschaft – und warum man Akkus nicht ständig auf 100 % lädt.
+
+levels:
+  - |
+    In jedem Akku warten zwei Stoffe, die sich gern **Elektronen** zuschieben würden: der eine will Elektronen
+    loswerden, der andere will welche haben. Im Akku sind sie aber durch eine Wand getrennt – die Elektronen
+    kommen nicht direkt hinüber.
+
+    Erst wenn du etwas anschließt, bekommen sie einen Weg: **außen herum durch das Kabel** – und unterwegs
+    bringen sie dein Handy zum Laufen. Das ist Strom.
+
+    Beim **Laden** drückt das Ladegerät die Elektronen wieder zurück auf die andere Seite – wie Wasser, das man
+    den Berg hinaufpumpt, damit es später wieder herunterfließen kann.
+
+    Eine **Batterie** kann das nur einmal, ein **Akku** (Akkumulator, „Sammler“) lässt sich wieder aufladen.
+  - |
+    **Redoxreaktion:** Ein Stoff gibt Elektronen ab (**Oxidation**), ein anderer nimmt sie auf (**Reduktion**).
+    Beides passiert immer gleichzeitig.
+
+    - Die **Anode** ist die Elektrode, an der **oxidiert** wird – beim Entladen der Minuspol.
+    - Die **Kathode** ist die Elektrode, an der **reduziert** wird – beim Entladen der Pluspol.
+    - Dazwischen der **Elektrolyt**, der Ionen leitet, aber keine Elektronen, und ein **Separator**, der
+      Kurzschlüsse verhindert.
+
+    **Eselsbrücke:** **A**node – **O**xidation (zwei Vokale), **K**athode – **R**eduktion (zwei Konsonanten).
+
+    **Lithium-Ionen-Akku beim Entladen:** In der Graphit-Anode sitzen Lithium-Atome zwischen den Kohlenstoff-
+    Schichten. Jedes gibt ein Elektron ab ($\mathrm{Li \rightarrow Li^+ + e^-}$). Das Li⁺ wandert durch den
+    Elektrolyten zur Kathode aus einem Metalloxid (z. B. Lithium-Cobalt-Oxid), das Elektron fließt außen durchs
+    Gerät dorthin. Beim Laden läuft alles rückwärts.
+  - |
+    **Spannung:** Wie stark die beiden Seiten an den Elektronen „ziehen“, steht in der **elektrochemischen
+    Spannungsreihe**. Lithium gibt Elektronen besonders bereitwillig ab – deshalb liefert eine Lithium-Ionen-
+    Zelle rund **3,6–3,7 V**, eine Alkali-Batterie nur 1,5 V.
+
+    **Energie rechnen:** Energie (Wh) = Spannung (V) × Ladung (Ah). Ein Handy-Akku mit 3,7 V und 4000 mAh speichert
+    3,7 × 4 = **14,8 Wh** – damit könnte eine 10-W-LED-Lampe knapp anderthalb Stunden leuchten.
+
+    **Die Zitronenbatterie:** Ein verzinkter Nagel und eine Kupfermünze in einer Zitrone liefern knapp 1 V.
+    Die Energie kommt dabei **nicht** aus der Zitrone, sondern aus dem Zink, das sich auflöst (oxidiert) – der
+    Zitronensaft ist nur der Elektrolyt.
+
+    **Warum Akkus altern:**
+
+    - An der Anode wächst eine Schutzschicht (*SEI*), die bei jedem Zyklus etwas Lithium verbraucht.
+    - Sehr volle (100 %) oder sehr leere Akkus stehen unter chemischem Stress, Hitze beschleunigt alles.
+      Daher die Faustregel: am besten zwischen **20 und 80 %**, nicht in der Sonne laden.
+    - Schnellladen in der Kälte kann metallisches Lithium abscheiden (*Lithium-Plating*) – im schlimmsten Fall
+      wachsen Nadeln durch den Separator.
+
+    **Missverständnis:** Der „Memory-Effekt“ betraf alte Nickel-Cadmium-Akkus. Lithium-Ionen-Akkus muss man
+    nicht ganz leer machen – im Gegenteil, das schadet ihnen.
+  - |
+    **Anode beim Laden?** Streng elektrochemisch tauschen Anode und Kathode beim Laden die Rollen: Dann wird an der
+    Graphit-Elektrode reduziert. In der Akkutechnik heißt der Graphit trotzdem immer „Anode“ – benannt nach dem
+    Entladen. Daher stammen viele Verwirrungen in Schulbüchern.
+
+    **Thermisches Durchgehen:** Der Elektrolyt ist ein brennbares organisches Lösungsmittel mit einem
+    Lithiumsalz (meist LiPF₆). Wird eine Zelle beschädigt oder überhitzt, zersetzt sich die Kathode, setzt
+    Sauerstoff frei, und die Reaktion heizt sich selbst weiter auf (*thermal runaway*). Deshalb gehören
+    aufgeblähte Akkus sofort aus dem Gerät.
+
+    **Kathodenchemie im Wandel:** LCO (Lithium-Cobalt-Oxid) in Handys, NMC (Nickel-Mangan-Cobalt) in vielen
+    E-Autos, **LFP** (Lithium-Eisenphosphat) wird immer beliebter: etwas weniger Energie pro Kilogramm, aber
+    langlebiger, sicherer und ohne Cobalt. **Natrium-Ionen-Akkus** funktionieren nach demselben Prinzip mit
+    Natrium statt Lithium – billiger, schwerer, gut für stationäre Speicher.
+
+    **Festkörperakku:** Ersetzt den flüssigen Elektrolyten durch einen festen. Verspricht mehr Energie und kein
+    Brandrisiko – die Herausforderung ist, dass Ionen durch Feststoffe schlecht wandern.
+
+steps:
+  - type: explain
+    title: Ein Lithium-Ionen-Akku beim Entladen
+    body: Achte darauf, welchen Weg die Ionen nehmen – und welchen die Elektronen.
+    anim: battery
+
+  - type: choice
+    id: why-wire
+    question: Warum fließen die Elektronen außen durch das Gerät und nicht einfach innen durch den Akku?
+    options:
+      - Elektrolyt und Separator lassen nur Ionen durch, keine Elektronen.
+      - Elektronen sind zu groß für den Elektrolyten.
+      - Innen fließen sie auch, außen nur ein kleiner Teil.
+      - Das Kabel zieht sie magnetisch an.
+    answer: Elektrolyt und Separator lassen nur Ionen durch, keine Elektronen.
+    explain: Genau das macht den Akku nutzbar – der einzige Weg für die Elektronen führt durch dein Gerät. Ein innerer Kurzschluss (z. B. kaputter Separator) ist gefährlich.
+
+  - type: match
+    id: match-redox
+    question: Was gehört zusammen?
+    pairs:
+      - ['Oxidation', 'Elektronen abgeben']
+      - ['Reduktion', 'Elektronen aufnehmen']
+      - ['Anode', 'hier wird oxidiert']
+      - ['Kathode', 'hier wird reduziert']
+    explain: Eselsbrücke – Anode/Oxidation zwei Vokale, Kathode/Reduktion zwei Konsonanten.
+
+  - type: cloze
+    id: cloze-electrolyte
+    text: Zwischen den beiden Elektroden leitet der ___ die Ionen, aber keine Elektronen.
+    answer: [Elektrolyt]
+    hint: Ein Wort aus „Elektro-“ und griechisch *lytos*, lösbar.
+    explain: Im Lithium-Ionen-Akku ein organisches Lösungsmittel mit Lithiumsalz – brennbar, deshalb die Brandgefahr.
+
+  - type: order
+    id: order-discharge
+    question: Bring das Entladen eines Lithium-Ionen-Akkus in die richtige Reihenfolge.
+    items:
+      - Ein Lithium-Atom in der Graphit-Anode gibt ein Elektron ab.
+      - Das Li⁺-Ion wandert durch den Elektrolyten, das Elektron fließt außen durchs Gerät.
+      - Beide kommen an der Kathode an.
+      - Das Metalloxid der Kathode nimmt Ion und Elektron auf (Reduktion).
+
+  - type: number
+    id: watt-hours
+    question: Ein Powerbank-Akku hat 3,7 V und 10 000 mAh (= 10 Ah). Wie viele Wattstunden speichert er?
+    answer: 37
+    unit: Wh
+    hint: Wh = V × Ah.
+    explain: $3{,}7 \cdot 10 = 37$ Wh. Im Flugzeug sind ohne Genehmigung bis 100 Wh erlaubt – deshalb steht die Zahl auf jeder Powerbank.
+
+  - type: choice
+    id: lemon
+    question: Eine Zitrone mit Zinknagel und Kupfermünze bringt eine kleine LED zum Leuchten. Woher kommt die Energie?
+    options:
+      - aus dem Zink, das sich auflöst (oxidiert) – der Saft ist nur der Elektrolyt
+      - aus dem Zucker der Zitrone
+      - aus der Vitamin-C-Säure, die verbrennt
+      - aus der Wärme der Hand
+    answer: aus dem Zink, das sich auflöst (oxidiert) – der Saft ist nur der Elektrolyt
+    explain: Statt der Zitrone geht auch Salzwasser. Der Nagel wird mit der Zeit dünner, die Zitrone bleibt Zitrone.
+
+  - type: choice
+    id: care
+    question: Wie hält ein Handy-Akku am längsten?
+    options:
+      - meist zwischen 20 und 80 % laden, Hitze vermeiden
+      - immer ganz leer machen, bevor man lädt
+      - immer sofort auf 100 % laden und am Kabel lassen
+      - im Kühlschrank lagern und dort laden
+    answer: meist zwischen 20 und 80 % laden, Hitze vermeiden
+    explain: Ganz voll, ganz leer und heiß stressen die Zellchemie. „Ganz leer machen“ stammt vom Memory-Effekt alter Nickel-Cadmium-Akkus.
+
+  - type: cloze
+    id: cloze-akku
+    text: Eine Batterie kann man nur einmal entladen, einen ___ wieder aufladen.
+    answer: [Akku, Akkumulator]
+    hint: Lateinisch *accumulare* – anhäufen, sammeln.
+    explain: Fachlich heißen Batterien *Primärzellen*, Akkus *Sekundärzellen*.
+
+  - type: choice
+    id: voltage
+    question: Warum liefert eine Lithium-Ionen-Zelle mit rund 3,7 V mehr als doppelt so viel Spannung wie eine Alkali-Batterie (1,5 V)?
+    options:
+      - Lithium gibt Elektronen besonders bereitwillig ab – es hat das negativste Normalpotenzial aller Elemente.
+      - Lithium-Zellen sind größer.
+      - Weil der Elektrolyt flüssig ist.
+      - Das ist nur ein Marketing-Wert.
+    answer: Lithium gibt Elektronen besonders bereitwillig ab – es hat das negativste Normalpotenzial aller Elemente.
+    explain: Die Spannung hängt nur von den beteiligten Stoffen ab, nicht von der Größe. Die Größe bestimmt, wie viel Ladung (mAh) drin steckt.

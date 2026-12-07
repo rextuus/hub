@@ -102,3 +102,19 @@ Worauf achten:
   bestem Wissen, sind aber nicht aus einem Wörterbuch abgeschrieben.
 - Neue Kachel-Szene: ein Wörterbuch-Eintrag zu *diffamieren* baut sich auf.
 
+## Naturwissenschaft (07.12.2026)
+
+Neuer Bereich **„Natur“** – Konzept: `concept.md` → „Bereich ‚Natur‘“, Fragen: `rueckfragen.md` → N1–N2.
+Lokal: <http://localhost:8197/shellcraft/physics> und `/shellcraft/chemistry`.
+
+| Lektion | Aufgaben | Animation | Worauf achten |
+| --- | --- | --- | --- |
+| `physics/01-forces` – Die vier Grundkräfte | 9 | `forces` | Stärke-Angaben sind Größenordnungen; die schwache Kraft wird je nach Quelle mit 10⁻⁶ bis 10⁻¹³ angegeben |
+| `physics/02-particles` – Elementarteilchen | 9 | `standard-model` | Massen gerundet; „Higgs gibt nur ~1 % der Protonmasse“ |
+| `physics/03-relativity` – Relativitätstheorie | 9 | `light-clock` | GPS-Zahlen (−7/+45/+38 µs), Myonen, zwei Rechenaufgaben mit γ |
+| `chemistry/01-acids-bases` – Säuren und Basen | 9 | `proton-hop`, `ph-scale` | pH-Werte der Alltagsbeispiele sind typische Werte, keine Konstanten |
+| `chemistry/02-battery` – Wie ein Akku funktioniert | 9 | `battery` | Anode/Kathode beim Laden (Stufe 4), Pflege-Tipp 20–80 % |
+
+Die Animationen laufen in Schleife und stehen bei „Bewegung reduzieren“ still. Die Modul-Kacheln bekommen eigene
+Szenen (Atom mit kreisenden Elektronen, Becherglas mit Bläschen). Biologie steht als „bald“ da – siehe N1.
+

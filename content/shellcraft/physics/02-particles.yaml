@@ -1,0 +1,157 @@
+id: physics.particles
+title: Elementarteilchen – der Baukasten der Welt
+summary: Quarks, Leptonen, Botenteilchen und das Higgs – welche Teilchen es gibt und woraus du bestehst.
+
+levels:
+  - |
+    Wenn man einen Stuhl immer weiter zerlegt, landet man bei Molekülen, dann bei Atomen. Ein Atom ist ein
+    winziger **Kern** mit einer Wolke aus **Elektronen** drumherum. Der Kern besteht aus **Protonen** und
+    **Neutronen** – und die bestehen wiederum aus noch kleineren Teilchen, den **Quarks**.
+
+    Für alles, was du siehst und anfasst, reichen **drei** Bausteine:
+
+    - das **Up-Quark**,
+    - das **Down-Quark**
+    - und das **Elektron**.
+
+    Ein Proton sind zwei Up und ein Down, ein Neutron ein Up und zwei Down. Das ist dein ganzer Körper, dein
+    Handy, die Erde. Die Physik kennt zwar noch mehr Teilchen – aber die sind entweder kurzlebig oder huschen
+    unbemerkt durch alles hindurch.
+  - |
+    Das **Standardmodell** sortiert alle bekannten Elementarteilchen in drei Gruppen:
+
+    - **Quarks** (6): Up, Down, Charm, Strange, Top, Bottom. Sie kommen nie allein vor, sondern immer im Paket
+      (Proton = uud, Neutron = udd).
+    - **Leptonen** (6): Elektron, Myon, Tau und zu jedem ein **Neutrino**. Neutrinos haben fast keine Masse und
+      keine Ladung – rund 60 Milliarden davon aus der Sonne fliegen **jede Sekunde** durch deinen Daumennagel.
+    - **Botenteilchen** (Bosonen), die die Kräfte übertragen: Photon, Gluon, W und Z.
+    - Dazu das **Higgs-Boson**, 2012 am CERN entdeckt. Es gehört zum Higgs-Feld, das Teilchen ihre Masse gibt.
+
+    Quarks und Leptonen gibt es in **drei Generationen** (Spalten): Jede Generation ist eine schwerere Kopie der
+    ersten. Das Myon ist ein „schweres Elektron“, rund 200-mal schwerer. Zu jedem Teilchen gibt es außerdem ein
+    **Antiteilchen** mit umgekehrter Ladung – das Positron zum Elektron.
+  - |
+    **Ladungen rechnen:** Up-Quarks tragen +⅔, Down-Quarks −⅓ der Elementarladung.
+
+    - Proton uud: ⅔ + ⅔ − ⅓ = **+1**
+    - Neutron udd: ⅔ − ⅓ − ⅓ = **0**
+
+    **Warum sieht man keine einzelnen Quarks?** Die starke Kraft wird mit dem Abstand nicht schwächer, sondern
+    bleibt konstant – wie ein Gummiband. Zieht man zwei Quarks auseinander, steckt irgendwann so viel Energie im
+    „Band“, dass daraus ein neues Quark-Antiquark-Paar entsteht (*Confinement*). Man bekommt immer nur neue Pakete.
+
+    **Woher kommt die Masse?** Das Higgs-Feld gibt den Elementarteilchen ihre Masse – aber Up- und Down-Quarks
+    sind sehr leicht. Von der Masse eines Protons stammen nur rund **1 %** von den Quark-Massen. Der Rest ist
+    **Bewegungs- und Bindungsenergie** der Quarks und Gluonen, nach E = mc². Du wiegst also vor allem, weil in
+    dir gebundene Energie steckt.
+
+    **Missverständnis:** Das Higgs-Boson „gibt“ nicht selbst Masse; es ist die messbare Welle im Higgs-Feld –
+    so wie eine Welle im Wasser beweist, dass da Wasser ist.
+  - |
+    **Was das Standardmodell nicht erklärt:**
+
+    - **Dunkle Materie:** Galaxien drehen sich so, als gäbe es rund fünfmal mehr Masse als sichtbar. Kein
+      Teilchen des Standardmodells passt dazu.
+    - **Neutrinomassen:** Das Standardmodell sagte masselose Neutrinos voraus. Dass sie sich unterwegs ineinander
+      umwandeln (*Neutrino-Oszillation*, Nobelpreis 2015), geht nur mit Masse. Wie groß sie ist, weiß man nur
+      grob (unter etwa 1 eV).
+    - **Materie und Antimaterie:** Beim Urknall sollte von beidem gleich viel entstanden sein. Warum blieb ein
+      winziger Überschuss Materie übrig, aus dem wir bestehen?
+    - **Gravitation:** fehlt ganz.
+    - **Warum drei Generationen?** Niemand weiß es. Das Top-Quark ist so schwer wie ein Goldatom – rund 340 000-mal
+      schwerer als das Elektron. Woher diese Massen kommen, sagt die Theorie nicht, sie werden gemessen.
+
+    **Fermionen und Bosonen:** Quarks und Leptonen sind *Fermionen* (Spin ½) – zwei davon können nie im selben
+    Zustand sein (Pauli-Prinzip). Deshalb haben Atome Schalen, deshalb gibt es Chemie, deshalb ist Materie fest.
+    Bosonen (Spin 1, Higgs Spin 0) dürfen sich stapeln – ein Laser ist ein Haufen Photonen im selben Zustand.
+
+steps:
+  - type: explain
+    title: Das Standardmodell
+    body: Die ganze bekannte Materie und drei der vier Kräfte – in einer Tabelle.
+    anim: standard-model
+
+  - type: choice
+    id: proton
+    question: Woraus besteht ein Proton?
+    options:
+      - zwei Up-Quarks und einem Down-Quark
+      - einem Up-Quark und zwei Down-Quarks
+      - drei Elektronen
+      - einem Quark und einem Gluon
+    answer: zwei Up-Quarks und einem Down-Quark
+    explain: uud – Ladung ⅔ + ⅔ − ⅓ = +1. Das Neutron ist udd und damit neutral.
+
+  - type: match
+    id: match-groups
+    question: Was passt zu welchem Teilchen?
+    pairs:
+      - ['Elektron', 'Lepton']
+      - ['Charm', 'Quark']
+      - ['Photon', 'Botenteilchen']
+      - ['Higgs', 'gibt Teilchen über sein Feld Masse']
+
+  - type: number
+    id: neutron-charge
+    question: Ein Up-Quark hat die Ladung $+\tfrac{2}{3}$, ein Down-Quark $-\tfrac{1}{3}$. Welche Ladung hat ein Teilchen aus **uud**?
+    answer: 1
+    hint: Einfach zusammenzählen – zwei Mal Up, einmal Down.
+    explain: $\tfrac{2}{3} + \tfrac{2}{3} - \tfrac{1}{3} = 1$ – das ist das Proton.
+
+  - type: choice
+    id: everyday
+    question: Welche Elementarteilchen brauchst du, um alle Atome in deinem Körper zu bauen?
+    options:
+      - Up-Quark, Down-Quark und Elektron
+      - alle 17 Teilchen des Standardmodells
+      - Proton, Neutron und Elektron – die sind elementar
+      - nur Elektronen und Photonen
+    answer: Up-Quark, Down-Quark und Elektron
+    explain: Proton und Neutron sind nicht elementar – sie bestehen aus Quarks. Die anderen Generationen zerfallen in Bruchteilen von Sekunden.
+
+  - type: choice
+    id: neutrino
+    question: Rund 60 Milliarden Neutrinos aus der Sonne fliegen jede Sekunde durch deinen Daumennagel. Warum merkst du nichts?
+    options:
+      - Sie haben keine Ladung und fast keine Masse – sie spüren nur die schwache Kraft und fliegen einfach durch.
+      - Die Haut schirmt sie ab.
+      - Nachts sind es keine, und tagsüber ist man daran gewöhnt.
+      - Sie sind zu langsam, um etwas anzustoßen.
+    answer: Sie haben keine Ladung und fast keine Masse – sie spüren nur die schwache Kraft und fliegen einfach durch.
+    explain: Neutrinos durchqueren sogar die ganze Erde – nachts kommen sie von unten. Ein Neutrino-Detektor braucht deshalb tausende Tonnen Wasser oder Eis.
+
+  - type: cloze
+    id: cloze-generations
+    text: Das Myon ist wie ein schweres Elektron – es gehört zur zweiten ___ der Leptonen.
+    answer: [Generation]
+    hint: Die drei Spalten der Tabelle.
+    explain: Drei Generationen, jede schwerer als die vorige. Warum es genau drei sind, weiß niemand.
+
+  - type: choice
+    id: mass
+    question: Woher kommt der größte Teil der Masse eines Protons?
+    options:
+      - aus der Bewegungs- und Bindungsenergie der Quarks und Gluonen
+      - aus den Massen der drei Quarks, die das Higgs-Feld liefert
+      - aus den Elektronen um den Kern
+      - aus dem Higgs-Boson im Inneren
+    answer: aus der Bewegungs- und Bindungsenergie der Quarks und Gluonen
+    explain: Die Quark-Massen machen nur rund 1 % aus. Der Rest ist Energie, die nach $E = mc^2$ als Masse wirkt.
+
+  - type: cloze
+    id: cloze-antiparticle
+    text: Das Antiteilchen des Elektrons heißt ___ – gleiche Masse, aber positive Ladung.
+    answer: [Positron]
+    hint: positiv + Elektron.
+    explain: Trifft ein Positron auf ein Elektron, zerstrahlen beide in Photonen. Genutzt wird das in der PET-Untersuchung im Krankenhaus.
+
+  - type: choice
+    id: confinement
+    question: Warum hat noch nie jemand ein einzelnes Quark gesehen?
+    options:
+      - Zieht man Quarks auseinander, entsteht aus der Energie ein neues Quark-Paar – man bekommt immer nur neue Pakete.
+      - Quarks sind zu klein für jedes Mikroskop, aber man könnte sie isolieren.
+      - Quarks gibt es nur in der Theorie.
+      - Einzelne Quarks zerfallen sofort in Elektronen.
+    answer: Zieht man Quarks auseinander, entsteht aus der Energie ein neues Quark-Paar – man bekommt immer nur neue Pakete.
+    explain: Das nennt man *Confinement* (Einschluss). Die starke Kraft wirkt wie ein Gummiband, das nicht schwächer wird.

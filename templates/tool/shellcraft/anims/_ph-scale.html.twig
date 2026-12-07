@@ -1,0 +1,15 @@
+{# pH-Skala mit Alltagsbeispielen (anim: ph-scale). Jede Stufe ist ein Faktor 10. #}
+{% set marks = [[1.5, 'Magensaft'], [2, 'Zitrone'], [5, 'Kaffee'], [7, 'Wasser'], [7.4, 'Blut'], [8.3, 'Natron'], [10, 'Seifenlauge'], [13, 'Abflussreiniger']] %}
+<figure class="sc-sci sc-sci--ph">
+    <div class="sc-ph">
+        <div class="sc-ph__bar"></div>
+        <div class="sc-ph__ticks">{% for i in 0..14 %}<span style="--x: {{ i / 14 * 100 }}">{{ i }}</span>{% endfor %}</div>
+        {% for m in marks %}
+            <span class="sc-ph__mark sc-ph__mark--{{ loop.index is odd ? 'up' : 'down' }}" style="--x: {{ m[0] / 14 * 100 }}; --i: {{ loop.index0 }}">
+                <i></i>{{ m[1] }} <em>{{ m[0]|number_format(m[0] == m[0]|round ? 0 : 1, ',') }}</em>
+            </span>
+        {% endfor %}
+        <div class="sc-ph__ends"><span>← sauer</span><span>neutral</span><span>basisch →</span></div>
+    </div>
+    <figcaption>pH 7 ist neutral. Jede Stufe nach unten heißt <b>zehnmal</b> mehr H₃O⁺ – Zitronensaft (pH 2) enthält also rund tausendmal mehr H₃O⁺ als Kaffee (pH 5).</figcaption>
+</figure>

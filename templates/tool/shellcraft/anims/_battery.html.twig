@@ -1,0 +1,27 @@
+{# Lithium-Ionen-Akku beim Entladen (anim: battery): Li⁺ wandern innen durch den Elektrolyten zur Kathode,
+   Elektronen außen durch das Kabel – unterwegs leuchtet die Lampe. Beim Laden läuft alles rückwärts. #}
+<figure class="sc-sci sc-sci--battery">
+    <svg viewBox="0 0 420 235" role="img" aria-label="Akku beim Entladen: Lithium-Ionen wandern von der Graphit-Anode durch den Elektrolyten zur Metalloxid-Kathode, Elektronen fließen außen durch eine Lampe.">
+        <path d="M80 92 V40 H340 V92" class="sc-sci__wire"/>
+        <circle cx="210" cy="40" r="15" class="sc-sci__lamp-glow sc-sci-glow"/>
+        <circle cx="210" cy="40" r="10" class="sc-sci__lamp"/>
+        <text x="210" y="20" class="sc-sci__tiny">Verbraucher</text>
+        {% for d in [0, 1, 2, 3] %}
+            <g class="sc-sci-electron" style="animation-delay: -{{ d * 0.75 }}s"><circle cx="80" cy="92" r="4" class="sc-sci__electron"/></g>
+        {% endfor %}
+        <text x="140" y="34" class="sc-sci__tiny">e⁻ →</text>
+
+        <rect x="120" y="95" width="180" height="120" class="sc-sci__electrolyte"/>
+        <line x1="210" y1="95" x2="210" y2="215" class="sc-sci__separator"/>
+        <rect x="40" y="95" width="80" height="120" rx="4" class="sc-sci__anode"/>
+        {% for y in [108, 124, 140, 156, 172, 188, 204] %}<line x1="48" y1="{{ y }}" x2="112" y2="{{ y }}" class="sc-sci__layer"/>{% endfor %}
+        <rect x="300" y="95" width="80" height="120" rx="4" class="sc-sci__cathode"/>
+        {% for row in [[118, 0], [150, 1.1], [182, 0.5], [134, 1.7], [198, 2.3]] %}
+            <g class="sc-sci-ion" style="animation-delay: -{{ row[1] }}s"><circle cx="122" cy="{{ row[0] }}" r="7" class="sc-sci__ion"/><text x="122" y="{{ row[0] + 3 }}" class="sc-sci__micro">Li⁺</text></g>
+        {% endfor %}
+        <text x="80" y="230" class="sc-sci__tiny">Anode (−) Graphit</text>
+        <text x="210" y="230" class="sc-sci__tiny">Elektrolyt · Separator</text>
+        <text x="340" y="230" class="sc-sci__tiny">Kathode (+) Metalloxid</text>
+    </svg>
+    <figcaption><b>Entladen:</b> Lithium gibt an der Anode ein Elektron ab. Das Ion (Li⁺) wandert innen zur Kathode, das Elektron muss außen herum – durch dein Handy. <b>Laden</b> drückt beides zurück.</figcaption>
+</figure>

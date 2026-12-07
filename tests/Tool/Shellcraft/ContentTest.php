@@ -47,6 +47,11 @@ final class ContentTest extends KernelTestCase
         yield 'order: zu kurz' => [['steps' => [['type' => 'order', 'id' => 'o', 'items' => ['a', 'b']]]] + $ok, '3 bis 8'];
         yield 'match: doppelt' => [['steps' => [['type' => 'match', 'id' => 'm', 'pairs' => [['a', 'x'], ['b', 'x']]]]] + $ok, 'doppelte'];
         yield 'spot: Zeile gibt es nicht' => [['steps' => [['type' => 'spot', 'id' => 's', 'code' => "a\nb", 'answer' => 3]]] + $ok, '1–2'];
+        // Bereiche „Sprache“ und „Natur“
+        yield 'cloze: keine Lücke' => [['steps' => [['type' => 'cloze', 'id' => 'c', 'text' => 'Ohne Lücke.', 'answer' => 'x']]] + $ok, 'genau eine Lücke'];
+        yield 'cloze: zwei Lücken' => [['steps' => [['type' => 'cloze', 'id' => 'c', 'text' => '___ und ___', 'answer' => 'x']]] + $ok, 'genau eine Lücke'];
+        yield 'write: Stamm zu kurz' => [['steps' => [['type' => 'write', 'id' => 'w', 'task' => 't', 'use' => 'ab', 'solution' => 's']]] + $ok, 'Wortstamm'];
+        yield 'anim: unbekannt' => [['steps' => [['type' => 'explain', 'body' => 'x', 'anim' => 'feuerwerk']]] + $ok, 'anim „feuerwerk“ gibt es nicht'];
         yield 'spot: unbekannte Sprache' => [['steps' => [['type' => 'spot', 'id' => 's', 'code' => 'a', 'answer' => 1, 'language' => 'cobol']]] + $ok, 'language muss'];
     }
 

@@ -131,6 +131,29 @@ modules:
     icon: lucide:dices
     color: '#c9a99a'
 
+  # ---------------------------------------------------------------- Bereich „Natur“ (area: natur)
+  # Naturwissenschaft als Allgemeinbildung: immer ein Alltagsbeispiel, gern mit Animation (anim:, siehe inhalte.md).
+  - id: physics
+    area: natur
+    title: Physik
+    description: Die vier Grundkräfte, die Bausteine der Materie und warum bewegte Uhren langsamer gehen.
+    icon: lucide:atom
+    color: '#8fb3cf'
+
+  - id: chemistry
+    area: natur
+    title: Chemie
+    description: Säuren und Basen, Redoxreaktionen und was in einem Akku eigentlich passiert.
+    icon: lucide:flask-conical
+    color: '#93bd9a'
+
+  - id: biology
+    area: natur
+    title: Biologie
+    description: Vom Molekül bis zum Ökosystem – Niveau wird noch abgestimmt.
+    icon: lucide:dna
+    color: '#c591ad'
+
   # ---------------------------------------------------------------- Bereich „Sprache“ (area: sprache)
   # Fremdwörter, die man kennen sollte. Aufgabentypen cloze (Lückentext) und write (eigener Satz), dazu choice und
   # match. Das Popup „Fremdwort des Tages“ wählt aus allen Aufgaben dieses Bereichs (WordService).

@@ -44,6 +44,12 @@ final readonly class Lesson
             3 => 'Herkunft, Wortfamilie und womit man sie leicht verwechselt.',
             4 => 'Ton und Feinheiten – und wann man das Wort besser lässt.',
         ],
+        Module::NATUR => [
+            1 => 'Ohne Formeln – mit einem Beispiel aus dem Alltag.',
+            2 => 'Die Begriffe und wie es abläuft, damit du es erklären kannst.',
+            3 => 'Genauer hingeschaut: Zahlen, Formeln und typische Missverständnisse.',
+            4 => 'Was die Forschung heute weiß – und was noch offen ist.',
+        ],
     ];
 
     /**

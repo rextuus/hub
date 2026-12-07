@@ -597,6 +597,29 @@ Claude hat dazu entschieden:
 - **Seite „Fremdwörter üben“** (`/shellcraft/wort`): fünf Aufgaben nach derselben Auswahl, im normalen Player.
   Erreichbar aus dem Popup und von der Modulseite.
 
+## Bereich „Natur“: Naturwissenschaft als Allgemeinbildung (Wunsch vom 07.12.2026)
+
+Wunsch: Allgemeinbildung in den Naturwissenschaften – von „Wie funktioniert ein Akku?“ und Säure-Base-Reaktionen
+bis zur Relativitätstheorie, den Elementarteilchen und den vier Grundkräften. Immer mit einem **guten Beispiel aus
+dem Alltag** und gern mit **Animationen**. Hintergrund: Biologie-Studium, Interesse an allen Naturwissenschaften.
+Claude hat dazu entschieden:
+
+- **Fünfter Bereich** `area: natur` mit eigener Reihe auf der Übersicht (`$ whatis universum`). Gleiche Mechanik
+  wie überall (vier Erklär-Stufen, XP, Wiederholung). Erste Module: **Physik** (`physics`) und **Chemie**
+  (`chemistry`); Biologie folgt, wenn das Niveau geklärt ist (siehe `rueckfragen.md`, N1).
+- **Erste Lektionen:** Physik 1 *Die vier Grundkräfte*, Physik 2 *Elementarteilchen*, Physik 3
+  *Relativitätstheorie*, Chemie 1 *Säuren und Basen*, Chemie 2 *Wie ein Akku funktioniert*.
+- **Jede Erklärung hängt an einem Alltagsbeispiel** (der Stuhl, durch den man nicht fällt; GPS, das ohne
+  Relativitätstheorie täglich kilometerweit danebenläge; Natron gegen Sodbrennen; der Handy-Akku beim Laden).
+- **Animationen:** neues optionales Feld `anim:` an `explain` und `choice`. Es nennt eine fertige Szene aus
+  `templates/tool/shellcraft/anims/` (HTML/CSS wie die Kachel-Szenen, kein JS, läuft in Schleife, mit
+  `prefers-reduced-motion` angehalten). Erste Szenen: `forces` (vier Kräfte nebeneinander), `standard-model`
+  (Teilchen-Tabelle baut sich auf), `light-clock` (Lichtuhr: ruhend vs. bewegt → Zeitdilatation), `proton-hop`
+  (ein Proton springt von der Säure zum Wasser), `ph-scale` (pH-Skala mit Alltagsbeispielen), `battery`
+  (Lithium-Ionen und Elektronen beim Entladen). `validate` kennt die Liste und meldet Tippfehler.
+- **Aufgaben:** vor allem `choice`, `match`, `order` (z. B. Kräfte nach Stärke), `cloze` (Fachbegriffe) und
+  `number` für kleine Rechnungen im Kopf (pH-Wert, Zeitdilatation, Wattstunden). Formeln wie im Bereich Mathe.
+
 ## Phasen
 
 **Vorab:** Registrierung mit Einladungscode und Anzeigename (siehe „Benutzer & Registrierung“).
