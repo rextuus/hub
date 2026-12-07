@@ -38,6 +38,12 @@ final readonly class Lesson
             3 => 'Mehr Werkzeuge, typische Aufgaben und Stolperfallen.',
             4 => 'Hintergründe, Herleitungen und Stoff für Fortgeschrittene.',
         ],
+        Module::SPRACHE => [
+            1 => 'Die Wörter in Alltagssprache – was sie meinen, ganz ohne Fachbegriffe.',
+            2 => 'Bedeutung und ein Beispielsatz zu jedem Wort.',
+            3 => 'Herkunft, Wortfamilie und womit man sie leicht verwechselt.',
+            4 => 'Ton und Feinheiten – und wann man das Wort besser lässt.',
+        ],
     ];
 
     /**

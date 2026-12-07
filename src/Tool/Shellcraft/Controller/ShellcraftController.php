@@ -28,7 +28,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class ShellcraftController extends AbstractController
 {
     /** Diese Namen dürfen keine Modul-IDs sein (ContentRepository prüft das). */
-    public const array RESERVED = ['review', 'leaderboard', 'stats', 'settings', 'willkommen'];
+    public const array RESERVED = ['review', 'leaderboard', 'stats', 'settings', 'willkommen', 'wort'];
 
     public function __construct(
         private readonly ContentRepository $content,
@@ -72,6 +72,19 @@ final class ShellcraftController extends AbstractController
         ]));
     }
 
+    /** Fremdwörter üben: fünf Aufgaben aus dem Bereich Sprache (WordService::pick). */
+    #[Route('/wort', name: 'app_shellcraft_words', methods: ['GET'])]
+    public function words(): Response
+    {
+        $this->currentUser();
+
+        return $this->private($this->render('tool/shellcraft/player.html.twig', [
+            'lessonId' => '',
+            'mode' => 'words',
+            'title' => 'Fremdwörter üben',
+        ]));
+    }
+
     #[Route('/leaderboard', name: 'app_shellcraft_leaderboard', methods: ['GET'])]
     public function leaderboard(Request $request, LeaderboardService $leaderboard): Response
     {
@@ -96,7 +109,9 @@ final class ShellcraftController extends AbstractController
         $profile = $this->progress->profile($user);
         $profile->setShowOnLeaderboard($request->request->getBoolean('showOnLeaderboard'));
         if ($request->request->has('dailyGoal')) {
+            // nur das Formular in der Statistik hat diese Felder (die Rangliste schickt nur showOnLeaderboard)
             $profile->setDailyGoal($request->request->getInt('dailyGoal', $profile->getDailyGoal()));
+            $profile->setWordPopup($request->request->getBoolean('wordPopup'));
         }
         $em->flush();
 

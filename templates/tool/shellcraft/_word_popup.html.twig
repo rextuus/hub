@@ -1,0 +1,20 @@
+{# Popup „Fremdwort des Tages“ (docs/shellcraft/concept.md → Bereich „Sprache“): höchstens einmal am Tag, beim
+   ersten Aufruf einer Seite mit Statusleiste. Ob es kommt, entscheidet WordService::takePopup – die Aufgabe wird
+   direkt hier im kompakten Player gelöst. #}
+{% set wordExercise = sc_word_popup() %}
+{% if wordExercise %}
+    <dialog class="sc-popup" aria-labelledby="sc-popup-title" {{ stimulus_controller('shellcraft-popup') }} data-action="click->shellcraft-popup#backdrop">
+        <div class="sc-popup__inner">
+            <div class="sc-popup__head">
+                <h2 class="sc-popup__title" id="sc-popup-title">{{ ux_icon('lucide:languages') }} Fremdwort des Tages</h2>
+                <button type="button" class="sc-popup__x" data-action="shellcraft-popup#close" aria-label="Schließen">{{ ux_icon('lucide:x') }}</button>
+            </div>
+            {{ component('ShellcraftPlayer', {mode: 'words', queue: [wordExercise], compact: true}) }}
+            <p class="sc-popup__foot">
+                <button type="button" class="sc-link" data-action="shellcraft-popup#close">Heute nicht</button>
+                <span>·</span>
+                <a class="sc-link" href="{{ path('app_shellcraft_stats') }}#fremdwort-popup">Popup abschalten</a>
+            </p>
+        </div>
+    </dialog>
+{% endif %}

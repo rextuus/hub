@@ -28,6 +28,23 @@ class ShellcraftAttemptRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
+    /** @param list<string> $lessonIds Antworten (richtig oder falsch) seit $since in diesen Lektionen */
+    public function countSinceInLessons(User $user, \DateTimeImmutable $since, array $lessonIds): int
+    {
+        if ([] === $lessonIds) {
+            return 0;
+        }
+
+        return (int) $this->createQueryBuilder('a')
+            ->select('COUNT(a.id)')
+            ->where('a.user = :user AND a.createdAt >= :since AND a.lessonId IN (:lessons)')
+            ->setParameter('user', $user)
+            ->setParameter('since', $since)
+            ->setParameter('lessons', $lessonIds)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
     /** @return array<int, int> User-ID → XP seit $since (nur wer Punkte hat), absteigend */
     public function xpByUserSince(\DateTimeImmutable $since): array
     {

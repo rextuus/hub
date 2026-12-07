@@ -28,6 +28,8 @@ final class LessonParser
         Step::MATCH => ['type', 'id', 'question', 'pairs', 'hint', 'explain'],
         Step::SPOT => ['type', 'id', 'question', 'language', 'file', 'code', 'answer', 'hint', 'explain'],
         Step::NUMBER => ['type', 'id', 'question', 'graph', 'answer', 'tolerance', 'unit', 'solution', 'hint', 'explain'],
+        Step::CLOZE => ['type', 'id', 'text', 'answer', 'hint', 'explain'],
+        Step::WRITE => ['type', 'id', 'task', 'use', 'min_words', 'solution', 'hint', 'explain'],
     ];
 
     public const array LANGUAGES = ['yaml', 'make', 'ini', 'dockerfile', 'sh', 'text', 'http', 'json'];
@@ -165,6 +167,8 @@ final class LessonParser
             Step::MATCH => $this->match($s, $lessonId, $id, $at, $common),
             Step::SPOT => $this->spot($s, $lessonId, $id, $at, $common),
             Step::NUMBER => $this->number($s, $lessonId, $id, $at, $common),
+            Step::CLOZE => $this->cloze($s, $lessonId, $id, $at, $common),
+            Step::WRITE => $this->write($s, $lessonId, $id, $at, $common),
         };
     }
 
@@ -346,6 +350,59 @@ final class LessonParser
             tolerance: null === $tolerance ? null : (float) $tolerance,
             unit: $this->string($s, 'unit', $at, required: false),
             graph: isset($s['graph']) ? Graph::normalize($s['graph'], $at) : null,
+            hint: $common['hint'], explain: $common['explain'],
+        );
+    }
+
+    /**
+     * cloze: ein Satz mit genau einer Lücke (___); answer sind die akzeptierten Formen, die erste ist die Lösung.
+     *
+     * @param array<mixed>               $s
+     * @param array<string, string|null> $common
+     */
+    private function cloze(array $s, string $lessonId, string $id, string $at, array $common): Step
+    {
+        $text = (string) $this->string($s, 'text', $at);
+        $text = (string) preg_replace('/_{3,}/', Step::GAP, $text);
+        if (1 !== substr_count($text, Step::GAP)) {
+            throw new ContentException($at.': text braucht genau eine Lücke (___).');
+        }
+        $answers = $s['answer'] ?? null;
+        $answers = $this->texts(\is_array($answers) ? $answers : [$answers], 1, 8, $at.' answer');
+
+        return new Step(Step::CLOZE, $lessonId, $id,
+            text: $text,
+            answers: $answers,
+            solution: $answers[0],
+            hint: $common['hint'], explain: $common['explain'],
+        );
+    }
+
+    /**
+     * write: selbst einen Satz formulieren, in dem einer der Wortstämme aus use vorkommt.
+     *
+     * @param array<mixed>               $s
+     * @param array<string, string|null> $common
+     */
+    private function write(array $s, string $lessonId, string $id, string $at, array $common): Step
+    {
+        $use = $s['use'] ?? null;
+        $stems = $this->texts(\is_array($use) ? $use : [$use], 1, 6, $at.' use');
+        foreach ($stems as $stem) {
+            if (mb_strlen($stem) < 3 || preg_match('/\s/u', $stem)) {
+                throw new ContentException(\sprintf('%s: use „%s“ ist ein Wortstamm ohne Leerzeichen, mindestens 3 Zeichen.', $at, $stem));
+            }
+        }
+        $min = $s['min_words'] ?? 5;
+        if (!\is_int($min) || $min < 1 || $min > 40) {
+            throw new ContentException($at.': min_words ist eine Zahl von 1 bis 40.');
+        }
+
+        return new Step(Step::WRITE, $lessonId, $id,
+            text: $this->string($s, 'task', $at),
+            solution: $this->string($s, 'solution', $at),
+            stems: $stems,
+            minWords: $min,
             hint: $common['hint'], explain: $common['explain'],
         );
     }

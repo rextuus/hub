@@ -10,7 +10,8 @@ final readonly class Module
     public const string TERMINAL = 'terminal';
     public const string WISSEN = 'wissen';
     public const string MATHE = 'mathe';
-    public const array AREAS = [self::TERMINAL, self::WISSEN, self::MATHE];
+    public const string SPRACHE = 'sprache';
+    public const array AREAS = [self::TERMINAL, self::WISSEN, self::MATHE, self::SPRACHE];
 
     /** @param list<Lesson> $lessons */
     public function __construct(

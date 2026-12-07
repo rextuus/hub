@@ -12,6 +12,9 @@
             <p class="sc-eyebrow">$ cd module/{{ module.id }}</p>
             <h1 class="sc-h1">{{ module.title }}</h1>
             <p class="sc-lead">{{ module.description }}</p>
+            {% if module.area == 'sprache' and lessons is not empty %}
+                <a class="sc-btn sc-btn--outline sc-modhead__action" href="{{ path('app_shellcraft_words') }}">{{ ux_icon('lucide:shuffle') }} Fremdwörter üben – fünf gemischte Aufgaben</a>
+            {% endif %}
         </div>
     </header>
 

@@ -52,6 +52,14 @@ class ShellcraftProfile
     #[ORM\Column(type: Types::SMALLINT, options: ['default' => self::DEFAULT_DAILY_GOAL])]
     private int $dailyGoal = self::DEFAULT_DAILY_GOAL;
 
+    /** Popup „Fremdwort des Tages“ zeigen (abschaltbar in der Statistik). */
+    #[ORM\Column(options: ['default' => true])]
+    private bool $wordPopup = true;
+
+    /** Tag (Europe/Berlin), an dem das Popup zuletzt kam – höchstens einmal am Tag. */
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $wordPopupOn = null;
+
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
@@ -157,6 +165,30 @@ class ShellcraftProfile
     public function setDailyGoal(int $goal): static
     {
         $this->dailyGoal = max(1, min(100, $goal));
+
+        return $this;
+    }
+
+    public function isWordPopup(): bool
+    {
+        return $this->wordPopup;
+    }
+
+    public function setWordPopup(bool $show): static
+    {
+        $this->wordPopup = $show;
+
+        return $this;
+    }
+
+    public function getWordPopupOn(): ?\DateTimeImmutable
+    {
+        return $this->wordPopupOn;
+    }
+
+    public function setWordPopupOn(?\DateTimeImmutable $day): static
+    {
+        $this->wordPopupOn = $day;
 
         return $this;
     }

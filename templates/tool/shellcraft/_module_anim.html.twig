@@ -191,6 +191,14 @@
             <i class="sc-a" style="--k: sc-in-{{ (loop.index0 * 5) }}; --from: scaleY(0); height: {{ (p / 252 * 100)|round }}%"></i>
         {% endfor %}
     </div>
+{% elseif id == 'words' %}
+    <span class="sc-anim__cmd"><b>$</b> dict diffamieren</span>
+    <div class="sc-dict">
+        <span class="sc-dict__word sc-a" style="--k: sc-in-0; --from: translateY(4px)">dif·fa·mie·ren <em>Verb</em></span>
+        <span class="sc-a" style="--k: sc-in-15; --from: translateX(-6px)"><i>1</i> schlechtmachen, verleumden</span>
+        <span class="sc-a" style="--k: sc-in-30; --from: translateX(-6px)"><i>lat.</i> diffamare – „in Verruf bringen“</span>
+        <span class="sc-dict__ex sc-a" style="--k: sc-in-45; --from: none">„Wer mich diffamiert, …“</span>
+    </div>
 {% else %}
     <span class="sc-anim__icon">{{ ux_icon(module.icon) }}</span>
 {% endif %}

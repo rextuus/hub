@@ -13,7 +13,7 @@
 
 {% block body %}
     <div class="sc-shell" {{ stimulus_controller('shellcraft-keys')|stimulus_controller('shellcraft-math', {css: asset('lib/katex/katex.min.css')}) }}>
-        {% block statusbar %}{{ include('tool/shellcraft/_statusbar.html.twig') }}{% endblock %}
+        {% block statusbar %}{{ include('tool/shellcraft/_statusbar.html.twig') }}{{ include('tool/shellcraft/_word_popup.html.twig') }}{% endblock %}
         {% block main %}
             <main class="sc-main" id="sc-main">{% block content %}{% endblock %}</main>
         {% endblock %}

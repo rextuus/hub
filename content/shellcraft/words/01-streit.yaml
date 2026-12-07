@@ -1,0 +1,169 @@
+id: words.streit
+title: Streiten und Reden
+summary: diffamieren, polemisch, insinuieren, relativieren, süffisant, lapidar, eloquent, Euphemismus – Wörter für Wortgefechte.
+
+levels:
+  - |
+    Acht Wörter für alles, was beim Reden und Streiten passiert – ganz einfach gesagt:
+
+    - **diffamieren** – jemanden mit Lügen oder Gemeinheiten schlechtmachen, damit andere schlecht über ihn denken.
+    - **polemisch** – so, wie jemand streitet, der austeilen will statt überzeugen: scharf, spitz, unfair.
+    - **insinuieren** – etwas Böses andeuten, ohne es direkt zu sagen („Ich sag ja nichts, aber …“).
+    - **relativieren** – etwas kleiner machen, als es ist („So schlimm war das doch gar nicht“).
+    - **süffisant** – mit einem überlegenen, spöttischen Grinsen.
+    - **lapidar** – ganz kurz und knapp, ohne viele Worte.
+    - **eloquent** – jemand, der richtig gut reden kann.
+    - **Euphemismus** – ein schönes Wort für eine unschöne Sache („freigestellt“ statt „gefeuert“).
+  - |
+    Die acht Wörter mit Wortart und je einem Beispielsatz:
+
+    - **diffamieren** (Verb): verleumden, öffentlich herabsetzen. *„Die Kampagne sollte die Kandidatin diffamieren.“*
+      Dazu: die **Diffamierung**.
+    - **polemisch** (Adjektiv): scharf und unsachlich angreifend. *„Sein Kommentar war polemisch, aber nicht
+      falsch.“* Dazu: die **Polemik**.
+    - **insinuieren** (Verb): unterstellen, durch Andeutungen nahelegen. *„Er insinuierte, sie habe abgeschrieben.“*
+    - **relativieren** (Verb): in Beziehung setzen und dadurch abschwächen. *„Die Zahlen relativieren den Erfolg.“*
+    - **süffisant** (Adjektiv): selbstgefällig-spöttisch. *„Sie lächelte süffisant, als er sich verhaspelte.“*
+    - **lapidar** (Adjektiv): kurz und bündig, fast schon trocken. *„‚Geht nicht‘, war die lapidare Antwort.“*
+    - **eloquent** (Adjektiv): redegewandt. *„Eine eloquente Rednerin überzeugt auch Skeptiker.“*
+    - **Euphemismus** (Nomen, der): beschönigender Ausdruck. *„‚Negatives Wachstum‘ ist ein Euphemismus für
+      Schrumpfen.“*
+  - |
+    **Herkunft und Verwandte** – wer die Wurzel kennt, vergisst das Wort nicht mehr:
+
+    - **diffamieren** – lateinisch *diffamare*, „ein Gerücht unter die Leute bringen“; drin steckt *fama*
+      (Gerücht, Ruf). Verwandt: *infam* (niederträchtig).
+    - **polemisch** – griechisch *polemos*, der Krieg. Polemik ist Krieg mit Worten.
+    - **insinuieren** – lateinisch *insinuare*, „in den Busen stecken, einschmeicheln“: etwas schleicht sich in den
+      Kopf des Zuhörers. Das Nomen ist die *Insinuation*.
+    - **relativieren** – zu *relativ*: etwas ist nur „im Verhältnis zu“ etwas anderem groß oder klein.
+    - **süffisant** – französisch *suffisant*, „genügend“ – und daraus „selbstgenügsam, selbstgefällig“.
+    - **lapidar** – lateinisch *lapis*, der Stein: so knapp wie eine Inschrift, die in Stein gemeißelt ist.
+    - **eloquent** – lateinisch *eloqui*, „heraussprechen“. Das Nomen: die *Eloquenz*.
+    - **Euphemismus** – griechisch *eu* (gut) + *phēmē* (Rede). Das Gegenteil heißt **Dysphemismus**
+      („Bullenwagen“ statt „Polizeiauto“).
+
+    **Verwechslungsgefahr:** *lapidar* heißt **knapp**, nicht „lässig“ oder „belanglos“. *Relativieren* ist nicht
+    automatisch schlecht – Zahlen in Beziehung setzen ist oft nur fair. *Insinuieren* ist nicht *suggerieren*:
+    Suggerieren ist neutraler („etwas nahelegen“), insinuieren klingt nach Unterstellung.
+  - |
+    **Ton und Feinheiten:**
+
+    - *Diffamieren* ist ein starker Vorwurf – juristisch nah an **übler Nachrede** und **Verleumdung**. Wer sagt
+      „Sie diffamieren mich“, eröffnet keinen Smalltalk.
+    - *Polemisch* ist fast immer Kritik am Stil („Das ist mir zu polemisch“). Eine Polemik als Textform kann aber
+      auch gekonnt und gewollt sein – Satiriker leben davon.
+    - *Süffisant* beschreibt fast immer andere. Wer sich selbst süffisant nennt, wirkt – genau: süffisant.
+    - *Eloquent* ist ein Kompliment, kann aber mitschwingen lassen: „redet gut – aber sagt er auch etwas?“
+    - Ein *Euphemismus* ist nicht immer Schönfärberei: „eingeschlafen“ statt „gestorben“ ist Rücksicht. Bei
+      „Kollateralschaden“ dagegen lohnt das Misstrauen.
+    - Wer gebildet streiten will, sagt lieber *„Sie unterstellen mir …“* als *„Sie insinuieren …“* – dasselbe,
+      aber ohne dass es nach Bildungsprotzerei klingt. Ein gut gesetztes Fremdwort wirkt; drei in einem Satz
+      wirken prätentiös.
+
+steps:
+  - type: match
+    id: match-a
+    question: Was gehört zusammen?
+    pairs:
+      - ['diffamieren', 'öffentlich schlechtmachen, verleumden']
+      - ['polemisch', 'scharf und unsachlich angreifend']
+      - ['insinuieren', 'etwas durch Andeutungen unterstellen']
+      - ['relativieren', 'in Beziehung setzen und dadurch abschwächen']
+    explain: Eselsbrücke – in *diffamieren* steckt *fama*, der Ruf. Wer diffamiert, ruiniert den Ruf.
+
+  - type: choice
+    id: suffisant
+    question: Die Kollegin lächelt **süffisant**, als dein Vortrag abstürzt. Wie lächelt sie?
+    options:
+      - selbstgefällig und spöttisch
+      - aufmunternd und freundlich
+      - verlegen und unsicher
+      - müde und gelangweilt
+    answer: selbstgefällig und spöttisch
+    explain: Französisch *suffisant* – „selbstgenügsam“. Wer süffisant lächelt, fühlt sich überlegen.
+
+  - type: choice
+    id: lapidar
+    question: Welcher Satz benutzt **lapidar** richtig?
+    options:
+      - '„Nein“, sagte sie lapidar – und ging.'
+      - Er erzählte die Geschichte lapidar über drei Stunden.
+      - Das Problem ist lapidar, also unwichtig.
+      - Sie zog sich lapidar an, also in Jogginghose.
+    answer: '„Nein“, sagte sie lapidar – und ging.'
+    explain: '*Lapidar* heißt **knapp und bündig** – wie eine Inschrift in Stein (*lapis*). Nicht: unwichtig oder lässig.'
+
+  - type: match
+    id: match-b
+    question: Was gehört zusammen?
+    pairs:
+      - ['süffisant', 'selbstgefällig-spöttisch']
+      - ['lapidar', 'kurz und bündig']
+      - ['eloquent', 'redegewandt']
+      - ['Euphemismus', 'beschönigender Ausdruck']
+
+  - type: choice
+    id: euphemismus
+    question: Welcher Ausdruck ist ein **Euphemismus**?
+    options:
+      - „sozialverträglicher Personalabbau“ für Entlassungen
+      - „Rechner“ für Computer
+      - „Stau“ für viele stehende Autos
+      - „Feierabend“ für das Ende der Arbeit
+    answer: „sozialverträglicher Personalabbau“ für Entlassungen
+    explain: Ein Euphemismus lässt etwas Unangenehmes harmloser klingen. *Stau* oder *Rechner* beschönigen nichts.
+
+  - type: cloze
+    id: cloze-diffamieren
+    text: Wer einen Kollegen mit erfundenen Geschichten im ganzen Büro ___, muss mit einer Abmahnung rechnen.
+    answer: [diffamiert]
+    hint: Jemanden schlechtmachen, seinen Ruf (*fama*) ruinieren – beginnt mit „d“.
+    explain: '*diffamieren* – hier in der 3. Person: „wer … **diffamiert**“.'
+
+  - type: cloze
+    id: cloze-insinuieren
+    text: Sie hat es nicht direkt gesagt, aber sie hat ___, dass ich das Geld genommen habe.
+    answer: [insinuiert]
+    hint: Etwas andeuten, ohne es auszusprechen – beginnt mit „i“.
+    explain: '*insinuieren* = durch Andeutungen unterstellen. Perfekt: „sie hat **insinuiert**“.'
+
+  - type: cloze
+    id: cloze-relativieren
+    text: Bitte ___ das nicht – es war kein „kleiner Fehler“, die Datenbank ist komplett weg.
+    answer: [relativier, relativiere]
+    hint: Etwas kleiner reden, als es ist – beginnt mit „r“.
+    explain: Aufforderung an eine Person – „**relativier** das nicht“ (oder „relativiere“).
+
+  - type: cloze
+    id: cloze-polemisch
+    text: Statt sachlich zu argumentieren, wurde der Abgeordnete ___ und beleidigte seine Gegner.
+    answer: [polemisch]
+    hint: Griechisch *polemos* – der Krieg.
+    explain: '*polemisch* – scharf und unsachlich. Das Nomen dazu ist die *Polemik*.'
+
+  - type: cloze
+    id: cloze-eloquent
+    text: Sie ist so ___, dass sie selbst einen Steuerbescheid spannend erklären kann.
+    answer: [eloquent]
+    hint: Redegewandt – beginnt mit „e“.
+    explain: '*eloquent* – lateinisch *eloqui*, „heraussprechen“.'
+
+  - type: write
+    id: write-diffamieren
+    task: |
+      Jemand hat herumerzählt, du hättest **kleine Eier**. Wie zeigst du Größe – und protzt dabei trotzdem ein
+      bisschen? Antworte in einem Satz und benutze **diffamieren** (in irgendeiner Form).
+    use: [diffamier]
+    solution: Wer mich so plump diffamieren muss, hat offenbar Angst vor meiner Größe – aber keine Sorge, ich trage es mit Fassung.
+    hint: Zum Beispiel „Wer mich diffamiert, …“ oder „Diese Diffamierung …“ – Hauptsache, das Wort kommt vor.
+    explain: Souverän ist, wer den Vorwurf benennt (*diffamieren*), statt ihn zu widerlegen – das Protzen erledigt der Rest des Satzes.
+
+  - type: write
+    id: write-lapidar
+    task: |
+      Dein Chef will wissen, warum der Server am Wochenende ausgefallen ist – und erwartet einen langen Bericht.
+      Beschreibe, wie du antwortest, und benutze **lapidar**.
+    use: [lapidar]
+    solution: Ich antwortete lapidar „Festplatte voll“ und schickte ihm den Link zum Monitoring.
+    hint: '„Ich antwortete lapidar: …“ – und dann etwas sehr Kurzes.'

@@ -16,6 +16,7 @@ use App\Tool\Shellcraft\Service\BadgeService;
 use App\Tool\Shellcraft\Service\Leveling;
 use App\Tool\Shellcraft\Service\ProgressService;
 use App\Tool\Shellcraft\Service\StatsService;
+use App\Tool\Shellcraft\Service\WordService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
@@ -26,7 +27,8 @@ use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
 /**
- * Spielt eine Lektion (mode „lesson“) oder die fällige Wiederholung (mode „review“) Schritt für Schritt ab.
+ * Spielt eine Lektion (mode „lesson“), die fällige Wiederholung (mode „review“) oder eine Runde Fremdwörter
+ * (mode „words“, WordService) Schritt für Schritt ab. `compact` ist die Variante im Popup „Fremdwort des Tages“.
  *
  * Nur `answer` ist vom Browser beschreibbar (die getippte Eingabe bzw. der Editor-Inhalt). Alles andere ist
  * signiert und ändert sich nur über die Aktionen; geprüft wird immer auf dem Server, und gezählt wird immer für
@@ -50,6 +52,10 @@ final class ShellcraftPlayer
 
     #[LiveProp]
     public string $mode = 'lesson';
+
+    /** Im Popup: ohne Kopfleiste, Rückmeldung unter der Aufgabe, kleiner Abschluss. */
+    #[LiveProp]
+    public bool $compact = false;
 
     /** @var list<string> Wiederholung: die Aufgaben-IDs in Reihenfolge */
     #[LiveProp]
@@ -131,19 +137,24 @@ final class ShellcraftPlayer
         private readonly StatsService $stats,
         private readonly BadgeService $badges,
         private readonly Security $security,
+        private readonly WordService $words,
     ) {
     }
 
-    public function mount(string $lessonId = '', string $mode = 'lesson'): void
+    /** @param list<string> $queue mode „words“: feste Aufgaben (Popup); leer = WordService wählt fünf */
+    public function mount(string $lessonId = '', string $mode = 'lesson', array $queue = [], bool $compact = false): void
     {
         $user = $this->user();
-        $this->mode = 'review' === $mode ? 'review' : 'lesson';
+        $this->mode = \in_array($mode, ['review', 'words'], true) ? $mode : 'lesson';
+        $this->compact = $compact;
         $this->lessonId = $lessonId;
         $this->level = $this->progress->profile($user)->getExplainLevel();
         $this->badgesBefore = $this->badges->earned($user);
 
         if ('review' === $this->mode) {
             $this->queue = $this->stats->dueExerciseIds($user, 20);
+        } elseif ('words' === $this->mode) {
+            $this->queue = [] !== $queue ? array_values(array_filter($queue, 'is_string')) : $this->words->pick($user, 5);
         } else {
             $lesson = $this->lesson();
             $progress = $this->progress->lessonProgress($user, $lesson->id);
@@ -416,6 +427,26 @@ final class ShellcraftPlayer
         $recommended = $this->stats->recommended($this->user());
 
         return $recommended?->id === $lesson?->id ? null : $recommended;
+    }
+
+    /** cloze: Text vor und nach der Lücke */
+    public function getGap(): array
+    {
+        $step = $this->getStep();
+
+        return null !== $step && Step::CLOZE === $step->type ? $step->gapParts() : ['', ''];
+    }
+
+    /** write: Warum der Satz nicht zählt – „short“ (zu wenige Wörter) oder „word“ (Wort fehlt). */
+    public function getWriteProblem(): ?string
+    {
+        $step = $this->getStep();
+        if (null === $step || Step::WRITE !== $step->type || self::WRONG !== $this->status) {
+            return null;
+        }
+        $words = \count(preg_split('/[^\p{L}\p{N}-]+/u', $this->answer, -1, \PREG_SPLIT_NO_EMPTY) ?: []);
+
+        return $words < $step->minWords ? 'short' : 'word';
     }
 
     public function getDueCount(): int
@@ -850,7 +881,7 @@ final class ShellcraftPlayer
         if (null !== $this->steps) {
             return $this->steps;
         }
-        if ('review' === $this->mode) {
+        if ('lesson' !== $this->mode) {
             return $this->steps = array_values(array_filter(array_map(fn (string $id): ?Step => $this->content->exercise($id), $this->queue)));
         }
 

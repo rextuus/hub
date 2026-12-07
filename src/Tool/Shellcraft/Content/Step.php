@@ -24,9 +24,15 @@ final readonly class Step
     public const string SPOT = 'spot';
     // Bereich „Mathe“
     public const string NUMBER = 'number';
+    // Bereich „Sprache“
+    public const string CLOZE = 'cloze';
+    public const string WRITE = 'write';
+
+    /** Lücke in einem cloze-Text. */
+    public const string GAP = '___';
 
     /** Typen, die immer geprüft werden; flow nur mit Frage (askAt). */
-    public const array EXERCISE_TYPES = [self::CHOICE, self::PREDICT, self::COMMAND, self::TERMINAL, self::FIX, self::ORDER, self::MATCH, self::SPOT, self::NUMBER];
+    public const array EXERCISE_TYPES = [self::CHOICE, self::PREDICT, self::COMMAND, self::TERMINAL, self::FIX, self::ORDER, self::MATCH, self::SPOT, self::NUMBER, self::CLOZE, self::WRITE];
 
     /**
      * @param list<string>                     $options  choice/predict: Antwortmöglichkeiten
@@ -40,6 +46,7 @@ final readonly class Step
      * @param list<array{from: int, to: int, label: string, note: ?string}> $messages flow: Nachrichten (Index in $actors)
      * @param array<string, mixed>|null        $graph    Funktionsgraph (Math\Graph::normalize), für explain/choice/number
      * @param list<string>                     $files    command/terminal: Datei- und Ordnernamen für die Tab-Vervollständigung
+     * @param list<string>                     $stems    write: Wortstämme, von denen einer vorkommen muss
      */
     public function __construct(
         public string $type,
@@ -71,6 +78,8 @@ final readonly class Step
         public ?string $unit = null,
         public ?array $graph = null,
         public array $files = [],
+        public array $stems = [],
+        public int $minWords = 0,
     ) {
     }
 
@@ -94,6 +103,18 @@ final readonly class Step
     public function codeLines(): array
     {
         return explode("\n", rtrim((string) $this->code, "\n"));
+    }
+
+    /**
+     * cloze: der Text vor und nach der Lücke.
+     *
+     * @return array{0: string, 1: string}
+     */
+    public function gapParts(): array
+    {
+        $parts = explode(self::GAP, $this->text, 2);
+
+        return [$parts[0], $parts[1] ?? ''];
     }
 
     public function isMultiple(): bool

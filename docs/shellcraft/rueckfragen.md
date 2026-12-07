@@ -24,6 +24,14 @@ M2. **Homelab-Lektionen – wer darf sie sehen?** Shellcraft sehen alle, die ein
 
 ---
 
+## Geklärt (07.12.2026) – Fremdwörter
+
+✅ S1 Popup nur in Shellcraft · ✅ S2 einmal am Tag · ✅ S3 weitere Wörter wählt Claude nach dem Muster
+„diffamieren“ (gehobene Wörter, deren Bedeutung man immer wieder vergisst) – erstes Ergebnis: Paket
+„Stilmittel“. Entscheidungen stehen in `concept.md`.
+
+---
+
 # Frühere Runde (03.12.2026)
 
 Stand: 03.12.2026. ✅ = am 03.12. geklärt (Entscheidung steht in `concept.md`).

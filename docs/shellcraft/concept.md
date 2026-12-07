@@ -1,6 +1,6 @@
 # Konzept: Lernplattform für Terminal & Homelab-Werkzeuge
 
-Stand: 05.12.2026 · Status: **umgesetzt** (Phase 1 und 2 vollständig, Phase 3 läuft) – siehe „Stand der Umsetzung“.
+Stand: 07.12.2026 · Status: **umgesetzt** (Phase 1 und 2 vollständig, Phase 3 läuft) – siehe „Stand der Umsetzung“.
 Rückfragen für die nächste Runde: [rueckfragen.md](rueckfragen.md) · Lektionen schreiben: [inhalte.md](inhalte.md)
 
 Name: **Shellcraft** (Namespace `App\Tool\Shellcraft`, Route `/shellcraft`).
@@ -61,6 +61,11 @@ Abweichungen vom ursprünglichen Plan:
 Parser, Prüfung und Player (Tastatur, Handy), Modul `identity` mit eigener Kachel-Szene und der Lektion
 **OAuth 2** (`identity/02-oauth.yaml`, 9 Aufgaben). Sessions & Cookies (`01-`) und OpenID Connect & JWT (`03-`)
 folgen.
+
+**Nachtrag 07.12.2026 – Bereich „Sprache“:** Modul **Fremdwörter** (`words`) mit fünf Paketen à acht Wörter
+(40 Wörter, 60 Aufgaben), Aufgabentypen `cloze` und `write`, Popup „Fremdwort des Tages“ (`WordService`,
+`_word_popup.html.twig`, kompakter Player), Seite `/shellcraft/wort`, Schalter in der Statistik, Migration
+`Version20261207120000` (`word_popup`, `word_popup_on`). Siehe Abschnitt „Bereich ‚Sprache‘“.
 
 ## Inhalte: Dateien im Repo, Fortschritt in der DB
 
@@ -362,7 +367,9 @@ Rangliste und Statistik folgen derselben ruhigen Linie.
   kaputtmacht. **Sichtbar, aber dezent** (entschieden 03.12.2026): kleines Schild neben der Flamme in der Statusleiste,
   hell = diese Woche noch verfügbar, grau = verbraucht, Tooltip erklärt es. Springt er ein, steht einmal auf der
   Übersicht „Der Streak-Schutz hat deinen Streak gerettet“.
-- Keine Pop-ups, keine Push-Mitteilungen, keine Mails. Die Motivation entsteht beim Lernen selbst.
+- Keine Push-Mitteilungen, keine Mails. Die Motivation entsteht beim Lernen selbst. **Einzige Ausnahme**
+  (gewünscht 07.12.2026): das Popup „Fremdwort des Tages“, höchstens einmal am Tag und abschaltbar (siehe
+  Bereich „Sprache“).
 
 ### Bedienung & Qualität
 
@@ -550,6 +557,45 @@ Umformen sichtbar wird (Kürzungszahl, fehlendes Glied, Wert an einer Lücke), o
 
 **Stufen-Untertitel je Bereich:** Die kurzen Texte unter den vier Stufen (`Lesson::LEVEL_HINTS`) gibt es je
 Bereich – Mathe und Wissen sprechen nicht mehr vom Terminal.
+
+## Bereich „Sprache“: Fremdwörter (Wunsch vom 07.12.2026)
+
+Wunsch: den eigenen Wortschatz mit **nützlichen Fremdwörtern** erweitern (Auslöser: „diffamieren“ fiel wieder ein).
+Das soll ein normales Modul sein, das man jederzeit üben kann, aber auch **immer wieder von selbst auftauchen**.
+Claude hat dazu entschieden:
+
+- **Vierter Bereich** `area: sprache` mit eigener Reihe auf der Übersicht (`$ dict fremdwörter`) und dem Modul
+  **Fremdwörter** (`words`). Gleiche Mechanik wie überall: vier Erklär-Stufen, XP, Streak, Leitner-Wiederholung,
+  Rangliste. Die Lektionen sind **Themenpakete mit je acht Wörtern** (Streiten & Reden, Auftreten & Charakter,
+  Denken & Argumentieren, Arbeit & Alltag, Gefühle & Reaktionen, Stilmittel). **Weitere Wörter wählt Claude selbst**
+  (entschieden 07.12.2026) nach dem Muster „diffamieren“: gehobene Wörter, die man schon oft gehört hat, deren
+  Bedeutung einem aber immer wieder entfällt – keine exotischen Raritäten. Eigene Wünsche kommen dazu.
+- **Erklär-Stufen** im Bereich Sprache: 1 = die Wörter in Alltagssprache, 2 = Bedeutung mit Beispielsatz,
+  3 = Herkunft, Wortfamilie und Verwechslungsgefahr, 4 = Ton, Feinheiten und wann man es besser lässt.
+- **Zwei neue Aufgabentypen:**
+
+| Typ | Was der Lernende tut | Wie geprüft wird |
+| --- | --- | --- |
+| `cloze` | Lückentext: setzt das passende Wort in der richtigen Form in einen Satz ein (`___` markiert die Lücke) | eine der Formen in `answer`; Groß-/Kleinschreibung, Leerzeichen und Satzzeichen am Rand egal |
+| `write` | formuliert selbst einen Satz zu einer Situation („Jemand behauptet …, antworte souverän“) und benutzt dabei das Wort | ein Wortstamm aus `use` kommt vor (z. B. `diffamier` – passt auf diffamieren, diffamiert, Diffamierung) und der Satz hat mindestens `min_words` Wörter (Standard 5); danach zeigt die Rückmeldung eine Musterantwort |
+
+  `write` prüft bewusst nur das Handwerk (Wort benutzt, ganzer Satz) – ob der Satz gut ist, beurteilt man selbst
+  am Vergleich mit der Musterantwort. Bedeutung und Gebrauch prüfen `choice` („Was heißt …?“, „Welcher Satz
+  benutzt es richtig?“) und `match` (Wort ↔ Bedeutung).
+- **Popup „Fremdwort des Tages“** – die Ausnahme von „keine Pop-ups“:
+  - **Höchstens einmal am Tag** (Kalendertag Europe/Berlin, wie Streak und Tagesziel): beim ersten Aufruf einer
+    Shellcraft-Seite mit Statusleiste (Übersicht, Modul, Statistik, Rangliste), nie mitten in einer Lektion.
+    **Nur in Shellcraft**, nicht auf der Hub-Startseite; einmal am Tag bleibt (beides bestätigt 07.12.2026).
+    Einmal am Tag passt zum Rhythmus von Streak und Wiederholung; öfter würde nerven.
+  - Entfällt, wenn man heute schon eine Fremdwort-Aufgabe beantwortet hat, und lässt sich in der Statistik
+    (Einstellungen) abschalten. Gemerkt wird es im Profil (`wordPopup`, `wordPopupOn`), also auf allen Geräten.
+  - **Die Aufgabe wird direkt im Popup gelöst** (derselbe Player, kompakt). Danach: „Mehr Fremdwörter“ oder
+    schließen.
+  - **Auswahl:** zuerst eine fällige Fremdwort-Karte (Leitner), sonst ein neues Wort – dabei zuerst
+    Bedeutungsfragen (`choice`, `match`), damit man ein Wort kennenlernt, bevor man es einsetzen muss –, sonst eine
+    zufällige Übung des Tages (ohne XP, weil nicht fällig).
+- **Seite „Fremdwörter üben“** (`/shellcraft/wort`): fünf Aufgaben nach derselben Auswahl, im normalen Player.
+  Erreichbar aus dem Popup und von der Modulseite.
 
 ## Phasen
 

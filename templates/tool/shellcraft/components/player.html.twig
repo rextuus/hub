@@ -10,9 +10,10 @@
 {% set color = this.moduleColor %}
 {% set history = this.terminal|map(l => l.in) %}
 {% set rich = this.moduleArea != 'terminal' %}{# Markdown/Formeln in Antworttexten (order, match), nicht bei Befehlen #}
-<div {{ attributes.defaults({class: 'sc-player sc-player--' ~ this.moduleArea, style: '--c: ' ~ color}).defaults(stimulus_controller('shellcraft-player', {history: history})) }}>
+<div {{ attributes.defaults({class: 'sc-player sc-player--' ~ this.moduleArea ~ (this.compact ? ' sc-player--compact' : ''), style: '--c: ' ~ color}).defaults(stimulus_controller('shellcraft-player', {history: history})) }}>
 
-    {# ------------------------------------------------------------ Kopfleiste #}
+    {# ------------------------------------------------------------ Kopfleiste (nicht im Popup) #}
+    {% if not this.compact %}
     <header class="sc-ptop">
         <a class="sc-close" href="{{ lesson ? path('app_shellcraft_module', {module: lesson.moduleId}) : path('app_shellcraft_index') }}" aria-label="{{ finished ? 'Schließen' : 'Lektion beenden' }}" data-sc-key="esc">{{ ux_icon('lucide:x') }}</a>
         {% if this.steps|length > 0 %}
@@ -27,13 +28,27 @@
         {% endif %}
         <span class="sc-xp" aria-label="{{ this.sessionXp }} XP in dieser Lektion">{{ ux_icon('lucide:zap') }} {{ this.sessionXp }} XP</span>
     </header>
+    {% endif %}
 
     <main class="sc-stage">
-    {% if finished %}
+    {% if finished and this.compact %}
+        <section class="sc-done sc-done--compact">
+            <span class="sc-done__mini sc-pop">{{ ux_icon('lucide:check') }}</span>
+            <h2 class="sc-title">{{ this.summary.exercises == 0 ? 'Für heute ist nichts mehr da.' : 'Erledigt!' }}{% if this.summary.xp > 0 %} <span class="sc-feedback__xp">+{{ this.summary.xp }} XP</span>{% endif %}</h2>
+            <p class="sc-lead">Morgen kommt das nächste Fremdwort. Lust auf mehr?</p>
+            <div class="sc-done__actions">
+                <a class="sc-btn sc-btn--primary" href="{{ path('app_shellcraft_words') }}" data-sc-key="enter">Mehr Fremdwörter {{ ux_icon('lucide:arrow-right') }}</a>
+                <button type="button" class="sc-btn sc-btn--ghost" data-action="shellcraft-popup#close">Schließen</button>
+            </div>
+        </section>
+    {% elseif finished %}
         {{ include('tool/shellcraft/components/_summary.html.twig') }}
     {% elseif step %}
         <p class="sc-crumb">
+            {% if not this.compact %}
             {% if this.mode == 'review' %}<span class="sc-crumb__mode">Wiederholung {{ this.index + 1 }}/{{ this.steps|length }}</span> · {% endif %}
+            {% if this.mode == 'words' %}<span class="sc-crumb__mode">Fremdwörter {{ this.index + 1 }}/{{ this.steps|length }}</span> · {% endif %}
+            {% endif %}
             {{ this.moduleTitle }} <span class="sc-crumb__sep">/</span> {{ stepLesson.title }}
         </p>
 
@@ -188,6 +203,28 @@
             {% if not done %}{{ include('tool/shellcraft/components/_symbols.html.twig', {chars: ['√', 'π', '^', '/', '(', ')', ';', '-', 'x']}) }}{% endif %}
             {{ include('tool/shellcraft/components/_hint.html.twig') }}
 
+        {# ------------------------------------------------ Lückentext #}
+        {% elseif step.type == 'cloze' %}
+            <p class="sc-eyebrow-q">Setz das passende Wort ein – in der richtigen Form.</p>
+            {% set gap = this.gap %}
+            <form class="sc-cloze{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ done ? ' is-right' : '' }}" data-action="live#action:prevent" data-live-action-param="check">
+                <p class="sc-cloze__text">{{ gap[0]|sc_inline }}<input class="sc-cloze__input" type="text" name="answer" value="{{ this.answer }}" data-model="norender|answer"
+                       autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Wort für die Lücke"
+                       style="width: {{ max(9, step.solution|length + 3) }}ch" {% if done %}readonly{% endif %} data-sc-focus>{{ gap[1]|sc_inline }}</p>
+            </form>
+            {{ include('tool/shellcraft/components/_hint.html.twig') }}
+
+        {# ------------------------------------------------ Selbst formulieren #}
+        {% elseif step.type == 'write' %}
+            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
+            <form class="sc-write{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ done ? ' is-right' : '' }}" data-action="live#action:prevent" data-live-action-param="check">
+                <textarea class="sc-write__text" name="answer" data-model="norender|answer" rows="3" aria-label="Dein Satz"
+                          placeholder="{{ done ? '' : 'Dein Satz …' }}" data-action="keydown->shellcraft-player#submitOnEnter"
+                          {% if done %}readonly{% endif %} data-sc-focus>{{ this.answer }}</textarea>
+            </form>
+            <p class="sc-small sc-muted">Ein ganzer Satz, mindestens {{ step.minWords }} Wörter · {{ sc.kbd('Enter') }} prüft, {{ sc.kbd('⇧') }}+{{ sc.kbd('Enter') }} neue Zeile</p>
+            {{ include('tool/shellcraft/components/_hint.html.twig') }}
+
         {# ------------------------------------------------ Befehl tippen #}
         {% elseif step.type == 'command' %}
             <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
@@ -282,6 +319,8 @@
                     {% elseif step.choice %}Wähle alle richtigen Antworten.
                     {% elseif step.type == 'fix' %}Korrigiere die Datei und prüfe mit {{ sc.kbd('Strg') }}+{{ sc.kbd('Enter') }}.
                     {% elseif step.type == 'number' %}Rechne in Ruhe – {{ sc.kbd('Enter') }} prüft.
+                    {% elseif step.type == 'cloze' %}Tippe das Wort in die Lücke – {{ sc.kbd('Enter') }} prüft.
+                    {% elseif step.type == 'write' %}Formuliere frei – danach siehst du eine Musterantwort.
                     {% elseif step.type == 'terminal' %}Tippe Befehle – {{ sc.kbd('Enter') }} führt sie aus, {{ sc.kbd('Tab') }} ergänzt.
                     {% else %}Tippe den Befehl und drücke {{ sc.kbd('Enter') }} – {{ sc.kbd('Tab') }} ergänzt.{% endif %}
                 </p>
@@ -289,7 +328,7 @@
                     <button type="button" class="sc-btn sc-btn--primary sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
                         {{ step.type == 'levels' ? 'Los geht’s' : 'Weiter' }}
                     </button>
-                {% elseif step.multiple or step.type in ['command', 'fix', 'number'] or (step.type == 'order' and this.selected|length == step.items|length) or (step.type == 'match' and this.pairs|length == step.pairs|length) %}
+                {% elseif step.multiple or step.type in ['command', 'fix', 'number', 'cloze', 'write'] or (step.type == 'order' and this.selected|length == step.items|length) or (step.type == 'match' and this.pairs|length == step.pairs|length) %}
                     <button type="button" class="sc-btn sc-btn--primary sc-btn--big" data-action="live#action" data-live-action-param="check" data-sc-key="enter">Prüfen</button>
                 {% endif %}
 
@@ -300,6 +339,7 @@
                         {{ ['Richtig!', 'Genau!', 'Sauber!', 'Stark!', 'Läuft!']|slice(this.index % 5, 1)|first }}
                         {% if this.lastXp > 0 %}<span class="sc-feedback__xp">+{{ this.lastXp }} XP</span>{% endif %}
                     </p>
+                    {% if step.type == 'write' %}<div class="sc-feedback__text"><span class="sc-muted">So könnte man es sagen:</span> {{ step.solution|sc_inline }}</div>{% endif %}
                     {% if step.explain %}<div class="sc-feedback__text">{{ step.explain|sc_inline }}</div>{% endif %}
                     <p class="sc-feedback__note">
                         {% if not this.lastDue %}Schon gelernt – das war Übung, Punkte gibt es wieder, wenn die Aufgabe fällig ist.
@@ -307,7 +347,7 @@
                     </p>
                 </div>
                 <button type="button" class="sc-btn sc-btn--ok sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
-                    {{ this.index + 1 >= this.steps|length ? (this.mode == 'review' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
+                    {{ this.index + 1 >= this.steps|length ? (this.mode != 'lesson' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
                 </button>
 
             {% elseif this.status == 'wrong' %}
@@ -321,6 +361,9 @@
                         {% elseif step.type == 'match' %}Die roten Paare passen nicht – die richtigen bleiben verbunden.
                         {% elseif step.type == 'spot' %}Das ist nicht die gesuchte Zeile.
                         {% elseif step.type == 'number' %}Das Ergebnis stimmt noch nicht – rechne noch einmal nach.
+                        {% elseif step.type == 'cloze' %}Das passt noch nicht – achte auch auf die Form (Zeit, Person, Endung).
+                        {% elseif this.writeProblem == 'short' %}Schreib einen ganzen Satz – mindestens {{ step.minWords }} Wörter.
+                        {% elseif step.type == 'write' %}Das gesuchte Wort fehlt noch in deinem Satz.
                         {% elseif step.choice %}Versuch es noch einmal.
                         {% else %}Vergleiche noch einmal mit der Aufgabe.{% endif %}
                     </div>
@@ -338,6 +381,8 @@
                         {% elseif step.type == 'order' %}steht jetzt in der richtigen Reihenfolge.
                         {% elseif step.type == 'match' %}die richtigen Paare sind verbunden.
                         {% elseif step.type == 'number' %}{{ step.solution|sc_inline }}
+                        {% elseif step.type == 'cloze' %}<strong>{{ step.solution }}</strong>
+                        {% elseif step.type == 'write' %}{{ step.solution|sc_inline }}
                         {% elseif step.choice and rich %}{{ step.answers|join(' · ')|sc_inline }}
                         {% elseif step.choice %}<code>{{ step.answers|join(', ') }}</code>
                         {% elseif step.type == 'fix' %}steht jetzt im Editor.
@@ -347,7 +392,7 @@
                     <p class="sc-feedback__note">Kein Problem – die Aufgabe kommt morgen zur Wiederholung.</p>
                 </div>
                 <button type="button" class="sc-btn sc-btn--info sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
-                    {{ this.index + 1 >= this.steps|length ? (this.mode == 'review' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
+                    {{ this.index + 1 >= this.steps|length ? (this.mode != 'lesson' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
                 </button>
             {% endif %}
             </div>

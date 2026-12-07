@@ -109,6 +109,11 @@
             <span class="sc-switch__track" aria-hidden="true"></span>
             <span>In der Rangliste erscheinen</span>
         </label>
+        <label class="sc-switch" id="fremdwort-popup">
+            <input type="checkbox" name="wordPopup" value="1" {% if profile.wordPopup %}checked{% endif %}>
+            <span class="sc-switch__track" aria-hidden="true"></span>
+            <span>Fremdwort des Tages als Popup (höchstens einmal am Tag)</span>
+        </label>
         <button class="sc-btn sc-btn--outline" type="submit">Speichern</button>
     </form>
 </div>

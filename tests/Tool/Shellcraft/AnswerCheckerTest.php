@@ -24,6 +24,28 @@ final class AnswerCheckerTest extends TestCase
         self::assertSame([['value' => '|', 'op' => false]], ShellTokenizer::tokenize("'|'"), 'ein Pipe-Zeichen in Anführungszeichen ist kein Operator');
     }
 
+    public function testClozeAcceptsFormsIgnoringCaseSpaceAndPunctuation(): void
+    {
+        $step = new Step(Step::CLOZE, 'words.test', 'words.test.x', text: 'Er hat sie ___.', answers: ['diffamiert', 'verleumdet']);
+        $checker = new AnswerChecker();
+        self::assertTrue($checker->check($step, 'diffamiert'));
+        self::assertTrue($checker->check($step, '  Diffamiert. '));
+        self::assertTrue($checker->check($step, '„verleumdet“'));
+        self::assertFalse($checker->check($step, 'diffamieren'), 'falsche Form');
+        self::assertFalse($checker->check($step, 'diffamiert worden'));
+        self::assertSame(['Er hat sie ', '.'], $step->gapParts());
+    }
+
+    public function testWriteNeedsTheWordAndAWholeSentence(): void
+    {
+        $step = new Step(Step::WRITE, 'words.test', 'words.test.y', text: 'Antworte.', stems: ['diffamier'], minWords: 5);
+        $checker = new AnswerChecker();
+        self::assertTrue($checker->check($step, 'Wer mich diffamiert, hat Angst vor mir.'));
+        self::assertTrue($checker->check($step, 'Diese DIFFAMIERUNGSKAMPAGNE lässt mich völlig kalt.'), 'Groß/klein und Zusammensetzungen');
+        self::assertFalse($checker->check($step, 'diffamieren ist doof'), 'zu kurz');
+        self::assertFalse($checker->check($step, 'Wer mich schlechtmacht, hat Angst vor mir.'), 'Wort fehlt');
+    }
+
     /** @return iterable<string, array{string, string, bool}> */
     public static function tokenCases(): iterable
     {

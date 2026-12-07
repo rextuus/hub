@@ -130,3 +130,13 @@ modules:
     description: Baumdiagramme, bedingte Wahrscheinlichkeit und Binomialverteilung.
     icon: lucide:dices
     color: '#c9a99a'
+
+  # ---------------------------------------------------------------- Bereich „Sprache“ (area: sprache)
+  # Fremdwörter, die man kennen sollte. Aufgabentypen cloze (Lückentext) und write (eigener Satz), dazu choice und
+  # match. Das Popup „Fremdwort des Tages“ wählt aus allen Aufgaben dieses Bereichs (WordService).
+  - id: words
+    area: sprache
+    title: Fremdwörter
+    description: Nützliche Fremdwörter verstehen, richtig einsetzen und selbst benutzen – acht Wörter pro Paket.
+    icon: lucide:languages
+    color: '#b5a6c9'

@@ -2199,3 +2199,164 @@ body.sc-page {
     b { color: var(--c); font-weight: 400; }
     em { color: $sc-muted; font-style: normal; }
 }
+
+// ---------------------------------------------------------------- Bereich „Sprache“ (Fremdwörter)
+// Kachel-Szene: ein Wörterbuch-Eintrag baut sich auf
+.sc-anim--words { --p: 4.8s; }
+.sc-dict {
+    position: absolute;
+    top: 28px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 10px;
+    span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    i { color: $sc-muted; font-style: normal; margin-right: 4px; }
+    em { color: $sc-muted; font-style: italic; font-family: $sc-sans; }
+    &__word { color: var(--c); font-size: 12px; }
+    &__ex { color: $sc-ink-2; font-family: $sc-sans; font-style: italic; }
+}
+
+// Lückentext (cloze)
+.sc-eyebrow-q { margin: 0; color: $sc-muted; font-size: 0.9rem; }
+.sc-cloze {
+    padding: 22px 24px;
+    border: 1px solid $sc-line-2;
+    border-radius: 14px;
+    background: $sc-bg-deep;
+    transition: border-color 0.2s, background 0.2s;
+
+    &__text { margin: 0; font-size: 1.3rem; line-height: 1.9; color: $sc-ink; }
+    &__input {
+        max-width: 100%;
+        margin: 0 4px;
+        padding: 0 4px;
+        border: 0;
+        border-bottom: 2px solid rgba($sc-ink, 0.35);
+        outline: 0;
+        background: transparent;
+        color: $sc-ink;
+        font: inherit;
+        font-weight: 600;
+        text-align: center;
+        caret-color: $sc-green;
+        &:focus { border-bottom-color: $sc-ink; }
+    }
+    &.is-right { border-color: rgba($sc-green, 0.6); background: rgba($sc-green, 0.06); .sc-cloze__input { border-bottom-color: $sc-green; color: $sc-green; } }
+    &.is-wrong { border-color: rgba($sc-red, 0.6); background: rgba($sc-red, 0.05); .sc-cloze__input { border-bottom-color: $sc-red; } }
+}
+
+// Selbst formulieren (write)
+.sc-write {
+    border: 1px solid $sc-line-2;
+    border-radius: 14px;
+    background: $sc-bg-deep;
+    transition: border-color 0.2s, background 0.2s;
+
+    &__text {
+        display: block;
+        width: 100%;
+        min-height: 96px;
+        padding: 16px 20px;
+        box-sizing: border-box;
+        border: 0;
+        outline: 0;
+        resize: vertical;
+        background: transparent;
+        color: $sc-ink;
+        font: inherit;
+        font-size: 1.1rem;
+        line-height: 1.55;
+        caret-color: $sc-green;
+        &::placeholder { color: #4a4b50; }
+    }
+    &:focus-within { border-color: rgba($sc-ink, 0.35); }
+    &.is-right { border-color: rgba($sc-green, 0.6); background: rgba($sc-green, 0.06); }
+    &.is-wrong { border-color: rgba($sc-red, 0.6); background: rgba($sc-red, 0.05); }
+}
+.sc-player--sprache .sc-option__label { font-family: $sc-sans; font-weight: 500; }
+
+.sc-modhead__action { margin-top: 14px; }
+
+// Popup „Fremdwort des Tages“ mit kompaktem Player
+.sc-popup {
+    width: min(680px, calc(100vw - 24px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid $sc-line-2;
+    border-radius: 18px;
+    background: $sc-surface;
+    color: $sc-ink;
+    overflow: auto;
+
+    &::backdrop { background: rgba(1, 4, 9, 0.72); backdrop-filter: blur(2px); }
+    &[open] { animation: sc-popup-in 0.25s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    &__inner { padding: 18px 22px 14px; }
+    &__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+    &__title { display: flex; align-items: center; gap: 8px; margin: 0; color: $sc-ink-2; font-family: $sc-mono; font-size: 0.85rem; font-weight: 400; svg { width: 16px; height: 16px; } }
+    &__x {
+        display: inline-flex;
+        padding: 6px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: $sc-muted;
+        cursor: pointer;
+        &:hover { background: $sc-line; color: $sc-ink; }
+        svg { width: 18px; height: 18px; }
+    }
+    &__foot {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 10px 0 0;
+        color: $sc-muted;
+        font-size: 0.8rem;
+        button.sc-link { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+        .sc-link { color: $sc-muted; font-size: 0.8rem; }
+    }
+}
+@keyframes sc-popup-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+.sc-player--compact {
+    min-height: 0;
+    background: none;
+
+    .sc-stage { padding: 0; min-height: 0; }
+    .sc-step { gap: 16px; }
+    .sc-title { font-size: 1.25rem; }
+    .sc-feedback {
+        position: static;
+        margin-top: 18px;
+        border: 1px solid $sc-line;
+        border-radius: 14px;
+        backdrop-filter: none;
+        &__inner { padding: 14px 16px; }
+    }
+}
+.sc-done--compact {
+    gap: 12px;
+    padding: 16px 0 4px;
+    .sc-title { margin: 0; }
+    .sc-lead { margin: 0; }
+}
+.sc-done__mini {
+    display: inline-flex;
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba($sc-green, 0.14);
+    color: $sc-green;
+    svg { width: 26px; height: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-popup[open] { animation: none; }
+}

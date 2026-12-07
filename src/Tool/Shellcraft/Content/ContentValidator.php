@@ -46,6 +46,19 @@ final readonly class ContentValidator
                         $errors[] = $where.': Schon die kaputte Datei besteht die Prüfung – die Regeln sind zu locker.';
                     }
                     break;
+                case Step::WRITE:
+                    if (!$this->checker->check($step, (string) $step->solution)) {
+                        $errors[] = \sprintf('%s: Die Musterantwort benutzt keinen der Wortstämme (%s) oder ist kürzer als %d Wörter.', $where, implode(', ', $step->stems), $step->minWords);
+                    }
+                    break;
+                case Step::CLOZE:
+                    [$before, $after] = $step->gapParts();
+                    foreach ($step->answers as $answer) {
+                        if (str_contains(mb_strtolower($before.$after), mb_strtolower($answer))) {
+                            $errors[] = \sprintf('%s: Die Lösung „%s“ steht schon im Satz – das verrät die Antwort.', $where, $answer);
+                        }
+                    }
+                    break;
                 case Step::NUMBER:
                     if (!$this->checker->check($step, implode('; ', $step->answers))) {
                         $errors[] = $where.': Die Lösung besteht die eigene Prüfung nicht (answer prüfen).';

@@ -1,6 +1,7 @@
 {# Abschlussseite einer Lektion bzw. Wiederholung (Teil des Players). Animationen: shellcraft_celebrate_controller.js #}
 {% set s = this.summary %}
-{% set review = this.mode == 'review' %}
+{% set review = this.mode != 'lesson' %}{# Wiederholung oder Fremdwörter-Runde #}
+{% set words = this.mode == 'words' %}
 {% if review and s.exercises == 0 %}
     <section class="sc-done">
         <span class="sc-done__empty">{{ ux_icon('lucide:coffee') }}</span>
@@ -23,9 +24,9 @@
         </svg>
 
         <div class="sc-rise sc-d1">
-            <p class="sc-crumb">{{ review ? 'Wiederholung' : this.moduleTitle ~ ' / ' ~ this.lesson.title }}</p>
+            <p class="sc-crumb">{{ words ? 'Fremdwörter' : (review ? 'Wiederholung' : this.moduleTitle ~ ' / ' ~ this.lesson.title) }}</p>
             <h1 class="sc-title sc-title--big">
-                {% if s.perfect %}Perfekt{{ review ? '!' : 'e Lektion!' }}{% elseif review %}Wiederholung geschafft!{% else %}Lektion geschafft!{% endif %}
+                {% if s.perfect %}Perfekt{{ review ? '!' : 'e Lektion!' }}{% elseif words %}Runde geschafft!{% elseif review %}Wiederholung geschafft!{% else %}Lektion geschafft!{% endif %}
             </h1>
         </div>
 
@@ -67,7 +68,9 @@
 
         <div class="sc-done__actions sc-rise sc-d5">
             {% set due = this.dueCount %}
-            {% if review and due > 0 %}
+            {% if words %}
+                <a class="sc-btn sc-btn--primary sc-btn--big" href="{{ path('app_shellcraft_words') }}" data-sc-key="enter">Noch eine Runde {{ ux_icon('lucide:arrow-right') }}</a>
+            {% elseif review and due > 0 %}
                 <a class="sc-btn sc-btn--primary sc-btn--big" href="{{ path('app_shellcraft_review') }}" data-sc-key="enter">Weiter wiederholen ({{ due }}) {{ ux_icon('lucide:arrow-right') }}</a>
             {% else %}
                 {% set next = this.nextLesson %}

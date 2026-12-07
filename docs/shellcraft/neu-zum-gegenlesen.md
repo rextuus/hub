@@ -70,3 +70,35 @@ Lokal ausprobieren: <http://localhost:8197/shellcraft> (`demo@shellcraft.local` 
 
 - `app:projects:seed` ausführen, damit die Shellcraft-Kachel auf die Willkommensseite zeigt und für Gäste sichtbar
   wird (bisher nur für Angemeldete).
+
+## Fremdwörter (07.12.2026)
+
+Neuer Bereich **„Sprache“** mit dem Modul **Fremdwörter** – Konzept: `concept.md` → „Bereich ‚Sprache‘“, Fragen:
+`rueckfragen.md` → S1–S3. Lokal: <http://localhost:8197/shellcraft/words> (die Datenbank ist schon migriert).
+
+| Paket | Wörter | Aufgaben |
+| --- | --- | --- |
+| `words/01-streit` – Streiten und Reden | diffamieren, polemisch, insinuieren, relativieren, süffisant, lapidar, eloquent, Euphemismus | 12 |
+| `words/02-auftreten` – Auftreten und Charakter | ostentativ, prätentiös, affektiert, jovial, phlegmatisch, opportunistisch, integer, larmoyant | 12 |
+| `words/03-denken` – Denken und Argumentieren | ambivalent, implizit, redundant, plausibel, Prämisse, Dilemma, kohärent, Paradoxon | 12 |
+| `words/04-alltag` – Arbeit und Alltag | obsolet, pragmatisch, prekär, opportun, kolportieren, sukzessive, Usus, adäquat | 12 |
+| `words/05-gefuehle` – Gefühle und Reaktionen | konsterniert, echauffieren, frappierend, lethargisch, indigniert, desillusioniert, empathisch, nonchalant | 12 |
+| `words/06-stilmittel` – Stilmittel | Oxymoron, Hyperbel, Pleonasmus, Tautologie, Metapher, Anapher, Alliteration, Litotes | 12 |
+
+Worauf achten:
+
+- **Popup „Fremdwort des Tages“:** kommt beim ersten Aufruf einer Shellcraft-Seite am Tag (nicht in Lektionen),
+  die Aufgabe löst du direkt darin. Zum erneuten Ausprobieren am selben Tag:
+  `make console CMD="dbal:run-sql \"UPDATE shellcraft_profile SET word_popup_on = NULL\""`.
+  Abschalten: Statistik → Einstellungen.
+- **Stilmittel** (nachgereicht): das Paket mit „zum Sterben schön“ (Oxymoron). Pleonasmus vs. Tautologie wird
+  auch in Lehrbüchern unterschiedlich abgegrenzt – Stufe 3 sagt das offen.
+- **Lückentext (`cloze`):** Die Lücke ist so breit wie die Lösung – das ist ein kleiner Hinweis auf die Länge.
+  Synonyme gelten teils auch (z. B. *schrittweise* statt *sukzessive*). Zu nachsichtig?
+- **Eigener Satz (`write`):** prüft nur, ob das Wort vorkommt und ob es mindestens fünf Wörter sind; danach
+  siehst du eine Musterantwort. Ob dein Satz gut ist, entscheidest du selbst. Dein Beispiel mit den kleinen Eiern
+  ist die letzte Aufgabe in „Streiten und Reden“.
+- **Inhalt fachlich:** Herkunftsangaben in Stufe 3 bitte mit einem kritischen Auge lesen – sie stimmen nach
+  bestem Wissen, sind aber nicht aus einem Wörterbuch abgeschrieben.
+- Neue Kachel-Szene: ein Wörterbuch-Eintrag zu *diffamieren* baut sich auf.
+

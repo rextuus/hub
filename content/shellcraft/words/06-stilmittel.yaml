@@ -1,0 +1,178 @@
+id: words.stilmittel
+title: Stilmittel
+summary: Oxymoron, Hyperbel, Pleonasmus, Tautologie, Metapher, Anapher, Alliteration, Litotes – die Namen, die man aus dem Deutschunterricht kennt und immer wieder vergisst.
+
+levels:
+  - |
+    Acht Namen für Tricks, mit denen man Sprache würzt – jeder mit dem Beispiel, an dem man ihn wiedererkennt:
+
+    - **Oxymoron** – zwei Wörter, die sich widersprechen, stehen zusammen: *bittersüß*, *Hassliebe*, *zum Sterben schön*.
+    - **Hyperbel** – eine maßlose Übertreibung: *Ich hab's dir schon tausendmal gesagt.*
+    - **Pleonasmus** – etwas doppelt sagen, das schon im Wort steckt: *weißer Schimmel*, *runde Kugel*.
+    - **Tautologie** – dasselbe mit zwei gleichwertigen Wörtern sagen: *einzig und allein*, *nie und nimmer*.
+    - **Metapher** – ein Bild statt des eigentlichen Worts, ohne „wie“: *Datenautobahn*, *Flaschenhals*.
+    - **Anapher** – mehrere Sätze fangen gleich an: *Wer kocht? Wer spült? Wer räumt auf?*
+    - **Alliteration** – mehrere Wörter mit demselben Anfangslaut: *Milch macht müde Männer munter.*
+    - **Litotes** – etwas sagen, indem man das Gegenteil verneint: *nicht schlecht* (= ziemlich gut).
+  - |
+    Die acht Stilmittel mit Artikel und Beispielen:
+
+    - **das Oxymoron** (Plural *Oxymora*): Verbindung von Gegensätzen. *„beredtes Schweigen“, „alter Knabe“,
+      „eile mit Weile“*.
+    - **die Hyperbel**: starke Übertreibung. *„todmüde“, „ein Meer von Tränen“, „Das dauert ja ewig!“*
+    - **der Pleonasmus**: überflüssige Ergänzung, deren Inhalt das Wort schon enthält. *„tote Leiche“, „schwarzer
+      Rappe“, „neu renoviert“.*
+    - **die Tautologie**: zwei gleichbedeutende Wörter derselben Art nebeneinander – oder eine Aussage, die nur sich
+      selbst wiederholt. *„voll und ganz“, „Gesetz ist Gesetz“, „Wenn es regnet, regnet es.“*
+    - **die Metapher**: bildhafter Ausdruck, übertragen aus einem anderen Bereich. *„Sie ist das Herz des Teams.“*
+      Mit „wie“ wäre es ein **Vergleich**: *„Sie ist wie ein Herz für das Team.“*
+    - **die Anapher**: Wiederholung am **Anfang** aufeinanderfolgender Sätze oder Verse. *„Ich will nicht putzen,
+      ich will nicht kochen, ich will schlafen.“*
+    - **die Alliteration**: gleicher Anlaut aufeinanderfolgender Wörter. *„Kind und Kegel“, „Haus und Hof“.*
+    - **die Litotes**: Bejahung durch Verneinung des Gegenteils, oft als Untertreibung. *„Er ist kein Unbekannter.“*
+  - |
+    **Herkunft – damit die Namen hängen bleiben:**
+
+    - **Oxymoron** – griechisch *oxys* (scharf) + *mōros* (dumm): „scharfsinnige Dummheit“. Das Wort ist selbst
+      ein Oxymoron.
+    - **Hyperbel** – griechisch *hyperbolē*, „das Darüber-hinaus-Werfen“. Dieselbe Wurzel wie die Kurve in der
+      Mathematik und wie *hyper-*.
+    - **Pleonasmus** – griechisch *pleonasmos*, „Überfluss“ (*pleon* = mehr).
+    - **Tautologie** – griechisch *tauto* (dasselbe) + *logos* (Wort): „dasselbe sagen“.
+    - **Metapher** – griechisch *metapherein*, „hinübertragen“: Ein Wort wird in einen fremden Bereich getragen.
+    - **Anapher** – griechisch *anaphora*, „Rückbeziehung, Wiederaufnahme“. Das Gegenstück am **Ende** heißt
+      **Epipher** (*„… für das Volk, durch das Volk, mit dem Volk“*).
+    - **Alliteration** – lateinisch *ad* + *littera* (Buchstabe): „an den Buchstaben heran“. Deutsch: **Stabreim**.
+    - **Litotes** – griechisch *litotēs*, „Schlichtheit“: man sagt weniger, als man meint.
+
+    **Verwechslungsgefahr:**
+
+    - **Oxymoron vs. Paradoxon:** Das Oxymoron steckt in **zwei Wörtern** (*bittersüß*), das Paradoxon in einer
+      **ganzen Aussage** (*„Ich weiß, dass ich nichts weiß.“*).
+    - **Pleonasmus vs. Tautologie:** Beim Pleonasmus wiederholt eine Ergänzung ein Merkmal (*weißer* Schimmel),
+      bei der Tautologie stehen zwei gleichwertige Wörter nebeneinander (*nie und nimmer*). Im Alltag werden beide
+      oft durcheinander benutzt – selbst in Lehrbüchern.
+    - **Metapher vs. Vergleich:** Steht „wie“ dabei, ist es ein Vergleich.
+  - |
+    **Ton und Feinheiten:**
+
+    - Der *Pleonasmus* gilt meist als Stilfehler (*„neu renoviert“*, *„LCD-Display“* – das D ist schon das Display),
+      kann aber gezielt verstärken (*„mit meinen eigenen Augen gesehen“*).
+    - Die *Tautologie* „Gesetz ist Gesetz“ ist kein Fehler, sondern ein Totschlagargument: Sie sagt nichts und
+      soll gerade deshalb jede Diskussion beenden. Wer das erkennt, kann es benennen.
+    - Die *Litotes* ist typisch norddeutsches Understatement: *„Nicht schlecht“* ist dort ein großes Lob.
+    - *Hyperbeln* sind im Alltag so üblich, dass man sie kaum noch bemerkt (*„Ich bin am Verhungern“*). In
+      Diskussionen machen sie Argumente angreifbar.
+    - *Metaphern* stecken überall in der IT: Firewall, Datenautobahn, Speicherleck, Bug, Cloud – man hört das Bild
+      gar nicht mehr. Solche „verblassten“ Metaphern nennt man **tote Metaphern**.
+    - *Anapher* und *Alliteration* sind die Lieblinge von Werbung und Reden: Sie bleiben im Ohr.
+
+steps:
+  - type: match
+    id: match-a
+    question: Was gehört zusammen?
+    pairs:
+      - ['Oxymoron', 'Gegensätze in einem Ausdruck – „bittersüß“']
+      - ['Hyperbel', 'starke Übertreibung – „todmüde“']
+      - ['Pleonasmus', 'doppelt gemoppelt – „weißer Schimmel“']
+      - ['Tautologie', 'zwei gleiche Wörter – „nie und nimmer“']
+    explain: Eselsbrücke zum Oxymoron – griechisch „scharfsinnige Dummheit“, und das Wort ist selbst eins.
+
+  - type: choice
+    id: oxymoron
+    question: „Zum Sterben schön“, „Hassliebe“, „alter Knabe“ – wie heißt das Stilmittel?
+    options:
+      - Oxymoron
+      - Pleonasmus
+      - Anapher
+      - Litotes
+    answer: Oxymoron
+    explain: Zwei Begriffe, die sich widersprechen, in einem Ausdruck. „Zum Sterben schön“ wird manchmal auch als Hyperbel geführt – übertrieben ist es ja auch.
+
+  - type: choice
+    id: litotes
+    question: Dein norddeutscher Kollege probiert deinen Kuchen und sagt „Kann man nicht meckern“. Welches Stilmittel?
+    options:
+      - Litotes – Lob durch Verneinung des Gegenteils
+      - Hyperbel – eine Übertreibung
+      - Metapher – ein Bild
+      - Alliteration – gleicher Anfangslaut
+    answer: Litotes – Lob durch Verneinung des Gegenteils
+    explain: '*Litotes* – „nicht schlecht“ heißt „gut“. Im Norden ist das ein großes Kompliment.'
+
+  - type: match
+    id: match-b
+    question: Was gehört zusammen?
+    pairs:
+      - ['Metapher', 'Bild ohne „wie“ – „Datenautobahn“']
+      - ['Anapher', 'gleicher Satzanfang – „Wer kocht? Wer spült?“']
+      - ['Alliteration', 'gleicher Anlaut – „Kind und Kegel“']
+      - ['Litotes', 'Verneinung des Gegenteils – „nicht übel“']
+
+  - type: choice
+    id: metapher
+    question: Welcher Satz enthält eine **Metapher** (und keinen Vergleich)?
+    options:
+      - Die Datenbank ist der Flaschenhals unseres Systems.
+      - Die Datenbank ist langsam wie eine Schnecke.
+      - Die Datenbank ist sehr, sehr langsam.
+      - Die Datenbank ist nicht gerade schnell.
+    answer: Die Datenbank ist der Flaschenhals unseres Systems.
+    explain: Mit „wie“ ist es ein Vergleich. „Nicht gerade schnell“ ist übrigens eine Litotes.
+
+  - type: choice
+    id: pleonasmus
+    question: Was ist ein **Pleonasmus**?
+    options:
+      - eine „tote Leiche“
+      - ein „bittersüßes Ende“
+      - „Veni, vidi, vici“
+      - „Ich warte seit Jahrhunderten“
+    answer: eine „tote Leiche“
+    explain: Eine Leiche ist immer tot – das Adjektiv wiederholt nur, was schon im Wort steckt. „Bittersüß“ ist ein Oxymoron, die Jahrhunderte eine Hyperbel.
+
+  - type: cloze
+    id: cloze-oxymoron
+    text: „Beredtes Schweigen“ verbindet zwei Gegensätze – ein klassisches ___.
+    answer: [Oxymoron]
+    hint: Griechisch „scharfsinnige Dummheit“ – beginnt mit „O“.
+    explain: '*das Oxymoron*, Plural *Oxymora*.'
+
+  - type: cloze
+    id: cloze-hyperbel
+    text: „Ich habe dich schon hundertmal angerufen!“ – nach zwei Anrufen ist das eine ___.
+    answer: [Hyperbel, Übertreibung]
+    hint: Griechisch für „darüber hinaus werfen“ – wie die Kurve in der Mathematik.
+    explain: '*die Hyperbel* – eine starke Übertreibung.'
+
+  - type: cloze
+    id: cloze-tautologie
+    text: „Gesetz ist Gesetz“ sagt nichts Neues – es ist eine ___, die jede Diskussion beenden soll.
+    answer: [Tautologie]
+    hint: Griechisch *tauto* – dasselbe.
+    explain: '*die Tautologie* – die Aussage wiederholt nur sich selbst.'
+
+  - type: cloze
+    id: cloze-anapher
+    text: „Wer hat den Kaffee leer getrunken? Wer hat keinen neuen gekocht? Wer war das?“ – drei gleiche Satzanfänge, also eine ___.
+    answer: [Anapher]
+    hint: Wiederholung am Anfang. Das Gegenstück am Ende heißt Epipher.
+    explain: '*die Anapher* – gleiche Anfänge aufeinanderfolgender Sätze.'
+
+  - type: write
+    id: write-hyperbel
+    task: |
+      Dein Kumpel stöhnt nach drei Stunden Arbeit: „Ich bin todmüde, ich schlafe gleich hundert Jahre!“ Sag ihm in
+      einem Satz, welches Stilmittel er da benutzt – mit **Hyperbel**.
+    use: [hyperbel]
+    solution: Hundert Jahre Schlaf nach drei Stunden Arbeit – das ist eine ziemlich kühne Hyperbel, mein Freund.
+    hint: '„Das ist eine Hyperbel, weil …“.'
+
+  - type: write
+    id: write-oxymoron
+    task: |
+      Beschreibe dein Verhältnis zum Montagmorgen mit einem Widerspruch in sich – und benenne ihn: Benutze
+      **Oxymoron**.
+    use: [oxymor]
+    solution: Mein Montagmorgen ist eine wohlige Qual – ein Oxymoron, ich weiß, aber anders lässt es sich nicht beschreiben.
+    hint: Erst den Widerspruch (z. B. „geliebter Feind“), dann „… ist ein Oxymoron“.

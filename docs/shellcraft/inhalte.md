@@ -13,10 +13,12 @@ Eine geänderte Datei ist sofort sichtbar, es muss kein Cache geleert werden.
 
 `content/shellcraft/modules.yaml` legt Reihenfolge (= Empfehlung), Titel, Beschreibung, Icon
 ([Lucide](https://lucide.dev/icons), z. B. `lucide:git-branch`) und Farbe fest. Ein Modul ohne Lektionen erscheint
-als „bald“. Die Modul-ID ist der Ordnername; `review`, `leaderboard`, `stats` und `settings` sind reserviert.
+als „bald“. Die Modul-ID ist der Ordnername; `review`, `leaderboard`, `stats`, `settings`, `willkommen` und `wort` sind
+reserviert.
 
 `area: wissen` stellt ein Modul in die zweite Reihe **„Wissen“** (Konzepte verstehen statt Befehle tippen),
-`area: mathe` in die dritte Reihe **„Mathe“**; ohne `area` ist es ein Terminal-Modul. Jedes Modul bekommt in `templates/tool/shellcraft/_module_anim.html.twig` eine
+`area: mathe` in die dritte Reihe **„Mathe“**, `area: sprache` in die vierte Reihe **„Sprache“** (Fremdwörter;
+alle Aufgaben dieses Bereichs speisen das Popup „Fremdwort des Tages“); ohne `area` ist es ein Terminal-Modul. Jedes Modul bekommt in `templates/tool/shellcraft/_module_anim.html.twig` eine
 eigene kleine Szene für die Kachel (ohne Szene steht das Icon groß da).
 
 ## Aufbau einer Lektion
@@ -275,6 +277,45 @@ graph:
   points: [[2, 2, 'P(2|2)']]       # optional, mit Beschriftung
   area: { f: 1, from: 0, to: 2 }   # optional, Fläche zwischen Funktion Nr. 1 und x-Achse
 ```
+
+## Bereich „Sprache“ (Fremdwörter)
+
+Ein Paket = eine Lektion mit **acht Wörtern** (`content/shellcraft/words/NN-thema.yaml`). Die vier Stufen:
+1 Alltagssprache, 2 Wortart + Beispielsatz, 3 Herkunft/Wortfamilie/Verwechslungsgefahr, 4 Ton und Feinheiten.
+Bewährter Aufbau: `match` (vier Wörter) → `choice` → `match` (die anderen vier) → `choice` → je ein `cloze` pro
+Wort → zwei `write`. Das Popup nimmt neue Wörter zuerst über `choice`/`match`, deshalb sollte jedes Wort in einer
+davon vorkommen.
+
+### cloze – Lückentext
+
+```yaml
+- type: cloze
+  id: cloze-diffamieren
+  text: Wer einen Kollegen mit erfundenen Geschichten im ganzen Büro ___, muss mit einer Abmahnung rechnen.
+  answer: [diffamiert]           # akzeptierte Formen (auch Synonyme); die erste ist die Lösung
+  hint: Jemanden schlechtmachen – beginnt mit „d“.
+  explain: '*diffamieren* – hier in der 3. Person.'
+```
+
+Genau eine Lücke (`___`, drei oder mehr Unterstriche). Groß-/Kleinschreibung, Leerzeichen und Satzzeichen am Rand
+sind egal, die **Form** zählt (Zeit, Person, Endung). Umlaute ggf. als Variante mitgeben (`prätentiös`,
+`praetentiös`). `validate` meldet, wenn die Lösung schon im Satz steht.
+
+### write – selbst formulieren
+
+```yaml
+- type: write
+  id: write-diffamieren
+  task: Jemand hat herumerzählt, du hättest kleine Eier. Antworte souverän – mit **diffamieren**.
+  use: [diffamier]               # Wortstämme; einer muss vorkommen (auch in Zusammensetzungen, groß/klein egal)
+  min_words: 5                   # optional, Standard 5
+  solution: Wer mich so plump diffamieren muss, hat offenbar Angst vor meiner Größe.   # Musterantwort
+  hint: …
+```
+
+Geprüft wird nur das Handwerk (Wort benutzt, ganzer Satz); nach dem Prüfen zeigt die Rückmeldung die
+Musterantwort zum Vergleich. Den Stamm kurz genug wählen, dass alle Formen passen (`kolportier` für kolportieren,
+kolportiert; `nonchalan` für nonchalant und Nonchalance). `validate` prüft, ob die Musterantwort selbst besteht.
 
 ## Prüfregeln
 

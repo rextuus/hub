@@ -1,0 +1,171 @@
+id: words.denken
+title: Denken und Argumentieren
+summary: ambivalent, implizit, redundant, plausibel, Prämisse, Dilemma, kohärent, Paradoxon – Wörter für klare Gedanken.
+
+levels:
+  - |
+    Acht Wörter, die beim Nachdenken und Diskutieren helfen:
+
+    - **ambivalent** – zwiegespalten: man findet etwas gut und schlecht zugleich.
+    - **implizit** – nicht ausgesprochen, aber mitgemeint.
+    - **redundant** – doppelt vorhanden; entweder überflüssig oder absichtlich als Reserve.
+    - **plausibel** – klingt einleuchtend, kann man nachvollziehen.
+    - **Prämisse** – die Annahme, von der man ausgeht.
+    - **Dilemma** – man muss zwischen zwei Dingen wählen, und beide sind blöd.
+    - **kohärent** – hängt sauber zusammen, ergibt ein stimmiges Ganzes.
+    - **Paradoxon** – etwas, das sich widerspricht und trotzdem stimmt.
+  - |
+    Die acht Wörter mit Wortart und je einem Beispielsatz:
+
+    - **ambivalent** (Adjektiv): zwiespältig. *„Mein Verhältnis zu Montagen ist ambivalent.“* Dazu: die
+      **Ambivalenz**.
+    - **implizit** (Adjektiv): mit eingeschlossen, nicht ausdrücklich. *„Die Frage ‚Hast du schon gegessen?‘ ist
+      implizit eine Einladung.“* Gegenteil: **explizit**.
+    - **redundant** (Adjektiv): mehrfach vorhanden. *„Der Satz ‚weißer Schimmel‘ ist redundant.“* In der Technik
+      positiv: *„Die Festplatten sind redundant ausgelegt.“* Dazu: die **Redundanz**.
+    - **plausibel** (Adjektiv): einleuchtend, glaubhaft. *„Seine Ausrede klang plausibel – bis die Fotos
+      auftauchten.“*
+    - **Prämisse** (Nomen, die): Voraussetzung, Ausgangsannahme. *„Unter der Prämisse, dass das Budget bleibt,
+      schaffen wir es.“*
+    - **Dilemma** (Nomen, das): Zwangslage zwischen zwei schlechten Möglichkeiten. *„Ehrlich sein und die Freundin
+      verletzen – oder lügen? Ein Dilemma.“*
+    - **kohärent** (Adjektiv): zusammenhängend, schlüssig. *„Ein kohärentes Konzept.“* Dazu: die **Kohärenz**.
+    - **Paradoxon** (Nomen, das; Plural *Paradoxa*): scheinbarer Widerspruch. *„Je mehr Straßen man baut, desto
+      mehr Stau – ein bekanntes Paradoxon.“* Adjektiv: **paradox**.
+  - |
+    **Herkunft und Verwandte:**
+
+    - **ambivalent** – lateinisch *ambo* (beide) + *valere* (gelten, wert sein): beides gilt.
+    - **implizit** – lateinisch *implicare*, „einwickeln“: es ist eingewickelt. *Explizit* ist „ausgewickelt“.
+    - **redundant** – lateinisch *redundare*, „überfließen“.
+    - **plausibel** – lateinisch *plaudere*, „Beifall klatschen“: etwas, dem man applaudieren kann.
+    - **Prämisse** – lateinisch *praemissa*, „das Vorausgeschickte“. In der Logik: die Prämissen ergeben die
+      **Konklusion** (den Schluss).
+    - **Dilemma** – griechisch *di-* (zwei) + *lēmma* (Annahme): zwei Annahmen, beide führen in die Klemme.
+      Bei drei Möglichkeiten spricht man scherzhaft vom *Trilemma*.
+    - **kohärent** – lateinisch *cohaerere*, „zusammenhängen“.
+    - **Paradoxon** – griechisch *para* (gegen) + *doxa* (Meinung): gegen die gängige Meinung.
+
+    **Verwechslungsgefahr:** *ambivalent* heißt nicht „egal“ oder „unentschlossen aus Desinteresse“, sondern
+    *beides zugleich*. Ein *Dilemma* ist kein beliebiges Problem – es braucht zwei Wege, die beide etwas kosten.
+    *Plausibel* heißt nur „klingt glaubhaft“, nicht „ist bewiesen“.
+  - |
+    **Ton und Feinheiten:**
+
+    - *Redundant* hat zwei Gesichter: im Text ein Makel (Wiederholung), in der Technik ein Qualitätsmerkmal.
+      Ein **RAID 1** spiegelt Daten redundant auf zwei Platten – fällt eine aus, läuft alles weiter. Achtung:
+      Redundanz ist **kein Backup**; löscht man eine Datei, ist sie auf beiden Platten weg.
+    - *Implizit* und *explizit* sind im Alltag sehr nützlich: „Das hast du nie explizit gesagt“ ist präziser als
+      „Das hast du nie gesagt“.
+    - *Kohärent* ist vor allem in Bewertungen beliebt (Zeugnisse, Gutachten, Kritiken). Im Gespräch wirkt
+      „schlüssig“ oft natürlicher.
+    - Ein *Paradoxon* ist nur ein **scheinbarer** Widerspruch – wer echten Unsinn meint, sagt besser
+      *widersprüchlich*. Das berühmte Lügner-Paradoxon: „Dieser Satz ist falsch.“
+    - Wer argumentiert, gewinnt oft, indem er die *Prämisse* angreift statt die Schlussfolgerung: „Du gehst davon
+      aus, dass … – aber stimmt das überhaupt?“
+
+steps:
+  - type: match
+    id: match-a
+    question: Was gehört zusammen?
+    pairs:
+      - ['ambivalent', 'zwiespältig, beides zugleich']
+      - ['implizit', 'mitgemeint, nicht ausgesprochen']
+      - ['redundant', 'mehrfach vorhanden']
+      - ['plausibel', 'einleuchtend, glaubhaft']
+
+  - type: choice
+    id: dilemma
+    question: Welche Situation ist ein echtes **Dilemma**?
+    options:
+      - Du hast einem Freund versprochen zu schweigen – und weißt jetzt, dass sein Partner ihn betrügt.
+      - Du hast Hunger und der Kühlschrank ist voll.
+      - Dein Zug hat zehn Minuten Verspätung.
+      - Du suchst deine Schlüssel.
+    answer: Du hast einem Freund versprochen zu schweigen – und weißt jetzt, dass sein Partner ihn betrügt.
+    explain: 'Ein Dilemma braucht **zwei Wege, die beide etwas kosten**: Schweigen verletzt die Freundschaft, Reden bricht das Versprechen.'
+
+  - type: choice
+    id: implizit
+    question: Deine Mutter fragt am Telefon „Ihr habt am Sonntag sicher schon was vor, oder?“. Was sagt sie **implizit**?
+    options:
+      - Sie würde euch gern am Sonntag sehen.
+      - Sie hat am Sonntag keine Zeit.
+      - Sie fragt nach dem Wetter.
+      - Sie will wissen, ob ihr umzieht.
+    answer: Sie würde euch gern am Sonntag sehen.
+    explain: '*Implizit* = mitgemeint, aber nicht ausgesprochen. *Explizit* wäre: „Kommt ihr am Sonntag?“'
+
+  - type: match
+    id: match-b
+    question: Was gehört zusammen?
+    pairs:
+      - ['Prämisse', 'Annahme, von der man ausgeht']
+      - ['Dilemma', 'Zwangslage zwischen zwei schlechten Wegen']
+      - ['kohärent', 'zusammenhängend, schlüssig']
+      - ['Paradoxon', 'scheinbarer Widerspruch']
+
+  - type: choice
+    id: redundant
+    question: In welchem Satz ist **redundant** etwas Gutes?
+    options:
+      - Die Stromversorgung im Rechenzentrum ist redundant – fällt ein Netzteil aus, übernimmt das zweite.
+      - Der Aufsatz ist redundant – jeder Gedanke steht dreimal drin.
+      - „Runde Kugel“ ist redundant.
+      - Seine Entschuldigung war redundant und nervte.
+    answer: Die Stromversorgung im Rechenzentrum ist redundant – fällt ein Netzteil aus, übernimmt das zweite.
+    explain: In der Technik heißt *redundant* „absichtlich doppelt, als Reserve“. Im Text ist es Wiederholung – ein Makel.
+
+  - type: cloze
+    id: cloze-ambivalent
+    text: Meine Gefühle zum Umzug sind ___ – ich freue mich auf die neue Stadt, aber ich vermisse meine Freunde jetzt schon.
+    answer: [ambivalent, zwiespältig]
+    hint: Lateinisch *ambo* – beide.
+    explain: '*ambivalent* – beides gilt zugleich.'
+
+  - type: cloze
+    id: cloze-plausibel
+    text: „Der Hund hat meine Hausaufgaben gefressen“ wäre ja ___ gewesen – hätte er einen Hund und nicht nur einen Goldfisch.
+    answer: [plausibel]
+    hint: Glaubhaft, einleuchtend – beginnt mit „p“.
+    explain: '*plausibel* – klingt glaubhaft (heißt aber nicht, dass es stimmt).'
+
+  - type: cloze
+    id: cloze-praemisse
+    text: Dein ganzer Plan steht auf der ___, dass die Bahn pünktlich ist. Mutig.
+    answer: [Prämisse, Annahme, Voraussetzung]
+    hint: Die Ausgangsannahme – lateinisch „das Vorausgeschickte“.
+    explain: '*Prämisse* – wer sie angreift, bringt das ganze Argument ins Wanken.'
+
+  - type: cloze
+    id: cloze-paradox
+    text: Es ist ___, aber wahr – je mehr Zeit ich für eine Aufgabe habe, desto später fange ich an.
+    answer: [paradox]
+    hint: Ein scheinbarer Widerspruch – Adjektiv zu *Paradoxon*.
+    explain: '*paradox* – widerspricht sich scheinbar und stimmt trotzdem. Nomen: das *Paradoxon*, Plural *Paradoxa*.'
+
+  - type: cloze
+    id: cloze-kohaerent
+    text: Der Film hat tolle Bilder, aber die Handlung ist nicht ___ – nach der Hälfte wusste keiner mehr, worum es geht.
+    answer: [kohärent, schlüssig]
+    hint: Zusammenhängend – lateinisch *cohaerere*.
+    explain: '*kohärent* – hängt stimmig zusammen.'
+
+  - type: write
+    id: write-redundant
+    task: |
+      Deine Oma fragt, warum in deinem Server zwei Festplatten mit genau denselben Daten stecken – „Ist das nicht
+      Verschwendung?“. Erklär es ihr in einem Satz – mit **redundant** (oder *Redundanz*).
+    use: [redundan]
+    solution: Die Platten sind absichtlich redundant, Oma – geht eine kaputt, hat die andere noch alles.
+    hint: '„Die Daten liegen redundant …“ – und dann, wozu das gut ist.'
+    explain: Und der Profi-Zusatz für die Oma – Redundanz ersetzt kein Backup. Was gelöscht wird, ist auf beiden Platten weg.
+
+  - type: write
+    id: write-dilemma
+    task: |
+      Es ist Freitagabend: Pizza bestellen und sich schlecht fühlen – oder kochen und erst um zehn essen.
+      Beschreibe deine Lage in einem Satz – mit **Dilemma**.
+    use: [dilemma]
+    solution: Freitagabend, das alte Dilemma – Pizza mit schlechtem Gewissen oder Gemüse um zehn Uhr nachts.
+    hint: '„Mein Dilemma: …“ oder „Ich stecke in einem Dilemma …“.'

@@ -3,6 +3,7 @@ import { Controller } from '@hotwired/stimulus';
 /*
  * Shellcraft: Tastenkürzel für die ganze Seite. Knöpfe und Links melden sich mit data-sc-key an
  * (enter, esc, h, 1–9, a–f); „?“ öffnet die Hilfe. In Eingabefeldern greifen nur Enter (über das Formular) und Esc.
+ * Ist ein Dialog offen (Hilfe, Popup „Fremdwort des Tages“), gelten die Kürzel nur darin, Esc schließt ihn.
  */
 export default class extends Controller {
     static targets = ['help'];
@@ -21,10 +22,11 @@ export default class extends Controller {
             return;
         }
         const typing = event.target.closest('input, textarea, select, [contenteditable]');
-        const dialogOpen = this.hasHelpTarget && this.helpTarget.open;
+        const dialog = this.element.querySelector('dialog[open]');
+        const helpOpen = this.hasHelpTarget && this.helpTarget.open;
 
         if (event.key === 'Escape') {
-            if (dialogOpen) {
+            if (dialog) {
                 return;
             }
             if (typing) {
@@ -34,10 +36,10 @@ export default class extends Controller {
             this.press('esc', event);
             return;
         }
-        if (typing || dialogOpen || event.ctrlKey) {
+        if (typing || helpOpen || event.ctrlKey) {
             return;
         }
-        if (event.key === '?') {
+        if (event.key === '?' && !dialog) {
             event.preventDefault();
             this.helpTarget?.showModal();
             return;
@@ -56,7 +58,8 @@ export default class extends Controller {
     }
 
     press(key, event) {
-        const element = [...this.element.querySelectorAll(`[data-sc-key="${key}"]`)]
+        const scope = this.element.querySelector('dialog[open]') ?? this.element;
+        const element = [...scope.querySelectorAll(`[data-sc-key="${key}"]`)]
             .find((el) => !el.disabled && el.offsetParent !== null);
         if (element) {
             event.preventDefault();
