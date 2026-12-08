@@ -1,0 +1,48 @@
+{# Kräfte im Kern (anim: nucleus-balance): der Kleber reicht nur zum Nachbarn, die Abstoßung durch den ganzen
+   Kern. Darunter, wie sich das Verhältnis bei schweren Kernen verschiebt. #}
+{% set ring = [[143, 90, 'p'], [126.5, 61.4, 'n'], [93.5, 61.4, 'p'], [77, 90, 'n'], [93.5, 118.6, 'p'], [126.5, 118.6, 'n']] %}
+{% set nuclides = [
+    {t: 'Helium-4', p: 2, n: 2, w: 50, s: 'stabil'},
+    {t: 'Kohlenstoff-12', p: 6, n: 6, w: 50, s: 'stabil'},
+    {t: 'Eisen-56', p: 26, n: 30, w: 54, s: 'stabil – der festeste Kern von allen'},
+    {t: 'Uran-238', p: 92, n: 146, w: 61, s: 'zerfällt'}
+] %}
+<figure class="sc-sci sc-sci--nucleus">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Ein Atomkern aus Protonen und Neutronen. Grüne kurze Linien zeigen die starke Kraft zu den direkten Nachbarn, rote lange Pfeile die elektrische Abstoßung durch den ganzen Kern.">
+        {% for q in ring %}
+            <path d="M110 90 L{{ q[0] }} {{ q[1] }}" class="sc-fn__vec" stroke-width="6" opacity="0.35"/>
+        {% endfor %}
+        <circle cx="110" cy="90" r="16" class="sc-sci__n"/>
+        <text x="110" y="95" class="sc-sci__label">n</text>
+        {% for q in ring %}
+            <circle cx="{{ q[0] }}" cy="{{ q[1] }}" r="16" class="sc-sci__{{ q[2] }}"/>
+            <text x="{{ q[0] }}" y="{{ q[1] + 5 }}" class="sc-sci__label">{{ q[2] == 'p' ? 'p⁺' : 'n' }}</text>
+        {% endfor %}
+
+        <path d="M93.5 61.4 L126.5 118.6" class="sc-fn__vec sc-fn__vec--r" stroke-dasharray="4 4"/>
+        <path d="M126.5 118.6 l-9 -2 l5 8 z" class="sc-fn__head--r"/>
+        <path d="M93.5 118.6 L126.5 61.4" class="sc-fn__vec sc-fn__vec--r" stroke-dasharray="4 4"/>
+        <path d="M126.5 61.4 l-9 2 l5 -8 z" class="sc-fn__head--r"/>
+
+        <path d="M200 50 h18" class="sc-fn__vec" stroke-width="6" opacity="0.35"/>
+        <text x="226" y="54" class="sc-sci__tiny sc-sci__tiny--l">starke Kraft: zieht an – nur den Nachbarn</text>
+        <path d="M200 86 h18" class="sc-fn__vec sc-fn__vec--r" stroke-dasharray="4 4"/>
+        <text x="226" y="90" class="sc-sci__tiny sc-sci__tiny--l">elektrische Abstoßung: jeder gegen jeden</text>
+        <text x="226" y="126" class="sc-sci__tiny sc-sci__tiny--l">Neutronen kleben mit, ohne abzustoßen –</text>
+        <text x="226" y="142" class="sc-sci__tiny sc-sci__tiny--l">sie sind der Kitt zwischen den Protonen</text>
+    </svg>
+    <div class="sc-dia sc-dia--tight">
+        {% for x in nuclides %}
+            <div class="sc-dia__box{{ x.s == 'zerfällt' ? ' sc-dia__box--bad' : '' }}">
+                <b>{{ x.t }}</b>
+                <em>{{ x.p }} Protonen · {{ x.n }} Neutronen</em>
+                <div class="sc-dia__meter" style="--w: {{ x.w }}; --mc: #8e8e93; --i: {{ loop.index0 }}"><span></span></div>
+                <em>{{ x.w }} % Neutronen · {{ x.s }}</em>
+            </div>
+        {% endfor %}
+    </div>
+    <figcaption>Weil die Abstoßung mit jedem Proton durch den <b>ganzen</b> Kern wächst, der Kleber aber nur bis zum
+        Nachbarn reicht, braucht jeder schwerere Kern anteilig mehr Neutronen. Ab 83 Protonen reicht kein Verhältnis
+        mehr: darüber ist <b>kein</b> Kern stabil. Uran hält nur deshalb, weil sein Zerfall Milliarden Jahre
+        dauert.</figcaption>
+</figure>

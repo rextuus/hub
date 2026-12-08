@@ -2743,6 +2743,8 @@ $sc-hig: #c9b27a;  // Higgs
             line-height: 1.35;
         }
         > div b { color: $sc-ink; font-family: $sc-mono; font-size: 0.74rem; }
+        > div em { color: $sc-muted; font-size: 0.7rem; font-style: normal; }
+        > div sub { color: $sc-muted; }
         .is-reset { border-color: rgba($sc-red, 0.45); background: rgba($sc-red, 0.07); color: $sc-ink; }
         .is-keep { border-color: rgba($sc-green, 0.4); background: rgba($sc-green, 0.06); }
         @media (max-width: 720px) { font-size: 0.68rem; > div { padding: 5px 6px; } }
@@ -2926,4 +2928,99 @@ $sc-hig: #c9b27a;  // Higgs
 @media (prefers-reduced-motion: reduce) {
     .sc-ph3, .sc-log__bar, .sc-tiles i { animation: none !important; }
     .sc-ph3--b, .sc-ph3--c { opacity: 0; }
+}
+
+// ---------------------------------------------------------------- Physik-Diagramme (anim: …)
+// Bausteine für die Bilder der Physik-Lektionen: Kernteilchen, Feldlinien, Magnete, Bänder, Spulen.
+// Rahmen, Bildunterschrift und die Textklassen kommen weiter von .sc-sci, Pfeile von .sc-fn.
+.sc-sci {
+    &__p { fill: rgba(#d48a84, 0.45); stroke: #d48a84; }
+    &__n { fill: rgba(#8e8e93, 0.3); stroke: #8e8e93; }
+    &__field { fill: none; stroke: rgba($sc-bos, 0.5); stroke-width: 1.5; }
+    &__field--dash { stroke-dasharray: 4 4; }
+    &__coil { fill: none; stroke: $sc-ink-2; stroke-width: 2.6; stroke-linecap: round; }
+    &__magn { fill: rgba(#d48a84, 0.3); stroke: #d48a84; }
+    &__mags { fill: rgba($sc-bos, 0.3); stroke: $sc-bos; }
+    &__band { fill: rgba($sc-bos, 0.35); stroke: rgba($sc-bos, 0.6); }
+    &__band--empty { fill: rgba(255, 255, 255, 0.04); stroke: $sc-line-2; }
+    &__gap { fill: rgba(255, 255, 255, 0.02); stroke: $sc-line; stroke-dasharray: 3 4; }
+    &__warp { fill: none; stroke: rgba(255, 255, 255, 0.1); }
+    &__hot { fill: rgba(#d48a84, 0.07); stroke: rgba(#d48a84, 0.45); }
+    &__cold { fill: rgba($sc-bos, 0.07); stroke: rgba($sc-bos, 0.4); }
+    &__insul { fill: rgba($sc-hig, 0.12); stroke: rgba($sc-hig, 0.5); }
+    &__sub { fill: $sc-ink-2; font-family: $sc-sans; font-size: 8px; text-anchor: middle; }
+    &__tiny--l { text-anchor: start; }
+    &__tiny--r { text-anchor: end; }
+    &__bh { fill: #0b0c0f; stroke: #5a5b61; }
+    &__hole { fill: none; stroke: #d48a84; stroke-width: 1.6; stroke-dasharray: 3 2; }
+    &__photon--r { stroke: #d48a84; }
+    &__photon--v { stroke: #a596cf; }
+    &__photon--b { stroke: #7ea6d6; }
+}
+
+.sc-sci--gw .sc-sci-ripple { animation: sc-gw-ripple 2.6s linear infinite; }
+@keyframes sc-gw-ripple { from { transform: scale(1); opacity: 0.8; } to { transform: scale(3); opacity: 0; } }
+
+// Rote Pfeile (Abstoßung, Wärme) als Ergänzung zu den Mathe-Pfeilen
+.sc-fn__vec--r { stroke: #d48a84; }
+.sc-fn__head--r { fill: #d48a84; }
+
+// Abstoßen statt anziehen (sc-sci-pull-* zieht zusammen)
+.sc-sci-push-l { animation: sc-sci-push-l 2.6s ease-in-out infinite; }
+.sc-sci-push-r { animation: sc-sci-push-r 2.6s ease-in-out infinite; }
+@keyframes sc-sci-push-l { 50% { transform: translateX(-7px); } }
+@keyframes sc-sci-push-r { 50% { transform: translateX(7px); } }
+
+// Allgemeine Drift: Teilchen läuft nach --dx/--dy, Startversatz über --n (Elektronen, Wärme, Licht)
+.sc-sci-drift {
+    animation: sc-sci-drift 3s linear infinite;
+    animation-delay: calc(var(--n, 0) * 0.4s);
+}
+@keyframes sc-sci-drift {
+    0% { transform: none; opacity: 0; }
+    12%, 82% { opacity: 1; }
+    100% { transform: translate(var(--dx, 100px), var(--dy, 0px)); opacity: 0; }
+}
+
+// Langsames Aufleuchten (ein Teil des Bildes ist gerade „gemeint“)
+.sc-sci-pulse { animation: sc-sci-pulse 3s ease-in-out infinite; animation-delay: calc(var(--n, 0) * 1s); }
+@keyframes sc-sci-pulse { 0%, 70%, 100% { opacity: 0.35; } 20%, 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-sci-push-l, .sc-sci-push-r, .sc-sci-drift, .sc-sci-pulse { animation: none !important; }
+    .sc-sci-drift, .sc-sci-pulse { opacity: 1; }
+}
+
+// Zwei weitere Kettenlängen für die Lern-Diagramme
+.sc-dia--seq2 { --t: 1.4s; .sc-dia__box, .sc-dia__layer { animation-name: sc-dia-lit2; animation-duration: 2.8s; } }
+.sc-dia--seq6 { --t: 0.9s; .sc-dia__box, .sc-dia__layer { animation-name: sc-dia-lit6; animation-duration: 5.4s; } }
+@keyframes sc-dia-lit2 {
+    0%, 42% { border-color: $sc-ink-2; box-shadow: inset 0 0 0 99em rgba($sc-ink, 0.06); }
+    48%, 100% { border-color: var(--k); box-shadow: inset 0 0 0 99em transparent; }
+}
+@keyframes sc-dia-lit6 {
+    0%, 14% { border-color: $sc-ink-2; box-shadow: inset 0 0 0 99em rgba($sc-ink, 0.06); }
+    17%, 100% { border-color: var(--k); box-shadow: inset 0 0 0 99em transparent; }
+}
+
+// Balken in einer Kiste (Massen, Wirkungsgrade): Breite über --w in Prozent
+.sc-dia__meter {
+    height: 7px;
+    margin-top: 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+
+    span {
+        display: block;
+        width: calc(var(--w, 50) * 1%);
+        height: 100%;
+        border-radius: inherit;
+        background: var(--mc, #{$sc-green});
+        transform-origin: left;
+        animation: sc-bar-right 0.8s $sc-ease backwards;
+        animation-delay: calc(var(--i, 0) * 120ms);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sc-dia__meter span { animation: none !important; }
 }

@@ -1,0 +1,24 @@
+{# Welche Kraft auf welcher Größenordnung das Sagen hat (anim: force-scales). Die Leiter leuchtet von groß
+   nach klein durch – wie ein Hineinzoomen. #}
+{% set rows = [
+    {s: '10²¹ m', o: 'Galaxie', w: 'Sterne kreisen seit Milliarden Jahren um ein Zentrum', f: 'Gravitation'},
+    {s: '10⁷ m', o: 'Erde und Mond', w: 'Apfel fällt, Mond bleibt auf seiner Bahn, Ebbe und Flut', f: 'Gravitation'},
+    {s: '1 m', o: 'Hand und Tisch', w: 'Härte, Reibung, Kleben – alles, was du anfassen kannst', f: 'Elektromagnetismus'},
+    {s: '10⁻¹⁰ m', o: 'Atom', w: 'Elektronenhülle, Chemie, Farbe, Licht', f: 'Elektromagnetismus'},
+    {s: '10⁻¹⁵ m', o: 'Atomkern', w: 'Protonen halten zusammen, obwohl sie sich abstoßen', f: 'starke Kraft'},
+    {s: '10⁻¹⁸ m', o: 'Quark-Umwandlung', w: 'radioaktiver Zerfall, erster Schritt der Kernfusion', f: 'schwache Kraft'}
+] %}
+<figure class="sc-sci sc-sci--scales">
+    <div class="sc-dia sc-dia--col sc-dia--tight sc-dia--seq sc-dia--seq6">
+        {% for r in rows %}
+            <div class="sc-dia__box" style="--i: {{ loop.index0 }}">
+                <b>{{ r.s }} · {{ r.o }}</b>
+                <em>{{ r.w }}</em>
+                <dl><dt>bestimmt</dt><dd>{{ r.f }}</dd></dl>
+            </div>
+        {% endfor %}
+    </div>
+    <figcaption>Die beiden Kernkräfte hören auf, bevor das nächste Atom anfängt – deshalb braucht man für sie
+        Beschleuniger oder Geigerzähler, während die anderen zwei bis in den Alltag reichen. Und unterhalb der
+        letzten Zeile, dort, wo alle vier zusammenlaufen müssten, war noch kein Experiment.</figcaption>
+</figure>

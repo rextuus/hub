@@ -1,0 +1,32 @@
+{# Dotieren (anim: doping): ein Fremdatom pro Million verändert alles – links ein Elektron zu viel,
+   rechts eines zu wenig. #}
+{% set grid = [[60, 54], [110, 54], [160, 54], [60, 104], [160, 104], [60, 154], [110, 154], [160, 154]] %}
+{% set grid2 = [[260, 54], [310, 54], [360, 54], [260, 104], [360, 104], [260, 154], [310, 154], [360, 154]] %}
+<figure class="sc-sci sc-sci--doping">
+    <svg viewBox="0 0 420 190" role="img" aria-label="Links ein Siliziumgitter mit einem Phosphoratom, das ein Elektron übrig hat. Rechts ein Siliziumgitter mit einem Boratom, dem ein Elektron fehlt – ein Loch.">
+        <text x="110" y="18" class="sc-sci__tiny">n-dotiert: Phosphor (5 Außenelektronen)</text>
+        <path d="M60 54 H160 M60 104 H160 M60 154 H160 M60 54 V154 M110 54 V154 M160 54 V154" class="sc-sci__bond" opacity="0.5"/>
+        {% for g in grid %}
+            <circle cx="{{ g[0] }}" cy="{{ g[1] }}" r="13" class="sc-sci__h"/>
+            <text x="{{ g[0] }}" y="{{ g[1] + 4 }}" class="sc-sci__sub">Si</text>
+        {% endfor %}
+        <circle cx="110" cy="104" r="15" class="sc-sci__cl"/>
+        <text x="110" y="108" class="sc-sci__sub">P</text>
+        <circle cx="132" cy="90" r="5" class="sc-sci__electron sc-sci-drift" style="--dx: 40px; --dy: 24px"/>
+        <text x="105" y="184" class="sc-sci__tiny">ein Elektron übrig – wandert frei</text>
+
+        <text x="310" y="18" class="sc-sci__tiny">p-dotiert: Bor (3 Außenelektronen)</text>
+        <path d="M260 54 H360 M260 104 H360 M260 154 H360 M260 54 V154 M310 54 V154 M360 54 V154" class="sc-sci__bond" opacity="0.5"/>
+        {% for g in grid2 %}
+            <circle cx="{{ g[0] }}" cy="{{ g[1] }}" r="13" class="sc-sci__h"/>
+            <text x="{{ g[0] }}" y="{{ g[1] + 4 }}" class="sc-sci__sub">Si</text>
+        {% endfor %}
+        <circle cx="310" cy="104" r="15" class="sc-sci__pam"/>
+        <text x="310" y="108" class="sc-sci__sub">B</text>
+        <circle cx="332" cy="90" r="6" class="sc-sci__hole sc-sci-pulse"/>
+        <text x="312" y="184" class="sc-sci__tiny">ein Loch – wandert wie eine + Ladung</text>
+    </svg>
+    <figcaption>Die Mengen sind absurd klein: Ein Fremdatom auf eine Million Siliziumatome ändert die
+        Leitfähigkeit um das Millionenfache. Genau deshalb muss der Wafer vorher so unglaublich rein sein – unter
+        einem unerwünschten Fremdatom pro Milliarde. Sonst ginge die Dotierung im Dreck unter.</figcaption>
+</figure>

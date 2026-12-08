@@ -1,0 +1,39 @@
+{# Bändermodell (anim: band-gap): Metall, Halbleiter, Isolator. Entscheidend ist die Lücke dazwischen. #}
+<figure class="sc-sci sc-sci--bands">
+    <svg viewBox="0 0 420 210" role="img" aria-label="Drei Bänderdiagramme: beim Metall ist das oberste Band halb besetzt, beim Halbleiter liegt eine kleine Lücke von 1,1 Elektronenvolt dazwischen, beim Isolator eine große von rund 9 Elektronenvolt.">
+        <text x="12" y="30" class="sc-sci__tiny" transform="rotate(-90 12 110)">Energie</text>
+
+        <text x="70" y="16" class="sc-sci__tiny">Kupfer – Metall</text>
+        <rect x="24" y="96" width="92" height="52" class="sc-sci__band"/>
+        <rect x="24" y="96" width="92" height="26" class="sc-sci__band--empty"/>
+        <text x="70" y="140" class="sc-sci__sub">halb besetzt</text>
+        {% for n in [0, 1, 2] %}
+            <circle cx="{{ 36 + n * 10 }}" cy="110" r="3.5" class="sc-sci__electron sc-sci-drift" style="--dx: 64px; --n: {{ n }}"/>
+        {% endfor %}
+        <text x="70" y="172" class="sc-sci__tiny">keine Lücke:</text>
+        <text x="70" y="186" class="sc-sci__tiny">leitet immer</text>
+
+        <text x="210" y="16" class="sc-sci__tiny">Silizium – Halbleiter</text>
+        <rect x="164" y="124" width="92" height="30" class="sc-sci__band"/>
+        <rect x="164" y="76" width="92" height="30" class="sc-sci__band--empty"/>
+        <rect x="164" y="106" width="92" height="18" class="sc-sci__gap"/>
+        <text x="210" y="119" class="sc-sci__sub">1,1 eV</text>
+        <circle cx="200" cy="138" r="4" class="sc-sci__electron sc-sci-drift" style="--dy: -48px; --dx: 0px; animation-duration: 4s"/>
+        <path d="M228 138 V110" class="sc-fn__vec"/>
+        <path d="M228 110 l-5 9 h10 z" class="sc-fn__head"/>
+        <text x="210" y="172" class="sc-sci__tiny">kleine Lücke: Wärme,</text>
+        <text x="210" y="186" class="sc-sci__tiny">Licht oder Dotieren reichen</text>
+
+        <text x="350" y="16" class="sc-sci__tiny">Glas – Isolator</text>
+        <rect x="304" y="140" width="92" height="22" class="sc-sci__band"/>
+        <rect x="304" y="36" width="92" height="22" class="sc-sci__band--empty"/>
+        <rect x="304" y="58" width="92" height="82" class="sc-sci__gap"/>
+        <text x="350" y="104" class="sc-sci__sub">≈ 9 eV</text>
+        <text x="350" y="172" class="sc-sci__tiny">große Lücke:</text>
+        <text x="350" y="186" class="sc-sci__tiny">kommt keiner hinüber</text>
+    </svg>
+    <figcaption>Sichtbares Licht bringt 1,6 bis 3,2 eV pro Photon mit – <b>mehr</b> als Siliziums 1,1 eV und viel
+        <b>weniger</b> als Glas' 9 eV. An dieser einen Zahl hängt der ganze Alltag: Silizium reagiert auf Tageslicht
+        (Solarzelle, Kamerasensor) und sieht deshalb schwarz aus, Glas lässt es unberührt durch und ist deshalb
+        durchsichtig.</figcaption>
+</figure>

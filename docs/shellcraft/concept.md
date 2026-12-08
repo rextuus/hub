@@ -635,6 +635,20 @@ Claude hat dazu entschieden:
   Genom-Editierung*, Biologie 2 *mRNA-Impfstoffe und das Immunsystem*. Stufe 1–2 bleiben verständlich für alle,
   Stufe 3–4 gehen in Mechanismen und Forschungsstand. Neue Szenen: `double-slit`, `entropy`, `transistor`,
   `crispr`, `mrna`.
+- **Strom und Elektromagnetismus** (Wunsch vom 08.12.2026: „Ich wüsste auch gerne wie Strom funktioniert. Wie
+  Elektromagnetismus. Oder Induktion“): zwei neue Lektionen, Physik 7 *Strom – Spannung, Widerstand, Leistung*
+  und Physik 8 *Magnetismus und Induktion*. Physik 7 geht vom Wassermodell über das Ohmsche Gesetz und
+  `P = U · I` zu Reihe/parallel, Wechselstrom und Hochspannung und endet bei Sicherung, FI und dem Vogel auf der
+  Leitung – also beim praktischen Nutzen im Haus. Physik 8 führt von Feldlinien über Ørsted und die Lorentzkraft
+  zur Induktion, zu Generator und Transformator und schließt mit Maxwell: Licht ist dieselbe Welle wie das
+  WLAN. Rechnen als `number` (I = U/R, kWh, Windungsverhältnis), sonst `choice`, `match`, `order`, `cloze`.
+  Neue Szenen: `current-flow`, `water-circuit`, `ohm-triangle`, `power-bars`, `series-parallel`, `ac-grid`,
+  `rcd`, `mag-field`, `oersted`, `motor`, `induction`, `transformer`, `em-wave`.
+- **Bilder in allen Physik-Lektionen** (Wunsch vom 08.12.2026: „Grade sitze ich an Physik. Da ist auch sehr wenig
+  erklärt und auch nichts mit Bildern“): Jeder Erklärschritt der sechs bestehenden Physik-Lektionen hat jetzt ein
+  Bild (34 neue Szenen), und wo eine Aufgabe etwas abfragte, das vorher nirgends erklärt war (Beta-Zerfall,
+  Antimaterie, Confinement, E = mc², Gravitationswellen, Zwillingsparadoxon, Unschärfe, Tunneln, Verschränkung,
+  Carnot, Dotieren, LED/Solarzelle, NAND), steht jetzt ein eigener Erklärschritt davor.
 
 ## Phasen
 

@@ -1,0 +1,24 @@
+{# Leistung und Verbrauch (anim: power-bars): Watt ist nicht gleich Kilowattstunde. #}
+{% set geraete = [
+    {n: 'LED-Lampe', p: '8 W', t: '4 h am Tag', k: 12, w: 4},
+    {n: 'Laptop', p: '45 W', t: '6 h am Tag', k: 99, w: 34},
+    {n: 'Wasserkocher', p: '2000 W', t: '5 min am Tag', k: 61, w: 21},
+    {n: 'Kühlschrank', p: '100 W, läuft ein Drittel der Zeit', t: 'rund um die Uhr', k: 290, w: 100},
+    {n: 'Standby-Geräte', p: '2 W', t: 'immer, unbemerkt', k: 18, w: 6}
+] %}
+<figure class="sc-sci sc-sci--power">
+    <div class="sc-dia sc-dia--col sc-dia--tight">
+        {% for g in geraete %}
+            <div class="sc-dia__box">
+                <b>{{ g.n }} · {{ g.p }}</b>
+                <div class="sc-dia__meter" style="--w: {{ g.w }}; --mc: {{ g.k > 200 ? '#d48a84' : '#7ea6d6' }}; --i: {{ loop.index0 }}"><span></span></div>
+                <em>{{ g.t }} → <b style="display: inline">{{ g.k }} kWh im Jahr</b></em>
+            </div>
+        {% endfor %}
+    </div>
+    <p class="sc-dia__cap">Die Balken zeigen den <b>Verbrauch im Jahr</b>, die Überschrift die Leistung – und
+        die beiden Reihenfolgen stimmen nicht überein.</p>
+    <figcaption>Der Wasserkocher ist <b>zweihundertmal</b> stärker als die Standby-Geräte und braucht im Jahr
+        nur dreimal so viel. Teuer ist nicht, was viel zieht, sondern was viel zieht <b>und lange läuft</b> –
+        deshalb steht der Kühlschrank ganz oben, obwohl ihn niemand für einen Stromfresser hält.</figcaption>
+</figure>

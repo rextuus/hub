@@ -85,6 +85,7 @@ steps:
       Ein Proton besteht aus zwei Up und einem Down (uud), ein Neutron aus einem Up und zwei Down (udd). Das ist
       dein Körper, dein Handy, die Erde, die Sonne. Die Physik kennt noch 14 weitere Teilchen – schauen wir sie
       uns an.
+    anim: matter-zoom
 
   - type: explain
     title: Das Standardmodell
@@ -125,6 +126,7 @@ steps:
       - Neutron **udd**: $\tfrac{2}{3} - \tfrac{1}{3} - \tfrac{1}{3} = 0$
 
       Deshalb ist ein Atom nach außen neutral, wenn es genauso viele Elektronen wie Protonen hat.
+    anim: quark-charge
 
   - type: number
     id: neutron-charge
@@ -156,6 +158,7 @@ steps:
       Kraft. Neutrinos durchqueren Materie fast ungehindert – rund 60 Milliarden aus der Sonne fliegen jede
       Sekunde durch jeden Quadratzentimeter deiner Haut, auch nachts, dann von unten durch die ganze Erde
       hindurch. Um ein paar davon zu fangen, braucht man Detektoren aus Tausenden Tonnen Wasser oder Eis.
+    anim: generations
 
   - type: choice
     id: neutrino
@@ -189,6 +192,7 @@ steps:
       Bindungsenergie** der Quarks und Gluonen im Inneren – nach $E = mc^2$ wirkt Energie als Masse.
 
       Anders gesagt: Du wiegst vor allem, weil in dir Energie gebunden ist.
+    anim: higgs-field
 
   - type: choice
     id: mass
@@ -201,6 +205,26 @@ steps:
     answer: aus der Bewegungs- und Bindungsenergie der Quarks und Gluonen
     explain: Die Quark-Massen machen nur rund 1 % aus. Der Rest ist Energie, die nach $E = mc^2$ als Masse wirkt.
 
+  - type: explain
+    title: Zu jedem Teilchen ein Gegenteilchen
+    body: |
+      Zu jedem Teilchen gehört ein **Antiteilchen**: gleiche Masse, gleicher Spin, aber umgekehrte Ladung. Zum
+      Elektron gehört das **Positron** – positiv geladen, sonst identisch. Paul Dirac sagte es 1928 aus einer
+      Gleichung heraus voraus, 1932 fand man es in der Höhenstrahlung.
+
+      Treffen Teilchen und Antiteilchen aufeinander, **zerstrahlen** beide: Ihre gesamte Masse wird zu Energie,
+      es bleiben zwei Photonen übrig. Das ist keine Science-Fiction, sondern Krankenhausalltag – die
+      PET-Untersuchung macht Bilder aus genau diesen Zerstrahlungen.
+
+      Antimaterie herstellen kann man auch: Am CERN entstehen Antiprotonen und sogar ganze Antiwasserstoff-Atome,
+      die man kurz einfängt und vermisst. In Mengen, die man wiegen könnte, gibt es sie nicht – die Herstellung
+      eines einzigen Gramms wäre teurer als alles, was die Menschheit je gebaut hat.
+
+      Und damit die größte offene Frage dieses Kapitels: Beim Urknall hätten Materie und Antimaterie in genau
+      gleicher Menge entstehen müssen – und sich vollständig gegenseitig vernichtet. Dass es dich gibt, heißt:
+      Auf etwa eine Milliarde Antiteilchen kam ein Teilchen zu viel. **Warum**, weiß niemand.
+    anim: annihilation
+
   - type: cloze
     id: cloze-antiparticle
     text: Das Antiteilchen des Elektrons heißt ___ – gleiche Masse, aber positive Ladung.
@@ -208,6 +232,26 @@ steps:
     answer: Positron
     hint: positiv + Elektron.
     explain: Trifft ein Positron auf ein Elektron, zerstrahlen beide in Photonen. Genutzt wird das in der PET-Untersuchung im Krankenhaus.
+
+  - type: explain
+    title: Warum niemand ein Quark allein sieht
+    body: |
+      Ein Elektron kann man einzeln einfangen, messen, sogar sichtbar machen. Ein **Quark** nicht – obwohl man
+      seit 60 Jahren weiß, dass es existiert. Der Grund ist die starke Kraft selbst.
+
+      Sie verhält sich wie ein **Gummiband**, das mit dem Abstand nicht schwächer wird. Zieh zwei Quarks
+      auseinander, und du steckst immer mehr Energie in das Band hinein. Ab einem Punkt ist darin genug Energie
+      für ein neues Quark-Antiquark-Paar – und genau das passiert: Das Band „reißt“, an den Enden sitzen neue
+      Quarks, und du hast **zwei** Pakete statt eines freien Quarks. Diese Eigenschaft heißt **Confinement**
+      (Einschluss).
+
+      Zwei Dinge folgen daraus:
+
+      - Im Beschleuniger kommen aus einer Kollision nie einzelne Quarks, sondern ganze **Teilchenschauer** –
+        Bündel aus Hadronen, die man „Jets“ nennt.
+      - Die Energie im Band ist genau der Grund, warum ein Proton so viel mehr wiegt als seine drei Quarks:
+        Das Band wiegt mit.
+    anim: confinement
 
   - type: choice
     id: confinement

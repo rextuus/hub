@@ -1,0 +1,30 @@
+{# Teilchen trifft Antiteilchen (anim: annihilation): Elektron und Positron laufen zusammen, übrig bleiben zwei
+   Photonen – genau entgegengesetzt. #}
+<figure class="sc-sci sc-sci--annih">
+    <svg viewBox="0 0 420 150" role="img" aria-label="Ein Elektron und ein Positron laufen aufeinander zu. Am Treffpunkt verschwinden beide, und zwei Photonen fliegen in genau entgegengesetzte Richtungen davon.">
+        <line x1="20" y1="75" x2="400" y2="75" class="sc-sci__trace"/>
+        <circle cx="210" cy="75" r="9" class="sc-sci__light sc-sci-pulse"/>
+
+        <g class="sc-sci-drift" style="--dx: 150px">
+            <circle cx="50" cy="75" r="11" class="sc-sci__minus"/>
+            <text x="50" y="79" class="sc-sci__sub">e⁻</text>
+        </g>
+        <g class="sc-sci-drift" style="--dx: -150px">
+            <circle cx="370" cy="75" r="11" class="sc-sci__plus"/>
+            <text x="370" y="79" class="sc-sci__sub">e⁺</text>
+        </g>
+        <text x="50" y="52" class="sc-sci__tiny">Elektron</text>
+        <text x="370" y="52" class="sc-sci__tiny">Positron</text>
+        <text x="370" y="36" class="sc-sci__tiny">(Antiteilchen)</text>
+
+        <g transform="translate(200 68)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-drift" style="--dx: -120px; --dy: -34px; --n: 2.4"/></g>
+        <g transform="translate(212 82)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-drift" style="--dx: 120px; --dy: 34px; --n: 2.4"/></g>
+        <text x="130" y="28" class="sc-sci__tiny">Photon · 511 keV</text>
+        <text x="300" y="132" class="sc-sci__tiny">Photon · 511 keV</text>
+        <text x="210" y="112" class="sc-sci__tiny">beide Massen werden zu Energie</text>
+    </svg>
+    <figcaption>Dass die zwei Photonen in <b>genau</b> entgegengesetzte Richtungen fliegen, ist der ganze Trick der
+        PET-Untersuchung: Zwei Detektoren, die im selben Augenblick ansprechen, legen die Linie fest, auf der die
+        Zerstrahlung stattfand. Aus Millionen solcher Linien rechnet der Computer das Bild – gemacht aus
+        Antimaterie, die im Körper entsteht.</figcaption>
+</figure>

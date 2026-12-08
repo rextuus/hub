@@ -31,6 +31,16 @@ final readonly class Step
     public const array ANIMS = [
         // Natur
         'forces', 'standard-model', 'light-clock', 'proton-hop', 'ph-scale', 'battery', 'double-slit', 'entropy', 'transistor', 'crispr', 'mrna',
+        // Natur: Physik, Bilder zu den Erklärschritten
+        'force-scales', 'atom-touch', 'nucleus-balance', 'beta-decay', 'unify-tree',
+        'matter-zoom', 'quark-charge', 'generations', 'higgs-field', 'annihilation', 'confinement',
+        'train-light', 'gamma-curve', 'spacetime-well', 'gps-clock', 'emc2', 'grav-waves', 'twin-paths',
+        'energy-steps', 'photo-effect', 'uncertainty', 'tunneling', 'entangle',
+        'heat-mix', 'laws-three', 'kelvin-scale', 'heat-cycle', 'carnot-bar',
+        'band-gap', 'doping', 'pn-junction', 'led-solar', 'nand-gate', 'chip-steps',
+        // Natur: Strom, Magnetismus, Induktion
+        'current-flow', 'water-circuit', 'ohm-triangle', 'power-bars', 'series-parallel', 'ac-grid', 'rcd',
+        'mag-field', 'oersted', 'motor', 'induction', 'transformer', 'em-wave',
         // Terminal
         'path-tree', 'ls-long', 'inode', 'pipe', 'streams', 'grep-scan', 'find-walk', 'sort-uniq', 'fs-tree',
         'git-areas', 'git-graph', 'git-reset', 'docker-layers', 'docker-volume', 'docker-net',

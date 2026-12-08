@@ -1,0 +1,27 @@
+{# Drei Generationen (anim: generations): dieselben Rollen, nur immer schwerer. Massen in MeV/c², daneben der
+   Sprung zur vorigen Generation. #}
+{% set rows = [
+    {r: 'Quark „oben“', c: [['Up', '2,2 MeV', ''], ['Charm', '1280 MeV', '×580'], ['Top', '173 000 MeV', '×135']]},
+    {r: 'Quark „unten“', c: [['Down', '4,7 MeV', ''], ['Strange', '93 MeV', '×20'], ['Bottom', '4180 MeV', '×45']]},
+    {r: 'geladenes Lepton', c: [['Elektron', '0,511 MeV', ''], ['Myon', '106 MeV', '×207'], ['Tau', '1777 MeV', '×17']]},
+    {r: 'Neutrino', c: [['ν<sub>e</sub>', 'unter 0,0000008 MeV', ''], ['ν<sub>μ</sub>', 'winzig', '?'], ['ν<sub>τ</sub>', 'winzig', '?']]}
+] %}
+<figure class="sc-sci sc-sci--gens">
+    <div class="sc-dia__matrix" style="grid-template-columns: 1.1fr 1fr 1fr 1fr">
+        <span></span>
+        <span><b>1. Generation</b><br>alles um dich herum</span>
+        <span><b>2. Generation</b><br>zerfällt in µs</span>
+        <span><b>3. Generation</b><br>zerfällt noch schneller</span>
+        {% for row in rows %}
+            <div>{{ row.r }}</div>
+            {% for c in row.c %}
+                <div class="{{ loop.first ? 'is-keep' : '' }}"><b>{{ c[0]|raw }}</b> {{ c[1] }}{% if c[2] %}<em> {{ c[2] }} schwerer</em>{% endif %}</div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+    <p class="sc-dia__cap">Jede Zeile ist dieselbe Rolle, jede Spalte eine schwerere Ausführung davon. Nur die erste
+        Spalte ist haltbar – aus ihr besteht alle normale Materie.</p>
+    <figcaption>Warum es drei Generationen gibt, weiß niemand – dass es keine vierte <b>leichte</b> gibt, weiß man
+        aber: Das Z-Boson zerfällt messbar oft in unsichtbare Neutrinos, und die gemessene Rate passt genau zu
+        <b>drei</b> Sorten. Eine vierte hätte sich dort verraten.</figcaption>
+</figure>

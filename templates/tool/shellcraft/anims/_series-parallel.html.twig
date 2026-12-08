@@ -1,0 +1,29 @@
+{# Reihe und parallel (anim: series-parallel): derselbe Strom oder dieselbe Spannung. #}
+<figure class="sc-sci sc-sci--sp">
+    <svg viewBox="0 0 420 200" role="img" aria-label="Oben drei Lampen in Reihe an einer Quelle, unten drei Lampen parallel. In Reihe teilt sich die Spannung, parallel liegt an jeder die volle Spannung.">
+        <text x="24" y="14" class="sc-sci__tiny sc-sci__tiny--l">in Reihe – ein Weg für alle</text>
+        <path d="M66 60 H390 M66 28 V60 M390 28 V60 M66 28 H390" class="sc-sci__wire"/>
+        {% for i in 0..2 %}
+            <circle cx="{{ 140 + i * 90 }}" cy="28" r="11" class="sc-sci__lamp"/>
+            <text x="{{ 140 + i * 90 }}" y="52" class="sc-sci__sub">77 V</text>
+        {% endfor %}
+        <text x="24" y="48" class="sc-sci__sub sc-sci__tiny--l">230 V</text>
+        <text x="300" y="78" class="sc-sci__tiny">eine kaputt = alle aus</text>
+        <text x="118" y="80" class="sc-sci__tiny">überall derselbe Strom</text>
+
+        <path d="M20 100 H400" class="sc-sci__trace"/>
+
+        <text x="24" y="122" class="sc-sci__tiny sc-sci__tiny--l">parallel – jeder seinen eigenen Weg</text>
+        <path d="M66 136 H390 M66 188 H390 M66 136 V188" class="sc-sci__wire"/>
+        {% for i in 0..2 %}
+            <path d="M{{ 140 + i * 90 }} 136 V188" class="sc-sci__wire"/>
+            <circle cx="{{ 140 + i * 90 }}" cy="162" r="11" class="sc-sci__lamp"/>
+            <text x="{{ 140 + i * 90 }}" y="196" class="sc-sci__sub">230 V</text>
+        {% endfor %}
+        <text x="24" y="166" class="sc-sci__sub sc-sci__tiny--l">230 V</text>
+    </svg>
+    <figcaption>Parallel liegt an jedem Gerät dieselbe Spannung – deshalb sinkt der <b>Gesamtwiderstand</b> unter
+        den kleinsten Einzelwert: Jeder neue Weg lässt zusätzlichen Strom zu. Genau deshalb ist die
+        Mehrfachsteckdose mit drei Heizgeräten ein Brandrisiko, obwohl jedes davon für sich völlig harmlos
+        ist.</figcaption>
+</figure>

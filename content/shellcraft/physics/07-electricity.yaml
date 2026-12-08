@@ -1,0 +1,330 @@
+id: physics.electricity
+title: Strom – Spannung, Widerstand, Leistung
+summary: Was in der Leitung wirklich passiert, warum die Steckdose 230 V hat und was eine Kilowattstunde ist.
+
+levels:
+  - |
+    Strom lässt sich erstaunlich gut mit **Wasser** erklären:
+
+    - **Spannung** (Volt) ist der **Druck**. Eine Steckdose hat 230 V, eine AA-Batterie 1,5 V.
+    - **Strom** (Ampere) ist, **wie viel** pro Sekunde durchfließt.
+    - **Widerstand** (Ohm) ist die **Engstelle** im Rohr. Je enger, desto weniger fließt.
+
+    Und wie beim Wasser gilt: Es fließt nur, wenn der Kreis **geschlossen** ist. Ein Kabel allein tut nichts –
+    der Strom muss auch wieder zurück. Deshalb hat jedes Kabel mindestens zwei Adern.
+
+    Was dabei wandert, sind **Elektronen** – winzige negative Teilchen, die in jedem Metall ohnehin frei
+    herumliegen. Die Steckdose liefert sie nicht, sie schiebt nur die, die schon da sind.
+  - |
+    Drei Größen, eine Formel. Das **Ohmsche Gesetz**:
+
+    $$U = R \cdot I$$
+
+    Also: Spannung (V) = Widerstand (Ω) · Stromstärke (A). Umgestellt: $I = U/R$ und $R = U/I$.
+
+    Dazu die **Leistung** – wie viel Energie pro Sekunde umgesetzt wird:
+
+    $$P = U \cdot I$$
+
+    Leistung misst man in **Watt**. Wie viel Energie am Ende verbraucht wurde, misst man in
+    **Kilowattstunden**: 1 kWh ist 1000 Watt, eine Stunde lang. Ein Wasserkocher mit 2000 W braucht in
+    einer Viertelstunde also 0,5 kWh.
+
+    **Reihe oder parallel?** In Reihe fließt durch alle derselbe Strom (fällt eins aus, ist Schluss – die alte
+    Lichterkette). Parallel bekommt jedes die volle Spannung und läuft für sich – so ist jede Steckdose im Haus
+    angeschlossen.
+  - |
+    **Wechselstrom:** Aus der Steckdose kommt kein gleichmäßiger Druck, sondern eine Sinusschwingung mit 50 Hz –
+    die Richtung wechselt 100-mal pro Sekunde. Die „230 V“ sind dabei der **Effektivwert**; die Spitze liegt bei
+    rund 325 V. Der Effektivwert ist so gewählt, dass er dieselbe Heizwirkung hat wie 230 V Gleichspannung.
+
+    **Warum Hochspannung?** Die Verluste in einer Leitung sind $P_\text{Verlust} = I^2 \cdot R$ – sie hängen vom
+    **Strom** ab, nicht von der Spannung. Transformiert man dieselbe Leistung auf die zehnfache Spannung, fließt
+    nur ein Zehntel des Stroms, und die Verluste sinken auf ein **Hundertstel**. Deshalb laufen Überlandleitungen
+    mit 110 000 bis 380 000 V.
+
+    **Sicherung und FI:** Die Sicherung im Kasten schützt die **Leitung** vor Überhitzung (16 A). Dich schützt
+    der **FI-Schalter**: Er vergleicht hin- und rückfließenden Strom und schaltet ab, wenn mehr als 30 mA
+    irgendwo anders abfließen – zum Beispiel durch dich.
+  - |
+    **Effektivwert:** $U_\text{eff} = \hat{U}/\sqrt{2}$, daher 325 V Scheitel bei 230 V effektiv. Bei Drehstrom
+    liegen drei um 120° versetzte Phasen an; zwischen zwei Außenleitern misst man $\sqrt{3} \cdot 230 \approx
+    400$ V.
+
+    **Blind- und Wirkleistung:** Bei Spulen und Kondensatoren laufen Strom und Spannung zeitlich auseinander. Das
+    Produkt aus beidem pendelt dann teilweise nur hin und her (Blindleistung, var) – die Leitung muss es
+    trotzdem tragen. Der **Leistungsfaktor** $\cos\varphi$ gibt an, wie viel davon echte Arbeit ist.
+
+    **Widerstand ist temperaturabhängig:** Metalle leiten warm schlechter (deshalb zieht eine Glühlampe beim
+    Einschalten den zehnfachen Strom), Halbleiter besser.
+
+    **Im Gleichstromnetz:** HGÜ-Trassen übertragen heute mit Gleichspannung, weil über große Strecken die
+    Blindleistung und die Kabelkapazität sonst alles auffressen – ausgerechnet Edisons alte Idee, nur mit
+    Leistungselektronik, die es damals nicht gab.
+
+steps:
+  - type: explain
+    title: Was fließt da eigentlich?
+    body: |
+      In jedem Metall liegen Elektronen frei herum – sie gehören zu keinem Atom mehr, sondern schwirren durch
+      das ganze Stück Kupfer. **Strom** heißt nur: Sie bewegen sich alle ein bisschen in dieselbe Richtung.
+
+      Jetzt kommt das Überraschende. Die Elektronen selbst sind **extrem langsam**: In einem normalen
+      Lampenkabel kriechen sie mit etwa einem **Zehntel Millimeter pro Sekunde** voran. Ein einzelnes Elektron
+      bräuchte vom Schalter bis zur Lampe gut eine Stunde.
+
+      Trotzdem geht das Licht sofort an. Warum? Weil die Elektronen **schon überall im Draht sind**. Der Schalter
+      schiebt nicht erst welche hin, er stößt nur an – und dieser Stoß läuft mit fast Lichtgeschwindigkeit durch
+      die Leitung. Wie bei einem Rohr, das schon voll Wasser ist: Du drückst vorne, hinten kommt sofort etwas
+      heraus, obwohl kein Tropfen die ganze Strecke gerannt ist.
+
+      Und noch etwas: Der Kreis muss **geschlossen** sein. Jedes Elektron, das in die Lampe hineinfließt, muss
+      auch wieder heraus. Deshalb hat ein Kabel immer mindestens zwei Adern.
+    anim: current-flow
+
+  - type: explain
+    title: Spannung, Strom, Widerstand
+    body: |
+      Drei Begriffe, die man ständig verwechselt – mit Wasser werden sie sofort klar:
+
+      - **Spannung** *U* in **Volt**: der Druck, der schiebt. Eine Batterie mit 1,5 V schiebt schwach, die
+        Steckdose mit 230 V kräftig. Spannung ist immer ein Unterschied *zwischen zwei Punkten* – wie ein
+        Höhenunterschied.
+      - **Stromstärke** *I* in **Ampere**: wie viel pro Sekunde fließt. Eine LED-Lampe zieht 0,03 A, ein
+        Wasserkocher 9 A.
+      - **Widerstand** *R* in **Ohm (Ω)**: die Engstelle, die bremst. Ein dicker Kupferdraht hat fast keinen,
+        eine Herdplatte einen kleinen, Luft einen gewaltigen.
+
+      Daran hängt ein Satz, den man sich merken sollte: **Spannung liegt an, Strom fließt.** Eine Steckdose hat
+      230 V, auch wenn nichts eingesteckt ist – es fließt aber nichts. Erst wenn du ein Gerät anschließt, gibt es
+      einen Weg, und erst dann fließt Strom. Deshalb ist auch die Frage „wie viel Strom hat die Steckdose?“
+      falsch gestellt: Das entscheidet das Gerät.
+    anim: water-circuit
+
+  - type: choice
+    id: closed
+    question: Warum braucht ein Stromkreis immer zwei Leitungen?
+    options:
+      - Weil jedes Elektron, das hineinfließt, auch wieder heraus muss – sonst fließt gar nichts.
+      - Damit die Spannung sich auf beide Leitungen verteilt.
+      - Weil eine Leitung für Strom und eine für Spannung da ist.
+      - Zur Sicherheit, falls eine durchbrennt.
+    answer: Weil jedes Elektron, das hineinfließt, auch wieder heraus muss – sonst fließt gar nichts.
+    explain: Strom fließt nur im geschlossenen Kreis. Deshalb hat jedes Kabel mindestens zwei Adern – hin und zurück.
+
+  - type: choice
+    id: speed
+    question: Du schaltest das Licht an. Was geht hier mit fast Lichtgeschwindigkeit los?
+    options:
+      - der Anstoß durch die Leitung – die Elektronen selbst kriechen nur Millimeter pro Sekunde
+      - die Elektronen, die vom Schalter zur Lampe rasen
+      - die Spannung, die sich erst aufbauen muss
+      - gar nichts, das Licht braucht ein paar Millisekunden
+    answer: der Anstoß durch die Leitung – die Elektronen selbst kriechen nur Millimeter pro Sekunde
+    explain: Die Elektronen sind schon überall im Draht. Es wandert der Stoß, nicht das einzelne Teilchen.
+
+  - type: match
+    id: match-units
+    question: Welche Einheit gehört wozu?
+    pairs:
+      - ['Spannung', 'Volt (V)']
+      - ['Stromstärke', 'Ampere (A)']
+      - ['Widerstand', 'Ohm (Ω)']
+      - ['Leistung', 'Watt (W)']
+
+  - type: explain
+    title: Das Ohmsche Gesetz
+    body: |
+      Die drei Größen hängen zusammen, und zwar so einfach, wie es nur geht:
+
+      $$U = R \cdot I$$
+
+      In Worten: Bei doppeltem Druck fließt doppelt so viel – bei doppelter Engstelle nur noch halb so viel.
+      Umgestellt brauchst du es meistens so:
+
+      - $I = \dfrac{U}{R}$ – „Wie viel fließt, wenn ich das anschließe?“
+      - $R = \dfrac{U}{I}$ – „Welchen Widerstand hat dieses Gerät?“
+
+      Ein Beispiel: Eine Glühlampe mit 1150 Ω an der Steckdose (230 V) zieht $230 / 1150 = 0{,}2$ A.
+
+      Zwei Vorsichtshinweise, die in der Schule gern fehlen: Das Gesetz gilt **nicht** für alles. Eine LED hat
+      keinen festen Widerstand, eine Glühwendel wird im Betrieb heiß und damit hochohmiger – beim Einschalten
+      zieht sie deshalb kurz ein Vielfaches ihres normalen Stroms.
+    anim: ohm-triangle
+
+  - type: number
+    id: ohm-current
+    question: Ein Heizlüfter hat 23 Ω Widerstand und hängt an 230 V. Wie viel Strom fließt? ($I = U/R$)
+    answer: 10
+    unit: A
+    tolerance: 0.1
+    hint: Spannung durch Widerstand.
+    explain: $230 / 23 = 10$ A. Damit ist eine 16-A-Sicherung schon zu zwei Dritteln ausgelastet.
+
+  - type: number
+    id: ohm-resistance
+    question: Durch eine Lampe an 230 V fließen 0,4 A. Welchen Widerstand hat sie? ($R = U/I$)
+    answer: 575
+    unit: Ω
+    tolerance: 1
+    hint: Spannung durch Stromstärke.
+    explain: $230 / 0{,}4 = 575$ Ω.
+
+  - type: explain
+    title: Leistung und Kilowattstunden
+    body: |
+      **Leistung** sagt, wie viel Energie pro Sekunde umgesetzt wird:
+
+      $$P = U \cdot I$$
+
+      Ein Wasserkocher an 230 V mit 9 A hat also rund 2000 W. Leistung ist das, was auf dem Typenschild steht –
+      sie sagt noch nichts darüber, was es kostet. Dafür brauchst du die **Zeit**:
+
+      $$\text{Energie} = P \cdot t$$
+
+      Gemessen wird sie in **Kilowattstunden**: 1 kWh = 1000 Watt, eine Stunde lang. Der Wasserkocher (2 kW)
+      braucht in 15 Minuten also 0,5 kWh.
+
+      Damit lässt sich jede Stromrechnung selbst nachrechnen. Und man sieht sofort, worauf es ankommt: Nicht die
+      Geräte, die **viel** ziehen, sind teuer, sondern die, die viel ziehen und **lange** laufen. Eine
+      Stehlampe mit 8 W, die abends vier Stunden brennt, braucht im Jahr etwa so viel wie sechs Mal Wäsche
+      waschen.
+    anim: power-bars
+
+  - type: number
+    id: power
+    question: Ein Staubsauger zieht an 230 V genau 3 A. Welche Leistung hat er? ($P = U \cdot I$)
+    answer: 690
+    unit: W
+    tolerance: 1
+    hint: Spannung mal Stromstärke.
+    explain: $230 \cdot 3 = 690$ W.
+
+  - type: number
+    id: kwh
+    question: Ein Wasserkocher mit 2000 W läuft 6 Minuten. Wie viele Kilowattstunden sind das? (als Dezimalzahl)
+    answer: 0.2
+    unit: kWh
+    tolerance: 0.005
+    hint: 6 Minuten sind 0,1 Stunden – und 2000 W sind 2 kW.
+    explain: $2 \text{ kW} \cdot 0{,}1 \text{ h} = 0{,}2$ kWh. Bei 30 ct/kWh also 6 Cent pro Kanne.
+
+  - type: explain
+    title: Reihe oder parallel
+    body: |
+      Zwei Bauteile lassen sich auf genau zwei Arten verbinden, und der Unterschied ist groß:
+
+      - **In Reihe** (hintereinander): Durch beide fließt **derselbe Strom**, die Spannung teilt sich auf.
+        Reißt die Kette an einer Stelle, ist überall Schluss – das war die alte Lichterkette, bei der man jedes
+        Lämpchen einzeln durchprobieren musste.
+      - **Parallel** (nebeneinander): An beiden liegt die **volle Spannung**, der Strom teilt sich auf. Jedes
+        Gerät läuft für sich, und wenn eines ausfällt, stört das die anderen nicht.
+
+      Alle Steckdosen einer Wohnung hängen deshalb **parallel**. Das hat eine Folge, die man kennen sollte: Jedes
+      zusätzlich eingeschaltete Gerät erhöht den **Gesamtstrom** in der Zuleitung. Wasserkocher (9 A), Toaster
+      (4 A) und Heizlüfter (8 A) an derselben Leitung ergeben 21 A – und die 16-A-Sicherung fliegt. Nicht weil zu
+      viel Spannung anliegt, sondern weil die Summe der Ströme die Leitung überhitzen würde.
+    anim: series-parallel
+
+  - type: choice
+    id: parallel
+    question: Warum sind alle Steckdosen einer Wohnung parallel geschaltet?
+    options:
+      - Damit an jeder die vollen 230 V liegen und jedes Gerät unabhängig von den anderen läuft.
+      - Damit sich die Spannung gleichmäßig auf alle Geräte verteilt.
+      - Weil parallel geschaltete Geräte weniger Strom verbrauchen.
+      - Damit die Sicherung nicht so schnell auslöst.
+    answer: Damit an jeder die vollen 230 V liegen und jedes Gerät unabhängig von den anderen läuft.
+    explain: In Reihe würde die Spannung sich aufteilen – und ein ausgeschaltetes Gerät würde alle anderen mit abschalten.
+
+  - type: choice
+    id: fuse
+    question: Wasserkocher (9 A), Toaster (4 A) und Heizlüfter (8 A) hängen an derselben 16-A-Sicherung. Was passiert?
+    options:
+      - Die Sicherung fliegt – 21 A zusammen sind zu viel für die Leitung.
+      - Nichts, jedes Gerät hat ja seine eigene Steckdose.
+      - Die Spannung bricht auf ein Drittel ein.
+      - Die Geräte laufen langsamer, teilen sich aber den Strom.
+    answer: Die Sicherung fliegt – 21 A zusammen sind zu viel für die Leitung.
+    explain: Parallel addieren sich die Ströme. Die Sicherung schützt dabei die Leitung, nicht die Geräte.
+
+  - type: explain
+    title: Wechselstrom – und warum Leitungen 380 000 Volt führen
+    body: |
+      Aus der Steckdose kommt kein gleichmäßiger Druck. Die Spannung schwingt als **Sinus** mit **50 Hz** hin
+      und her, die Richtung wechselt also 100-mal pro Sekunde. Die berühmten „230 V“ sind der **Effektivwert** –
+      der Wert, der dieselbe Heizwirkung hat wie eine gleich große Gleichspannung. Die Spitze liegt bei rund
+      **325 V**.
+
+      Dass es Wechselstrom ist, hat einen handfesten Grund: Nur Wechselspannung lässt sich mit einem
+      **Transformator** fast verlustfrei hoch- und runtersetzen. Und das braucht man, weil der Verlust auf einer
+      Leitung so aussieht:
+
+      $$P_\text{Verlust} = I^2 \cdot R$$
+
+      Entscheidend ist der **Strom**, nicht die Spannung – und er geht quadratisch ein. Transformiert man
+      dieselbe Leistung auf die zehnfache Spannung, fließt nur ein Zehntel des Stroms, und der Verlust sinkt auf
+      ein **Hundertstel**. Deshalb gehen Überlandleitungen mit 110 000 bis 380 000 V quer durchs Land, und erst
+      der Trafo im Ortsnetz macht wieder 230 V daraus.
+    anim: ac-grid
+
+  - type: choice
+    id: highvoltage
+    question: Warum werden Überlandleitungen mit mehreren hunderttausend Volt betrieben?
+    options:
+      - Weil der Verlust mit dem Quadrat des Stroms wächst – hohe Spannung heißt kleiner Strom.
+      - Weil Strom bei hoher Spannung schneller fließt.
+      - Weil die Kabel sonst zu dünn wären.
+      - Weil Kraftwerke nur Hochspannung erzeugen können.
+    answer: Weil der Verlust mit dem Quadrat des Stroms wächst – hohe Spannung heißt kleiner Strom.
+    explain: $P_\text{Verlust} = I^2 R$. Zehnfache Spannung, ein Zehntel Strom, ein Hundertstel Verlust.
+
+  - type: cloze
+    id: cloze-effective
+    text: Die 230 V aus der Steckdose sind der ___ – die Spitze der Sinuskurve liegt bei rund 325 V.
+    options: [Effektivwert, Scheitelwert, Mittelwert, Spitzenwert]
+    answer: Effektivwert
+    hint: Der Wert, der dieselbe Wirkung hat wie eine Gleichspannung.
+    explain: $U_\text{eff} = \hat{U}/\sqrt{2}$, also $325/1{,}41 \approx 230$ V.
+
+  - type: explain
+    title: Sicherung, FI und warum Vögel nichts passiert
+    body: |
+      Zum Schluss das, was im Zweifel wirklich zählt.
+
+      **Gefährlich ist der Strom, nicht die Spannung.** Ab etwa 30 mA durch den Körper wird es kritisch, ab
+      50 mA lebensgefährlich – das ist weniger, als eine LED-Lampe zieht. Wie viel fließt, bestimmt dein
+      Körperwiderstand: trocken rund 2000 Ω, nass nur ein paar hundert. Deshalb ist das Badezimmer der
+      gefährlichste Raum der Wohnung.
+
+      **Die Sicherung schützt die Leitung, nicht dich.** Sie löst bei 16 A aus – da bist du längst tot. Dafür
+      gibt es den **FI-Schalter** (RCD): Er vergleicht ständig, wie viel Strom hin- und wie viel zurückfließt.
+      Fehlen mehr als 30 mA, nimmt dieser Strom offenbar einen anderen Weg – zum Beispiel durch einen Menschen
+      ins Erdreich – und er schaltet in Millisekunden ab.
+
+      **Und warum passiert dem Vogel auf der Leitung nichts?** Weil er nur **einen** Draht berührt. Strom fließt
+      nur, wenn es einen Unterschied gibt – zwischen seinen beiden Füßen liegen aber nur Zentimeter desselben
+      Drahts und damit fast keine Spannung. Gefährlich wird es erst, wenn er gleichzeitig den Mast berührt.
+    anim: rcd
+
+  - type: choice
+    id: rcd
+    question: Wovor schützt der FI-Schalter (RCD) – und wovor die normale Sicherung?
+    options:
+      - FI schützt Menschen (ab 30 mA Fehlerstrom), die Sicherung schützt die Leitung vor Überhitzung.
+      - Beide schützen vor Stromschlag, der FI ist nur schneller.
+      - Der FI schützt die Geräte, die Sicherung die Menschen.
+      - Beide schützen die Leitung, der FI zusätzlich vor Blitzschlag.
+    answer: FI schützt Menschen (ab 30 mA Fehlerstrom), die Sicherung schützt die Leitung vor Überhitzung.
+    explain: 16 A Auslösestrom helfen einem Menschen nicht – tödlich wird es schon ab etwa 50 mA.
+
+  - type: choice
+    id: bird
+    question: Warum sitzt ein Vogel unbeschadet auf einer Hochspannungsleitung?
+    options:
+      - Er berührt nur einen Draht – zwischen seinen Füßen liegt fast keine Spannung.
+      - Vogelfedern isolieren.
+      - Die Leitung ist isoliert.
+      - Vögel sind zu leicht, um Strom zu leiten.
+    answer: Er berührt nur einen Draht – zwischen seinen Füßen liegt fast keine Spannung.
+    explain: Spannung ist immer ein Unterschied zwischen zwei Punkten. Ohne Unterschied fließt nichts.

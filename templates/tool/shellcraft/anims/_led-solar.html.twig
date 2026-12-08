@@ -1,0 +1,33 @@
+{# Derselbe Übergang, zwei Richtungen (anim: led-solar): links wird Strom zu Licht, rechts Licht zu Strom. #}
+<figure class="sc-sci sc-sci--ledsolar">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Links eine LED: ein Elektron fällt in ein Loch und ein Photon fliegt weg. Rechts eine Solarzelle: ein Photon hebt ein Elektron über die Bandlücke und es fließt Strom.">
+        <text x="105" y="18" class="sc-sci__tiny">LED – Strom hinein, Licht heraus</text>
+        <rect x="24" y="40" width="80" height="76" class="sc-sci__ndope"/>
+        <rect x="104" y="40" width="80" height="76" class="sc-sci__substrate"/>
+        <text x="64" y="58" class="sc-sci__sub">n</text>
+        <text x="144" y="58" class="sc-sci__sub">p</text>
+        <circle cx="86" cy="86" r="5" class="sc-sci__electron sc-sci-drift" style="--dx: 28px; --dy: 0px; animation-duration: 3.4s"/>
+        <circle cx="122" cy="86" r="7" class="sc-sci__hole"/>
+        <g transform="translate(118 78)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-drift" style="--dx: 60px; --dy: -46px; --n: 1.6; animation-duration: 3.4s"/></g>
+        <text x="105" y="136" class="sc-sci__tiny">Elektron fällt ins Loch,</text>
+        <text x="105" y="150" class="sc-sci__tiny">die Bandlücke wird ein Photon</text>
+        <text x="105" y="170" class="sc-sci__tiny">große Lücke = blaues Licht</text>
+
+        <path d="M210 30 V156" class="sc-sci__trace"/>
+
+        <text x="315" y="18" class="sc-sci__tiny">Solarzelle – Licht hinein, Strom heraus</text>
+        <rect x="234" y="40" width="80" height="76" class="sc-sci__ndope"/>
+        <rect x="314" y="40" width="80" height="76" class="sc-sci__substrate"/>
+        <text x="274" y="58" class="sc-sci__sub">n</text>
+        <text x="354" y="58" class="sc-sci__sub">p</text>
+        <g transform="translate(372 34)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-drift" style="--dx: -58px; --dy: 44px"/></g>
+        <circle cx="314" cy="86" r="5" class="sc-sci__electron sc-sci-drift" style="--dx: -56px; --n: 1.6"/>
+        <circle cx="330" cy="86" r="7" class="sc-sci__hole"/>
+        <text x="315" y="136" class="sc-sci__tiny">Photon hebt ein Elektron hoch,</text>
+        <text x="315" y="150" class="sc-sci__tiny">das Feld am Übergang trennt beide</text>
+        <text x="315" y="170" class="sc-sci__tiny">Trennung = Spannung</text>
+    </svg>
+    <figcaption>Weil es wirklich dasselbe Bauteil ist, arbeitet jede LED auch als (schlechter) Lichtsensor: Hält
+        man sie ins Licht, kann man an ihren Beinchen eine Spannung messen. Manche Geräte nutzen das und schalten
+        eine einzige LED abwechselnd als Lampe und als Helligkeitsmesser.</figcaption>
+</figure>

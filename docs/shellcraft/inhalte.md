@@ -62,7 +62,7 @@ führt Schritt für Schritt hindurch.
 dann folgen die nächsten vier. Dort steht also nur ein `explain` vor der ersten Aufgabe – die Strecke wechselt
 blockweise zwischen Erklären und Fragen (erklärt 08.12.2026, bewusst so gebaut).
 
-**Stand 08.12.2026:** Alle 47 Lektionen haben eine Strecke. Zum Prüfen:
+**Stand 08.12.2026:** Alle 49 Lektionen haben eine Strecke. Zum Prüfen:
 
 ```bash
 grep -c '^  - type: explain' content/shellcraft/*/*.yaml
@@ -320,10 +320,16 @@ Template anlegen, Namen in `Step::ANIMS` eintragen – `validate` kennt nur dies
   anim: light-clock
 ```
 
-**Stand 08.12.2026: 51 Szenen.** Die elf Natur-Szenen (`forces`, `standard-model`, `light-clock`, `proton-hop`,
-`ph-scale`, `battery`, `double-slit`, `entropy`, `transistor`, `crispr`, `mrna`) sind frei gezeichnetes SVG, Stile
-in `_shellcraft.scss` → „Bereich Natur: Animationen“. Die 40 Szenen für Terminal, Wissen und Mathe benutzen den
-**Baukasten `.sc-dia`** (`_shellcraft.scss` → „Lern-Diagramme“), damit alle gleich aussehen:
+**Stand 08.12.2026: 98 Szenen.** Sie teilen sich in drei Bauarten, die man mischen darf (viele Physik-Szenen
+bestehen aus einem SVG **und** einer Kistenreihe darunter):
+
+1. **Frei gezeichnetes SVG** – alles, was einen Vorgang oder eine Geometrie zeigt (Lichtuhr, Doppelspalt,
+   pn-Übergang, Trafo). Stile: `_shellcraft.scss` → „Bereich Natur: Animationen“ und „Physik-Diagramme“.
+2. **Der Baukasten `.sc-dia`** – Kisten, Pfeile, Tabellen, Stapel (Terminal, Wissen, Mathe, Thermodynamik).
+3. **Mathe-/Physik-Bausteine** – `.sc-fn__*` (Achsen, Kurven, Pfeile), `.sc-sci__*` (Kernteilchen, Feldlinien,
+   Magnetpole, Bänder, Spulen).
+
+Der Baukasten `.sc-dia` (`_shellcraft.scss` → „Lern-Diagramme“), damit alles gleich aussieht:
 
 | Baustein | wofür |
 | --- | --- |
@@ -334,8 +340,25 @@ in `_shellcraft.scss` → „Bereich Natur: Animationen“. Die 40 Szenen für T
 | `.sc-dia__tree` | Verzeichnisbaum oder Dateiausschnitt, `white-space: pre`, mit `<mark>`/`<ins>` hervorheben |
 | `.sc-dia__cols` | eine Zeile Ausgabe, Spalte für Spalte beschriftet (`ls -l`, Portangabe) |
 | `.sc-dia__matrix` | kleine Tabelle (`grid-template-columns` am Element), Zellen `is-keep` / `is-reset` |
-| `.sc-dia--seq3/4/5` + `--i` | die Kette leuchtet der Reihe nach durch |
+| `.sc-dia--seq2/3/4/5/6` + `--i` | die Kette leuchtet der Reihe nach durch |
+| `.sc-dia__meter` (`--w` in %, `--mc` Farbe) | Balken in einer Kiste (Massenanteile, Wirkungsgrade, Verbrauch) |
 | `.sc-fn__*`, `.sc-cg__*`, `.sc-log`, `.sc-share`, `.sc-tiles` | Mathe-SVG, Commit-Graph, Zehnerleiter, Anteilsbalken, Hundertfeld |
+
+Für SVG-Szenen zusätzlich (Abschnitt „Physik-Diagramme“):
+
+| Baustein | wofür |
+| --- | --- |
+| `.sc-sci__p` / `__n` / `__electron` / `__hole` | Proton, Neutron, Elektron, Loch |
+| `.sc-sci__field` (`--dash`), `.sc-sci__coil`, `.sc-sci__magn` / `__mags` | Feldlinie, Spule, Nord- und Südpol |
+| `.sc-sci__band` (`--empty`), `.sc-sci__gap` | Bändermodell: besetztes Band, leeres Band, Bandlücke |
+| `.sc-sci__hot` / `__cold` / `__insul` / `__warp` / `__bh` | warm, kalt, Isolierung, gekrümmtes Gitter, schwarzes Loch |
+| `.sc-sci__tiny--l` / `--r`, `.sc-sci__sub` | linksbündige/rechtsbündige Kleinschrift, Beschriftung in einer Form |
+| `.sc-sci-drift` (`--dx`, `--dy`, `--n`), `.sc-sci-pulse`, `.sc-sci-push-l/-r` | Teilchen läuft, Teil leuchtet auf, Abstoßen |
+
+**Falle bei `.sc-sci-drift`:** Die Animation setzt `transform` – ein Element mit eigenem
+`transform="translate(…)"` springt dadurch auf den Nullpunkt. Solche Elemente gehören in ein
+`<g transform="translate(…)">`, animiert wird das Kind. Ebenso überschreiben die CSS-Klassen ein
+`stroke="…"`-Attribut: eine abweichende Farbe als `style="stroke: …"` setzen.
 
 Zwei Regeln für den Inhalt einer Szene: Sie **wiederholt den Erklärtext nicht**, sondern zeigt, was im Fließtext
 schwer zu sagen ist (Wege, Schichten, Größenverhältnisse) – und die `<figcaption>` bringt einen Gedanken, der

@@ -1,0 +1,39 @@
+{# Induktion (anim: induction): nur die Änderung zählt. #}
+<figure class="sc-sci sc-sci--ind">
+    <svg viewBox="0 0 420 150" role="img" aria-label="Ein Magnet wird in eine Spule geschoben, das Messgerät schlägt aus. Liegt der Magnet still, zeigt es nichts an.">
+        {% for i in 0..5 %}
+            <ellipse cx="{{ 196 + i * 22 }}" cy="70" rx="9" ry="34" class="sc-sci__coil" fill="none"/>
+        {% endfor %}
+        <text x="252" y="124" class="sc-sci__tiny">Spule</text>
+
+        <g class="sc-sci-drift" style="--dx: 120px; animation-duration: 4s">
+            <rect x="60" y="56" width="70" height="28" class="sc-sci__magn"/>
+            <rect x="60" y="56" width="35" height="28" class="sc-sci__mags"/>
+            <text x="78" y="75" class="sc-sci__sub">S</text>
+            <text x="113" y="75" class="sc-sci__sub">N</text>
+        </g>
+        <path d="M140 42 H180" class="sc-fn__vec sc-fn__vec--ghost"/>
+        <path d="M180 42 l-9 -4 v8 z" class="sc-fn__head--g"/>
+        <text x="104" y="32" class="sc-sci__tiny">bewegen</text>
+
+        <path d="M340 70 h40" class="sc-sci__wire"/>
+        <circle cx="384" cy="70" r="24" class="sc-sci__lamp"/>
+        <path d="M384 70 L372 52" class="sc-fn__vec sc-fn__vec--r sc-sci-pulse"/>
+        <text x="384" y="108" class="sc-sci__tiny">Messgerät</text>
+    </svg>
+    <p class="sc-dia__cap">Die Spule wehrt sich dabei: Sie baut ihrerseits ein Feld auf, das der Bewegung
+        entgegendrückt – die <b>Lenzsche Regel</b>.</p>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box sc-dia__box--bad"><b>Magnet liegt still</b><em>keine Änderung → 0 V, egal wie
+            stark er ist</em></div>
+        <div class="sc-dia__box"><b>langsam hinein</b><em>kleine Spannung</em></div>
+        <div class="sc-dia__box sc-dia__box--good"><b>schnell hinein</b><em>große Spannung – es zählt das
+            Tempo der Änderung</em></div>
+        <div class="sc-dia__box sc-dia__box--cool"><b>wieder heraus</b><em>Spannung in die andere
+            Richtung</em></div>
+    </div>
+    <figcaption>Weil das <b>Tempo</b> der Änderung zählt, kann aus einer kleinen Spannung eine sehr große
+        werden: Unterbricht man den Strom durch eine Spule schlagartig, bricht das Feld in Mikrosekunden
+        zusammen – und es entstehen hunderte Volt an einem 12-V-Relais. Genau dagegen sitzt in jeder Schaltung
+        eine Freilaufdiode, und genau davon lebt die Zündspule im Benzinmotor.</figcaption>
+</figure>

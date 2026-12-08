@@ -1,0 +1,31 @@
+{# Addieren oder nicht (anim: train-light): der Ball im Zug wird schneller, das Licht nicht. #}
+<figure class="sc-sci sc-sci--train">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Oben: ein Ball im fahrenden Zug, seine Geschwindigkeit addiert sich zu der des Zuges. Unten: ein Lichtstrahl im selben Zug, er bleibt für beide Beobachter gleich schnell.">
+        <text x="270" y="14" class="sc-sci__tiny">Ball: Geschwindigkeiten addieren sich</text>
+        <rect x="40" y="26" width="180" height="40" rx="7" class="sc-sci__box"/>
+        <circle cx="70" cy="70" r="5" class="sc-sci__n"/><circle cx="190" cy="70" r="5" class="sc-sci__n"/>
+        <circle cx="70" cy="46" r="7" class="sc-sci__q1 sc-sci-drift" style="--dx: 120px"/>
+        <text x="130" y="60" class="sc-sci__tiny">10 km/h im Zug</text>
+        <path d="M232 46 H266" class="sc-fn__vec sc-fn__vec--ghost"/>
+        <path d="M266 46 l-9 -5 v10 z" class="sc-fn__head--g"/>
+        <text x="340" y="38" class="sc-sci__tiny">vom Bahnsteig aus:</text>
+        <text x="340" y="56" class="sc-sci__label">200 + 10 = 210 km/h</text>
+
+        <path d="M20 94 H400" class="sc-sci__trace"/>
+
+        <text x="210" y="116" class="sc-sci__tiny">Licht: addiert sich nicht</text>
+        <rect x="40" y="128" width="180" height="40" rx="7" class="sc-sci__box"/>
+        <circle cx="70" cy="172" r="5" class="sc-sci__n"/><circle cx="190" cy="172" r="5" class="sc-sci__n"/>
+        <g transform="translate(62 148)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-drift" style="--dx: 120px; --n: 0.5"/></g>
+        <text x="130" y="162" class="sc-sci__tiny">c im Zug</text>
+        <path d="M232 148 H266" class="sc-fn__vec sc-fn__vec--ghost"/>
+        <path d="M266 148 l-9 -5 v10 z" class="sc-fn__head--g"/>
+        <text x="340" y="140" class="sc-sci__tiny">vom Bahnsteig aus:</text>
+        <text x="340" y="158" class="sc-sci__label">200 km/h + c = c</text>
+        <text x="86" y="14" class="sc-sci__tiny">Zug fährt 200 km/h</text>
+    </svg>
+    <figcaption>Die untere Zeile sieht aus wie ein Rechenfehler – sie ist aber das best geprüfte Ergebnis der
+        Physik. Michelson und Morley bauten 1887 ein Gerät, das allein die <b>Differenz</b> messen sollte, und
+        fanden exakt null. Das berühmteste Nullergebnis der Physikgeschichte: Statt des erwarteten Effekts kam eine
+        neue Theorie heraus.</figcaption>
+</figure>

@@ -196,3 +196,43 @@ Zum Gegenlesen am besten einmal durch eine Lektion je Bereich klicken, etwa
 <http://localhost:8197/shellcraft/git/basics>, <http://localhost:8197/shellcraft/network/diagnosis> und
 <http://localhost:8197/shellcraft/stochastics/probability>. Wenn ein Bild dir eher im Weg steht als hilft, sag es –
 `anim:` ist eine Zeile und jederzeit wieder draußen.
+
+
+## Physik: Bilder überall und zwei neue Lektionen (08.12.2026)
+
+Zwei Rückmeldungen beim Durcharbeiten der Physik: zu wenig Erklärung, keine Bilder – und der Wunsch nach Strom,
+Elektromagnetismus und Induktion. Beides ist jetzt da.
+
+**Bilder in allen sechs bestehenden Lektionen.** Jeder Erklärschritt hat eins, insgesamt **34 neue Szenen**.
+Dieselben Regeln wie überall: kein JavaScript, gedeckte Farben mit fester Bedeutung, Bewegung langsam und bei
+`prefers-reduced-motion` ganz aus, und die Bildunterschrift bringt einen Gedanken, der nicht schon im Text steht.
+
+| Lektion | Was jetzt zu sehen ist |
+| --- | --- |
+| Grundkräfte | Leiter der Größenordnungen (welche Kraft wo das Sagen hat) · zwei Atome, deren Hüllen sich abstoßen – „anfassen“ endet 0,2 nm vorher · Kern mit Kleber zum Nachbarn gegen Abstoßung durch den ganzen Kern, dazu der Neutronenanteil von Helium bis Uran · Beta-Zerfall Quark für Quark · der Vereinigungsbaum mit dem, was gemessen, und dem, was nur Theorie ist |
+| Elementarteilchen | Zoomleiter Stuhl → Quark mit den Größen · Ladungen zusammengezählt, daneben das Quark, das es einzeln nie gibt · die drei Generationen mit Massensprüngen · das Higgs-Feld mit drei verschieden „zähen“ Teilchen, dazu 1 % Quarkmasse gegen 99 % Bindungsenergie · Zerstrahlung von Elektron und Positron · das Gummiband, das beim Reißen ein neues Paar erzeugt |
+| Relativität | Ball im Zug addiert sich, Licht nicht · die γ-Kurve, lange flach, am Ende senkrecht · Weltlinien des Zwillingspaars mit dem Knick · das eingedellte Gitter mit abgelenktem Licht · die GPS-Uhrenbilanz (−7 µs, +45 µs, +38 µs, 11 km) · Massendefekt bei der Fusion · zwei verschmelzende Schwarze Löcher und der Detektorarm |
+| Quantenmechanik | Rampe gegen Treppe (Energiestufen im Atom) · Fotoeffekt: viel Rot bringt nichts, ein UV-Photon schon · der Spalt-Handel zwischen Ort und Richtung · die Welle, die in der Barriere abfällt, bei doppelter Dicke praktisch nichts mehr · verschränktes Paar mit zwei Detektoren und der durchgestrichenen Direktnachricht |
+| Thermodynamik | heiß und kalt mit Isolierung dazwischen · die drei Hauptsätze mit dem, was jeder verbietet · Kelvin-Skala mit Alltagsmarken · dieselbe Maschine als Motor, Kühlschrank und Wärmepumpe · die Carnot-Grenze für vier Temperaturpaare |
+| Halbleiter | Bändermodell Kupfer/Silizium/Glas · Siliziumgitter mit Phosphor und Bor · pn-Übergang in Durchlass- und Sperrrichtung · LED und Solarzelle als dasselbe Bauteil in zwei Richtungen · NAND aus vier Transistoren mit Wahrheitstabelle · der Weg vom Sand zum Chip mit der Schleife in der Mitte |
+
+**Mehr Erklärung.** An dreizehn Stellen fragte eine Aufgabe etwas ab, das vorher in keinem Erklärschritt stand –
+Beta-Zerfall, Antimaterie, Confinement, E = mc², Gravitationswellen, Zwillingsparadoxon, Unschärfe, Tunneln,
+Verschränkung, Carnot, Dotieren, LED/Solarzelle, Logikgatter. Dafür gibt es jetzt je einen eigenen Schritt davor,
+und die Reihenfolge der Aufgaben ist entsprechend sortiert. Die Aufgaben selbst und ihre IDs sind unverändert,
+der Fortschritt bleibt also erhalten.
+
+**Zwei neue Lektionen.**
+
+- **Physik 7 – Strom: Spannung, Widerstand, Leistung.** Was im Draht wirklich passiert (die Elektronen kriechen
+  mit 0,1 mm/s, der Anstoß rast), Spannung/Strom/Widerstand am Wassermodell, das Ohmsche Gesetz mit Kennlinie,
+  Leistung und Kilowattstunden mit echten Jahreswerten, Reihe gegen parallel (und warum die Sicherung fliegt),
+  Wechselstrom mit 325 V Spitze und warum Überlandleitungen 380 000 V führen, zum Schluss Sicherung, FI und der
+  Vogel auf der Leitung.
+- **Physik 8 – Magnetismus und Induktion.** Feldlinien und der fehlende Monopol, Ørsted und die Spule mit
+  Eisenkern, die Lorentzkraft als Motor, Faradays Induktion mit der Lenzschen Regel (warum der Dynamo schwerer
+  tritt), Generator und Transformator – und am Ende Maxwell: Licht und WLAN sind dieselbe Welle.
+
+Zum Gegenlesen: <http://localhost:8197/shellcraft/physics/electricity>,
+<http://localhost:8197/shellcraft/physics/electromagnetism> und einmal quer durch
+<http://localhost:8197/shellcraft/physics/forces> bis <http://localhost:8197/shellcraft/physics/semiconductors>.

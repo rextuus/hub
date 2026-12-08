@@ -1,0 +1,24 @@
+{# Hineinzoomen vom Stuhl zum Quark (anim: matter-zoom). Die Stufen leuchten nach unten durch. #}
+{% set steps = [
+    {t: 'Stuhl', s: '1 m', w: 'Holz – was du anfasst', f: '÷ 1 000 000 000'},
+    {t: 'Zellulose-Molekül', s: '10⁻⁹ m', w: 'lange Kette aus Zucker-Einheiten', f: '÷ 10'},
+    {t: 'Atom', s: '10⁻¹⁰ m', w: 'Kern plus Elektronenhülle', f: '÷ 10 000'},
+    {t: 'Atomkern', s: '10⁻¹⁴ m', w: 'Protonen und Neutronen', f: '÷ 10'},
+    {t: 'Proton', s: '10⁻¹⁵ m', w: 'drei Quarks und sehr viele Gluonen', f: '÷ 1000 und mehr'},
+    {t: 'Quark', s: 'kleiner als 10⁻¹⁸ m', w: 'kein Innenleben gefunden – hier ist Schluss', f: ''}
+] %}
+<figure class="sc-sci sc-sci--zoom">
+    <div class="sc-dia sc-dia--col sc-dia--tight sc-dia--seq sc-dia--seq6">
+        {% for s in steps %}
+            <div class="sc-dia__box{{ loop.last ? ' sc-dia__box--cool' : '' }}" style="--i: {{ loop.index0 }}">
+                <b>{{ s.t }} · {{ s.s }}</b>
+                <em>{{ s.w }}</em>
+            </div>
+            {% if s.f %}<div class="sc-dia__arrow sc-dia__arrow--down">{{ s.f }}</div>{% endif %}
+        {% endfor %}
+    </div>
+    <figcaption>Die vierte Stufe ist der große Sprung: Läge der Kern als Kirsche im Mittelkreis eines Stadions,
+        wären die Elektronen auf den obersten Rängen – und dazwischen ist <b>nichts</b>. Fast die ganze Masse sitzt
+        in der Kirsche, fast das ganze Volumen gehört der Hülle. Dass Materie sich trotzdem fest anfühlt, ist
+        allein die Sache dieser Hülle.</figcaption>
+</figure>

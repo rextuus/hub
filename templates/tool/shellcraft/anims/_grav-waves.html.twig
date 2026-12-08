@@ -1,0 +1,30 @@
+{# Gravitationswellen (anim: grav-waves): zwei schwarze Löcher kreisen und schütteln die Raumzeit. #}
+<figure class="sc-sci sc-sci--gw">
+    <svg viewBox="0 0 420 190" role="img" aria-label="Zwei schwarze Löcher kreisen umeinander und senden Wellen in die Raumzeit. Im Detektor auf der Erde ändert sich die Länge eines vier Kilometer langen Arms um weniger als einen Protondurchmesser.">
+        {% for r in [16, 22, 28] %}
+            <circle cx="120" cy="80" r="{{ r }}" class="sc-sci__wave sc-sci-ripple" style="animation-delay: {{ (loop.index0 * 0.8)|round(1) }}s"/>
+        {% endfor %}
+        <g class="sc-sci-spin" style="transform-origin: 120px 80px; animation-duration: 1.6s">
+            <circle cx="98" cy="80" r="15" class="sc-sci__bh"/>
+            <circle cx="144" cy="80" r="11" class="sc-sci__bh"/>
+        </g>
+        <text x="120" y="152" class="sc-sci__tiny">zwei schwarze Löcher,</text>
+        <text x="120" y="166" class="sc-sci__tiny">1,3 Milliarden Lichtjahre weit weg</text>
+
+        <path d="M196 80 H232" class="sc-fn__vec sc-fn__vec--ghost"/>
+        <path d="M232 80 l-9 -5 v10 z" class="sc-fn__head--g"/>
+
+        <text x="330" y="26" class="sc-sci__tiny">Detektor auf der Erde</text>
+        <path d="M268 100 H392" class="sc-sci__mirror"/>
+        <path d="M268 100 V40" class="sc-sci__mirror"/>
+        <text x="336" y="118" class="sc-sci__tiny">Arm: 4 km</text>
+        <path d="M268 136 H392" class="sc-sci__trace"/>
+        <path d="M300 136 H360" class="sc-fn__vec sc-fn__vec--b"/>
+        <text x="330" y="160" class="sc-sci__tiny">Längenänderung: 0,000000000000000001 m</text>
+        <text x="330" y="176" class="sc-sci__tiny">tausendmal kleiner als ein Proton</text>
+    </svg>
+    <figcaption>Damit so etwas messbar wird, läuft das Licht im Detektor die vier Kilometer hunderte Male hin und
+        her, und zwei Anlagen auf verschiedenen Kontinenten müssen gleichzeitig dasselbe sehen. Das erste Signal
+        (2015) dauerte <b>0,2 Sekunden</b> – der Rest waren 100 Jahre Vorhersage und 40 Jahre
+        Gerätebau.</figcaption>
+</figure>

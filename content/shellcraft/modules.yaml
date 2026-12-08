@@ -136,7 +136,7 @@ modules:
   - id: physics
     area: natur
     title: Physik
-    description: Die vier Grundkräfte, die Bausteine der Materie und warum bewegte Uhren langsamer gehen.
+    description: Grundkräfte und Elementarteilchen, Relativität und Quanten, Wärme, Halbleiter – und wie Strom, Magnetismus und Induktion zusammenhängen.
     icon: lucide:atom
     color: '#8fb3cf'
 

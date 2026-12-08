@@ -1,0 +1,21 @@
+{# Carnot-Grenze (anim: carnot-bar): wie viel von der Wärme höchstens Arbeit werden darf. Der Rest muss raus. #}
+{% set cases = [
+    {t: 'Dampf 400 °C → Fluss 20 °C', h: '673 K', c: '293 K', e: 56, n: 'modernes Kohlekraftwerk: real rund 45 %'},
+    {t: 'Gasturbine 1300 °C → Luft 20 °C', h: '1573 K', c: '293 K', e: 81, n: 'Gaskraftwerk mit Dampfstufe: real rund 60 %'},
+    {t: 'Motorbrennraum 800 °C → Luft 20 °C', h: '1073 K', c: '293 K', e: 73, n: 'Automotor: real 25–35 %'},
+    {t: 'Heißes Wasser 90 °C → Luft 20 °C', h: '363 K', c: '293 K', e: 19, n: 'warum aus Fernwärme kaum Strom wird'}
+] %}
+<figure class="sc-sci sc-sci--carnot">
+    <div class="sc-dia sc-dia--col sc-dia--tight">
+        {% for c in cases %}
+            <div class="sc-dia__box">
+                <b>{{ c.t }}</b>
+                <div class="sc-dia__meter" style="--w: {{ c.e }}; --i: {{ loop.index0 }}"><span></span></div>
+                <em>höchstens {{ c.e }} % Arbeit · 1 − {{ c.c }}/{{ c.h }} · {{ c.n }}</em>
+            </div>
+        {% endfor %}
+    </div>
+    <figcaption>Jedes Prozent kommt von der <b>heißen</b> Seite, denn die kalte ist die Umgebung, und die kann man
+        sich nicht aussuchen. Deshalb treiben Kraftwerke die Dampftemperatur bis an die Grenze des Materials – und
+        deshalb arbeitet dasselbe Kraftwerk im Winter messbar besser als im Hochsommer.</figcaption>
+</figure>

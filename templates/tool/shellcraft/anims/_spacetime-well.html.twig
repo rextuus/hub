@@ -1,0 +1,32 @@
+{# Krümmung statt Kraft (anim: spacetime-well): das Gitter sackt um die Masse ein, der Planet folgt der Delle,
+   auch der Lichtstrahl wird abgelenkt. #}
+{% set rows = [[30, 0], [55, 14], [80, 30], [105, 44], [130, 30], [155, 14], [180, 0]] %}
+<figure class="sc-sci sc-sci--well">
+    <svg viewBox="0 0 420 210" role="img" aria-label="Ein Gitter aus Raum und Zeit, das um eine große Masse herum eingedellt ist. Ein Planet läuft auf einer Bahn um die Delle, ein Lichtstrahl wird daran vorbei abgelenkt.">
+        {% for r in rows %}
+            <path d="M20 {{ r[0] }} Q 210 {{ r[0] + r[1] * 1.6 }} 400 {{ r[0] }}" class="sc-sci__warp"/>
+        {% endfor %}
+        {% for i in 0..12 %}
+            {% set x = 20 + i * 31.7 %}
+            <path d="M{{ x|round(1) }} 30 Q {{ (x + (210 - x) * 0.18)|round(1) }} 105 {{ x|round(1) }} 180" class="sc-sci__warp"/>
+        {% endfor %}
+
+        <ellipse cx="210" cy="112" rx="86" ry="26" class="sc-sci__orbit"/>
+        <circle cx="210" cy="112" r="19" class="sc-sci__body"/>
+        <text x="210" y="117" class="sc-sci__sub">Masse</text>
+        <g class="sc-sci-spin" style="transform-origin: 210px 112px">
+            <circle cx="296" cy="112" r="6" class="sc-sci__moon"/>
+        </g>
+
+        <path d="M20 196 H400" class="sc-sci__trace"/>
+        <path d="M24 72 Q 150 84 210 60 Q 270 36 396 48" class="sc-sci__photon"/>
+        <text x="96" y="62" class="sc-sci__tiny">Licht</text>
+        <text x="330" y="22" class="sc-sci__tiny">abgelenkt – 1919 bei einer</text>
+        <text x="330" y="36" class="sc-sci__tiny">Sonnenfinsternis gemessen</text>
+        <text x="210" y="206" class="sc-sci__tiny">Der Planet wird nicht gezogen – er läuft geradeaus, in einem gekrümmten Raum</text>
+    </svg>
+    <figcaption>Für alles Langsame zählt dabei fast nur die Krümmung der <b>Zeit</b>, nicht die des Raums: Unten,
+        näher an der Masse, läuft die Zeit ein wenig langsamer – und „in Richtung langsamerer Zeit“ ist genau die
+        Richtung, in die ein Apfel fällt. Fallen heißt in dieser Sprache: der geradesten Linie durch eine
+        schiefgelegte Zeit folgen.</figcaption>
+</figure>

@@ -1,0 +1,45 @@
+{# Lorentz-Faktor (anim: gamma-curve): γ über v/c. Lange flach, dann senkrecht – deshalb merkt man im Alltag
+   nichts und kommt trotzdem nie auf c. #}
+{% set pts = [] %}
+{% for i in 0..99 %}
+    {% set v = i / 100 %}
+    {% set g = 1 / ((1 - v * v) ** 0.5) %}
+    {% if g <= 8 %}
+        {% set pts = pts|merge([(40 + v * 350)|round(1) ~ ',' ~ (200 - (g - 1) * 25)|round(1)]) %}
+    {% endif %}
+{% endfor %}
+{% set marks = [
+    {v: 0.5, g: '1,15', y: 196.2, x: 215},
+    {v: 0.87, g: '2,0', y: 175, x: 344.5},
+    {v: 0.99, g: '7,1', y: 47.5, x: 386.5}
+] %}
+<figure class="sc-sci sc-sci--gamma">
+    <svg viewBox="0 0 420 230" role="img" aria-label="Der Lorentz-Faktor gamma über der Geschwindigkeit. Bis etwa halbe Lichtgeschwindigkeit bleibt er nahe eins, danach steigt er steil und wird bei c unendlich.">
+        {% for g in [2, 4, 6, 8] %}
+            <path d="M40 {{ 200 - (g - 1) * 25 }} H400" class="sc-fn__grid"/>
+            <text x="28" y="{{ 204 - (g - 1) * 25 }}" class="sc-sci__tiny">{{ g }}</text>
+        {% endfor %}
+        <text x="28" y="204" class="sc-sci__tiny">1</text>
+        <path d="M40 215 V20 M34 200 H400" class="sc-fn__ax"/>
+        <text x="20" y="30" class="sc-sci__tiny">γ</text>
+        {% for v in [0.25, 0.5, 0.75, 1] %}
+            <text x="{{ 40 + v * 350 }}" y="214" class="sc-sci__tiny">{{ v == 1 ? 'c' : (v * 100)|round ~ ' %' }}</text>
+        {% endfor %}
+        <text x="230" y="228" class="sc-sci__tiny">Geschwindigkeit, in Anteilen der Lichtgeschwindigkeit</text>
+
+        <path d="M390 200 V20" class="sc-sci__trace"/>
+        <polyline points="{{ pts|join(' ') }}" class="sc-fn__curve"/>
+
+        {% for m in marks %}
+            <circle cx="{{ m.x }}" cy="{{ m.y }}" r="4.5" class="sc-fn__pt"/>
+            <text x="{{ m.x - 6 }}" y="{{ m.y - 10 }}" class="sc-sci__tiny">γ = {{ m.g }}</text>
+        {% endfor %}
+        <circle cx="40" cy="200" r="4.5" class="sc-fn__pt sc-fn__pt--q"/>
+        <path d="M64 146 L46 196" class="sc-fn__vec sc-fn__vec--ghost"/>
+        <text x="160" y="140" class="sc-sci__tiny">Flugzeug, ISS, ICE: alles sitzt auf diesem Punkt</text>
+    </svg>
+    <figcaption>Bis zu zehn Prozent der Lichtgeschwindigkeit bleibt γ unter 1,005 – deshalb kommt im Alltag nie
+        etwas davon an. Interessant ist das <b>Ende</b> der Kurve: Die Protonen im LHC laufen mit 0,999999991 c und
+        haben γ ≈ 7500. Die ganze Energie des Rings steckt in diesen letzten Nachkommastellen, nicht im
+        Tempo.</figcaption>
+</figure>

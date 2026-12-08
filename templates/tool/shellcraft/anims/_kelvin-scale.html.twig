@@ -1,0 +1,32 @@
+{# Kelvin-Skala (anim: kelvin-scale): gleiche Schrittweite wie Celsius, nur ein anderer Nullpunkt. #}
+{% set marks = [
+    {k: 0, t: 'absoluter Nullpunkt · −273 °C', y: 56, a: 'l', up: true},
+    {k: 77, t: 'flüssiger Stickstoff · −196 °C', y: 152, a: 'm', up: false},
+    {k: 273, t: 'Eis · 0 °C', y: 56, a: 'm', up: true},
+    {k: 310, t: 'dein Körper · 37 °C', y: 152, a: 'm', up: false},
+    {k: 373, t: 'Wasser kocht · 100 °C', y: 172, a: 'r', up: false}
+] %}
+<figure class="sc-sci sc-sci--kelvin">
+    <svg viewBox="0 0 420 206" role="img" aria-label="Eine Temperaturskala in Kelvin von null bis vierhundert, mit dem absoluten Nullpunkt, dem Weltall-Hintergrund, flüssigem Stickstoff, schmelzendem Eis, Körpertemperatur und kochendem Wasser.">
+        <rect x="24" y="86" width="372" height="16" rx="8" class="sc-sci__band"/>
+        <path d="M24 110 H396" class="sc-fn__ax"/>
+        {% for t in [0, 100, 200, 300, 400] %}
+            <path d="M{{ 24 + t * 0.93 }} 110 v6" class="sc-fn__ax"/>
+            <text x="{{ 24 + t * 0.93 }}" y="130" class="sc-sci__tiny">{{ t }} K</text>
+        {% endfor %}
+        {% for m in marks %}
+            {% set x = (24 + m.k * 0.93)|round(1) %}
+            {% if m.up %}
+                <path d="M{{ x }} 84 V{{ m.y + 6 }}" class="sc-sci__trace"/>
+            {% else %}
+                <path d="M{{ x }} 104 V{{ m.y - 12 }}" class="sc-sci__trace"/>
+            {% endif %}
+            <text x="{{ m.a == 'l' ? x - 4 : (m.a == 'r' ? x + 4 : x) }}" y="{{ m.y }}"
+                  class="sc-sci__tiny{{ m.a == 'l' ? ' sc-sci__tiny--l' : (m.a == 'r' ? ' sc-sci__tiny--r' : '') }}">{{ m.t }}</text>
+        {% endfor %}
+        <text x="210" y="198" class="sc-sci__tiny">Schrittweite wie Celsius – nur beginnt die Skala dort, wo wirklich nichts mehr geht</text>
+    </svg>
+    <figcaption>Der Rekord im Labor liegt bei etwa 38 <b>Pikokelvin</b> – 0,000000000038 K über dem Nullpunkt. Der
+        letzte Schritt ist trotzdem der schwerste von allen, denn Kühlen heißt immer: Wärme an etwas Kälteres
+        abgeben. Und kälter als der Nullpunkt ist nichts.</figcaption>
+</figure>

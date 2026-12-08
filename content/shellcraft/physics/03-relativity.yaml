@@ -88,6 +88,7 @@ steps:
 
       Einstein nahm das 1905 ernst und zog die Konsequenz: Wenn die Geschwindigkeit für alle gleich ist, müssen
       **Zeit und Länge** nachgeben. Sehen wir uns an, wie das aussieht.
+    anim: train-light
 
   - type: explain
     title: Die Lichtuhr
@@ -137,6 +138,7 @@ steps:
       höchstens 660 m weit kommen – sie erreichen trotzdem den Erdboden aus 15 km Höhe, weil ihre innere Uhr für
       uns verlangsamt läuft. Und zwei Atomuhren, von denen eine um die Welt flog, zeigten danach messbar
       Verschiedenes (Hafele-Keating, 1971).
+    anim: gamma-curve
 
   - type: number
     id: twin
@@ -153,43 +155,6 @@ steps:
     tolerance: 0.01
     hint: $0{,}8^2 = 0{,}64$, also $1 - 0{,}64 = 0{,}36$ – und davon die Wurzel.
     explain: $\sqrt{0{,}36} = 0{,}6$, also $\gamma = 1/0{,}6 = 5/3 \approx 1{,}67$.
-
-  - type: explain
-    title: Masse krümmt die Zeit – und dein Navi merkt es
-    body: |
-      Zehn Jahre nach der Speziellen folgte 1915 die **Allgemeine Relativitätstheorie**: Masse krümmt Raum und
-      Zeit. Die Erde kreist nicht, weil ein Seil an ihr zöge, sondern weil sie in der „Delle“ der Sonne der
-      geradesten möglichen Bahn folgt. Und: **Uhren in starker Gravitation gehen langsamer** – im Keller
-      minimal langsamer als auf dem Dachboden.
-
-      Beide Effekte zusammen kannst du täglich benutzen. GPS-Satelliten:
-
-      - fliegen schnell → ihre Uhren gehen rund **7 µs pro Tag langsamer**,
-      - sind weit weg von der Erdmasse → ihre Uhren gehen rund **45 µs pro Tag schneller**.
-
-      Unterm Strich **+38 µs pro Tag**. Licht legt in dieser Zeit gut 11 km zurück. Ohne Korrektur wäre dein
-      Navi nach einem Tag um rund zehn Kilometer daneben – deshalb laufen die Uhren an Bord bewusst etwas
-      langsamer.
-
-  - type: choice
-    id: gps
-    question: Warum müssen GPS-Satelliten ihre Uhren relativistisch korrigieren?
-    options:
-      - Ihre Uhren gehen insgesamt rund 38 µs pro Tag schneller – ohne Korrektur läge die Position täglich etwa 10 km daneben.
-      - Weil es im Weltall kalt ist und die Quarze langsamer schwingen.
-      - Weil Funksignale schneller als Licht sind.
-      - Das müssen sie nicht – GPS ist zu ungenau dafür.
-    answer: Ihre Uhren gehen insgesamt rund 38 µs pro Tag schneller – ohne Korrektur läge die Position täglich etwa 10 km daneben.
-    explain: Tempo bremst die Uhren (−7 µs), die schwächere Gravitation da oben beschleunigt sie (+45 µs). Beides zusammen ergibt +38 µs.
-
-  - type: match
-    id: match-theories
-    question: Was gehört zu welcher Aussage?
-    pairs:
-      - ['Spezielle Relativitätstheorie', 'Licht ist für alle gleich schnell']
-      - ['Allgemeine Relativitätstheorie', 'Masse krümmt Raum und Zeit']
-      - ['E = mc²', 'Masse ist eine Form von Energie']
-      - ['Gravitationswellen', 'Schwingungen der Raumzeit, 2015 gemessen']
 
   - type: choice
     id: muons
@@ -210,6 +175,21 @@ steps:
     hint: Lateinisch *dilatare* – ausdehnen. Die Zeit wird „gedehnt“.
     explain: '*Zeitdilatation* – das Gegenstück im Raum ist die *Längenkontraktion*.'
 
+  - type: explain
+    title: Das Zwillingsparadoxon
+    body: |
+      Jetzt der Einwand, der sofort kommt: Wenn bewegte Uhren langsamer gehen – aus Sicht des Reisenden bewegt
+      sich doch die **Erde**. Müsste dann nicht jeder den anderen für jünger halten? Und wer ist es am Ende?
+
+      Beim Hinflug ist die Lage wirklich symmetrisch, und beide hätten recht. Entscheidend ist die **Umkehr**:
+      Nur einer der beiden wendet, und das spürt er – beim Bremsen und Beschleunigen wird er in den Sitz
+      gedrückt, der Kaffee schwappt über. Der Daheimgebliebene spürt nichts davon.
+
+      Damit ist die Symmetrie gebrochen: Wer seine eigene Richtungsänderung messen kann, befindet sich nicht in
+      derselben Lage wie der andere. Nach der Rückkehr ist der Reisende tatsächlich jünger, und beide sind sich
+      darüber einig. Ein echtes Paradoxon ist das also nicht, sondern nur eins auf den ersten Blick.
+    anim: twin-paths
+
   - type: choice
     id: twins
     question: Ein Zwilling reist zu einem Stern und zurück. Warum ist danach **er** jünger und nicht der Zwilling zu Hause?
@@ -220,3 +200,96 @@ steps:
       - Weil Sterne die Zeit anhalten.
     answer: Nur er kehrt um – er wechselt sein Bezugssystem, die Situation ist nicht symmetrisch.
     explain: Das Zwillingsparadoxon ist nur ein scheinbares Paradoxon (ein Wort aus dem Fremdwörter-Paket „Denken“).
+
+  - type: explain
+    title: Masse krümmt Raum und Zeit
+    body: |
+      Zehn Jahre nach der Speziellen folgte 1915 die **Allgemeine Relativitätstheorie**. Ihr Kern ist ein
+      Gedanke, den Einstein später den glücklichsten seines Lebens nannte: **Im freien Fall spürt man keine
+      Schwerkraft.** Wer fällt, schwebt – im Fallschirmsprung, in der Raumstation, im Aufzug mit gerissenem Seil.
+      Wenn sich Schwerkraft so einfach „wegfallen“ lässt, ist sie vielleicht gar keine Kraft.
+
+      Einsteins Antwort: Masse **krümmt Raum und Zeit**. Die Erde kreist nicht, weil ein Seil an ihr zöge,
+      sondern weil sie in der „Delle“ der Sonne der geradesten Bahn folgt, die es dort gibt. Drei Folgen davon
+      sind gemessen:
+
+      - **Licht wird abgelenkt.** 1919 fotografierte man bei einer Sonnenfinsternis Sterne direkt neben der
+        Sonne – sie standen verschoben. Das machte Einstein über Nacht weltberühmt.
+      - **Uhren in starker Gravitation gehen langsamer.** Im Keller läuft die Zeit minimal langsamer als auf dem
+        Dachboden. Heutige Atomuhren messen den Unterschied schon über **30 cm** Höhe.
+      - **Schwarze Löcher.** Wird die Delle zu steil, kommt nicht einmal Licht mehr heraus. 2019 wurde das erste
+        abgebildet.
+    anim: spacetime-well
+
+  - type: explain
+    title: Dein Navi rechnet Einstein mit
+    body: |
+      Beide Effekte zusammen kannst du täglich benutzen. Ein GPS-Satellit fliegt mit 14 000 km/h in 20 200 km
+      Höhe – und damit gilt für seine Uhr beides gleichzeitig:
+
+      - Er ist **schnell** → seine Uhr geht rund **7 µs pro Tag langsamer** (Spezielle Relativitätstheorie).
+      - Er ist **weit weg von der Erdmasse** → seine Uhr geht rund **45 µs pro Tag schneller** (Allgemeine).
+
+      Unterm Strich **+38 µs pro Tag**. Das klingt nach nichts, aber GPS funktioniert über Laufzeiten von
+      Funksignalen: Licht legt in 38 µs gut **11 km** zurück. Ohne Korrektur wäre dein Standort nach einem Tag um
+      rund zehn Kilometer falsch, nach einer Woche um siebzig.
+
+      Deshalb sind die Uhren an Bord schon vor dem Start absichtlich **verstimmt**: Sie laufen auf der Erde etwas
+      zu langsam, damit sie oben richtig gehen. Relativitätstheorie steckt also fest verdrahtet in jedem Navi.
+    anim: gps-clock
+
+  - type: choice
+    id: gps
+    question: Warum müssen GPS-Satelliten ihre Uhren relativistisch korrigieren?
+    options:
+      - Ihre Uhren gehen insgesamt rund 38 µs pro Tag schneller – ohne Korrektur läge die Position täglich etwa 10 km daneben.
+      - Weil es im Weltall kalt ist und die Quarze langsamer schwingen.
+      - Weil Funksignale schneller als Licht sind.
+      - Das müssen sie nicht – GPS ist zu ungenau dafür.
+    answer: Ihre Uhren gehen insgesamt rund 38 µs pro Tag schneller – ohne Korrektur läge die Position täglich etwa 10 km daneben.
+    explain: Tempo bremst die Uhren (−7 µs), die schwächere Gravitation da oben beschleunigt sie (+45 µs). Beides zusammen ergibt +38 µs.
+
+  - type: explain
+    title: E = mc² – Masse ist Energie
+    body: |
+      Die berühmteste Formel der Physik fällt direkt aus derselben Theorie heraus. Sie sagt: **Masse und Energie
+      sind dasselbe**, nur in verschiedenen Einheiten gemessen. Das $c^2$ ist dabei ein riesiger Umrechnungsfaktor
+      – deshalb steckt in winzigen Massen ungeheuer viel Energie.
+
+      Am besten sieht man das beim **Massendefekt**: Vier Wasserstoffkerne wiegen zusammen mehr als der
+      Heliumkern, der in der Sonne aus ihnen entsteht. Rund **0,7 %** fehlen nach der Fusion – und genau diese
+      fehlende Masse ist das Sonnenlicht, in dem du stehst. Die Sonne verliert so **4,3 Millionen Tonnen** Masse
+      pro Sekunde.
+
+      Umgekehrt heißt die Formel: Energie **wiegt**. Ein gespannter Bogen, ein geladener Akku, ein heißer Kaffee
+      sind schwerer als vorher – nur so unmessbar wenig, dass es im Alltag niemand merkt. Im Atomkern dagegen ist
+      der Effekt groß, und darauf beruhen Kernkraftwerk, Kernwaffe und Sonne gleichermaßen.
+    anim: emc2
+
+  - type: explain
+    title: Wellen in der Raumzeit
+    body: |
+      Wenn Masse den Raum krümmt, dann müsste bewegte Masse den Raum **schwingen** lassen – wie ein Stein, der
+      ins Wasser fällt. Einstein sagte diese **Gravitationswellen** 1916 voraus und hielt sie selbst für
+      unmessbar.
+
+      Am 14. September 2015 wurden sie gemessen. Zwei Schwarze Löcher, die 1,3 Milliarden Lichtjahre entfernt
+      miteinander verschmolzen, ließen die Erde für 0,2 Sekunden erzittern: Die vier Kilometer langen Arme der
+      LIGO-Detektoren änderten ihre Länge um weniger als **ein Tausendstel eines Protondurchmessers**.
+
+      Inzwischen sind es über hundert registrierte Verschmelzungen. 2017 kam eine dazu, bei der zwei
+      **Neutronensterne** kollidierten – dort entstehen die schweren Elemente, auch das Gold in einem Ehering.
+      Zum ersten Mal sah man dasselbe Ereignis in Gravitationswellen **und** im Teleskop.
+
+      Das ist der eigentliche Gewinn: eine Astronomie, die nicht auf Licht angewiesen ist. Schwarze Löcher
+      leuchten nicht – aber sie wackeln.
+    anim: grav-waves
+
+  - type: match
+    id: match-theories
+    question: Was gehört zu welcher Aussage?
+    pairs:
+      - ['Spezielle Relativitätstheorie', 'Licht ist für alle gleich schnell']
+      - ['Allgemeine Relativitätstheorie', 'Masse krümmt Raum und Zeit']
+      - ['E = mc²', 'Masse ist eine Form von Energie']
+      - ['Gravitationswellen', 'Schwingungen der Raumzeit, 2015 gemessen']

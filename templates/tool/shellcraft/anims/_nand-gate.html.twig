@@ -1,0 +1,32 @@
+{# Vom Transistor zum Gatter (anim: nand-gate): vier Transistoren bilden ein NAND, und aus NAND allein lässt
+   sich jede Logik bauen. #}
+<figure class="sc-sci sc-sci--nand">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia__box sc-dia__box--wide">
+            <b>NAND aus vier Transistoren</b>
+            <em>Zwei p-Kanal-Transistoren oben parallel, zwei n-Kanal unten in Reihe. Der Ausgang hängt immer
+                entweder an Plus oder an Masse – nie an beidem, nie an keinem.</em>
+            <ul>
+                <li>beide Eingänge an → der untere Pfad schließt → Ausgang auf Masse = 0</li>
+                <li>sonst → der obere Pfad schließt → Ausgang auf Plus = 1</li>
+            </ul>
+        </div>
+        <div class="sc-dia__matrix" style="grid-template-columns: repeat(3, 1fr); flex: 1 1 170px">
+            <span><b>A</b></span><span><b>B</b></span><span><b>A nand B</b></span>
+            <div>0</div><div>0</div><div class="is-keep">1</div>
+            <div>0</div><div>1</div><div class="is-keep">1</div>
+            <div>1</div><div>0</div><div class="is-keep">1</div>
+            <div>1</div><div>1</div><div class="is-reset">0</div>
+        </div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box"><b>NICHT</b><em>ein NAND, beide Eingänge zusammengelegt</em></div>
+        <div class="sc-dia__box"><b>UND</b><em>zwei NAND hintereinander</em></div>
+        <div class="sc-dia__box"><b>ODER</b><em>drei NAND</em></div>
+        <div class="sc-dia__box"><b>Addierer, Speicher, Rechenwerk</b><em>nur noch eine Frage der Menge</em></div>
+    </div>
+    <figcaption>Dass immer genau einer der beiden Pfade offen ist, hat eine Folge, die man am Stromzähler sieht:
+        Im Ruhezustand fließt fast kein Strom – Energie kostet nur das <b>Umschalten</b>. Deshalb hängen Takt und
+        Hitze direkt zusammen, deshalb drosselt ein Prozessor unter Last, und deshalb verbraucht ein wartender
+        Rechner so wenig.</figcaption>
+</figure>

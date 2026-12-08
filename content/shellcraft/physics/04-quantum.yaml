@@ -90,6 +90,7 @@ steps:
 
       Das klingt nach Philosophie, ist aber die am genauesten geprüfte Theorie der Physik: ohne sie kein Laser,
       keine LED, kein Computerchip, kein MRT.
+    anim: energy-steps
 
   - type: explain
     title: Der Doppelspalt
@@ -134,6 +135,7 @@ steps:
 
       Helleres Licht heißt **mehr** Photonen, nicht energiereichere. Reicht ein einzelnes nicht aus, passiert
       gar nichts. Genau dafür bekam Einstein 1921 den Nobelpreis – nicht für die Relativitätstheorie.
+    anim: photo-effect
 
   - type: choice
     id: photoeffect
@@ -146,14 +148,47 @@ steps:
     answer: Es kommt auf die Energie eines einzelnen Photons an – und die hängt von der Frequenz ab, nicht von der Helligkeit.
     explain: $E = h \cdot f$. Helleres Licht heißt mehr Photonen, nicht stärkere. Für diese Erklärung bekam Einstein 1921 den Nobelpreis.
 
-  - type: match
-    id: match-terms
-    question: Was gehört zusammen?
-    pairs:
-      - ['Superposition', 'mehrere Zustände gleichzeitig, bis gemessen wird']
-      - ['Unschärferelation', 'Ort und Impuls nie zugleich beliebig genau']
-      - ['Tunneleffekt', 'durch eine Barriere, obwohl die Energie nicht reicht']
-      - ['Verschränkung', 'zwei Teilchen teilen sich einen Zustand']
+  - type: explain
+    title: Die Unschärferelation
+    body: |
+      Werner Heisenberg fand 1927 eine Grenze, die nichts mit schlechten Messgeräten zu tun hat: **Ort und
+      Impuls** (also Bewegungsrichtung und Tempo) lassen sich nicht gleichzeitig beliebig genau festlegen. Je
+      genauer das eine, desto unbestimmter das andere – und zwar nicht, weil wir zu dumm messen, sondern weil es
+      diese beiden scharfen Werte zusammen nicht **gibt**.
+
+      Am Spalt siehst du es direkt: Ein enger Spalt legt den Ort genau fest, dafür streut der Strahl dahinter
+      weit auseinander. Ein breiter Spalt lässt den Ort offen, dafür bleibt die Richtung scharf.
+
+      Zwei Folgen, die man im Alltag benutzt:
+
+      - **Atome haben eine Größe.** Würde ein Elektron in den Kern fallen, wäre sein Ort extrem genau bestimmt –
+        und sein Impuls so unbestimmt groß, dass es sofort wieder herausschießt. Die Größe eines Atoms ist genau
+        der Kompromiss zwischen Anziehung und Unschärfe.
+      - **Nichts steht völlig still.** Selbst am absoluten Nullpunkt bleibt eine Restbewegung, die
+        *Nullpunktsenergie*. Deshalb wird Helium bei Normaldruck auch bei 0 K nicht fest.
+    anim: uncertainty
+
+  - type: explain
+    title: Der Tunneleffekt
+    body: |
+      Wenn ein Teilchen keinen scharfen Ort hat, dann ist es auch ein wenig **dort, wo es nicht sein dürfte**.
+      Trifft es auf eine Barriere, für die seine Energie nicht reicht, bleibt ein kleiner Rest seiner Welle auf
+      der anderen Seite übrig – und genau mit dieser Wahrscheinlichkeit kommt es durch. Es überspringt die
+      Barriere nicht, es **tunnelt** hindurch.
+
+      Entscheidend ist die **Dicke**: Jedes zusätzliche Nanometer senkt die Chance um Größenordnungen. Deshalb
+      ist derselbe Effekt mal nützlich, mal lästig:
+
+      - **Die Sonne brennt nur deshalb.** Im Sonnenkern ist es für eine Fusion eigentlich zu kalt – die Protonen
+        stoßen sich zu stark ab. Sie tunneln durch diese Abstoßung hindurch.
+      - **Deine SSD speichert damit.** Beim Schreiben tunneln Elektronen durch eine Isolierschicht in eine
+        eingeschlossene Zelle und bleiben dort jahrelang liegen. Die Schicht nimmt dabei Schaden – darum nutzt
+        sich Flash-Speicher ab.
+      - **Das Rastertunnelmikroskop sieht Atome.** Eine Spitze fährt so nah über die Oberfläche, dass Elektronen
+        hinübertunneln. Ein Atom mehr Abstand ändert den Strom messbar – daraus entsteht das Bild.
+      - **Lästig wird es im Chip:** Sind die Isolierschichten zu dünn, tunneln Elektronen ungefragt, und der
+        Transistor wird undicht. Das ist eine der Grenzen von Moores Gesetz.
+    anim: tunneling
 
   - type: choice
     id: flash
@@ -166,6 +201,29 @@ steps:
     answer: in der SSD – Elektronen tunneln durch eine Isolierschicht, um ein Bit zu speichern
     explain: Flash-Speicher (SSD, USB-Stick, Handy) arbeitet mit Quantentunneln. Dass WLAN durch Wände geht, ist dagegen ganz normale Wellenphysik.
 
+  - type: explain
+    title: Verschränkung – und warum große Dinge brav sind
+    body: |
+      Zwei Teilchen können sich einen **gemeinsamen Zustand** teilen, sodass keines davon einen eigenen hat.
+      Misst man dann das eine, steht das Ergebnis des anderen sofort fest – egal, wie weit beide inzwischen
+      voneinander entfernt sind. Einstein hielt das für „spukhafte Fernwirkung“ und vermutete, die Teilchen
+      hätten einfach von Anfang an verborgene Eigenschaften mitbekommen, wie zwei Briefe mit vorher
+      ausgehandeltem Inhalt.
+
+      Die **Bell-Tests** haben diese Frage entschieden – gegen Einstein. Keine vorher ausgehandelte Absprache
+      könnte so viel Übereinstimmung erzeugen, wie man sie messen kann. Nobelpreis 2022.
+
+      Trotzdem lässt sich damit **nichts** übertragen: Jedes Einzelergebnis ist reiner Zufall, der Zusammenhang
+      zeigt sich erst beim Vergleichen – und dieser Vergleich braucht einen gewöhnlichen Kanal, also Telefon
+      oder Funk. Die Relativitätstheorie bleibt heil.
+
+      Und jetzt der wichtigste Satz dieser Lektion: **„Beobachten“ heißt nicht, dass ein Mensch hinschaut.**
+      Jede Wechselwirkung, die irgendwo Information über den Weg hinterlässt, zerstört die Überlagerung – ein
+      Luftmolekül genügt. Das nennt man **Dekohärenz**, und sie ist der Grund, warum sich ein Fußball nie
+      quantenhaft verhält: Er ist ständig in Kontakt mit seiner Umgebung. Dieselbe Dekohärenz ist auch der größte
+      Feind jedes Quantencomputers – deshalb stehen die Dinger in Kühlschränken nahe am absoluten Nullpunkt.
+    anim: entangle
+
   - type: choice
     id: ftl
     question: Kann man mit verschränkten Teilchen Nachrichten schneller als das Licht schicken?
@@ -177,24 +235,14 @@ steps:
     answer: Nein – jedes Einzelergebnis ist zufällig, den Zusammenhang sieht man erst beim Vergleichen über einen normalen Kanal.
     explain: Verschränkung ist echt (Nobelpreis 2022), aber sie überträgt keine Information. Die Relativitätstheorie bleibt heil.
 
-  - type: explain
-    title: Tunneln, Unschärfe, Verschränkung
-    body: |
-      Drei Effekte, die es im Alltag nicht gibt – und die trotzdem in deinem Alltag stecken:
-
-      - **Unschärferelation:** Ort und Impuls lassen sich nicht gleichzeitig beliebig genau festlegen. Das ist
-        keine Schwäche der Messgeräte, sondern eine Eigenschaft der Natur.
-      - **Tunneleffekt:** Ein Teilchen kann durch eine Barriere gelangen, für die seine Energie eigentlich nicht
-        reicht. Die Sonne brennt nur deshalb (Protonen tunneln durch ihre Abstoßung), deine SSD speichert so
-        ihre Bits, und das Rastertunnelmikroskop macht einzelne Atome sichtbar.
-      - **Verschränkung:** Zwei Teilchen teilen sich einen gemeinsamen Zustand. Misst man das eine, weiß man
-        sofort etwas über das andere – egal wie weit entfernt. Einstein hielt das für „spukhafte Fernwirkung“
-        und vermutete verborgene Eigenschaften. Die Bell-Tests haben gezeigt: Es gibt sie nicht (Nobelpreis
-        2022).
-
-      Wichtig zum Mitnehmen: „Beobachten“ heißt **nicht**, dass ein Mensch hinschaut. Jede Wechselwirkung, die
-      Information über den Weg hinterlässt, zerstört die Überlagerung – das nennt man **Dekohärenz**. Deshalb
-      verhalten sich große Dinge ganz klassisch.
+  - type: match
+    id: match-terms
+    question: Was gehört zusammen?
+    pairs:
+      - ['Superposition', 'mehrere Zustände gleichzeitig, bis gemessen wird']
+      - ['Unschärferelation', 'Ort und Impuls nie zugleich beliebig genau']
+      - ['Tunneleffekt', 'durch eine Barriere, obwohl die Energie nicht reicht']
+      - ['Verschränkung', 'zwei Teilchen teilen sich einen Zustand']
 
   - type: number
     id: qubits

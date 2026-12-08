@@ -1,0 +1,28 @@
+{# FI-Schalter (anim: rcd): hin und zurück muss gleich sein. #}
+<figure class="sc-sci sc-sci--rcd">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Der FI-Schalter vergleicht den hinfließenden mit dem zurückfließenden Strom. Fließt ein Teil über einen Menschen zur Erde ab, fehlt er beim Rückweg, und der Schalter trennt.">
+        <rect x="20" y="52" width="58" height="76" rx="7" class="sc-sci__anode"/>
+        <text x="49" y="86" class="sc-sci__sub">FI</text>
+        <text x="49" y="102" class="sc-sci__sub">30 mA</text>
+        <text x="49" y="40" class="sc-sci__tiny">Schalter</text>
+
+        <path d="M78 70 H330" class="sc-sci__wire"/>
+        <path d="M78 110 H330" class="sc-sci__wire"/>
+        <text x="190" y="62" class="sc-sci__tiny">hin: 5,000 A</text>
+        <text x="190" y="126" class="sc-sci__tiny">zurück: 4,970 A</text>
+        <rect x="330" y="56" width="58" height="68" rx="6" class="sc-sci__cold"/>
+        <text x="359" y="94" class="sc-sci__sub">Gerät</text>
+
+        <path d="M212 70 V148" class="sc-fn__vec sc-fn__vec--r" stroke-dasharray="5 4"/>
+        <circle cx="212" cy="150" r="10" class="sc-sci__plus"/>
+        <text x="212" y="154" class="sc-sci__sub">30</text>
+        <text x="234" y="146" class="sc-sci__tiny sc-sci__tiny--l">30 mA nehmen den Weg durch</text>
+        <text x="234" y="160" class="sc-sci__tiny sc-sci__tiny--l">einen Menschen ins Erdreich</text>
+        <text x="22" y="146" class="sc-sci__tiny sc-sci__tiny--l">Differenz = Fehlerstrom</text>
+        <text x="22" y="160" class="sc-sci__tiny sc-sci__tiny--l">→ Abschaltung in Millisekunden</text>
+    </svg>
+    <figcaption>Eine Grenze hat auch dieser Schutz: Fasst jemand <b>beide</b> Adern gleichzeitig an, fließt der
+        Strom ordentlich hin und zurück – der FI sieht keine Differenz und löst nicht aus. Er schützt gegen den
+        häufigen Fall (Strom nach Erde über Wasser, feuchte Wand, nasse Hände), nicht gegen jeden. Deshalb bleibt
+        die erste Regel: vorher abschalten.</figcaption>
+</figure>

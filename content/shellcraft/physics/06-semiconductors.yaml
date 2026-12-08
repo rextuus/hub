@@ -81,21 +81,37 @@ steps:
       Kupfer leitet Strom, Glas nicht. **Halbleiter** wie Silizium liegen dazwischen – und das Entscheidende:
       Man kann einstellen, ob und wie gut sie leiten. Genau das macht sie zum Grundstoff jeder Elektronik.
 
-      Der Grund steckt im **Bändermodell**: In einem Festkörper dürfen Elektronen nur in bestimmten
-      Energiebereichen sitzen. Bei Metallen ist das oberste Band halb besetzt, Elektronen wandern frei. Bei
-      Isolatoren klafft eine große **Bandlücke**. Bei Halbleitern ist diese Lücke klein – Silizium: 1,1 eV, Glas
-      rund 9 eV –, sodass Wärme oder Licht einige Elektronen hinüberheben.
+      Der Grund steckt im **Bändermodell**. In einem einzelnen Atom darf ein Elektron nur auf bestimmten
+      Energiestufen sitzen. Rücken Milliarden Atome zu einem Kristall zusammen, werden aus diesen Stufen breite
+      **Bänder** – und zwischen den Bändern liegen Bereiche, in denen überhaupt kein Elektron sein kann. Leiten
+      kann ein Stoff nur, wenn Elektronen innerhalb eines Bandes Platz zum Wandern haben.
 
-      Der zweite Trick heißt **Dotieren**: Man mischt winzige Mengen Fremdatome ins Silizium (vier
-      Außenelektronen).
-
-      - **n-dotiert** mit Phosphor (fünf Außenelektronen): ein Elektron übrig, das frei wandert.
-      - **p-dotiert** mit Bor (drei Außenelektronen): ein **Loch**, das sich wie eine positive Ladung bewegt.
+      - **Metall:** Das oberste Band ist halb besetzt. Elektronen wandern sofort – es leitet immer.
+      - **Isolator:** Das oberste besetzte Band ist voll, bis zum nächsten klafft eine große **Bandlücke**. Bei
+        Glas sind das rund 9 eV, die kein Elektron überwindet.
+      - **Halbleiter:** Die Lücke ist klein – bei Silizium 1,1 eV. Wärme oder Licht heben einige Elektronen
+        hinüber, und schon leitet es ein wenig. Deshalb leitet ein Halbleiter übrigens **besser**, wenn er wärmer
+        wird – genau umgekehrt wie Kupfer.
+    anim: band-gap
 
   - type: explain
-    title: Ein Transistor schaltet
-    body: Achte auf das Gate – nur wenn dort Spannung anliegt, gibt es einen Weg für die Elektronen.
-    anim: transistor
+    title: Dotieren – ein Fremdatom pro Million
+    body: |
+      Der zweite und wichtigere Trick heißt **Dotieren**. Silizium hat vier Außenelektronen und bindet damit an
+      vier Nachbarn – ein vollkommen aufgeräumtes Gitter. Jetzt mischt man winzige Mengen Fremdatome dazu:
+
+      - **n-dotiert** mit **Phosphor** (fünf Außenelektronen): Vier binden, eines bleibt übrig und wandert frei
+        herum. Es gibt freie **Elektronen**, also negative Ladungsträger – daher *n*.
+      - **p-dotiert** mit **Bor** (drei Außenelektronen): Eine Bindung bleibt unbesetzt, es entsteht ein
+        **Loch**. Ein Nachbarelektron rückt nach, das Loch wandert weiter – es verhält sich wie eine positive
+        Ladung, die durch den Kristall läuft. Daher *p*.
+
+      Die Mengen sind absurd klein: Ein Fremdatom auf eine Million Siliziumatome genügt, um die Leitfähigkeit um
+      das Millionenfache zu ändern. Deshalb muss der Kristall vorher so unfassbar rein sein – sonst würde die
+      Dotierung in den Verunreinigungen untergehen.
+
+      Beides allein ist noch kein Bauteil. Interessant wird es, wenn n und p **aneinanderstoßen**.
+    anim: doping
 
   - type: choice
     id: semiconductor
@@ -108,35 +124,42 @@ steps:
     answer: eine kleine Bandlücke – Wärme, Licht oder Dotieren machen ihn leitfähig
     explain: Silizium hat 1,1 eV Bandlücke, Glas rund 9 eV. Metalle haben gar keine.
 
-  - type: match
-    id: match-doping
-    question: Was gehört zusammen?
-    pairs:
-      - ['n-Dotierung', 'Phosphor – ein Elektron zu viel']
-      - ['p-Dotierung', 'Bor – ein Loch']
-      - ['Diode', 'lässt Strom nur in eine Richtung durch']
-      - ['Transistor', 'schaltet Strom mit einer Spannung am Gate']
+  - type: explain
+    title: Der pn-Übergang – eine Einbahnstraße für Strom
+    body: |
+      Legt man n- und p-dotiertes Silizium aneinander, wandern die freien Elektronen aus dem n-Gebiet in die
+      Löcher des p-Gebiets und füllen sie auf. An der Grenze entsteht dadurch eine Zone, in der es keine
+      beweglichen Ladungen mehr gibt: die **Sperrschicht**. Die zurückgebliebenen festen Ladungen bauen dort ein
+      elektrisches Feld auf, das weiteres Nachwandern stoppt.
+
+      Jetzt kommt es darauf an, wie du die Spannung anlegst:
+
+      - **Plus an p, Minus an n:** Die Sperrschicht wird zusammengedrückt, Elektronen und Löcher strömen
+        aufeinander zu – **Strom fließt** (Durchlassrichtung).
+      - **Plus an n, Minus an p:** Die Sperrschicht wird breiter, der Nachschub versiegt – **kein Strom**
+        (Sperrrichtung).
+
+      Fertig ist die **Diode**: ein Bauteil, das Strom nur in eine Richtung durchlässt. Damit baut man
+      Gleichrichter, also die Schaltung, die aus Wechselstrom Gleichstrom macht – in jedem Netzteil.
+    anim: pn-junction
 
   - type: explain
-    title: Der pn-Übergang – Diode, LED, Solarzelle
+    title: LED und Solarzelle – derselbe Übergang
     body: |
-      Legt man n- und p-dotiertes Silizium aneinander, wandern Elektronen in die Löcher und es entsteht eine
-      ladungsfreie **Sperrschicht**. Je nachdem, wie man die Spannung anlegt, wird sie abgebaut (Strom fließt)
-      oder breiter (kein Strom). Fertig ist die **Diode**, eine Einbahnstraße für Strom.
+      Derselbe pn-Übergang kann noch zwei Dinge, die auf den ersten Blick nichts miteinander zu tun haben.
 
-      Derselbe Übergang kann noch mehr:
+      **LED – Strom hinein, Licht heraus.** Fällt an der Grenze ein Elektron in ein Loch, muss es seine
+      überschüssige Energie loswerden – und zwar genau die Energie der Bandlücke. In geeigneten Materialien wird
+      daraus ein **Photon**. Größere Bandlücke heißt energiereicheres, also blaueres Licht. Rote LEDs gab es ab
+      den 1960ern, blaue fehlten jahrzehntelang, weil kein Material mit so großer Lücke zu dotieren war – erst
+      **Galliumnitrid** brachte sie (Nobelpreis 2014). Eine weiße LED ist bis heute meist eine blaue mit einem
+      gelben Leuchtstoff davor.
 
-      - **LED:** Fällt ein Elektron in ein Loch, wird die Energie der Bandlücke als **Photon** frei. Größere
-        Bandlücke heißt energiereicheres, blaueres Licht. Blaue LEDs aus Galliumnitrid fehlten jahrzehntelang –
-        erst mit ihnen wurde weißes LED-Licht möglich (Nobelpreis 2014). Eine weiße LED ist meist eine blaue mit
-        gelbem Leuchtstoff.
-      - **Solarzelle:** derselbe Vorgang rückwärts. Ein Photon hebt ein Elektron über die Bandlücke, das Feld am
-        Übergang trennt Elektron und Loch – es fließt Strom.
-
-      Und der **Transistor**: Zwei n-Gebiete (Source und Drain) mit p dazwischen. Spannung am isolierten
-      **Gate** zieht Elektronen an die Oberfläche und öffnet einen leitenden Kanal. Gate an = 1, Gate aus = 0.
-      In **CMOS** arbeiten immer zwei Sorten gegeneinander, sodass im Ruhezustand fast kein Strom fließt; aus
-      vier Transistoren wird ein NAND-Gatter, und daraus lässt sich jede Logik bauen.
+      **Solarzelle – Licht hinein, Strom heraus.** Genau derselbe Vorgang rückwärts: Ein Photon hebt ein
+      Elektron über die Bandlücke, das Feld der Sperrschicht trennt Elektron und Loch, bevor sie wieder
+      zusammenfinden – und diese Trennung **ist** die Spannung. Dass Silizium gerade 1,1 eV hat, passt dabei
+      glücklich zum Sonnenlicht.
+    anim: led-solar
 
   - type: choice
     id: led-color
@@ -160,14 +183,48 @@ steps:
     answer: Die Solarzelle ist eine LED rückwärts – Licht erzeugt am pn-Übergang Strom.
     explain: Ein Photon hebt ein Elektron über die Bandlücke, das Feld am pn-Übergang trennt Elektron und Loch.
 
-  - type: order
-    id: order-chip
-    question: Bring die Schritte vom Rohstoff zum Prozessor in die richtige Reihenfolge.
-    items:
-      - Quarzsand zu Reinstsilizium schmelzen und als Kristall ziehen
-      - Kristall in hauchdünne Wafer sägen und polieren
-      - Strukturen mit Licht belichten, ätzen und dotieren – viele Male übereinander
-      - Wafer in einzelne Chips schneiden und ins Gehäuse setzen
+  - type: explain
+    title: Ein Transistor schaltet
+    body: |
+      Das wichtigste Bauteil überhaupt besteht aus demselben Material: zwei n-Gebiete (**Source** und **Drain**)
+      mit einem p-Gebiet dazwischen. Von sich aus fließt dort kein Strom – zwischen Source und Drain liegen immer
+      zwei Übergänge, von denen einer sperrt.
+
+      Über dem p-Gebiet sitzt, durch eine hauchdünne Isolierschicht getrennt, das **Gate**. Legt man daran eine
+      Spannung an, zieht sein Feld Elektronen an die Oberfläche und schaltet dort einen leitenden **Kanal** frei:
+      Strom kann fließen. Spannung weg, Kanal weg.
+
+      Entscheidend ist, dass das Gate **isoliert** ist: Es steuert allein mit seinem Feld und verbraucht dabei
+      fast keinen Strom. Deshalb kann ein Transistor den nächsten schalten, und der wieder den nächsten – und
+      deshalb lassen sich Milliarden davon hintereinander betreiben, ohne dass das Signal verhungert.
+
+      Gate an = **1**, Gate aus = **0**. Achte in der Animation auf das Gate.
+    anim: transistor
+
+  - type: explain
+    title: Vom Transistor zum Gatter
+    body: |
+      Ein einzelner Transistor ist ein Schalter. Interessant wird er, wenn mehrere gegeneinander arbeiten. In
+      **CMOS** – der Technik, in der praktisch jeder Chip gebaut ist – kommen immer zwei Sorten zusammen: eine,
+      die bei Spannung am Gate schließt, und eine, die dann öffnet.
+
+      Vier davon ergeben ein **NAND-Gatter**: Der Ausgang ist 0, wenn **beide** Eingänge 1 sind, und sonst immer
+      1. Der Witz dieser Verdrahtung: Der Ausgang hängt immer entweder an Plus oder an Masse, nie an beidem und
+      nie an keinem. Im Ruhezustand fließt deshalb fast kein Strom.
+
+      Und NAND ist **universell**: Legt man beide Eingänge zusammen, bekommt man ein NICHT. Zwei NAND
+      hintereinander ergeben ein UND, drei ein ODER. Daraus baut man Addierer, Speicherzellen, Rechenwerke – ein
+      Prozessor ist am Ende dasselbe Teil, milliardenfach wiederholt und geschickt verdrahtet.
+    anim: nand-gate
+
+  - type: match
+    id: match-doping
+    question: Was gehört zusammen?
+    pairs:
+      - ['n-Dotierung', 'Phosphor – ein Elektron zu viel']
+      - ['p-Dotierung', 'Bor – ein Loch']
+      - ['Diode', 'lässt Strom nur in eine Richtung durch']
+      - ['Transistor', 'schaltet Strom mit einer Spannung am Gate']
 
   - type: number
     id: bits
@@ -179,18 +236,34 @@ steps:
   - type: explain
     title: Vom Sand zum Chip
     body: |
-      Aus Quarzsand wird hochreines Silizium, daraus ein Einkristall, der in hauchdünne **Wafer** gesägt wird.
-      Darauf entstehen die Strukturen Schicht für Schicht: belichten, ätzen, dotieren – dutzendfach übereinander.
-      Belichtet wird heute mit **EUV-Licht** (13,5 nm), das aus Zinntröpfchen erzeugt wird, die zehntausende Male
-      pro Sekunde von Laserpulsen zu Plasma geschossen werden.
+      Aus **Quarzsand** wird im Lichtbogenofen Rohsilizium, daraus durch mehrfaches Reinigen **Reinstsilizium**:
+      weniger als ein Fremdatom pro Milliarde. Aus der Schmelze zieht man einen **Einkristall** von 30 cm
+      Durchmesser, in dem alle Atome in einem einzigen Gitter sitzen, und sägt ihn in hauchdünne **Wafer**, die
+      spiegelglatt poliert werden.
+
+      Darauf entstehen die Strukturen **Schicht für Schicht**: belichten, ätzen, dotieren oder beschichten – und
+      das 60 bis 100 Mal übereinander, unten die Transistoren, oben die Leiterbahnen. Belichtet wird heute mit
+      **EUV-Licht** (13,5 nm Wellenlänge), das aus Zinntröpfchen erzeugt wird, die zehntausende Male pro Sekunde
+      von Laserpulsen zu Plasma geschossen werden. Am Ende wird getestet, gesägt und verpackt – und was den Test
+      nicht übersteht, ist Abfall.
 
       **Moores Gesetz** (1965) besagt, dass sich die Zahl der Transistoren pro Chip etwa alle zwei Jahre
       verdoppelt. Das hielt erstaunlich lange, wird inzwischen aber langsamer und teurer – unter anderem, weil
-      Elektronen durch zu dünne Isolierschichten **tunneln** (siehe Quantenmechanik) und der Chip heiß wird.
-      Die Antworten der Industrie: FinFET, Gate-All-Around, gestapelte Chiplets.
+      Elektronen durch zu dünne Isolierschichten **tunneln** (siehe Quantenmechanik) und die Abwärme nicht mehr
+      wegzuschaffen ist. Die Antworten der Industrie: FinFET, Gate-All-Around, gestapelte Chiplets.
 
       Übrigens: Eine Prozessbezeichnung wie „3 nm“ ist längst ein **Marketing-Name** für eine
       Technologiegeneration, keine gemessene Strukturbreite. Ein Siliziumatom misst rund 0,2 nm.
+    anim: chip-steps
+
+  - type: order
+    id: order-chip
+    question: Bring die Schritte vom Rohstoff zum Prozessor in die richtige Reihenfolge.
+    items:
+      - Quarzsand zu Reinstsilizium schmelzen und als Kristall ziehen
+      - Kristall in hauchdünne Wafer sägen und polieren
+      - Strukturen mit Licht belichten, ätzen und dotieren – viele Male übereinander
+      - Wafer in einzelne Chips schneiden und ins Gehäuse setzen
 
   - type: choice
     id: nm

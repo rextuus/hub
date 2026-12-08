@@ -1,0 +1,306 @@
+id: physics.electromagnetism
+title: Magnetismus und Induktion
+summary: Warum Strom Magnete macht, Magnete Strom – und warum daraus am Ende Licht wird.
+
+levels:
+  - |
+    Magnet und Strom sind **zwei Seiten derselben Sache**. Das ist keine Redensart, sondern wörtlich gemeint:
+
+    - **Fließt Strom, entsteht ein Magnetfeld.** Eine Spule mit Strom ist ein Magnet, den man ein- und
+      ausschalten kann – das ist der Elektromagnet im Türöffner, im Relais, im Lautsprecher.
+    - **Bewegt sich ein Magnet an einer Spule, entsteht Strom.** Das heißt **Induktion** und ist die Grundlage
+      jedes Kraftwerks: Ob Kohle, Kernkraft, Wind oder Wasser – am Ende dreht sich immer ein Magnet in einer
+      Spule.
+
+    Ein Motor ist deshalb fast dasselbe Gerät wie ein Generator, nur andersherum benutzt. Ein E-Auto macht
+    genau das beim Bremsen: Der Motor wird zum Generator und lädt den Akku.
+  - |
+    **Magnetfeld:** Jeder Magnet hat Nord- und Südpol, und die Feldlinien laufen außen von Nord nach Süd.
+    Ungleiche Pole ziehen sich an. Einen **einzelnen** Pol gibt es nicht: Zerschneidest du einen Magneten,
+    hast du zwei vollständige Magnete.
+
+    **Strom erzeugt Magnetfeld** (Ørsted, 1820): Um jeden stromdurchflossenen Draht kreist ein Magnetfeld.
+    Wickelt man den Draht zur **Spule**, addieren sich die Windungen zu einem kräftigen Feld; ein Eisenkern
+    verstärkt es um ein Vielfaches.
+
+    **Magnetfeld erzeugt Kraft:** Ein stromdurchflossener Draht im Magnetfeld wird seitlich weggedrückt
+    (**Lorentzkraft**). Darauf beruhen Motor und Lautsprecher.
+
+    **Induktion** (Faraday, 1831): Ändert sich das Magnetfeld durch eine Spule, entsteht in ihr eine Spannung.
+    Entscheidend ist die **Änderung** – ein ruhender Magnet erzeugt nichts.
+  - |
+    **Lenzsche Regel:** Der induzierte Strom wirkt seiner Ursache immer **entgegen**. Deshalb bremst ein
+    Generator, sobald man Strom entnimmt – und deshalb fällt ein Magnet durch ein Kupferrohr in Zeitlupe.
+    Daran hängt auch die Wirbelstrombremse von Zügen und Achterbahnen.
+
+    **Transformator:** Zwei Spulen auf einem gemeinsamen Eisenkern. Das Verhältnis der Windungszahlen bestimmt
+    das Verhältnis der Spannungen:
+
+    $$\frac{U_1}{U_2} = \frac{N_1}{N_2}$$
+
+    Die Leistung bleibt dabei fast gleich – mehr Spannung heißt weniger Strom. Das funktioniert nur mit
+    **Wechselstrom**, weil nur dort das Feld sich ständig ändert.
+
+    **Im Alltag:** Induktionsherd (Wirbelströme direkt im Topfboden), kabelloses Laden, RFID-Karten, Dynamo,
+    Mikrofon, E-Gitarre, MRT.
+  - |
+    **Maxwell, 1865:** Ein sich änderndes elektrisches Feld erzeugt ein magnetisches und umgekehrt. Beide können
+    sich deshalb gegenseitig aufschaukeln und als Welle davonlaufen – mit der Geschwindigkeit
+    $c = 1/\sqrt{\varepsilon_0 \mu_0}$. Als Maxwell diese Zahl ausrechnete, kam die Lichtgeschwindigkeit heraus:
+    Licht **ist** eine elektromagnetische Welle. Hertz wies sie 1887 experimentell nach, Marconi funkte
+    wenige Jahre später über den Atlantik.
+
+    Damit ist das Spektrum ein einziges Kontinuum: Radio, Mikrowelle, Infrarot, sichtbares Licht, UV, Röntgen,
+    Gamma – alles dieselbe Welle, nur in anderer Frequenz.
+
+    **Nachtrag zur Relativität:** Dass Magnetismus und Elektrizität dasselbe sind, zeigt sich am schönsten
+    relativistisch – für einen mitbewegten Beobachter wird ein magnetisches Feld zu einem elektrischen. Einsteins
+    Aufsatz von 1905 beginnt genau mit diesem Beispiel: Magnet und Leiter.
+
+steps:
+  - type: explain
+    title: Das Magnetfeld
+    body: |
+      Ein Magnet hat immer **zwei** Pole, Nord und Süd. Zwischen ihnen spannt sich ein unsichtbares **Feld** auf,
+      dessen Linien außen vom Nord- zum Südpol laufen. Streut man Eisenspäne auf ein Blatt über einem Magneten,
+      kann man sie sehen.
+
+      Die wichtigste Eigenschaft dieses Feldes ist eine Merkwürdigkeit: **Einzelne Pole gibt es nicht.**
+      Zerschneidest du einen Stabmagneten in der Mitte, bekommst du nicht einen Nord- und einen Südpol, sondern
+      zwei vollständige kleine Magnete – mit je zwei Polen. Beliebig oft, bis hinunter zum einzelnen Atom. Bei
+      elektrischer Ladung ist das anders: Plus und Minus kann man beliebig trennen.
+
+      Woher kommt der Magnetismus überhaupt? Von bewegten Ladungen. In Eisen sind es die Elektronen, die sich
+      um sich selbst drehen (*Spin*) und deren Felder sich in kleinen Bereichen gleich ausrichten. Erwärmt man
+      Eisen über 768 °C, bringt die Wärmebewegung diese Ordnung durcheinander, und der Magnetismus verschwindet
+      schlagartig.
+
+      Übrigens hat auch die **Erde** ein Magnetfeld, erzeugt von Strömungen im flüssigen Eisenkern. Der
+      magnetische Nordpol des Planeten ist dabei physikalisch ein **Süd**pol – sonst würde die Kompassnadel ja
+      nicht nach Norden zeigen.
+    anim: mag-field
+
+  - type: explain
+    title: Strom macht Magnetfeld
+    body: |
+      Am 21. April 1820 bemerkte Hans Christian Ørsted während einer Vorlesung, dass eine Kompassnadel
+      ausschlug, wenn er in der Nähe einen Stromkreis schloss. Es war der Moment, in dem Elektrizität und
+      Magnetismus zusammenfielen.
+
+      Der Zusammenhang ist einfach: **Um jeden stromdurchflossenen Draht kreist ein Magnetfeld.** Es bildet
+      Ringe um den Draht, und die Richtung findest du mit der **Rechte-Hand-Regel**: Daumen in Stromrichtung,
+      dann zeigen die gekrümmten Finger die Richtung des Feldes an.
+
+      Bei einem einzelnen Draht ist das Feld schwach. Zwei Tricks machen daraus einen richtigen Magneten:
+
+      - **Wickeln.** In einer **Spule** liegen hunderte Windungen nebeneinander, und ihre Felder addieren sich.
+        Innen entsteht ein gleichmäßiges Feld, außen sieht die Spule aus wie ein Stabmagnet.
+      - **Eisenkern.** Steckt man Eisen hinein, richten sich dessen eigene magnetische Bereiche mit aus und
+        verstärken das Feld um das Hundert- bis Tausendfache.
+
+      Der große Vorteil gegenüber einem Dauermagneten: Dieser Magnet lässt sich **schalten**. Genau das steckt im
+      Relais, im Türöffner, im Magnetventil der Waschmaschine, im Schrottplatzkran – und im Lautsprecher, wo der
+      Strom der Musik das Feld im Takt ändert.
+    anim: oersted
+
+  - type: choice
+    id: monopole
+    question: Du zersägst einen Stabmagneten genau in der Mitte. Was hast du danach?
+    options:
+      - zwei vollständige Magnete mit je Nord- und Südpol
+      - einen Nordpol und einen Südpol, getrennt
+      - zwei unmagnetische Eisenstücke
+      - einen Magneten und ein unmagnetisches Stück
+    answer: zwei vollständige Magnete mit je Nord- und Südpol
+    explain: Einzelne magnetische Pole hat noch nie jemand gefunden – anders als bei elektrischer Ladung.
+
+  - type: choice
+    id: electromagnet
+    question: Was unterscheidet einen Elektromagneten von einem Dauermagneten?
+    options:
+      - Er lässt sich ein- und ausschalten und in der Stärke regeln.
+      - Er hat nur einen Pol.
+      - Er zieht auch Kupfer und Aluminium an.
+      - Er funktioniert ohne Strom.
+    answer: Er lässt sich ein- und ausschalten und in der Stärke regeln.
+    explain: Genau deshalb steckt er in Relais, Türöffnern, Ventilen und Lautsprechern.
+
+  - type: explain
+    title: Magnetfeld macht Kraft – der Motor
+    body: |
+      Jetzt die Umkehrung: Ein Draht, durch den Strom fließt, liegt in einem Magnetfeld. Sein eigenes Ringfeld
+      und das äußere Feld überlagern sich – auf der einen Seite verstärken sie sich, auf der anderen heben sie
+      sich auf. Die Folge ist eine Kraft **seitlich** zu beidem, die **Lorentzkraft**. Sie steht senkrecht auf
+      der Stromrichtung *und* senkrecht auf dem Feld.
+
+      Aus dieser einen Kraft wird ein **Motor**: Eine Leiterschleife im Magnetfeld bekommt auf der einen Seite
+      Schub nach oben, auf der anderen nach unten – sie dreht sich. Nach einer halben Umdrehung müsste sich die
+      Kraft umkehren, sonst würde sie wieder zurückgedrückt. Deshalb hat ein Gleichstrommotor einen
+      **Kommutator**: einen Schleifkontakt, der die Stromrichtung genau im richtigen Moment umpolt.
+
+      Dieselbe Kraft, nur sehr klein und sehr schnell, steckt im **Lautsprecher**: Eine Spule hängt im Feld eines
+      Dauermagneten und ist an die Membran geklebt. Der Musikstrom lässt sie vor- und zurückschnellen – 20- bis
+      20 000-mal pro Sekunde.
+    anim: motor
+
+  - type: choice
+    id: lorentz
+    question: In welche Richtung wirkt die Kraft auf einen stromdurchflossenen Draht im Magnetfeld?
+    options:
+      - senkrecht zum Strom und senkrecht zum Magnetfeld
+      - in Stromrichtung
+      - entlang der Feldlinien, zum Nordpol hin
+      - entgegen der Stromrichtung
+    answer: senkrecht zum Strom und senkrecht zum Magnetfeld
+    explain: Deshalb dreht sich eine Leiterschleife im Feld, statt hin- und hergezogen zu werden.
+
+  - type: explain
+    title: Bewegung macht Strom – die Induktion
+    body: |
+      1831 drehte Michael Faraday den Spieß um: Er schob einen Magneten in eine Spule – und das Messgerät schlug
+      aus, ganz ohne Batterie. Das ist die **Induktion**, und sie ist vermutlich die folgenreichste Entdeckung
+      der angewandten Physik.
+
+      Entscheidend ist ein einziges Wort: **Änderung.** Nur solange sich das Magnetfeld durch die Spule ändert,
+      entsteht Spannung. Liegt der Magnet still in der Spule – auch wenn es ein sehr starker ist –, passiert
+      **nichts**. Je schneller die Änderung und je mehr Windungen, desto größer die Spannung.
+
+      Dazu gehört eine Regel, die zunächst wie eine Spitzfindigkeit klingt und in Wahrheit die Energieerhaltung
+      rettet, die **Lenzsche Regel**: Der induzierte Strom wirkt seiner Ursache immer **entgegen**. Schiebst du
+      einen Nordpol in die Spule, baut sie ihrerseits einen Nordpol auf und drückt dagegen.
+
+      - Deshalb wird ein Fahrraddynamo **schwerer** zu treten, sobald das Licht an ist – und nicht etwa leichter.
+      - Deshalb fällt ein Magnet durch ein Kupferrohr in Zeitlupe: Die Wirbelströme im Rohr bremsen ihn.
+      - Deshalb bremsen Achterbahnen und ICEs berührungslos mit Wirbelströmen – ohne Verschleiß.
+
+      Wäre es andersherum, würde sich jeder Generator von selbst immer schneller drehen. Die Lenzsche Regel ist
+      der zweite Hauptsatz, der auch hier aufpasst.
+    anim: induction
+
+  - type: choice
+    id: static-magnet
+    question: Ein starker Magnet liegt bewegungslos mitten in einer Spule. Was zeigt das Messgerät an?
+    options:
+      - gar nichts – ohne Änderung keine Induktion
+      - eine konstante Spannung, solange der Magnet drin liegt
+      - eine Wechselspannung
+      - eine Spannung, die langsam abnimmt
+    answer: gar nichts – ohne Änderung keine Induktion
+    explain: Induziert wird nur bei **Änderung** des Feldes. Ruhendes Feld, keine Spannung – egal wie stark der Magnet ist.
+
+  - type: choice
+    id: lenz
+    question: Warum tritt sich ein Fahrraddynamo schwerer, sobald die Lampe brennt?
+    options:
+      - Der induzierte Strom erzeugt ein Feld, das der Bewegung entgegenwirkt (Lenzsche Regel).
+      - Die Lampe erwärmt den Dynamo und erhöht die Reibung.
+      - Das Kabel zieht am Rad.
+      - Das ist Einbildung – es ändert sich nichts.
+    answer: Der induzierte Strom erzeugt ein Feld, das der Bewegung entgegenwirkt (Lenzsche Regel).
+    explain: Die Tretarbeit ist genau die elektrische Energie, die herauskommt. Sonst käme Energie aus dem Nichts.
+
+  - type: explain
+    title: Generator und Transformator
+    body: |
+      Aus der Induktion folgen zwei Maschinen, die zusammen die gesamte Stromversorgung tragen.
+
+      **Der Generator** ist der Motor rückwärts: Statt Strom hineinzuschicken und eine Drehung herauszubekommen,
+      dreht man an der Achse und bekommt Strom. Und weil sich der Magnet dabei dreht, wechselt die induzierte
+      Spannung laufend die Richtung – **so entsteht Wechselstrom**. Jedes Kraftwerk der Welt tut genau das:
+      Kohle, Gas, Kernkraft und Geothermie erzeugen Dampf, der eine Turbine dreht, Wasser und Wind drehen sie
+      direkt. Nur die Solarzelle fällt aus der Reihe – sie ist die einzige Quelle ohne drehende Teile.
+
+      **Der Transformator** nutzt dieselbe Induktion ohne jede Bewegung: Zwei Spulen sitzen auf einem gemeinsamen
+      Eisenkern. Der Wechselstrom in der ersten erzeugt ein ständig wechselndes Feld, der Kern leitet es in die
+      zweite, und dort entsteht wieder eine Spannung. Das Verhältnis ist die Windungszahl:
+
+      $$\frac{U_1}{U_2} = \frac{N_1}{N_2}$$
+
+      Die Leistung bleibt dabei fast gleich: Zehnfache Spannung heißt ein Zehntel Strom. Und weil das Ganze auf
+      Änderung beruht, funktioniert es **nur mit Wechselstrom** – mit Gleichstrom tut ein Trafo gar nichts. Das
+      ist der eigentliche Grund, warum unser Netz Wechselstrom führt.
+
+      Dieselbe Induktion ohne Steckkontakt findest du im **Induktionsherd** (Wirbelströme heizen den Topfboden
+      direkt), beim **kabellosen Laden**, in der **RFID-Karte**, die ihre Energie aus dem Lesefeld zieht, im
+      **Mikrofon** und in der **E-Gitarre**.
+    anim: transformer
+
+  - type: number
+    id: transformer
+    question: Ein Trafo hat primär 1000 Windungen an 230 V und sekundär 50 Windungen. Welche Spannung kommt heraus?
+    answer: 11.5
+    unit: V
+    tolerance: 0.1
+    hint: Die Spannungen verhalten sich wie die Windungszahlen – 50/1000 davon.
+    explain: $230 \cdot \tfrac{50}{1000} = 11{,}5$ V. Der Strom steigt dafür um denselben Faktor.
+
+  - type: choice
+    id: ac-needed
+    question: Warum funktioniert ein Transformator nicht mit Gleichstrom?
+    options:
+      - Weil nur ein sich änderndes Magnetfeld in der zweiten Spule etwas induziert.
+      - Weil Gleichstrom zu schwach ist.
+      - Weil der Eisenkern Gleichstrom nicht leitet.
+      - Weil die Windungszahlen dann nicht mehr stimmen.
+    answer: Weil nur ein sich änderndes Magnetfeld in der zweiten Spule etwas induziert.
+    explain: Mit Gleichstrom steht das Feld still – und ohne Änderung keine Induktion. Deshalb führt unser Netz Wechselstrom.
+
+  - type: match
+    id: match-devices
+    question: Was steckt in welchem Gerät?
+    pairs:
+      - ['Lautsprecher', 'Lorentzkraft bewegt die Spule an der Membran']
+      - ['Fahrraddynamo', 'Induktion durch einen rotierenden Magneten']
+      - ['Induktionsherd', 'Wirbelströme heizen den Topfboden direkt']
+      - ['Netzteil', 'Transformator setzt die Spannung herunter']
+
+  - type: explain
+    title: Und am Ende steht das Licht
+    body: |
+      Jetzt kommt der Gedanke, der alles zusammenbindet. James Clerk Maxwell fasste 1865 alles Bekannte über
+      Elektrizität und Magnetismus in wenige Gleichungen – und bemerkte etwas Seltsames:
+
+      - Ein sich änderndes **Magnetfeld** erzeugt ein **elektrisches** Feld (das ist die Induktion).
+      - Ein sich änderndes **elektrisches** Feld erzeugt ein **magnetisches**.
+
+      Beides zusammen kann sich gegenseitig am Leben halten: Das eine Feld erzeugt im Vergehen das andere, und
+      diese Ablösung läuft als **Welle** durch den leeren Raum davon – ohne Draht, ohne Luft, ohne irgendetwas.
+
+      Maxwell rechnete die Geschwindigkeit dieser Welle aus seinen Gleichungen aus. Heraus kam 300 000 km/s. Das
+      war seit Jahrzehnten als **Lichtgeschwindigkeit** gemessen – und damit war klar: **Licht ist eine
+      elektromagnetische Welle.** Heinrich Hertz erzeugte sie 1887 im Labor künstlich, wenige Jahre später funkte
+      Marconi über den Atlantik.
+
+      Alles, was wir heute Radio, WLAN, Mikrowelle, Infrarot, Licht, UV, Röntgen und Gammastrahlung nennen, ist
+      **dieselbe** Welle – nur in verschiedenen Frequenzen. Dein WLAN und das Licht deiner Lampe unterscheiden
+      sich nicht in der Art, sondern nur in der Tonhöhe.
+    anim: em-wave
+
+  - type: choice
+    id: maxwell
+    question: Wie kam Maxwell darauf, dass Licht eine elektromagnetische Welle ist?
+    options:
+      - Die aus seinen Gleichungen berechnete Wellengeschwindigkeit war genau die gemessene Lichtgeschwindigkeit.
+      - Er zerlegte Licht mit einem Prisma.
+      - Er maß das Magnetfeld einer Kerze.
+      - Er beobachtete, dass Licht Kompassnadeln ablenkt.
+    answer: Die aus seinen Gleichungen berechnete Wellengeschwindigkeit war genau die gemessene Lichtgeschwindigkeit.
+    explain: Eine der schönsten Vorhersagen der Physik – aus reiner Rechnung, 22 Jahre vor dem Experiment von Hertz.
+
+  - type: order
+    id: order-spectrum
+    question: Sortiere die elektromagnetischen Wellen von der längsten zur kürzesten Wellenlänge.
+    items:
+      - Radiowellen
+      - Mikrowellen
+      - sichtbares Licht
+      - Röntgenstrahlung
+    hint: Je kürzer die Welle, desto energiereicher – und desto gefährlicher.
+
+  - type: cloze
+    id: cloze-induction
+    text: Dass eine Spannung entsteht, sobald sich das Magnetfeld durch eine Spule ändert, nennt man ___.
+    options: [Induktion, Influenz, Lorentzkraft, Resonanz]
+    answer: Induktion
+    hint: Lateinisch *inducere* – hineinführen.
+    explain: Faraday, 1831. Ohne sie gäbe es kein Kraftwerk, keinen Trafo und kein Netzteil.

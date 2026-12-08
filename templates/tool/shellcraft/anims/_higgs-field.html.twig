@@ -1,0 +1,45 @@
+{# Masse durch Kopplung (anim: higgs-field): drei Teilchen laufen durch dasselbe Feld, aber unterschiedlich zäh.
+   Darunter, woraus die Masse eines Protons wirklich besteht. #}
+<figure class="sc-sci sc-sci--higgs">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Drei Teilchen laufen durch das Higgs-Feld: das Photon ungebremst, das Elektron leicht gebremst, das Top-Quark stark gebremst.">
+        <rect x="96" y="10" width="200" height="140" rx="8" class="sc-sci__box"/>
+        {% for y in [26, 54, 82, 110, 138] %}
+            {% for x in 0..8 %}
+                <circle cx="{{ 108 + x * 21 }}" cy="{{ y }}" r="1.6" class="sc-sci__moon" opacity="0.5"/>
+            {% endfor %}
+        {% endfor %}
+        <text x="196" y="170" class="sc-sci__tiny">Higgs-Feld – überall im Raum, auch im leeren Weltall</text>
+
+        <text x="44" y="34" class="sc-sci__tiny">Photon</text>
+        <g transform="translate(84 32)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-drift" style="--dx: 180px"/></g>
+        <text x="304" y="40" class="sc-sci__tiny sc-sci__tiny--l">koppelt nicht</text>
+        <text x="304" y="54" class="sc-sci__tiny sc-sci__tiny--l">→ masselos</text>
+
+        <text x="44" y="78" class="sc-sci__tiny">Elektron</text>
+        <circle cx="84" cy="74" r="6" class="sc-sci__minus sc-sci-drift" style="--dx: 180px; --n: 1; animation-duration: 5s"/>
+        <text x="304" y="80" class="sc-sci__tiny sc-sci__tiny--l">koppelt schwach</text>
+        <text x="304" y="94" class="sc-sci__tiny sc-sci__tiny--l">→ leicht</text>
+
+        <text x="44" y="122" class="sc-sci__tiny">Top-Quark</text>
+        <circle cx="84" cy="118" r="11" class="sc-sci__q1 sc-sci-drift" style="--dx: 180px; --n: 2; animation-duration: 9s"/>
+        <text x="304" y="120" class="sc-sci__tiny sc-sci__tiny--l">koppelt stark</text>
+        <text x="304" y="134" class="sc-sci__tiny sc-sci__tiny--l">→ sehr schwer</text>
+    </svg>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box">
+            <b>Masse eines Protons</b>
+            <em>Massen der drei Quarks (vom Higgs-Feld)</em>
+            <div class="sc-dia__meter" style="--w: 1; --mc: #c9b27a"><span></span></div>
+            <em>rund 1 %</em>
+        </div>
+        <div class="sc-dia__box sc-dia__box--wide">
+            <b>der ganze Rest</b>
+            <em>Bewegung der Quarks und Energie der Gluonen, nach E = mc² als Masse wirksam</em>
+            <div class="sc-dia__meter" style="--w: 99; --mc: #93bd9a; --i: 1"><span></span></div>
+            <em>rund 99 %</em>
+        </div>
+    </div>
+    <figcaption>Dass das Photon <b>gar nicht</b> koppelt, hat eine Folge, die weit über die Teilchenphysik
+        hinausreicht: Ohne Masse gibt es für ein Photon kein Bremsen und kein Beschleunigen – es existiert nur mit
+        genau Lichtgeschwindigkeit. Masse ist in diesem Bild kein Stoff, sondern eine Kopplungsstärke.</figcaption>
+</figure>

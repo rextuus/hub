@@ -1,0 +1,36 @@
+{# Wärme ist Bewegung (anim: heat-mix): an der Grenze geben schnelle Teilchen Energie an langsame ab – nie
+   umgekehrt. Mit Isolierung dauert es länger, die Richtung bleibt. #}
+{% set fast = [[34, 40], [62, 70], [90, 34], [48, 96], [96, 86], [70, 108]] %}
+{% set slow = [[244, 44], [276, 76], [306, 40], [258, 100], [312, 92], [288, 112]] %}
+<figure class="sc-sci sc-sci--heat">
+    <svg viewBox="0 0 420 160" role="img" aria-label="Links ein heißer Körper mit schnellen Teilchen, rechts ein kalter mit langsamen. An der Berührungsfläche geben die schnellen Teilchen Energie ab, bis beide gleich warm sind.">
+        <rect x="20" y="24" width="100" height="104" rx="8" class="sc-sci__hot"/>
+        <text x="70" y="18" class="sc-sci__tiny">heiß: Teilchen fliegen schnell</text>
+        {% for p in fast %}
+            <circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="4" class="sc-sci__gas"/>
+            <path d="M{{ p[0] + 5 }} {{ p[1] }} h16" class="sc-fn__vec sc-fn__vec--r" stroke-width="1.6"/>
+        {% endfor %}
+
+        <rect x="236" y="24" width="100" height="104" rx="8" class="sc-sci__cold"/>
+        <text x="286" y="18" class="sc-sci__tiny">kalt: Teilchen fliegen langsam</text>
+        {% for p in slow %}
+            <circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="4" class="sc-sci__electron"/>
+            <path d="M{{ p[0] + 5 }} {{ p[1] }} h5" class="sc-fn__vec sc-fn__vec--s" stroke-width="1.6"/>
+        {% endfor %}
+
+        <rect x="160" y="24" width="56" height="104" rx="6" class="sc-sci__insul"/>
+        <text x="188" y="78" class="sc-sci__sub">Wolle</text>
+        <text x="188" y="18" class="sc-sci__tiny">Isolierung</text>
+
+        <path d="M126 70 H154" class="sc-fn__vec sc-fn__vec--r"/>
+        <path d="M154 70 l-9 -5 v10 z" class="sc-fn__head--r"/>
+        <path d="M222 70 H230" class="sc-fn__vec sc-fn__vec--r"/>
+        <path d="M230 70 l-9 -5 v10 z" class="sc-fn__head--r"/>
+        <text x="188" y="110" class="sc-sci__tiny">bremst</text>
+        <text x="188" y="146" class="sc-sci__tiny">Die Isolierung ändert nur das Tempo des Ausgleichs – nie seine Richtung</text>
+    </svg>
+    <figcaption>Beim einzelnen Stoß ist gar nichts festgelegt: Da kann auch ein langsames Teilchen ein schnelles
+        anschieben. Die Richtung entsteht erst aus der <b>Menge</b> – bei 10²³ Teilchen ist der Rückweg so
+        unwahrscheinlich, dass er in der Lebensdauer des Universums nicht vorkommt. Der zweite Hauptsatz ist also
+        kein Verbot, sondern Statistik.</figcaption>
+</figure>

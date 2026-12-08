@@ -1,0 +1,29 @@
+{# Rampe oder Treppe (anim: energy-steps): klassisch ist jede Energie erlaubt, im Atom nur bestimmte Stufen.
+   Beim Sprung nach unten fliegt ein Photon mit genau der Differenz weg. #}
+{% set levels = [[160, '1'], [112, '2'], [86, '3'], [70, '4']] %}
+<figure class="sc-sci sc-sci--steps">
+    <svg viewBox="0 0 420 190" role="img" aria-label="Links eine Rampe: klassisch ist jede Energie möglich. Rechts eine Treppe mit den Energiestufen im Atom; ein Elektron springt von Stufe drei auf Stufe zwei und sendet ein Photon.">
+        <text x="105" y="16" class="sc-sci__tiny">klassisch gedacht: Rampe</text>
+        <path d="M30 170 H190 M30 170 V34" class="sc-fn__ax"/>
+        <path d="M30 170 L185 44" class="sc-fn__vec sc-fn__vec--ghost"/>
+        <circle cx="110" cy="105" r="7" class="sc-sci__minus"/>
+        <text x="110" y="140" class="sc-sci__tiny">jeder Wert erlaubt</text>
+        <text x="20" y="28" class="sc-sci__tiny">Energie</text>
+
+        <text x="310" y="16" class="sc-sci__tiny">im Atom: Treppe</text>
+        <path d="M230 170 H400 M230 170 V34" class="sc-fn__ax"/>
+        {% for l in levels %}
+            <path d="M238 {{ l[0] }} H392" class="sc-sci__mirror" opacity="0.7"/>
+            <text x="224" y="{{ l[0] + 4 }}" class="sc-sci__tiny">n={{ l[1] }}</text>
+        {% endfor %}
+        <text x="340" y="52" class="sc-sci__tiny">… nach oben immer enger</text>
+
+        <circle cx="300" cy="84" r="7" class="sc-sci__minus sc-sci-drift" style="--dx: 0px; --dy: 28px; animation-duration: 4s"/>
+        <g transform="translate(312 96)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-drift" style="--dx: 70px; --dy: -40px; --n: 2; animation-duration: 4s"/></g>
+        <text x="300" y="186" class="sc-sci__tiny">Sprung 3 → 2 sendet genau ein Photon dieser Energie</text>
+    </svg>
+    <figcaption>Die <b>Höhe</b> der Stufen ist für jedes Element anders – und damit auch die Farbe des Lichts, das
+        es aussendet. Deshalb brennt Natrium im Feuer gelb, Kupfer grün, und deshalb weiß man, woraus ein Stern
+        besteht, den niemand je besuchen wird: Das Strichmuster im Sternenlicht ist der Fingerabdruck seiner
+        Atome.</figcaption>
+</figure>

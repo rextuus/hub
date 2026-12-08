@@ -1,0 +1,31 @@
+{# Was im Draht passiert (anim: current-flow): die Elektronen kriechen, der Anstoß rast. #}
+<figure class="sc-sci sc-sci--curflow">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Ein Draht zwischen Batterie und Lampe. Im Draht liegen überall Elektronen, die nur langsam vorankriechen, während der Anstoß fast mit Lichtgeschwindigkeit durch die Leitung läuft.">
+        <rect x="18" y="56" width="42" height="64" rx="6" class="sc-sci__anode"/>
+        <text x="39" y="84" class="sc-sci__sub">+</text>
+        <text x="39" y="104" class="sc-sci__sub">−</text>
+        <text x="39" y="42" class="sc-sci__tiny">Batterie</text>
+
+        <rect x="60" y="74" width="300" height="12" rx="3" class="sc-sci__cold"/>
+        <rect x="60" y="106" width="300" height="12" rx="3" class="sc-sci__cold"/>
+        <text x="210" y="134" class="sc-sci__tiny">Rückleitung – ohne sie fließt nichts</text>
+
+        <circle cx="384" cy="80" r="17" class="sc-sci__lamp"/>
+        <circle cx="384" cy="80" r="11" class="sc-sci__lamp-glow sc-sci-glow"/>
+        <text x="384" y="42" class="sc-sci__tiny">Lampe</text>
+
+        {% for i in 0..11 %}
+            <circle cx="{{ 72 + i * 25 }}" cy="80" r="4" class="sc-sci__electron sc-sci-drift"
+                    style="--dx: 25px; --n: {{ (i % 3) * 0.2 }}; animation-duration: 6s"/>
+        {% endfor %}
+        <text x="250" y="66" class="sc-sci__tiny">Elektronen: rund 0,1 mm pro Sekunde</text>
+
+        <rect x="66" y="152" width="288" height="10" rx="5" class="sc-sci__band--empty"/>
+        <rect x="66" y="152" width="40" height="10" rx="5" class="sc-sci__band sc-sci-drift" style="--dx: 248px; animation-duration: 1.2s"/>
+        <text x="210" y="176" class="sc-sci__tiny">der Anstoß dagegen: fast Lichtgeschwindigkeit – deshalb geht das Licht sofort an</text>
+    </svg>
+    <figcaption>Bei <b>Wechselstrom</b> wandern die Elektronen am Ende gar nicht mehr irgendwohin – sie zappeln
+        fünfzigmal pro Sekunde um Bruchteile eines Millimeters hin und her. Die Energie reist also nicht im
+        Draht mit, sondern im elektromagnetischen Feld <b>um</b> den Draht herum. Der Draht sagt ihr nur, wo es
+        langgeht.</figcaption>
+</figure>

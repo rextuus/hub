@@ -1,0 +1,31 @@
+{# Fotoeffekt (anim: photo-effect): viel rotes Licht bringt nichts, ein einzelnes UV-Photon schlägt ein Elektron
+   heraus. Es zählt die Energie pro Portion, nicht die Menge. #}
+<figure class="sc-sci sc-sci--photo">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Eine Metallplatte. Rote Photonen prallen wirkungslos ab, ein einzelnes UV-Photon schlägt ein Elektron aus der Platte heraus.">
+        <rect x="24" y="24" width="26" height="132" rx="4" class="sc-sci__anode"/>
+        <text x="37" y="172" class="sc-sci__tiny">Zink</text>
+
+        <text x="250" y="20" class="sc-sci__tiny">sehr helles rotes Licht – drei Photonen, viele Photonen, egal</text>
+        {% for n in [0, 1, 2] %}
+            <g transform="translate(380 {{ 44 + n * 20 }})"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci__photon--r sc-sci-drift"
+                  style="--dx: -300px; --n: {{ n * 0.8 }}"/></g>
+        {% endfor %}
+        <path d="M62 56 L92 44" class="sc-fn__vec sc-fn__vec--r"/>
+        <path d="M92 44 l-9 0 l4 8 z" class="sc-fn__head--r"/>
+        <text x="150" y="96" class="sc-sci__tiny">prallt ab – nichts passiert</text>
+
+        <path d="M20 112 H400" class="sc-sci__trace"/>
+        <text x="240" y="132" class="sc-sci__tiny">ein einzelnes UV-Photon</text>
+        <g transform="translate(380 150)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci__photon--v sc-sci-drift"
+              style="--dx: -300px; animation-duration: 4s"/></g>
+        <g class="sc-sci-drift" style="--dx: 150px; --dy: -34px; --n: 2.6; animation-duration: 4s">
+            <circle cx="62" cy="148" r="8" class="sc-sci__minus"/>
+            <text x="62" y="152" class="sc-sci__sub">e⁻</text>
+        </g>
+        <text x="160" y="172" class="sc-sci__tiny">… und ein Elektron fliegt</text>
+    </svg>
+    <figcaption>Eine <b>Schwelle</b>, keine Menge. Dieselbe Schwelle begrenzt jede Solarzelle von der anderen
+        Seite: Photonen unterhalb der Bandlücke laufen ungenutzt durch, die oberhalb geben ihren Überschuss als
+        Wärme ab. Mehr als etwa ein Drittel des Sonnenlichts kann eine einfache Siliziumzelle deshalb prinzipiell
+        nicht in Strom verwandeln.</figcaption>
+</figure>

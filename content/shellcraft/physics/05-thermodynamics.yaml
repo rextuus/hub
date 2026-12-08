@@ -87,6 +87,7 @@ steps:
         tut nichts, eine Badewanne mit 40 °C verbrüht dich.)
       - **Entropie** misst, auf wie viele Arten sich ein Zustand verwirklichen lässt – salopp: wie „verteilt“
         die Energie ist.
+    anim: heat-mix
 
   - type: explain
     title: Warum sich Gas verteilt
@@ -105,87 +106,6 @@ steps:
     explain: Die Energie geht nicht verloren (erster Hauptsatz) – sie verteilt sich im Raum, und die Entropie steigt.
 
   - type: choice
-    id: fridge
-    question: Was passiert, wenn du an einem heißen Tag die Kühlschranktür offen lässt, um die Küche zu kühlen?
-    options:
-      - Die Küche wird wärmer – der Kühlschrank pumpt Wärme nur von vorn nach hinten und heizt mit seinem Motor zusätzlich.
-      - Die Küche wird kühler, aber nur langsam.
-      - Gar nichts, die Temperatur bleibt gleich.
-      - Der Kühlschrank friert die Küche ein.
-    answer: Die Küche wird wärmer – der Kühlschrank pumpt Wärme nur von vorn nach hinten und heizt mit seinem Motor zusätzlich.
-    explain: Der Strom wird am Ende auch zu Wärme. Eine Klimaanlage funktioniert nur, weil sie die Wärme nach **draußen** abgibt.
-
-  - type: explain
-    title: Die drei Hauptsätze – und Kelvin
-    body: |
-      1. **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht, sie wechselt nur die Form. Ein
-         *Perpetuum mobile erster Art* ist unmöglich.
-      2. **Entropie:** In einem abgeschlossenen System nimmt die Entropie nie ab. Wärme fließt von selbst nur
-         von warm nach kalt. Deshalb lässt sich Wärme auch **nie vollständig** in Arbeit verwandeln.
-      3. **Absoluter Nullpunkt:** 0 Kelvin (−273,15 °C) lässt sich nie ganz erreichen.
-
-      **Kelvin** hat dieselbe Schrittweite wie Celsius, beginnt aber beim absoluten Nullpunkt. Umrechnen heißt
-      also nur addieren: $T[\text{K}] = \vartheta[^\circ\text{C}] + 273{,}15$. Für alle Formeln der
-      Thermodynamik braucht man Kelvin – mit Celsius käme Unsinn heraus (eine Verdopplung von 1 °C auf 2 °C
-      wäre ja keine Verdopplung der Teilchenbewegung).
-
-  - type: number
-    id: kelvin
-    question: Wie viel Kelvin sind 27 °C? (0 °C ≈ 273 K)
-    answer: 300
-    unit: K
-    tolerance: 0.2
-    hint: Gleiche Schrittweite, nur verschoben.
-    explain: 27 + 273 = 300 K (genau 300,15 K).
-
-  - type: number
-    id: carnot
-    question: Eine Wärmekraftmaschine arbeitet zwischen 600 K und 300 K. Welcher Anteil der Wärme kann **höchstens** zu Arbeit werden? ($\eta = 1 - T_\text{kalt}/T_\text{heiß}$, als Dezimalzahl)
-    answer: 0.5
-    tolerance: 0.001
-    hint: $300/600$
-    explain: $1 - 300/600 = 0{,}5$, also 50 %. Echte Maschinen schaffen weniger.
-
-  - type: explain
-    title: Kühlschrank, Wärmepumpe, Motor
-    body: |
-      **Kühlschrank und Wärmepumpe sind dieselbe Maschine**, nur anders herum aufgestellt: Ein Kältemittel
-      verdampft auf der kalten Seite und nimmt dabei Wärme auf, der Kompressor verdichtet es, auf der warmen
-      Seite gibt es die Wärme wieder ab. Beim Kühlschrank ist die kalte Seite innen und die warme hinten am
-      Gitter, bei der Wärmepumpe ist die kalte Seite draußen und die warme dein Heizkörper.
-
-      Deshalb liefert eine Wärmepumpe aus 1 kWh Strom 3 bis 4 kWh Wärme: Sie **erzeugt** die Wärme nicht, sie
-      **pumpt** sie herein. Auch Luft mit 0 °C ist 273 K über dem Nullpunkt und damit voller Wärme.
-
-      Umgekehrt gilt für jede **Wärmekraftmaschine** (Motor, Kraftwerk, Turbine) eine harte Obergrenze, den
-      Carnot-Wirkungsgrad:
-
-      $$\eta = 1 - \frac{T_\text{kalt}}{T_\text{heiß}}$$
-
-      Der Rest **muss** als Abwärme an die Umgebung gehen – kein technischer Mangel, sondern der zweite
-      Hauptsatz. Ein Automotor schafft rund 25–35 %, ein modernes Gaskraftwerk etwa 60 %.
-
-  - type: choice
-    id: heatpump
-    question: Eine Wärmepumpe macht aus 1 kWh Strom 3,5 kWh Wärme. Verstößt das gegen die Energieerhaltung?
-    options:
-      - Nein – die Wärme kommt aus der Umgebungsluft, der Strom pumpt sie nur nach drinnen.
-      - Ja, aber nur ein bisschen, das ist erlaubt.
-      - Nein, weil Strom mehr Energie hat als Wärme.
-      - Ja, deshalb funktionieren Wärmepumpen nur im Sommer.
-    answer: Nein – die Wärme kommt aus der Umgebungsluft, der Strom pumpt sie nur nach drinnen.
-    explain: Auch Luft bei 0 °C steckt voller Wärme (273 K über dem Nullpunkt). Die Wärmepumpe ist ein Kühlschrank, der die Welt kühlt und das Haus heizt.
-
-  - type: match
-    id: match-laws
-    question: Was gehört zusammen?
-    pairs:
-      - ['erster Hauptsatz', 'Energie bleibt erhalten']
-      - ['zweiter Hauptsatz', 'Entropie nimmt nicht ab']
-      - ['dritter Hauptsatz', '0 Kelvin ist unerreichbar']
-      - ['Entropie nach Boltzmann', 'Zahl der möglichen Anordnungen']
-
-  - type: choice
     id: sweater
     question: Ein Wollpullover und ein Eiswürfel – was passiert, wenn du den Eiswürfel in den Pullover wickelst?
     options:
@@ -195,6 +115,44 @@ steps:
       - Er gefriert noch stärker.
     answer: Er schmilzt langsamer – Wolle bremst den Wärmefluss, egal in welche Richtung.
     explain: Ein Pullover erzeugt keine Wärme, er isoliert. Dich hält er warm, weil dein Körper die Wärme selbst erzeugt.
+
+  - type: explain
+    title: Die drei Hauptsätze
+    body: |
+      Die ganze Wärmelehre steht auf drei Sätzen. Jeder davon ist vor allem interessant, weil er etwas
+      **verbietet**.
+
+      1. **Energieerhaltung.** Energie entsteht nicht und verschwindet nicht, sie wechselt nur die Form – von
+         Bewegung in Wärme, von Strom in Licht. *Verboten:* die Maschine, die Energie aus nichts macht (ein
+         *Perpetuum mobile erster Art*).
+      2. **Die Entropie.** In einem abgeschlossenen System nimmt sie nie ab. Wärme fließt von allein nur von
+         warm nach kalt. *Verboten:* die Maschine, die Umgebungswärme vollständig in Arbeit verwandelt (*zweiter
+         Art*). Deshalb lässt sich Wärme nie **restlos** nutzen – ein Teil muss immer wieder als Abwärme weg.
+      3. **Der absolute Nullpunkt.** 0 Kelvin ist in endlich vielen Schritten nicht erreichbar. *Verboten:* die
+         vollkommen bewegungslose Materie.
+
+      Das Wort **abgeschlossen** im zweiten Satz ist wichtiger, als es aussieht. Ein Kühlschrank wird innen
+      kälter, ein Haus ordentlicher, ein Lebewesen baut aus Molekülen hochgeordnete Zellen – alles erlaubt, denn
+      alle drei schieben ihre Entropie nach draußen, als Abwärme und Abfall. Nur die **Summe** aus System und
+      Umgebung muss wachsen. Erwin Schrödinger nannte das 1944: Leben ernährt sich von negativer Entropie.
+    anim: laws-three
+
+  - type: cloze
+    id: cloze-perpetuum
+    text: Eine Maschine, die ewig läuft und dabei Arbeit leistet, nennt man ___ – sie ist unmöglich.
+    options: [Perpetuum mobile, Carnot-Maschine, Wärmepumpe, Kältemaschine]
+    answer: Perpetuum mobile
+    hint: Lateinisch für „das sich ständig Bewegende“.
+    explain: Das *Perpetuum mobile* scheitert entweder am ersten (Energie aus dem Nichts) oder am zweiten Hauptsatz.
+
+  - type: match
+    id: match-laws
+    question: Was gehört zusammen?
+    pairs:
+      - ['erster Hauptsatz', 'Energie bleibt erhalten']
+      - ['zweiter Hauptsatz', 'Entropie nimmt nicht ab']
+      - ['dritter Hauptsatz', '0 Kelvin ist unerreichbar']
+      - ['Entropie nach Boltzmann', 'Zahl der möglichen Anordnungen']
 
   - type: choice
     id: life
@@ -207,10 +165,91 @@ steps:
     answer: Sie sind offene Systeme und geben mehr Entropie als Wärme und Abfall ab, als sie innen abbauen.
     explain: Schrödinger 1944 – Leben „ernährt sich von negativer Entropie“. Insgesamt (Lebewesen plus Umgebung) steigt die Entropie trotzdem.
 
-  - type: cloze
-    id: cloze-perpetuum
-    text: Eine Maschine, die ewig läuft und dabei Arbeit leistet, nennt man ___ – sie ist unmöglich.
-    options: [Perpetuum mobile, Carnot-Maschine, Wärmepumpe, Kältemaschine]
-    answer: Perpetuum mobile
-    hint: Lateinisch für „das sich ständig Bewegende“.
-    explain: Das *Perpetuum mobile* scheitert entweder am ersten (Energie aus dem Nichts) oder am zweiten Hauptsatz.
+  - type: explain
+    title: Kelvin – warum Celsius nicht reicht
+    body: |
+      **Kelvin** hat dieselbe Schrittweite wie Celsius, beginnt aber beim absoluten Nullpunkt. Umrechnen heißt
+      deshalb nur addieren:
+
+      $$T[\text{K}] = \vartheta[^\circ\text{C}] + 273{,}15$$
+
+      Für jede Formel der Thermodynamik brauchst du Kelvin, und der Grund ist einfach: In den Formeln stehen
+      **Verhältnisse** von Temperaturen, und ein Verhältnis ist nur sinnvoll, wenn die Null auch wirklich „nichts“
+      bedeutet. Von 1 °C auf 2 °C ist keine Verdopplung der Teilchenbewegung – von 150 K auf 300 K schon.
+
+      Ein paar Marken zum Einordnen: Weltall-Hintergrund 2,7 K, flüssiger Stickstoff 77 K, Eis 273 K, dein Körper
+      310 K, kochendes Wasser 373 K, Sonnenoberfläche rund 5800 K.
+    anim: kelvin-scale
+
+  - type: number
+    id: kelvin
+    question: Wie viel Kelvin sind 27 °C? (0 °C ≈ 273 K)
+    answer: 300
+    unit: K
+    tolerance: 0.2
+    hint: Gleiche Schrittweite, nur verschoben.
+    explain: 27 + 273 = 300 K (genau 300,15 K).
+
+  - type: explain
+    title: Kühlschrank, Wärmepumpe, Motor
+    body: |
+      **Kühlschrank und Wärmepumpe sind dieselbe Maschine**, nur anders herum aufgestellt: Ein Kältemittel
+      verdampft auf der kalten Seite und nimmt dabei Wärme auf, der Kompressor verdichtet es, auf der warmen
+      Seite gibt es die Wärme wieder ab. Beim Kühlschrank ist die kalte Seite innen und die warme hinten am
+      Gitter, bei der Wärmepumpe ist die kalte Seite draußen und die warme dein Heizkörper.
+
+      Deshalb liefert eine Wärmepumpe aus 1 kWh Strom 3 bis 4 kWh Wärme: Sie **erzeugt** die Wärme nicht, sie
+      **pumpt** sie herein. Auch Luft mit 0 °C ist 273 K über dem Nullpunkt und damit voller Wärme.
+
+      Dreht man dieselbe Maschine um, wird aus ihr eine **Wärmekraftmaschine**: Wärme strömt von der heißen zur
+      kalten Seite, und ein Teil davon lässt sich auf dem Weg als Arbeit abzweigen. Motor, Kraftwerk, Turbine –
+      alle arbeiten so. Nur drei Teile braucht es dafür immer: eine **heiße Seite**, eine **kalte Seite** und
+      etwas, das dazwischen strömt. Fehlt die kalte Seite, passiert nichts.
+    anim: heat-cycle
+
+  - type: choice
+    id: fridge
+    question: Was passiert, wenn du an einem heißen Tag die Kühlschranktür offen lässt, um die Küche zu kühlen?
+    options:
+      - Die Küche wird wärmer – der Kühlschrank pumpt Wärme nur von vorn nach hinten und heizt mit seinem Motor zusätzlich.
+      - Die Küche wird kühler, aber nur langsam.
+      - Gar nichts, die Temperatur bleibt gleich.
+      - Der Kühlschrank friert die Küche ein.
+    answer: Die Küche wird wärmer – der Kühlschrank pumpt Wärme nur von vorn nach hinten und heizt mit seinem Motor zusätzlich.
+    explain: Der Strom wird am Ende auch zu Wärme. Eine Klimaanlage funktioniert nur, weil sie die Wärme nach **draußen** abgibt.
+
+  - type: choice
+    id: heatpump
+    question: Eine Wärmepumpe macht aus 1 kWh Strom 3,5 kWh Wärme. Verstößt das gegen die Energieerhaltung?
+    options:
+      - Nein – die Wärme kommt aus der Umgebungsluft, der Strom pumpt sie nur nach drinnen.
+      - Ja, aber nur ein bisschen, das ist erlaubt.
+      - Nein, weil Strom mehr Energie hat als Wärme.
+      - Ja, deshalb funktionieren Wärmepumpen nur im Sommer.
+    answer: Nein – die Wärme kommt aus der Umgebungsluft, der Strom pumpt sie nur nach drinnen.
+    explain: Auch Luft bei 0 °C steckt voller Wärme (273 K über dem Nullpunkt). Die Wärmepumpe ist ein Kühlschrank, der die Welt kühlt und das Haus heizt.
+
+  - type: explain
+    title: Wie viel Wärme darf Arbeit werden?
+    body: |
+      Für jede Wärmekraftmaschine gibt es eine harte Obergrenze, und sie hängt **nur** von den beiden
+      Temperaturen ab – nicht von der Bauart, nicht vom Geld, nicht vom Erfindergeist. Das ist der
+      Carnot-Wirkungsgrad:
+
+      $$\eta = 1 - \frac{T_\text{kalt}}{T_\text{heiß}}$$
+
+      (In Kelvin, versteht sich.) Der Rest **muss** als Abwärme an die Umgebung gehen – kein technischer Mangel,
+      sondern der zweite Hauptsatz. Deshalb stehen Kraftwerke am Fluss und haben Kühltürme.
+
+      Zum Einordnen: Ein Automotor schafft rund 25–35 %, ein modernes Gaskraftwerk mit Dampfstufe etwa 60 %, ein
+      Kohlekraftwerk rund 45 %. Und je kleiner der Temperaturunterschied, desto weniger geht: Aus 90 °C warmem
+      Fernwärmewasser lässt sich kaum Strom machen, obwohl riesige Mengen Wärme darin stecken.
+    anim: carnot-bar
+
+  - type: number
+    id: carnot
+    question: Eine Wärmekraftmaschine arbeitet zwischen 600 K und 300 K. Welcher Anteil der Wärme kann **höchstens** zu Arbeit werden? ($\eta = 1 - T_\text{kalt}/T_\text{heiß}$, als Dezimalzahl)
+    answer: 0.5
+    tolerance: 0.001
+    hint: $300/600$
+    explain: $1 - 300/600 = 0{,}5$, also 50 %. Echte Maschinen schaffen weniger.

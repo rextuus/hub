@@ -1,0 +1,23 @@
+{# Unschärfe als Handel (anim: uncertainty): breiter Spalt – Richtung bleibt scharf. Enger Spalt – der Ort ist
+   genau bekannt, die Richtung streut weit. #}
+<figure class="sc-sci sc-sci--unsharp">
+    <svg viewBox="0 0 420 200" role="img" aria-label="Links ein breiter Spalt: der Strahl bleibt gebündelt. Rechts ein enger Spalt: der Ort ist genau bekannt, dafür streut die Richtung weit auseinander.">
+        <text x="105" y="16" class="sc-sci__tiny">breiter Spalt</text>
+        <path d="M30 34 V74 M30 116 V156" class="sc-sci__barrier"/>
+        <g transform="translate(24 95)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-drift" style="--dx: 150px"/></g>
+        <path d="M34 95 L180 78 M34 95 L180 112" class="sc-sci__field sc-sci__field--dash"/>
+        <text x="105" y="176" class="sc-sci__tiny">Ort grob bekannt (±20)</text>
+        <text x="105" y="192" class="sc-sci__tiny">Richtung bleibt scharf</text>
+
+        <text x="315" y="16" class="sc-sci__tiny">enger Spalt</text>
+        <path d="M240 34 V90 M240 100 V156" class="sc-sci__barrier"/>
+        <g transform="translate(234 95)"><path d="M0 0 q4 -6 8 0 t8 0 t8 0" class="sc-sci__photon sc-sci-drift" style="--dx: 150px; --n: 1"/></g>
+        <path d="M244 95 L392 30 M244 95 L392 62 M244 95 L392 95 M244 95 L392 128 M244 95 L392 160" class="sc-sci__field sc-sci__field--dash"/>
+        <text x="315" y="176" class="sc-sci__tiny">Ort genau bekannt (±2)</text>
+        <text x="315" y="192" class="sc-sci__tiny">Richtung weit gestreut</text>
+    </svg>
+    <figcaption>Dieser Handel hält das Atom offen: Presste man ein Elektron in den Kern (10⁻¹⁵ m), wäre sein Impuls
+        so unbestimmt groß, dass es sofort wieder herausschießt. Die Größe eines Atoms ist genau der Kompromiss aus
+        „so eng wie die Anziehung will“ und „so weit wie die Unschärfe fordert“ – und rechnet man ihn aus, kommt
+        der richtige Radius heraus.</figcaption>
+</figure>

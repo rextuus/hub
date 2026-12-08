@@ -1,0 +1,25 @@
+{# Ohmsches Gesetz (anim: ohm-triangle): das Dreieck zum Umstellen und die Kennlinie dazu. #}
+<figure class="sc-sci sc-sci--ohm">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Links das Merkdreieck mit U oben sowie R und I unten. Rechts die Kennlinie: bei kleinem Widerstand steigt der Strom steil mit der Spannung, bei großem flach.">
+        <path d="M100 22 L172 146 H28 Z" class="sc-fn__box--m"/>
+        <path d="M46 94 H154" class="sc-fn__ax"/>
+        <text x="100" y="74" class="sc-sci__label">U</text>
+        <text x="72" y="130" class="sc-sci__label">R</text>
+        <text x="128" y="130" class="sc-sci__label">I</text>
+        <text x="100" y="168" class="sc-sci__tiny">zudecken, was gesucht ist</text>
+
+        <path d="M230 146 V24 M224 146 H404" class="sc-fn__ax"/>
+        <text x="224" y="18" class="sc-sci__tiny">I</text>
+        <text x="410" y="150" class="sc-sci__tiny">U</text>
+        <path d="M230 146 L330 30" class="sc-fn__curve"/>
+        <text x="356" y="34" class="sc-sci__tiny">kleiner Widerstand</text>
+        <path d="M230 146 L400 92" class="sc-fn__curve" style="stroke: #c9b27a"/>
+        <text x="340" y="74" class="sc-sci__tiny">großer Widerstand</text>
+        <path d="M230 146 q60 -6 90 -46 q30 -40 76 -44" class="sc-fn__tan"/>
+        <text x="286" y="122" class="sc-sci__tiny">LED: keine Gerade</text>
+    </svg>
+    <figcaption>Die <b>Gerade</b> ist die eigentliche Aussage: Ein Bauteil heißt nur dann „ohmsch“, wenn sein
+        Strom genau proportional zur Spannung wächst. LED, Glühwendel und Transistor tun das nicht – deshalb
+        steht in ihren Datenblättern eine Kennlinie statt eines Widerstandswerts, und deshalb braucht eine LED
+        immer einen Vorwiderstand, der die Sache für sie geradezieht.</figcaption>
+</figure>

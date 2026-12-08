@@ -1,0 +1,35 @@
+{# Transformator (anim: transformer): Windungsverhältnis macht Spannungsverhältnis. #}
+<figure class="sc-sci sc-sci--trafo">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Zwei Spulen auf einem gemeinsamen Eisenkern. Die Primärspule mit 1000 Windungen an 230 Volt, die Sekundärspule mit 50 Windungen liefert 11,5 Volt.">
+        <rect x="120" y="30" width="180" height="110" rx="4" class="sc-sci__insul"/>
+        <rect x="152" y="58" width="116" height="54" rx="3" class="sc-sci__box"/>
+        <text x="210" y="24" class="sc-sci__tiny">Eisenkern führt das Feld</text>
+        {% for i in 0..3 %}
+            <path d="M120 {{ 44 + i * 26 }} a 16 13 0 1 0 0 26" class="sc-sci__coil" fill="none"/>
+            <path d="M300 {{ 50 + i * 26 }} a 12 10 0 1 1 0 20" class="sc-sci__coil" fill="none"/>
+        {% endfor %}
+        {% for i in 0..2 %}
+            <path d="M152 {{ 70 + i * 20 }} H268" class="sc-sci__field sc-sci__field--dash"/>
+            <path d="M268 {{ 70 + i * 20 }} l-8 -4 v8 z" class="sc-fn__head--s"/>
+        {% endfor %}
+
+        <text x="56" y="56" class="sc-sci__tiny">primär</text>
+        <text x="56" y="72" class="sc-sci__label">230 V</text>
+        <text x="56" y="92" class="sc-sci__tiny">N₁ = 1000</text>
+        <text x="56" y="108" class="sc-sci__tiny">Windungen</text>
+        <path d="M24 120 H96" class="sc-sci__wire"/>
+
+        <text x="362" y="56" class="sc-sci__tiny">sekundär</text>
+        <text x="362" y="72" class="sc-sci__label">11,5 V</text>
+        <text x="362" y="92" class="sc-sci__tiny">N₂ = 50</text>
+        <text x="362" y="108" class="sc-sci__tiny">Windungen</text>
+        <path d="M330 120 H400" class="sc-sci__wire"/>
+
+        <text x="210" y="158" class="sc-sci__tiny">U₁ : U₂ = N₁ : N₂ · die Leistung bleibt fast gleich</text>
+        <text x="210" y="174" class="sc-sci__tiny">weniger Spannung heißt mehr Strom – und umgekehrt</text>
+    </svg>
+    <figcaption>Der Kern ist nicht massiv, sondern aus dünnen, gegeneinander isolierten <b>Blechen</b>
+        geschichtet. Sonst würde das wechselnde Feld auch im Eisen selbst Ströme antreiben und es aufheizen. Beim
+        Induktionsherd ist genau das der Zweck: Dort <b>soll</b> das Feld im Topfboden Wirbelströme erzeugen – die
+        Platte bleibt kalt, das Essen wird heiß.</figcaption>
+</figure>

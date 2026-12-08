@@ -1,0 +1,35 @@
+{# Der pn-Übergang als Einbahnstraße (anim: pn-junction): in einer Richtung bricht die Sperrschicht zusammen,
+   in der anderen wird sie breiter. Die Animation wechselt zwischen beiden Fällen. #}
+<figure class="sc-sci sc-sci--pn">
+    <svg viewBox="0 0 420 180" role="img" aria-label="Ein pn-Übergang. In Durchlassrichtung wird die Sperrschicht schmal und Strom fließt, in Sperrrichtung wird sie breit und es fließt nichts.">
+        <g class="sc-sci-out">
+            <text x="210" y="18" class="sc-sci__tiny">Durchlassrichtung: Plus an p, Minus an n</text>
+            <rect x="40" y="40" width="150" height="80" class="sc-sci__substrate"/>
+            <rect x="230" y="40" width="150" height="80" class="sc-sci__ndope"/>
+            <rect x="190" y="40" width="40" height="80" class="sc-sci__gap"/>
+            <text x="115" y="84" class="sc-sci__label">p</text>
+            <text x="305" y="84" class="sc-sci__label">n</text>
+            <text x="210" y="134" class="sc-sci__tiny">Sperrschicht schmal</text>
+            {% for n in [0, 1, 2] %}
+                <circle cx="360" cy="{{ 60 + n * 20 }}" r="4" class="sc-sci__electron sc-sci-drift" style="--dx: -300px; --n: {{ n * 0.6 }}"/>
+            {% endfor %}
+            <text x="210" y="160" class="sc-sci__label">Strom fließt</text>
+        </g>
+        <g class="sc-sci-in">
+            <text x="210" y="18" class="sc-sci__tiny">Sperrrichtung: Plus an n, Minus an p</text>
+            <rect x="40" y="40" width="120" height="80" class="sc-sci__substrate"/>
+            <rect x="260" y="40" width="120" height="80" class="sc-sci__ndope"/>
+            <rect x="160" y="40" width="100" height="80" class="sc-sci__gap"/>
+            <text x="100" y="84" class="sc-sci__label">p</text>
+            <text x="320" y="84" class="sc-sci__label">n</text>
+            <text x="210" y="134" class="sc-sci__tiny">Sperrschicht breit – keine freien Ladungen darin</text>
+            <path d="M292 80 H250" class="sc-fn__vec sc-fn__vec--r"/>
+            <path d="M250 80 l9 -5 v10 z" class="sc-fn__head--r"/>
+            <text x="210" y="160" class="sc-sci__label">kein Strom</text>
+        </g>
+    </svg>
+    <figcaption>Diese Schicht ist auch der Grund, warum eine Siliziumdiode erst ab etwa <b>0,7 V</b> überhaupt
+        etwas durchlässt: Darunter arbeitet die Spannung nur gegen die eingebaute Barriere. Bei einer LED ist die
+        Schwelle genau ihre Bandlücke – rund 1,8 V bei Rot, rund 3 V bei Blau. Man kann die Farbe einer LED also an
+        ihrer Betriebsspannung ablesen.</figcaption>
+</figure>

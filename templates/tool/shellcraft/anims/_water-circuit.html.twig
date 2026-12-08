@@ -1,0 +1,36 @@
+{# Wasserkreislauf als Bild für den Stromkreis (anim: water-circuit). #}
+<figure class="sc-sci sc-sci--water">
+    <svg viewBox="0 0 420 190" role="img" aria-label="Ein Wasserkreislauf als Bild für den Stromkreis: Die Pumpe entspricht der Spannungsquelle, der Durchfluss dem Strom, die Engstelle dem Widerstand und das Wasserrad dem Verbraucher.">
+        <path d="M60 46 H360 M60 144 H360" class="sc-sci__wire"/>
+        <path d="M60 46 V144 M360 46 V70 M360 120 V144" class="sc-sci__wire"/>
+        <circle cx="60" cy="95" r="26" class="sc-sci__cathode"/>
+        <text x="60" y="99" class="sc-sci__sub">Pumpe</text>
+        <text x="60" y="30" class="sc-sci__tiny">Spannung U</text>
+        <text x="60" y="178" class="sc-sci__tiny">Volt – der Druck</text>
+
+        <path d="M196 38 l16 8 l-16 8 Z" class="sc-fn__head--s"/>
+        <text x="150" y="34" class="sc-sci__tiny">Strom I</text>
+        {% for i in 0..5 %}
+            <circle cx="{{ 80 + i * 44 }}" cy="46" r="4" class="sc-sci__electron sc-sci-drift"
+                    style="--dx: 44px; --n: {{ i * 0.3 }}"/>
+        {% endfor %}
+
+        <path d="M252 30 h8 l-6 16 h8 l-6 16 h8" class="sc-sci__bond" fill="none"/>
+        <rect x="236" y="36" width="52" height="20" class="sc-sci__insul"/>
+        <text x="262" y="24" class="sc-sci__tiny">Engstelle</text>
+        <text x="262" y="74" class="sc-sci__tiny">Widerstand R · Ohm</text>
+
+        <circle cx="360" cy="95" r="24" class="sc-sci__orbit"/>
+        <g class="sc-sci-spin" style="transform-origin: 360px 95px; animation-duration: 3s">
+            <path d="M360 71 V119 M336 95 H384 M343 78 L377 112 M377 78 L343 112" class="sc-sci__wire"/>
+        </g>
+        <text x="360" y="150" class="sc-sci__tiny">Wasserrad</text>
+        <text x="360" y="178" class="sc-sci__tiny">= dein Gerät</text>
+
+        <text x="150" y="160" class="sc-sci__tiny">Ampere – wie viel pro Sekunde ankommt</text>
+    </svg>
+    <figcaption>Ein Unterschied bleibt, und er ist wichtig: Ein offenes Wasserrohr läuft aus, ein offener
+        Stromkreis nicht. An einer freien Steckdose liegen die vollen 230 V an, und trotzdem fließt nichts und
+        tropft nichts heraus – <b>Spannung ohne Strom</b>. Gefährlich wird sie erst, wenn jemand den Kreis
+        schließt.</figcaption>
+</figure>
