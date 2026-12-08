@@ -67,6 +67,26 @@ levels:
 
 steps:
   - type: explain
+    title: Zerlege einen Stuhl
+    body: |
+      Zerlege einen Stuhl immer weiter: Holz → Zellulose-Moleküle → Atome. Ein Atom ist ein winziger **Kern**
+      mit einer Wolke aus **Elektronen**. Der Kern besteht aus **Protonen** und **Neutronen** – und die sind
+      ebenfalls nicht das Ende: Sie bestehen aus **Quarks**.
+
+      Dort hört es auf. Quarks und Elektronen gelten als **elementar**: Niemand hat je eine Struktur in ihnen
+      gefunden.
+
+      Und jetzt das Erstaunliche: Für **alles**, was du siehst und anfasst, reichen genau drei Bausteine.
+
+      - **Up-Quark**
+      - **Down-Quark**
+      - **Elektron**
+
+      Ein Proton besteht aus zwei Up und einem Down (uud), ein Neutron aus einem Up und zwei Down (udd). Das ist
+      dein Körper, dein Handy, die Erde, die Sonne. Die Physik kennt noch 14 weitere Teilchen – schauen wir sie
+      uns an.
+
+  - type: explain
     title: Das Standardmodell
     body: Die ganze bekannte Materie und drei der vier Kräfte – in einer Tabelle.
     anim: standard-model
@@ -91,6 +111,21 @@ steps:
       - ['Photon', 'Botenteilchen']
       - ['Higgs', 'gibt Teilchen über sein Feld Masse']
 
+  - type: explain
+    title: Ladung zum Nachrechnen
+    body: |
+      Quarks tragen **Drittelladungen** – das ist der Grund, warum sie überhaupt vorhergesagt wurden:
+
+      - Up-Quark: $+\tfrac{2}{3}$
+      - Down-Quark: $-\tfrac{1}{3}$
+
+      Damit ergibt sich die Ladung von Proton und Neutron einfach durch Zusammenzählen:
+
+      - Proton **uud**: $\tfrac{2}{3} + \tfrac{2}{3} - \tfrac{1}{3} = +1$
+      - Neutron **udd**: $\tfrac{2}{3} - \tfrac{1}{3} - \tfrac{1}{3} = 0$
+
+      Deshalb ist ein Atom nach außen neutral, wenn es genauso viele Elektronen wie Protonen hat.
+
   - type: number
     id: neutron-charge
     question: Ein Up-Quark hat die Ladung $+\tfrac{2}{3}$, ein Down-Quark $-\tfrac{1}{3}$. Welche Ladung hat ein Teilchen aus **uud**?
@@ -109,6 +144,19 @@ steps:
     answer: Up-Quark, Down-Quark und Elektron
     explain: Proton und Neutron sind nicht elementar – sie bestehen aus Quarks. Die anderen Generationen zerfallen in Bruchteilen von Sekunden.
 
+  - type: explain
+    title: Drei Generationen – und die Geisterteilchen
+    body: |
+      Quarks und Leptonen gibt es in **drei Generationen**, also drei Spalten der Tabelle. Jede Generation ist
+      eine schwerere Kopie der ersten: Das **Myon** ist ein Elektron, nur rund 200-mal schwerer, das **Tau** noch
+      einmal deutlich schwerer. Die schweren Generationen zerfallen in Sekundenbruchteilen – deshalb besteht
+      alle normale Materie aus der ersten Spalte. Warum es genau drei gibt, weiß niemand.
+
+      Zu jeder Generation gehört ein **Neutrino**: fast masselos, elektrisch neutral, spürt nur die schwache
+      Kraft. Neutrinos durchqueren Materie fast ungehindert – rund 60 Milliarden aus der Sonne fliegen jede
+      Sekunde durch jeden Quadratzentimeter deiner Haut, auch nachts, dann von unten durch die ganze Erde
+      hindurch. Um ein paar davon zu fangen, braucht man Detektoren aus Tausenden Tonnen Wasser oder Eis.
+
   - type: choice
     id: neutrino
     question: Rund 60 Milliarden Neutrinos aus der Sonne fliegen jede Sekunde durch deinen Daumennagel. Warum merkst du nichts?
@@ -123,9 +171,24 @@ steps:
   - type: cloze
     id: cloze-generations
     text: Das Myon ist wie ein schweres Elektron – es gehört zur zweiten ___ der Leptonen.
-    answer: [Generation]
+    options: [Generation, Schale, Ladung, Bahn]
+    answer: Generation
     hint: Die drei Spalten der Tabelle.
     explain: Drei Generationen, jede schwerer als die vorige. Warum es genau drei sind, weiß niemand.
+
+  - type: explain
+    title: Woher die Masse kommt
+    body: |
+      Das **Higgs-Feld** durchzieht den ganzen Raum und gibt den Elementarteilchen ihre Masse – je stärker ein
+      Teilchen daran koppelt, desto schwerer ist es. Das 2012 am CERN entdeckte **Higgs-Boson** ist nicht die
+      Ursache der Masse, sondern die messbare Welle in diesem Feld: So wie eine Welle beweist, dass da Wasser
+      ist.
+
+      Trotzdem erklärt das Higgs nur einen kleinen Teil **deines** Gewichts. Up- und Down-Quarks sind extrem
+      leicht; ihre Massen machen nur rund **1 %** der Masse eines Protons aus. Der Rest ist die **Bewegungs- und
+      Bindungsenergie** der Quarks und Gluonen im Inneren – nach $E = mc^2$ wirkt Energie als Masse.
+
+      Anders gesagt: Du wiegst vor allem, weil in dir Energie gebunden ist.
 
   - type: choice
     id: mass
@@ -141,7 +204,8 @@ steps:
   - type: cloze
     id: cloze-antiparticle
     text: Das Antiteilchen des Elektrons heißt ___ – gleiche Masse, aber positive Ladung.
-    answer: [Positron]
+    options: [Positron, Proton, Neutrino, Photon]
+    answer: Positron
     hint: positiv + Elektron.
     explain: Trifft ein Positron auf ein Elektron, zerstrahlen beide in Photonen. Genutzt wird das in der PET-Untersuchung im Krankenhaus.
 

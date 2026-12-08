@@ -189,6 +189,17 @@ steps:
   239 Aufgaben. fix-Aufgaben können mit `file:` einen
   Dateinamen über dem Editor zeigen.
 
+## Lektionen sind Lern-Strecken (entschieden 08.12.2026)
+
+Eine Lektion erklärt erst ausführlich und fragt dann – nicht umgekehrt. Nach den vier Erklär-Stufen kommen
+mehrere `explain`-Schritte mit Beispielen, Herleitungen und Animationen, dazwischen immer wieder Aufgabenblöcke.
+Eine Aufgabe fragt nur ab, was vorher erklärt wurde.
+
+**Keine Freitext-Eingaben in Wissens- und Sprachthemen:** Aufgaben, bei denen man selbst Sätze formuliert oder
+ein Wort tippt, gibt es nicht mehr – sie prüfen schlecht und nerven. Stattdessen Auswahl, Zuordnen, Reihenfolge
+und Lückentext mit vier Möglichkeiten. Getippt wird nur dort, wo das Tippen selbst das Lernziel ist: Befehle im
+Terminal-Bereich, Dateien im fix-Editor und Ergebnisse im Bereich Mathe.
+
 ## Aufgabentypen
 
 | Typ | Was der Lernende tut | Wie geprüft wird |
@@ -576,12 +587,11 @@ Claude hat dazu entschieden:
 
 | Typ | Was der Lernende tut | Wie geprüft wird |
 | --- | --- | --- |
-| `cloze` | Lückentext: setzt das passende Wort in der richtigen Form in einen Satz ein (`___` markiert die Lücke) | eine der Formen in `answer`; Groß-/Kleinschreibung, Leerzeichen und Satzzeichen am Rand egal |
-| `write` | formuliert selbst einen Satz zu einer Situation („Jemand behauptet …, antworte souverän“) und benutzt dabei das Wort | ein Wortstamm aus `use` kommt vor (z. B. `diffamier` – passt auf diffamieren, diffamiert, Diffamierung) und der Satz hat mindestens `min_words` Wörter (Standard 5); danach zeigt die Rückmeldung eine Musterantwort |
+| `cloze` | Lückentext: wählt aus vier Möglichkeiten das Wort, das in die Lücke passt (`___` markiert die Lücke) | wie `choice` |
 
-  `write` prüft bewusst nur das Handwerk (Wort benutzt, ganzer Satz) – ob der Satz gut ist, beurteilt man selbst
-  am Vergleich mit der Musterantwort. Bedeutung und Gebrauch prüfen `choice` („Was heißt …?“, „Welcher Satz
-  benutzt es richtig?“) und `match` (Wort ↔ Bedeutung).
+  **Nichts wird getippt** (entschieden 08.12.2026): Freitext-Aufgaben („formuliere selbst einen Satz“) gibt es
+  nicht, auch der Lückentext ist eine Auswahl. Bedeutung und Gebrauch prüfen `choice` („Was heißt …?“, „Welcher
+  Satz benutzt es richtig?“), `match` (Wort ↔ Bedeutung) und `cloze` (Wort in den Satz einsetzen).
 - **Popup „Fremdwort des Tages“** – die Ausnahme von „keine Pop-ups“:
   - **Höchstens einmal am Tag** (Kalendertag Europe/Berlin, wie Streak und Tagesziel): beim ersten Aufruf einer
     Shellcraft-Seite mit Statusleiste (Übersicht, Modul, Statistik, Rangliste), nie mitten in einer Lektion.
@@ -619,6 +629,12 @@ Claude hat dazu entschieden:
   (Lithium-Ionen und Elektronen beim Entladen). `validate` kennt die Liste und meldet Tippfehler.
 - **Aufgaben:** vor allem `choice`, `match`, `order` (z. B. Kräfte nach Stärke), `cloze` (Fachbegriffe) und
   `number` für kleine Rechnungen im Kopf (pH-Wert, Zeitdilatation, Wattstunden). Formeln wie im Bereich Mathe.
+- **Weiter nach Claudes Plan** (entschieden 07.12.2026, „mach weiter, wie du meinst“): Physik 4
+  *Quantenmechanik*, Physik 5 *Thermodynamik und Entropie*, Physik 6 *Halbleiter und Transistor*, dann
+  **Biologie auf Studiumsniveau** mit dem, was seit dem Studium dazugekommen ist: Biologie 1 *CRISPR und
+  Genom-Editierung*, Biologie 2 *mRNA-Impfstoffe und das Immunsystem*. Stufe 1–2 bleiben verständlich für alle,
+  Stufe 3–4 gehen in Mechanismen und Forschungsstand. Neue Szenen: `double-slit`, `entropy`, `transistor`,
+  `crispr`, `mrna`.
 
 ## Phasen
 

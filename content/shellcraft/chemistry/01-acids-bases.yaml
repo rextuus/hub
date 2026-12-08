@@ -73,6 +73,25 @@ levels:
 
 steps:
   - type: explain
+    title: Sauer, seifig – und ein winziges Teilchen
+    body: |
+      Zitrone, Essig und Cola schmecken sauer. Seife fühlt sich glitschig an, Abflussreiniger löst Haare auf.
+      Beides geht auf **dasselbe** winzige Teilchen zurück: ein **Proton**, also ein Wasserstoff-Ion H⁺.
+
+      Die Definition nach **Brønsted** ist denkbar einfach:
+
+      - Eine **Säure** gibt Protonen ab (Protonen-Spender).
+      - Eine **Base** nimmt Protonen auf (Protonen-Fänger).
+
+      In Wasser landet das Proton nie frei herum, sondern am Wassermolekül – es entsteht das **Oxonium-Ion**
+      H₃O⁺:
+
+      $$\mathrm{HCl + H_2O \rightarrow Cl^- + H_3O^+}$$
+
+      Basen bilden umgekehrt **Hydroxid-Ionen** OH⁻, zum Beispiel Natronlauge: NaOH → Na⁺ + OH⁻. Treffen H₃O⁺
+      und OH⁻ aufeinander, bleibt schlicht Wasser übrig – das ist die **Neutralisation**.
+
+  - type: explain
     title: Ein Proton wechselt den Besitzer
     body: 'Oben gibt Salzsäure ein Proton an Wasser ab, unten neutralisieren sich Säure und Base zu Wasser.'
     anim: proton-hop
@@ -104,6 +123,24 @@ steps:
       - Seifenlauge
     hint: Blut ist ganz leicht basisch (7,4).
 
+  - type: explain
+    title: Den pH-Wert verstehen
+    body: |
+      Der pH-Wert misst, wie viele H₃O⁺-Ionen in einer Lösung sind – und zwar als **negativer Zehnerlogarithmus**:
+
+      $$\mathrm{pH} = -\log_{10} c(\mathrm{H_3O^+})$$
+
+      Das klingt sperrig, macht die Sache aber handlich: Statt „0,0000001 mol/l“ sagt man einfach „pH 7“.
+
+      Zwei Dinge musst du dir merken:
+
+      - Eine Stufe weniger heißt **zehnmal mehr** H₃O⁺. Zwischen pH 5 und pH 2 liegt also Faktor 1000.
+      - **pH 7 ist neutral**, weil in reinem Wasser durch Selbstreaktion $c(\mathrm{H_3O^+}) =
+        c(\mathrm{OH^-}) = 10^{-7}$ mol/l gilt.
+
+      Praktisch: Steht die Konzentration als glatte Zehnerpotenz da ($10^{-3}$ mol/l), ist der pH einfach der
+      Exponent ohne Minus – hier also 3.
+
   - type: number
     id: ph-factor
     question: Saft A hat pH 3, Saft B pH 5. Wie viel Mal mehr H₃O⁺-Ionen enthält Saft A?
@@ -122,9 +159,25 @@ steps:
   - type: cloze
     id: cloze-neutral
     text: Wenn eine Säure und eine Base sich gegenseitig aufheben und Wasser und Salz entstehen, nennt man das ___.
-    answer: [Neutralisation, Neutralisierung]
+    options: [Neutralisation, Oxidation, Dissoziation, Hydrolyse]
+    answer: Neutralisation
     hint: Am Ende ist die Lösung (fast) neutral.
     explain: $\mathrm{H_3O^+ + OH^- \rightarrow 2\,H_2O}$.
+
+  - type: explain
+    title: Säure-Base in deiner Küche
+    body: |
+      - **Natron gegen Sodbrennen:** Natriumhydrogencarbonat (NaHCO₃) fängt Protonen der Magensäure ab. Dabei
+        entsteht CO₂ – deshalb muss man danach aufstoßen.
+        $$\mathrm{HCO_3^- + H_3O^+ \rightarrow CO_2 + 2\,H_2O}$$
+      - **Backpulver** ist genau das: Natron plus eine Säure. Das CO₂ lässt den Teig aufgehen.
+      - **Entkalken:** Kalk (CaCO₃) löst sich in Essig- oder Zitronensäure, es sprudelt wieder CO₂.
+      - **Dein Blut** hält mit einem **Puffer** den pH-Wert zwischen 7,35 und 7,45 – einer Mischung aus
+        Kohlensäure und Hydrogencarbonat, die Säure und Base abfängt.
+
+      Und ein verbreiteter Irrtum: „Säure ätzt, Lauge nicht.“ Starke Basen sind mindestens so gefährlich – sie
+      lösen Fette und Eiweiße auf (deshalb wirkt Abflussreiniger gegen Haare), und am Auge richten sie oft mehr
+      Schaden an als Säuren.
 
   - type: choice
     id: heartburn

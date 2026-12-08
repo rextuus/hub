@@ -1,0 +1,21 @@
+{# MOSFET (anim: transistor): Gate aus – kein Strom; Gate an – unter dem Gate bildet sich ein Kanal, Elektronen
+   fließen von Source zu Drain. Ein Bit: 0 oder 1. #}
+<figure class="sc-sci sc-sci--transistor">
+    <svg viewBox="0 0 420 190" role="img" aria-label="Transistor: Liegt Spannung am Gate, bildet sich darunter ein leitender Kanal, und Elektronen fließen von Source zu Drain. Ohne Spannung fließt nichts.">
+        <rect x="40" y="70" width="340" height="100" rx="4" class="sc-sci__substrate"/>
+        <text x="210" y="160" class="sc-sci__tiny">p-dotiertes Silizium</text>
+        <rect x="55" y="70" width="90" height="38" rx="4" class="sc-sci__ndope"/><text x="100" y="94" class="sc-sci__label">n</text>
+        <rect x="275" y="70" width="90" height="38" rx="4" class="sc-sci__ndope"/><text x="320" y="94" class="sc-sci__label">n</text>
+        <rect x="145" y="70" width="130" height="10" class="sc-sci__channel sc-sci-chan"/>
+        <rect x="140" y="56" width="140" height="10" class="sc-sci__oxide"/>
+        <rect x="140" y="30" width="140" height="26" rx="3" class="sc-sci__gate sc-sci-gate"/>
+        <text x="210" y="48" class="sc-sci__label">Gate</text>
+        <text x="100" y="58" class="sc-sci__tiny">Source</text><text x="320" y="58" class="sc-sci__tiny">Drain</text>
+        <text x="210" y="18" class="sc-sci__tiny sc-sci-out">Gate: 0 V → aus (0)</text>
+        <text x="210" y="18" class="sc-sci__tiny sc-sci-in">Gate: Spannung → an (1)</text>
+        {% for d in [0, 0.5, 1, 1.5] %}
+            <g class="sc-sci-flow" style="animation-delay: -{{ d }}s"><circle cx="110" cy="75" r="3.5" class="sc-sci__electron sc-sci-onoff"/></g>
+        {% endfor %}
+    </svg>
+    <figcaption>Ein Transistor ist ein <b>Schalter ohne bewegliche Teile</b>: Spannung am Gate zieht Elektronen unter die Isolierschicht, und es entsteht ein leitender Kanal. Ein moderner Prozessor hat davon viele Milliarden.</figcaption>
+</figure>

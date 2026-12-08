@@ -1,0 +1,216 @@
+id: physics.thermodynamics
+title: Wärme, Energie und Entropie
+summary: Was Temperatur eigentlich ist, warum der Kühlschrank hinten warm ist und weshalb die Zeit nur in eine Richtung läuft.
+
+levels:
+  - |
+    Ein heißer Kaffee wird von allein kalt, aber ein kalter Kaffee nie von allein heiß. Ein Ei lässt sich
+    verrühren, aber nicht wieder entrühren. Dahinter steckt eines der wichtigsten Gesetze der Physik.
+
+    - **Wärme** ist Bewegung: In einem heißen Stoff zittern und flitzen die Teilchen schneller herum als in einem
+      kalten. **Temperatur** misst, wie heftig.
+    - **Energie geht nie verloren**, sie wechselt nur die Form – aus Strom wird Licht und Wärme, aus Benzin
+      Bewegung und Wärme.
+    - Aber Energie **verteilt sich** immer mehr: von heiß nach kalt, von ordentlich nach durcheinander. Dieses
+      Durcheinander heißt **Entropie**, und es nimmt von allein immer zu.
+
+    Deshalb gibt es keine Maschine, die ewig läuft, und deshalb braucht dein Kühlschrank Strom: Er muss Wärme
+    gegen ihren Willen von innen nach außen schaffen.
+  - |
+    **Die Hauptsätze der Thermodynamik:**
+
+    1. **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht. Ein *Perpetuum mobile erster Art*
+       (Energie aus dem Nichts) ist unmöglich.
+    2. **Entropie:** In einem abgeschlossenen System nimmt die Entropie nie ab. Wärme fließt von selbst nur von
+       warm nach kalt. Eine Maschine, die Wärme vollständig in Arbeit verwandelt (*Perpetuum mobile zweiter Art*),
+       ist ebenfalls unmöglich.
+    3. **Absoluter Nullpunkt:** 0 Kelvin (−273,15 °C) lässt sich nie ganz erreichen.
+
+    **Kelvin:** gleiche Schrittweite wie Celsius, aber bei 0 K beginnt es – dort stünden die Teilchen (fast)
+    still. 20 °C sind rund 293 K.
+
+    **Kühlschrank und Wärmepumpe** sind dasselbe Prinzip: Ein Kältemittel verdampft innen (nimmt Wärme auf), wird
+    vom Kompressor verdichtet und gibt die Wärme hinten am Gitter wieder ab. Deshalb ist der Kühlschrank hinten
+    warm – und ein offener Kühlschrank heizt die Küche, statt sie zu kühlen.
+  - |
+    **Wärmepumpe – mehr Wärme, als Strom hineingeht?** Eine gute Wärmepumpe liefert aus 1 kWh Strom etwa 3 bis 4 kWh
+    Wärme (*Jahresarbeitszahl* 3–4). Kein Widerspruch zum ersten Hauptsatz: Der Strom erzeugt die Wärme nicht, er
+    **pumpt** sie aus der Außenluft oder dem Boden ins Haus.
+
+    **Wirkungsgrad von Wärmekraftmaschinen:** Höchstens der *Carnot-Wirkungsgrad*
+
+    $$\eta = 1 - \frac{T_\text{kalt}}{T_\text{heiß}}$$
+
+    (Temperaturen in Kelvin). Ein Automotor schafft rund 25–35 %, ein modernes Gaskraftwerk mit zwei Stufen etwa
+    60 %. Der Rest geht als Wärme an die Umgebung – unvermeidlich.
+
+    **Entropie statistisch (Boltzmann):** $S = k \ln W$ – $W$ ist die Zahl der Möglichkeiten, wie die Teilchen
+    angeordnet sein können. „Alle Gasteilchen in der linken Hälfte“ ist nicht verboten, nur unvorstellbar
+    unwahrscheinlich: Bei nur 100 Teilchen ist die Chance $1 : 2^{100}$.
+
+    **Missverständnisse:**
+
+    - „Kälte kommt durchs Fenster herein“ – nein, Wärme geht hinaus. Kälte ist kein Stoff.
+    - Ein Wollpullover wärmt nicht, er bremst den Wärmefluss weg vom Körper. Deshalb hält er auch Eis länger kalt.
+  - |
+    **Leben und Entropie:** Lebewesen sind hochgeordnet – scheinbar gegen den zweiten Hauptsatz. Aber sie sind
+    offene Systeme: Sie nehmen energiereiche, geordnete Nahrung (bzw. Sonnenlicht) auf und geben mehr Entropie in
+    Form von Wärme und Abfallstoffen ab. Erwin Schrödinger beschrieb das 1944 in *Was ist Leben?*: Organismen
+    „ernähren sich von negativer Entropie“. Die Erde bekommt von der Sonne wenige energiereiche Photonen und strahlt
+    viele energiearme Infrarot-Photonen ab – dieser Entropie-Export treibt das Leben an.
+
+    **Zeitpfeil:** Die Grundgleichungen der Physik funktionieren vorwärts wie rückwärts. Dass wir die Zukunft nicht
+    erinnern, liegt an der Entropie: Das Universum begann in einem Zustand extrem niedriger Entropie, und seitdem
+    nimmt sie zu. Warum der Anfang so geordnet war, ist eine offene Frage der Kosmologie.
+
+    **Information:** Ein Bit zu löschen kostet mindestens $kT \ln 2$ Energie (*Landauer-Prinzip*, 2012
+    experimentell bestätigt). Heutige Chips verbrauchen noch das Millionenfache davon – aber die Grenze zeigt:
+    Information ist physikalisch.
+
+    **Wärmetod:** Wenn sich alle Energie gleichmäßig verteilt hat, ist keine Arbeit mehr möglich. In etwa
+    $10^{100}$ Jahren – kein dringendes Problem.
+
+steps:
+  - type: explain
+    title: Warum Kaffee kalt wird und nie wieder heiß
+    body: |
+      Heißer Kaffee wird von allein kalt. Kalter Kaffee wird nie von allein heiß. Ein Ei lässt sich verrühren,
+      aber nicht entrühren. Rauch verteilt sich im Zimmer und sammelt sich nie wieder in der Zigarette.
+
+      Dabei verbietet die Energieerhaltung nichts davon: Die Energie wäre in beiden Richtungen dieselbe. Es
+      fehlt also ein zweites Gesetz – und das ist der Grund, warum die Zeit eine Richtung hat.
+
+      Drei Begriffe brauchen wir dafür:
+
+      - **Wärme** ist Bewegung: In einem heißen Stoff zittern und fliegen die Teilchen heftiger.
+      - **Temperatur** misst, wie heftig – nicht, wie viel Energie insgesamt da ist. (Ein Funke hat 1000 °C und
+        tut nichts, eine Badewanne mit 40 °C verbrüht dich.)
+      - **Entropie** misst, auf wie viele Arten sich ein Zustand verwirklichen lässt – salopp: wie „verteilt“
+        die Energie ist.
+
+  - type: explain
+    title: Warum sich Gas verteilt
+    body: Nichts schiebt die Teilchen nach rechts – es gibt dort nur viel mehr Platz, also viel mehr Möglichkeiten.
+    anim: entropy
+
+  - type: choice
+    id: coffee
+    question: Warum wird heißer Kaffee von allein kalt, aber kalter nie von allein heiß?
+    options:
+      - Wärme fließt von selbst nur von warm nach kalt – das ist der zweite Hauptsatz.
+      - Der Kaffee verliert Energie, die dabei vernichtet wird.
+      - Kälte aus der Luft dringt in den Kaffee ein.
+      - Weil die Tasse die Wärme aufsaugt und speichert.
+    answer: Wärme fließt von selbst nur von warm nach kalt – das ist der zweite Hauptsatz.
+    explain: Die Energie geht nicht verloren (erster Hauptsatz) – sie verteilt sich im Raum, und die Entropie steigt.
+
+  - type: choice
+    id: fridge
+    question: Was passiert, wenn du an einem heißen Tag die Kühlschranktür offen lässt, um die Küche zu kühlen?
+    options:
+      - Die Küche wird wärmer – der Kühlschrank pumpt Wärme nur von vorn nach hinten und heizt mit seinem Motor zusätzlich.
+      - Die Küche wird kühler, aber nur langsam.
+      - Gar nichts, die Temperatur bleibt gleich.
+      - Der Kühlschrank friert die Küche ein.
+    answer: Die Küche wird wärmer – der Kühlschrank pumpt Wärme nur von vorn nach hinten und heizt mit seinem Motor zusätzlich.
+    explain: Der Strom wird am Ende auch zu Wärme. Eine Klimaanlage funktioniert nur, weil sie die Wärme nach **draußen** abgibt.
+
+  - type: explain
+    title: Die drei Hauptsätze – und Kelvin
+    body: |
+      1. **Energieerhaltung:** Energie entsteht nicht und verschwindet nicht, sie wechselt nur die Form. Ein
+         *Perpetuum mobile erster Art* ist unmöglich.
+      2. **Entropie:** In einem abgeschlossenen System nimmt die Entropie nie ab. Wärme fließt von selbst nur
+         von warm nach kalt. Deshalb lässt sich Wärme auch **nie vollständig** in Arbeit verwandeln.
+      3. **Absoluter Nullpunkt:** 0 Kelvin (−273,15 °C) lässt sich nie ganz erreichen.
+
+      **Kelvin** hat dieselbe Schrittweite wie Celsius, beginnt aber beim absoluten Nullpunkt. Umrechnen heißt
+      also nur addieren: $T[\text{K}] = \vartheta[^\circ\text{C}] + 273{,}15$. Für alle Formeln der
+      Thermodynamik braucht man Kelvin – mit Celsius käme Unsinn heraus (eine Verdopplung von 1 °C auf 2 °C
+      wäre ja keine Verdopplung der Teilchenbewegung).
+
+  - type: number
+    id: kelvin
+    question: Wie viel Kelvin sind 27 °C? (0 °C ≈ 273 K)
+    answer: 300
+    unit: K
+    tolerance: 0.2
+    hint: Gleiche Schrittweite, nur verschoben.
+    explain: 27 + 273 = 300 K (genau 300,15 K).
+
+  - type: number
+    id: carnot
+    question: Eine Wärmekraftmaschine arbeitet zwischen 600 K und 300 K. Welcher Anteil der Wärme kann **höchstens** zu Arbeit werden? ($\eta = 1 - T_\text{kalt}/T_\text{heiß}$, als Dezimalzahl)
+    answer: 0.5
+    tolerance: 0.001
+    hint: $300/600$
+    explain: $1 - 300/600 = 0{,}5$, also 50 %. Echte Maschinen schaffen weniger.
+
+  - type: explain
+    title: Kühlschrank, Wärmepumpe, Motor
+    body: |
+      **Kühlschrank und Wärmepumpe sind dieselbe Maschine**, nur anders herum aufgestellt: Ein Kältemittel
+      verdampft auf der kalten Seite und nimmt dabei Wärme auf, der Kompressor verdichtet es, auf der warmen
+      Seite gibt es die Wärme wieder ab. Beim Kühlschrank ist die kalte Seite innen und die warme hinten am
+      Gitter, bei der Wärmepumpe ist die kalte Seite draußen und die warme dein Heizkörper.
+
+      Deshalb liefert eine Wärmepumpe aus 1 kWh Strom 3 bis 4 kWh Wärme: Sie **erzeugt** die Wärme nicht, sie
+      **pumpt** sie herein. Auch Luft mit 0 °C ist 273 K über dem Nullpunkt und damit voller Wärme.
+
+      Umgekehrt gilt für jede **Wärmekraftmaschine** (Motor, Kraftwerk, Turbine) eine harte Obergrenze, den
+      Carnot-Wirkungsgrad:
+
+      $$\eta = 1 - \frac{T_\text{kalt}}{T_\text{heiß}}$$
+
+      Der Rest **muss** als Abwärme an die Umgebung gehen – kein technischer Mangel, sondern der zweite
+      Hauptsatz. Ein Automotor schafft rund 25–35 %, ein modernes Gaskraftwerk etwa 60 %.
+
+  - type: choice
+    id: heatpump
+    question: Eine Wärmepumpe macht aus 1 kWh Strom 3,5 kWh Wärme. Verstößt das gegen die Energieerhaltung?
+    options:
+      - Nein – die Wärme kommt aus der Umgebungsluft, der Strom pumpt sie nur nach drinnen.
+      - Ja, aber nur ein bisschen, das ist erlaubt.
+      - Nein, weil Strom mehr Energie hat als Wärme.
+      - Ja, deshalb funktionieren Wärmepumpen nur im Sommer.
+    answer: Nein – die Wärme kommt aus der Umgebungsluft, der Strom pumpt sie nur nach drinnen.
+    explain: Auch Luft bei 0 °C steckt voller Wärme (273 K über dem Nullpunkt). Die Wärmepumpe ist ein Kühlschrank, der die Welt kühlt und das Haus heizt.
+
+  - type: match
+    id: match-laws
+    question: Was gehört zusammen?
+    pairs:
+      - ['erster Hauptsatz', 'Energie bleibt erhalten']
+      - ['zweiter Hauptsatz', 'Entropie nimmt nicht ab']
+      - ['dritter Hauptsatz', '0 Kelvin ist unerreichbar']
+      - ['Entropie nach Boltzmann', 'Zahl der möglichen Anordnungen']
+
+  - type: choice
+    id: sweater
+    question: Ein Wollpullover und ein Eiswürfel – was passiert, wenn du den Eiswürfel in den Pullover wickelst?
+    options:
+      - Er schmilzt langsamer – Wolle bremst den Wärmefluss, egal in welche Richtung.
+      - Er schmilzt schneller, weil Wolle wärmt.
+      - Er schmilzt genauso schnell.
+      - Er gefriert noch stärker.
+    answer: Er schmilzt langsamer – Wolle bremst den Wärmefluss, egal in welche Richtung.
+    explain: Ein Pullover erzeugt keine Wärme, er isoliert. Dich hält er warm, weil dein Körper die Wärme selbst erzeugt.
+
+  - type: choice
+    id: life
+    question: Lebewesen sind hochgeordnet. Warum verstoßen sie nicht gegen den zweiten Hauptsatz?
+    options:
+      - Sie sind offene Systeme und geben mehr Entropie als Wärme und Abfall ab, als sie innen abbauen.
+      - Der zweite Hauptsatz gilt nicht für Lebewesen.
+      - Weil sie Energie aus dem Nichts erzeugen.
+      - Weil DNA keine Entropie hat.
+    answer: Sie sind offene Systeme und geben mehr Entropie als Wärme und Abfall ab, als sie innen abbauen.
+    explain: Schrödinger 1944 – Leben „ernährt sich von negativer Entropie“. Insgesamt (Lebewesen plus Umgebung) steigt die Entropie trotzdem.
+
+  - type: cloze
+    id: cloze-perpetuum
+    text: Eine Maschine, die ewig läuft und dabei Arbeit leistet, nennt man ___ – sie ist unmöglich.
+    options: [Perpetuum mobile, Carnot-Maschine, Wärmepumpe, Kältemaschine]
+    answer: Perpetuum mobile
+    hint: Lateinisch für „das sich ständig Bewegende“.
+    explain: Das *Perpetuum mobile* scheitert entweder am ersten (Energie aus dem Nichts) oder am zweiten Hauptsatz.

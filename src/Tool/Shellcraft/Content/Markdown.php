@@ -31,7 +31,17 @@ final class Markdown
                 $paragraph = [];
             }
         };
-        $closeList = static function () use (&$list, &$html): void {
+        $item = null;
+        // Ein Listenpunkt wird erst zusammengebaut, wenn er zu Ende ist – sonst ginge *kursiv über zwei
+        // Quellzeilen* verloren.
+        $closeItem = static function () use (&$item, &$html): void {
+            if (null !== $item) {
+                $html[] = '<li>'.self::inline($item).'</li>';
+                $item = null;
+            }
+        };
+        $closeList = static function () use (&$list, &$html, $closeItem): void {
+            $closeItem();
             if (null !== $list) {
                 $html[] = '</'.$list.'>';
                 $list = null;
@@ -87,13 +97,13 @@ final class Markdown
                     $html[] = '<'.$type.'>';
                     $list = $type;
                 }
-                $html[] = '<li>'.self::inline($m[3]).'</li>';
+                $closeItem();
+                $item = $m[3];
                 continue;
             }
-            if (null !== $list && preg_match('/^\s{2,}(\S.*)$/', $line, $m)) {
-                // Fortsetzung des letzten Listenpunkts
-                $last = array_pop($html);
-                $html[] = substr($last, 0, -5).' '.self::inline($m[1]).'</li>';
+            if (null !== $item && preg_match('/^\s{2,}(\S.*)$/', $line, $m)) {
+                // Fortsetzung des letzten Listenpunkts: erst sammeln, dann gemeinsam formatieren
+                $item .= ' '.$m[1];
                 continue;
             }
             $closeList();

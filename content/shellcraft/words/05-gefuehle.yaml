@@ -67,6 +67,20 @@ levels:
       sondern über eine Idee, an die man geglaubt hat.
 
 steps:
+  - type: explain
+    title: Vier Wörter für die erste Reaktion
+    body: |
+      Diese vier beschreiben, **was im Moment passiert**:
+
+      - **konsterniert** – bestürzt, fassungslos, sprachlos. *„Konsterniert starrte er auf den leeren Akku.“*
+        Stärker als „überrascht“: Es verschlägt einem die Sprache.
+      - **sich echauffieren** – sich aufregen, sich in Rage reden. Vom französischen *échauffer*, erhitzen –
+        verwandt mit *Chauffeur*, der früher den Dampfkessel anheizte. Fast immer spöttisch gemeint: Die
+        Aufregung gilt als übertrieben. Und immer reflexiv: Man echauffiert **sich**.
+      - **frappierend** – verblüffend, auffallend. Vom französischen *frapper*, schlagen: Es trifft einen.
+        Steht meist bei Ähnlichkeit oder Unterschied: *„Die Ähnlichkeit ist frappierend.“*
+      - **lethargisch** – träge, teilnahmslos, antriebslos. Griechisch *lēthē* (Vergessen) + *argos*
+        (untätig). Unterschied zu *phlegmatisch*: Wer lethargisch ist, würde vielleicht gern, kann aber nicht.
   - type: match
     id: match-a
     question: Was gehört zusammen?
@@ -98,6 +112,19 @@ steps:
     answer: Sie zieht die Augenbrauen hoch und schiebt die Flasche mit spitzen Fingern weg.
     explain: '*indigniert* – peinlich berührt und entrüstet; die gekränkte Würde (lateinisch *dignus*, würdig).'
 
+  - type: explain
+    title: Vier Wörter für die Haltung
+    body: |
+      Die zweite Hälfte beschreibt eher, **wie jemand mit etwas umgeht**:
+
+      - **indigniert** – peinlich berührt und entrüstet; die gekränkte Würde. Von lateinisch *dignus*, würdig.
+        Perfekt für Oberkellner, Tanten und Leserbriefe.
+      - **desillusioniert** – ernüchtert, die schöne Vorstellung ist geplatzt. Man ist nicht über einen Kuchen
+        desillusioniert, sondern über eine Idee, an die man geglaubt hat.
+      - **empathisch** – einfühlsam. Griechisch *em-* (hinein) + *pathos* (Gefühl). **Nicht** dasselbe wie
+        *sympathisch*: Empathisch ist, wer mitfühlt – sympathisch, wen man mag.
+      - **nonchalant** – lässig, unbekümmert, als wäre nichts. Französisch *non* + *chaloir*, sich nicht
+        kümmern. Ein Kompliment mit Augenzwinkern – manchmal auch zu lässig.
   - type: match
     id: match-b
     question: Was gehört zusammen?
@@ -118,55 +145,70 @@ steps:
     answer: Die Ähnlichkeit zwischen dem Baby und dem Opa ist frappierend.
     explain: '*frappierend* (französisch *frapper*, schlagen) steht meist bei Ähnlichkeit oder Unterschied – es „trifft“ einen.'
 
+  - type: explain
+    title: Und jetzt in echten Sätzen
+    body: |
+      Achte beim Auswählen auf die **Stärke** des Gefühls: *konsterniert* ist Schreck, *indigniert* ist
+      gekränkte Würde, *desillusioniert* ist die Enttäuschung danach. Und auf die **Richtung**: *empathisch*
+      und *nonchalant* beschreiben, wie jemand auf andere zugeht – *lethargisch* beschreibt, dass er es gar
+      nicht tut.
   - type: cloze
     id: cloze-konsterniert
     text: Als der Kunde fragte, ob man die Cloud auch ausdrucken könne, schwieg das ganze Team ___.
-    answer: [konsterniert, fassungslos, bestürzt]
+    options: [konsterniert, nonchalant, lethargisch, empathisch]
+    answer: konsterniert
     hint: Sprachlos vor Bestürzung – beginnt mit „k“.
     explain: '*konsterniert* – fassungslos, vor den Kopf gestoßen.'
 
   - type: cloze
     id: cloze-lethargisch
     text: Nach dem Weihnachtsessen lag die ganze Familie ___ auf dem Sofa – keiner wollte den Abwasch machen.
-    answer: [lethargisch, träge]
+    options: [lethargisch, konsterniert, indigniert, frappierend]
+    answer: lethargisch
     hint: Griechisch *lēthē* + *argos* – vergessen und untätig.
     explain: '*lethargisch* – träge, teilnahmslos. Nomen: die *Lethargie*.'
 
   - type: cloze
     id: cloze-desillusioniert
     text: Nach dem fünften gescheiterten Diät-Plan war er ziemlich ___ und kaufte sich eine Torte.
-    answer: [desillusioniert, ernüchtert, enttäuscht]
+    options: [desillusioniert, indigniert, nonchalant, empathisch]
+    answer: desillusioniert
     hint: Die schöne Vorstellung ist geplatzt – „des-Illusion-…“.
     explain: '*desillusioniert* – ernüchtert, die Illusion ist weg.'
 
   - type: cloze
     id: cloze-nonchalant
     text: Er kam zwanzig Minuten zu spät, legte ___ seinen Mantel ab und fragte, ob es noch Kaffee gibt.
-    answer: [nonchalant, lässig]
+    options: [nonchalant, konsterniert, indigniert, lethargisch]
+    answer: nonchalant
     hint: Französisch für „sich nicht kümmern“ – beginnt mit „n“.
     explain: '*nonchalant* – lässig, unbekümmert. Nomen: die *Nonchalance*.'
 
   - type: cloze
     id: cloze-empathisch
     text: Statt „Stell dich nicht so an“ zu sagen, hat sie zugehört und nachgefragt – sehr ___.
-    answer: [empathisch, einfühlsam]
+    options: [empathisch, indigniert, nonchalant, frappierend]
+    answer: empathisch
     hint: Sich in andere hineinfühlen – beginnt mit „e“.
     explain: '*empathisch* – einfühlsam. Nomen: die *Empathie*.'
 
-  - type: write
-    id: write-echauffieren
-    task: |
-      Dein Mitbewohner hat **schon wieder** deinen Joghurt gegessen – den mit deinem Namen drauf. Beschreibe deine
-      Reaktion in einem Satz – mit **echauffieren**.
-    use: [echauffier]
-    solution: Ich habe mich nicht echauffiert, ich habe nur sehr deutlich den Namen auf dem Deckel vorgelesen.
-    hint: '„Ich echauffierte mich …“ oder „Ich habe mich (nicht) echauffiert …“ – reflexiv: *sich* echauffieren.'
-
-  - type: write
-    id: write-nonchalant
-    task: |
-      Dein Kumpel verpasst seinen Flug nach Mallorca, zuckt mit den Schultern und bestellt am Flughafen erst mal
-      ein Bier. Beschreib ihn in einem Satz – mit **nonchalant** (oder *Nonchalance*).
-    use: [nonchalan]
-    solution: Mit bewundernswerter Nonchalance bestellte er ein Bier und meinte, Mallorca laufe ja nicht weg.
-    hint: '„Nonchalant bestellte er …“ – oder „mit großer Nonchalance“.'
+  - type: choice
+    id: echauffieren-joghurt
+    question: Dein Mitbewohner hat schon wieder deinen beschrifteten Joghurt gegessen. Welcher Satz benutzt **sich echauffieren** richtig?
+    options:
+      - Ich habe mich nicht echauffiert – ich habe nur sehr deutlich den Namen auf dem Deckel vorgelesen.
+      - Ich echauffierte den Joghurt und stellte ihn zurück in den Kühlschrank.
+      - Echauffieren heißt, sich heimlich zu freuen – was ich natürlich tat.
+      - Ich war so echauffiert, dass ich sofort einschlief.
+    answer: Ich habe mich nicht echauffiert – ich habe nur sehr deutlich den Namen auf dem Deckel vorgelesen.
+    explain: '*sich* echauffieren – man regt immer sich selbst auf, nie jemand anderen. Der Unterton ist spöttisch: Die Aufregung gilt als übertrieben.'
+  - type: choice
+    id: nonchalant-flug
+    question: Dein Kumpel verpasst seinen Flug nach Mallorca. Welche Reaktion ist **nonchalant**?
+    options:
+      - Er zuckt mit den Schultern, bestellt ein Bier und meint, Mallorca laufe ja nicht weg.
+      - Er beschwert sich eine Stunde lang lautstark am Schalter.
+      - Er bricht in Tränen aus und ruft seine Mutter an.
+      - Er rennt fluchend durch den Terminal.
+    answer: Er zuckt mit den Schultern, bestellt ein Bier und meint, Mallorca laufe ja nicht weg.
+    explain: '*nonchalant* – lässig und unbekümmert, aus dem Französischen „sich nicht kümmern“. Das Nomen ist die *Nonchalance*.'

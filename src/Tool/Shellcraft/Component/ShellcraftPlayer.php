@@ -437,18 +437,6 @@ final class ShellcraftPlayer
         return null !== $step && Step::CLOZE === $step->type ? $step->gapParts() : ['', ''];
     }
 
-    /** write: Warum der Satz nicht zählt – „short“ (zu wenige Wörter) oder „word“ (Wort fehlt). */
-    public function getWriteProblem(): ?string
-    {
-        $step = $this->getStep();
-        if (null === $step || Step::WRITE !== $step->type || self::WRONG !== $this->status) {
-            return null;
-        }
-        $words = \count(preg_split('/[^\p{L}\p{N}-]+/u', $this->answer, -1, \PREG_SPLIT_NO_EMPTY) ?: []);
-
-        return $words < $step->minWords ? 'short' : 'word';
-    }
-
     public function getDueCount(): int
     {
         return \count($this->stats->dueExerciseIds($this->user()));

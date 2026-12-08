@@ -1,0 +1,223 @@
+id: physics.semiconductors
+title: Halbleiter – vom Sand zum Prozessor
+summary: Warum Silizium mal leitet und mal nicht, was Dotieren ist, wie Diode, LED und Transistor funktionieren.
+
+levels:
+  - |
+    Metalle leiten Strom, Glas und Plastik nicht. Dazwischen gibt es **Halbleiter** – Stoffe wie Silizium, die
+    man so einstellen kann, dass sie leiten oder eben nicht. Silizium gewinnt man aus Quarzsand.
+
+    Der Trick heißt **Dotieren**: Man mischt winzige Mengen anderer Atome hinein. Je nach Sorte gibt es dann
+    mehr freie Elektronen oder mehr „Lücken“, in die Elektronen springen können.
+
+    Daraus baut man:
+
+    - **Dioden** – Einbahnstraßen für Strom.
+    - **LEDs** – Dioden, die beim Durchfließen leuchten.
+    - **Solarzellen** – LEDs rückwärts: Licht rein, Strom raus.
+    - **Transistoren** – Schalter, die Strom mit Strom ein- und ausschalten. Ein Handy-Chip hat davon
+      **zig Milliarden**, jeder ist ein winziges 0 oder 1.
+  - |
+    **Bändermodell:** In einem Festkörper können Elektronen nur in bestimmten Energiebereichen (*Bändern*) sein.
+    Bei Metallen ist das obere Band halb voll – Elektronen bewegen sich frei. Bei Isolatoren trennt eine große
+    **Bandlücke** das volle Band vom leeren. Bei Halbleitern ist die Lücke klein (Silizium: 1,1 eV) – Wärme oder
+    Licht reichen, um einige Elektronen hinüberzuheben.
+
+    **Dotieren:** Silizium hat 4 Außenelektronen.
+
+    - **n-Dotierung** mit Phosphor (5 Außenelektronen): ein Elektron zu viel, das frei wandert → negative
+      Ladungsträger.
+    - **p-Dotierung** mit Bor (3 Außenelektronen): ein Elektron zu wenig – ein **Loch**, das sich wie eine
+      positive Ladung bewegt.
+
+    **pn-Übergang:** Wo n und p aufeinandertreffen, füllen Elektronen die Löcher, es entsteht eine Sperrschicht.
+    In eine Richtung angelegt baut die Spannung sie ab (Strom fließt), in die andere verbreitert sie sich (kein
+    Strom) – eine **Diode**.
+
+    **Transistor (MOSFET):** Source und Drain sind n-dotiert, dazwischen p. Eine Spannung am isolierten **Gate**
+    zieht Elektronen an die Oberfläche, und es entsteht ein leitender Kanal. Gate an = 1, Gate aus = 0.
+  - |
+    **LED-Farbe = Bandlücke:** Fällt ein Elektron in ein Loch, wird die Energie der Bandlücke als Photon frei.
+    Größere Lücke → energiereicheres, blaueres Licht. Blaue LEDs aus Galliumnitrid waren jahrzehntelang das
+    fehlende Stück – mit ihnen wurde weißes LED-Licht möglich (Nobelpreis 2014, Akasaki, Amano, Nakamura). Eine
+    weiße LED ist meist eine blaue LED mit gelbem Leuchtstoff.
+
+    **Solarzelle:** Ein Photon hebt ein Elektron über die Bandlücke, das elektrische Feld am pn-Übergang trennt
+    Elektron und Loch – es fließt Strom. Silizium-Module erreichen heute rund 20–23 % Wirkungsgrad.
+
+    **Logik aus Transistoren:** In **CMOS** sitzen immer zwei Transistoren-Sorten gegeneinander (n und p), so dass
+    im Ruhezustand fast kein Strom fließt. Aus vier Transistoren baut man ein NAND-Gatter – und aus NAND-Gattern
+    lässt sich jede Logik bauen, bis zum Prozessor.
+
+    **Missverständnisse:**
+
+    - „3-nm-Prozess“ heißt nicht, dass ein Transistor 3 nm groß ist. Die Zahl ist seit Jahren ein
+      Marketing-Name für eine Technologiegeneration; die tatsächlichen Strukturen sind deutlich größer.
+    - „Löcher“ sind keine Teilchen, sondern fehlende Elektronen – rechnen lässt sich mit ihnen aber, als wären es
+      positive Teilchen.
+  - |
+    **Geschichte:** Der erste Transistor entstand 1947 bei Bell Labs (Bardeen, Brattain, Shockley, Nobelpreis 1956)
+    – ein Germanium-Klotz mit Golddrähten. **Moores Gesetz** (1965): Die Zahl der Transistoren pro Chip verdoppelt
+    sich etwa alle zwei Jahre. Das hielt erstaunlich lange; heute wird es langsamer und teurer.
+
+    **An der Grenze:** Bei wenigen Nanometern Isolierschicht **tunneln** Elektronen durch das Gate (siehe
+    Quantenmechanik) – Leckstrom und Wärme. Antworten der Industrie: FinFET (der Kanal als stehende Finne, das
+    Gate umgreift ihn von drei Seiten), jetzt **Gate-All-Around** (das Gate umschließt den Kanal ganz), dazu
+    gestapelte Chips (*Chiplets*, 3D-Stacking). Belichtet wird mit **EUV-Licht** (13,5 nm Wellenlänge), erzeugt
+    aus Zinntröpfchen, die mit Laserpulsen zu Plasma geschossen werden – zehntausende Male pro Sekunde.
+
+    **Im Homelab:** CPU und RAM (DRAM: ein Transistor und ein Kondensator pro Bit, muss ständig aufgefrischt
+    werden), die SSD (Flash: Ladung in einer isolierten Schicht, geschrieben per Tunneleffekt – deshalb nutzt
+    sie sich ab), Netzteile mit **Galliumnitrid**-Transistoren (kleiner und kühler als Silizium), dazu die LEDs am
+    Switch.
+
+    **Neue Materialien:** Siliziumkarbid in E-Auto-Wechselrichtern, 2D-Materialien wie Graphen und
+    Molybdändisulfid als mögliche Kanäle der Zukunft.
+
+steps:
+  - type: explain
+    title: Zwischen Kupfer und Glas
+    body: |
+      Kupfer leitet Strom, Glas nicht. **Halbleiter** wie Silizium liegen dazwischen – und das Entscheidende:
+      Man kann einstellen, ob und wie gut sie leiten. Genau das macht sie zum Grundstoff jeder Elektronik.
+
+      Der Grund steckt im **Bändermodell**: In einem Festkörper dürfen Elektronen nur in bestimmten
+      Energiebereichen sitzen. Bei Metallen ist das oberste Band halb besetzt, Elektronen wandern frei. Bei
+      Isolatoren klafft eine große **Bandlücke**. Bei Halbleitern ist diese Lücke klein – Silizium: 1,1 eV, Glas
+      rund 9 eV –, sodass Wärme oder Licht einige Elektronen hinüberheben.
+
+      Der zweite Trick heißt **Dotieren**: Man mischt winzige Mengen Fremdatome ins Silizium (vier
+      Außenelektronen).
+
+      - **n-dotiert** mit Phosphor (fünf Außenelektronen): ein Elektron übrig, das frei wandert.
+      - **p-dotiert** mit Bor (drei Außenelektronen): ein **Loch**, das sich wie eine positive Ladung bewegt.
+
+  - type: explain
+    title: Ein Transistor schaltet
+    body: Achte auf das Gate – nur wenn dort Spannung anliegt, gibt es einen Weg für die Elektronen.
+    anim: transistor
+
+  - type: choice
+    id: semiconductor
+    question: Was unterscheidet einen Halbleiter von Metall und Isolator?
+    options:
+      - eine kleine Bandlücke – Wärme, Licht oder Dotieren machen ihn leitfähig
+      - Er leitet genau halb so gut wie Kupfer.
+      - Er leitet nur Gleichstrom.
+      - Er besteht zur Hälfte aus Metall.
+    answer: eine kleine Bandlücke – Wärme, Licht oder Dotieren machen ihn leitfähig
+    explain: Silizium hat 1,1 eV Bandlücke, Glas rund 9 eV. Metalle haben gar keine.
+
+  - type: match
+    id: match-doping
+    question: Was gehört zusammen?
+    pairs:
+      - ['n-Dotierung', 'Phosphor – ein Elektron zu viel']
+      - ['p-Dotierung', 'Bor – ein Loch']
+      - ['Diode', 'lässt Strom nur in eine Richtung durch']
+      - ['Transistor', 'schaltet Strom mit einer Spannung am Gate']
+
+  - type: explain
+    title: Der pn-Übergang – Diode, LED, Solarzelle
+    body: |
+      Legt man n- und p-dotiertes Silizium aneinander, wandern Elektronen in die Löcher und es entsteht eine
+      ladungsfreie **Sperrschicht**. Je nachdem, wie man die Spannung anlegt, wird sie abgebaut (Strom fließt)
+      oder breiter (kein Strom). Fertig ist die **Diode**, eine Einbahnstraße für Strom.
+
+      Derselbe Übergang kann noch mehr:
+
+      - **LED:** Fällt ein Elektron in ein Loch, wird die Energie der Bandlücke als **Photon** frei. Größere
+        Bandlücke heißt energiereicheres, blaueres Licht. Blaue LEDs aus Galliumnitrid fehlten jahrzehntelang –
+        erst mit ihnen wurde weißes LED-Licht möglich (Nobelpreis 2014). Eine weiße LED ist meist eine blaue mit
+        gelbem Leuchtstoff.
+      - **Solarzelle:** derselbe Vorgang rückwärts. Ein Photon hebt ein Elektron über die Bandlücke, das Feld am
+        Übergang trennt Elektron und Loch – es fließt Strom.
+
+      Und der **Transistor**: Zwei n-Gebiete (Source und Drain) mit p dazwischen. Spannung am isolierten
+      **Gate** zieht Elektronen an die Oberfläche und öffnet einen leitenden Kanal. Gate an = 1, Gate aus = 0.
+      In **CMOS** arbeiten immer zwei Sorten gegeneinander, sodass im Ruhezustand fast kein Strom fließt; aus
+      vier Transistoren wird ein NAND-Gatter, und daraus lässt sich jede Logik bauen.
+
+  - type: choice
+    id: led-color
+    question: Wovon hängt die Farbe einer LED ab?
+    options:
+      - von der Bandlücke des Halbleiters – größere Lücke, blaueres Licht
+      - von der Farbe des Plastikgehäuses
+      - von der angelegten Stromstärke
+      - von der Temperatur der LED
+    answer: von der Bandlücke des Halbleiters – größere Lücke, blaueres Licht
+    explain: Jedes Photon trägt genau die Energie der Bandlücke. Blaue LEDs (Galliumnitrid) brachten 2014 den Nobelpreis – und weißes LED-Licht.
+
+  - type: choice
+    id: solar
+    question: Wie hängen LED und Solarzelle zusammen?
+    options:
+      - Die Solarzelle ist eine LED rückwärts – Licht erzeugt am pn-Übergang Strom.
+      - Gar nicht, Solarzellen enthalten keine Halbleiter.
+      - Eine Solarzelle ist eine LED, die nachts leuchtet.
+      - Beide speichern Strom.
+    answer: Die Solarzelle ist eine LED rückwärts – Licht erzeugt am pn-Übergang Strom.
+    explain: Ein Photon hebt ein Elektron über die Bandlücke, das Feld am pn-Übergang trennt Elektron und Loch.
+
+  - type: order
+    id: order-chip
+    question: Bring die Schritte vom Rohstoff zum Prozessor in die richtige Reihenfolge.
+    items:
+      - Quarzsand zu Reinstsilizium schmelzen und als Kristall ziehen
+      - Kristall in hauchdünne Wafer sägen und polieren
+      - Strukturen mit Licht belichten, ätzen und dotieren – viele Male übereinander
+      - Wafer in einzelne Chips schneiden und ins Gehäuse setzen
+
+  - type: number
+    id: bits
+    question: Ein Kibibyte (KiB) sind 1024 Byte, ein Byte hat 8 Bit. Wie viele Speicherzellen (je 1 Bit) braucht 1 KiB DRAM?
+    answer: 8192
+    hint: $1024 \cdot 8$
+    explain: 8192 Bit – jedes aus einem Transistor und einem winzigen Kondensator. Ein 32-GB-Riegel hat rund 275 Milliarden davon.
+
+  - type: explain
+    title: Vom Sand zum Chip
+    body: |
+      Aus Quarzsand wird hochreines Silizium, daraus ein Einkristall, der in hauchdünne **Wafer** gesägt wird.
+      Darauf entstehen die Strukturen Schicht für Schicht: belichten, ätzen, dotieren – dutzendfach übereinander.
+      Belichtet wird heute mit **EUV-Licht** (13,5 nm), das aus Zinntröpfchen erzeugt wird, die zehntausende Male
+      pro Sekunde von Laserpulsen zu Plasma geschossen werden.
+
+      **Moores Gesetz** (1965) besagt, dass sich die Zahl der Transistoren pro Chip etwa alle zwei Jahre
+      verdoppelt. Das hielt erstaunlich lange, wird inzwischen aber langsamer und teurer – unter anderem, weil
+      Elektronen durch zu dünne Isolierschichten **tunneln** (siehe Quantenmechanik) und der Chip heiß wird.
+      Die Antworten der Industrie: FinFET, Gate-All-Around, gestapelte Chiplets.
+
+      Übrigens: Eine Prozessbezeichnung wie „3 nm“ ist längst ein **Marketing-Name** für eine
+      Technologiegeneration, keine gemessene Strukturbreite. Ein Siliziumatom misst rund 0,2 nm.
+
+  - type: choice
+    id: nm
+    question: Ein Chip wird im „3-nm-Prozess“ gefertigt. Was heißt das?
+    options:
+      - Es ist ein Marketing-Name für eine Technologiegeneration – die Strukturen sind deutlich größer als 3 nm.
+      - Jeder Transistor ist genau 3 nm breit.
+      - Die Leiterbahnen sind 3 nm voneinander entfernt.
+      - Der Chip ist 3 nm dick.
+    answer: Es ist ein Marketing-Name für eine Technologiegeneration – die Strukturen sind deutlich größer als 3 nm.
+    explain: Früher entsprach die Zahl der Gate-Länge, seit etwa 2010 nicht mehr. Ein Siliziumatom misst rund 0,2 nm.
+
+  - type: choice
+    id: ssd-wear
+    question: Warum nutzt sich eine SSD mit der Zeit ab?
+    options:
+      - Beim Schreiben tunneln Elektronen durch eine Isolierschicht und beschädigen sie nach und nach.
+      - Weil sich darin eine Scheibe dreht, die verschleißt.
+      - Weil die Daten nach einigen Jahren verdunsten.
+      - Das tut sie nicht – SSDs halten ewig.
+    answer: Beim Schreiben tunneln Elektronen durch eine Isolierschicht und beschädigen sie nach und nach.
+    explain: Deshalb geben Hersteller die Haltbarkeit in TBW (geschriebene Terabytes) an. `smartctl -a` zeigt den Verschleiß.
+
+  - type: cloze
+    id: cloze-moore
+    text: Dass sich die Zahl der Transistoren pro Chip etwa alle zwei Jahre verdoppelt, heißt nach Gordon Moore das ___ Gesetz.
+    options: [Mooresche, Ohmsche, Boolesche, Carnotsche]
+    answer: Mooresche
+    hint: Adjektiv aus dem Namen Moore.
+    explain: Aufgestellt 1965 vom späteren Intel-Mitgründer. Heute verlangsamt es sich – die Physik setzt Grenzen.

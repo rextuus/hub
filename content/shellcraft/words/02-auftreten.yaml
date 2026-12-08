@@ -62,6 +62,20 @@ levels:
       larmoyant“ heißt: zu viel Tränendrüse.
 
 steps:
+  - type: explain
+    title: Vier Wörter fürs Auftreten
+    body: |
+      Diese vier beschreiben, **wie sich jemand gibt** – alle vier sind Urteile, keine neutralen Beobachtungen:
+
+      - **ostentativ** – demonstrativ zur Schau gestellt, damit es alle sehen. *„Er gähnte ostentativ, als sie
+        zum dritten Mal vom Urlaub anfing.“* Von lateinisch *ostentare*, zur Schau stellen.
+      - **prätentiös** – anmaßend, will mehr sein, als es ist. *Ein Lokal, das Pommes „Kartoffelvariation“
+        nennt.* Vom französischen *prétention*, der Anspruch.
+      - **affektiert** – gekünstelt, geziert, wie gespielt. *„Ihr affektiertes Lachen ging allen auf die
+        Nerven.“*
+      - **jovial** – betont kumpelhaft-freundlich, aber von oben herab. *„Der Chef klopfte ihm jovial auf die
+        Schulter.“* Nach dem Planeten Jupiter, unter dem angeblich heitere Menschen geboren werden. Heikel:
+        Jovial kann nur sein, wer sich über dem anderen sieht.
   - type: match
     id: match-a
     question: Was gehört zusammen?
@@ -93,6 +107,19 @@ steps:
     answer: Sie gilt als integre Politikerin – Geschenke von Lobbyisten lehnt sie ab.
     explain: '*integer* = rechtschaffen, unbestechlich. Gebeugt: *integre*, *integrer*. (Und ja – der Datentyp heißt so, weil eine ganze Zahl „unversehrt“ ist, ohne Bruchteil.)'
 
+  - type: explain
+    title: Vier Wörter für den Charakter
+    body: |
+      Die zweite Hälfte beschreibt, **wie jemand ist** – und hier steckt das einzige echte Lob des Pakets drin:
+
+      - **phlegmatisch** – träge, kaum aus der Ruhe zu bringen. Von griechisch *phlegma*, Schleim: Nach der
+        alten Temperamentenlehre machte zu viel davon träge. Beim Kater liebevoll, beim Kollegen ein Vorwurf.
+      - **opportunistisch** – dreht sich immer dorthin, wo der eigene Vorteil liegt. **Nicht verwechseln** mit
+        *opportun* (= gerade angebracht), das im Paket „Arbeit und Alltag“ vorkommt.
+      - **integer** – rechtschaffen, unbestechlich. *„Eine integre Richterin.“* Von lateinisch *integer*,
+        unversehrt. Beim Beugen fällt das zweite e weg: integ**re**, integ**rer**.
+      - **larmoyant** – weinerlich, rührselig. Vom französischen *larme*, die Träne. Sagt man oft über Filme,
+        Reden und Texte: „Der Film ist mir zu larmoyant.“
   - type: match
     id: match-b
     question: Was gehört zusammen?
@@ -113,55 +140,71 @@ steps:
     answer: der Chef, der dem Azubi auf die Schulter klopft
     explain: '*Jovial* ist Freundlichkeit **von oben herab** – leutselig, gönnerhaft. Von unten nach oben wirkt dieselbe Geste frech.'
 
+  - type: explain
+    title: Und jetzt in echten Sätzen
+    body: |
+      Jetzt fehlt in jedem Satz eines der Wörter. Zwei Dinge helfen beim Auswählen:
+
+      - Fast alle acht Wörter sind **Adjektive** – sie beschreiben einen Menschen oder sein Verhalten.
+      - Frag dich, ob das Wort etwas **Positives** meint. Nur *integer* ist eindeutig Lob, *phlegmatisch* je
+        nach Zusammenhang. Alles andere ist Kritik.
   - type: cloze
     id: cloze-ostentativ
     text: Als der Kollege zum dritten Mal von seinem Segelboot anfing, schaute sie ___ auf die Uhr.
-    answer: [ostentativ, demonstrativ]
+    options: [ostentativ, affektiert, jovial, larmoyant]
+    answer: ostentativ
     hint: So, dass es alle sehen sollen – lateinisch *ostentare*.
     explain: '*ostentativ* (oder *demonstrativ*) – absichtlich zur Schau gestellt.'
 
   - type: cloze
     id: cloze-opportunistisch
     text: Gestern war er noch gegen die Reform, heute – wo der Chef dafür ist – plötzlich dafür. Ziemlich ___.
-    answer: [opportunistisch]
+    options: [opportunistisch, integer, phlegmatisch, larmoyant]
+    answer: opportunistisch
     hint: Der eigene Vorteil bestimmt die Meinung – beginnt mit „o“.
     explain: '*opportunistisch* – nicht zu verwechseln mit *opportun* (angebracht).'
 
   - type: cloze
     id: cloze-larmoyant
     text: Seine Abschiedsrede war so ___, dass am Ende nicht nur er, sondern auch der Hausmeister weinte.
-    answer: [larmoyant]
+    options: [larmoyant, jovial, ostentativ, integer]
+    answer: larmoyant
     hint: Französisch *larme* – die Träne.
     explain: '*larmoyant* – weinerlich, rührselig.'
 
   - type: cloze
     id: cloze-affektiert
     text: Sie spricht so ___ – mit abgespreiztem kleinem Finger und künstlichem „Ach, wie entzückend!“.
-    answer: [affektiert]
+    options: [affektiert, phlegmatisch, integer, opportunistisch]
+    answer: affektiert
     hint: Gekünstelt, nicht natürlich – beginnt mit „a“.
     explain: '*affektiert* – gekünstelt, geziert.'
 
   - type: cloze
     id: cloze-praetentioes
     text: Ein Lokal, das Pommes „Kartoffelvariation an Tomatenessenz“ nennt, ist ziemlich ___.
-    answer: [prätentiös, praetentiös, praetentioes]
+    options: [prätentiös, jovial, phlegmatisch, larmoyant]
+    answer: prätentiös
     hint: Will mehr sein, als es ist – beginnt mit „pr“.
     explain: '*prätentiös* – anmaßend, gewollt bedeutend.'
 
-  - type: write
-    id: write-ostentativ
-    task: |
-      Ein Kollege fährt mit seinem neuen Sportwagen dreimal langsam am Bürofenster vorbei. Kommentiere das in
-      einem Satz – mit **ostentativ**.
-    use: [ostentativ]
-    solution: Dreimal im Schritttempo am Fenster vorbei – ostentativer kann man seinen Sportwagen kaum vorführen.
-    hint: '„Er fuhr ostentativ …“ oder „ostentativer geht es nicht“.'
-
-  - type: write
-    id: write-phlegmatisch
-    task: |
-      Beschreibe einen Kater, der den ganzen Tag auf der Heizung liegt und sich nicht einmal für den Staubsauger
-      interessiert – mit **phlegmatisch**.
-    use: [phlegma]
-    solution: Unser Kater ist so phlegmatisch, dass er beim Staubsaugen nur ein Auge öffnet und weiterschläft.
-    hint: Auch *Phlegmatiker* oder *Phlegma* zählen.
+  - type: choice
+    id: ostentativ-auto
+    question: Ein Kollege fährt mit seinem neuen Sportwagen dreimal langsam am Bürofenster vorbei. Welcher Satz benutzt **ostentativ** richtig?
+    options:
+      - Dreimal im Schritttempo am Fenster vorbei – ostentativer kann man einen Wagen kaum vorführen.
+      - Er parkte ostentativ in der Tiefgarage, wo ihn niemand sehen konnte.
+      - Der Wagen ist ostentativ, also besonders sparsam im Verbrauch.
+      - Ostentativ heißt hier, dass ihm der Wagen peinlich war.
+    answer: Dreimal im Schritttempo am Fenster vorbei – ostentativer kann man einen Wagen kaum vorführen.
+    explain: '*ostentativ* heißt **zur Schau gestellt** – es braucht immer Publikum.'
+  - type: choice
+    id: phlegmatisch-kater
+    question: Dein Kater ist ausgesprochen **phlegmatisch**. Woran merkst du das?
+    options:
+      - Beim Staubsaugen öffnet er ein Auge und schläft weiter.
+      - Er springt beim kleinsten Geräusch vom Sofa.
+      - Er faucht jeden Besucher an.
+      - Er bringt jeden Morgen stolz eine Maus mit.
+    answer: Beim Staubsaugen öffnet er ein Auge und schläft weiter.
+    explain: '*phlegmatisch* – schwer aus der Ruhe zu bringen. Wer bei jedem Geräusch hochschreckt, ist das Gegenteil.'

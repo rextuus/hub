@@ -47,6 +47,17 @@ Datei darf also umnummeriert werden.
 > `<lektion>.<aufgaben-id>`. Texte, Optionen und Regeln darf man jederzeit ändern. Eine gelöschte Aufgabe verschwindet
 > einfach aus der Wiederholung.
 
+## Erst erklären, dann fragen
+
+Eine Lektion ist eine **Lern-Strecke**, keine Fragenliste (entschieden 08.12.2026): Nach den vier Erklär-Stufen
+kommen **mindestens zwei bis drei `explain`-Schritte**, bevor die erste Aufgabe auftaucht, und zwischen den
+Aufgabenblöcken steht wieder eine Erklärung. Faustregel: Alles, was eine Aufgabe abfragt, stand vorher in einem
+Erklärschritt – die Aufgabe prüft, ob es sitzt, sie bringt nichts Neues.
+
+Ein `explain`-Schritt darf ruhig lang sein (Beispiel aus dem Alltag, Herkunft eines Begriffs, eine Formel, eine
+Animation). Die vier Stufen oben bleiben die *Zusammenfassung* des Themas in vier Tiefen, die Strecke darunter
+führt Schritt für Schritt hindurch.
+
 ## Schritt-Typen
 
 Gemeinsam für alle Aufgaben: `id` (kurz, `a-z0-9-`, eindeutig in der Lektion), optional `hint` (wird nach dem
@@ -303,40 +314,27 @@ An `explain` und `choice`: `anim: light-clock` bindet eine fertige Szene aus
 
 Ein Paket = eine Lektion mit **acht Wörtern** (`content/shellcraft/words/NN-thema.yaml`). Die vier Stufen:
 1 Alltagssprache, 2 Wortart + Beispielsatz, 3 Herkunft/Wortfamilie/Verwechslungsgefahr, 4 Ton und Feinheiten.
-Bewährter Aufbau: `match` (vier Wörter) → `choice` → `match` (die anderen vier) → `choice` → je ein `cloze` pro
-Wort → zwei `write`. Das Popup nimmt neue Wörter zuerst über `choice`/`match`, deshalb sollte jedes Wort in einer
-davon vorkommen.
+Bewährter Aufbau: `explain` (vier Wörter mit Bedeutung, Beispielsatz und Herkunft) → `match` → `choice` →
+`explain` (die anderen vier) → `match` → `choice` → `explain` („und jetzt in echten Sätzen“) → je ein `cloze`
+pro Wort → zwei `choice` mit ganzen Sätzen. Das Popup nimmt neue Wörter zuerst über `choice`/`match`, deshalb
+sollte jedes Wort in einer davon vorkommen.
 
-### cloze – Lückentext
+### cloze – Lückentext zum Auswählen
 
 ```yaml
 - type: cloze
   id: cloze-diffamieren
   text: Wer einen Kollegen mit erfundenen Geschichten im ganzen Büro ___, muss mit einer Abmahnung rechnen.
-  answer: [diffamiert]           # akzeptierte Formen (auch Synonyme); die erste ist die Lösung
-  hint: Jemanden schlechtmachen – beginnt mit „d“.
+  options: [diffamiert, insinuiert, relativiert, kolportiert]   # 2–6, mit der Lösung
+  answer: diffamiert
+  hint: Jemanden schlechtmachen, seinen Ruf ruinieren.
   explain: '*diffamieren* – hier in der 3. Person.'
 ```
 
-Genau eine Lücke (`___`, drei oder mehr Unterstriche). Groß-/Kleinschreibung, Leerzeichen und Satzzeichen am Rand
-sind egal, die **Form** zählt (Zeit, Person, Endung). Umlaute ggf. als Variante mitgeben (`prätentiös`,
-`praetentiös`). `validate` meldet, wenn die Lösung schon im Satz steht.
-
-### write – selbst formulieren
-
-```yaml
-- type: write
-  id: write-diffamieren
-  task: Jemand hat herumerzählt, du hättest kleine Eier. Antworte souverän – mit **diffamieren**.
-  use: [diffamier]               # Wortstämme; einer muss vorkommen (auch in Zusammensetzungen, groß/klein egal)
-  min_words: 5                   # optional, Standard 5
-  solution: Wer mich so plump diffamieren muss, hat offenbar Angst vor meiner Größe.   # Musterantwort
-  hint: …
-```
-
-Geprüft wird nur das Handwerk (Wort benutzt, ganzer Satz); nach dem Prüfen zeigt die Rückmeldung die
-Musterantwort zum Vergleich. Den Stamm kurz genug wählen, dass alle Formen passen (`kolportier` für kolportieren,
-kolportiert; `nonchalan` für nonchalant und Nonchalance). `validate` prüft, ob die Musterantwort selbst besteht.
+Genau eine Lücke (`___`, drei oder mehr Unterstriche). Gespielt wird wie `choice` – **getippt wird nichts**
+(entschieden 08.12.2026), die Antwortkarten stehen unter dem Satz, Tasten 1–4 wählen aus. Die Ablenker stehen
+am besten in derselben grammatischen Form wie die Lösung, sonst verrät die Grammatik die Antwort. `validate`
+meldet, wenn die Lösung schon im Satz steht.
 
 ## Prüfregeln
 

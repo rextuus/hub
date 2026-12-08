@@ -2219,7 +2219,7 @@ body.sc-page {
     &__ex { color: $sc-ink-2; font-family: $sc-sans; font-style: italic; }
 }
 
-// Lückentext (cloze)
+// Lückentext (cloze): Satz mit Lücke, darunter die Antwortkarten
 .sc-eyebrow-q { margin: 0; color: $sc-muted; font-size: 0.9rem; }
 .sc-cloze {
     padding: 22px 24px;
@@ -2228,54 +2228,22 @@ body.sc-page {
     background: $sc-bg-deep;
     transition: border-color 0.2s, background 0.2s;
 
-    &__text { margin: 0; font-size: 1.3rem; line-height: 1.9; color: $sc-ink; }
-    &__input {
-        max-width: 100%;
+    &__text { margin: 0; font-size: 1.25rem; line-height: 1.9; color: $sc-ink; }
+    &__gap {
+        display: inline-block;
+        min-width: 7ch;
         margin: 0 4px;
-        padding: 0 4px;
-        border: 0;
-        border-bottom: 2px solid rgba($sc-ink, 0.35);
-        outline: 0;
-        background: transparent;
-        color: $sc-ink;
-        font: inherit;
+        padding: 0 8px;
+        border-bottom: 2px solid rgba($sc-ink, 0.3);
+        color: $sc-muted;
         font-weight: 600;
         text-align: center;
-        caret-color: $sc-green;
-        &:focus { border-bottom-color: $sc-ink; }
+        &.is-filled { color: $sc-ink; border-bottom-color: $sc-ink; }
     }
-    &.is-right { border-color: rgba($sc-green, 0.6); background: rgba($sc-green, 0.06); .sc-cloze__input { border-bottom-color: $sc-green; color: $sc-green; } }
-    &.is-wrong { border-color: rgba($sc-red, 0.6); background: rgba($sc-red, 0.05); .sc-cloze__input { border-bottom-color: $sc-red; } }
+    &.is-right { border-color: rgba($sc-green, 0.6); background: rgba($sc-green, 0.06); .sc-cloze__gap { color: $sc-green; border-bottom-color: $sc-green; } }
+    &.is-wrong { border-color: rgba($sc-red, 0.6); background: rgba($sc-red, 0.05); .sc-cloze__gap { color: $sc-red; border-bottom-color: $sc-red; } }
 }
 
-// Selbst formulieren (write)
-.sc-write {
-    border: 1px solid $sc-line-2;
-    border-radius: 14px;
-    background: $sc-bg-deep;
-    transition: border-color 0.2s, background 0.2s;
-
-    &__text {
-        display: block;
-        width: 100%;
-        min-height: 96px;
-        padding: 16px 20px;
-        box-sizing: border-box;
-        border: 0;
-        outline: 0;
-        resize: vertical;
-        background: transparent;
-        color: $sc-ink;
-        font: inherit;
-        font-size: 1.1rem;
-        line-height: 1.55;
-        caret-color: $sc-green;
-        &::placeholder { color: #4a4b50; }
-    }
-    &:focus-within { border-color: rgba($sc-ink, 0.35); }
-    &.is-right { border-color: rgba($sc-green, 0.6); background: rgba($sc-green, 0.06); }
-    &.is-wrong { border-color: rgba($sc-red, 0.6); background: rgba($sc-red, 0.05); }
-}
 .sc-player--sprache .sc-option__label { font-family: $sc-sans; font-weight: 500; }
 
 .sc-modhead__action { margin-top: 14px; }
@@ -2378,7 +2346,7 @@ $sc-hig: #c9b27a;  // Higgs
     svg { display: block; width: 100%; height: auto; max-height: 300px; overflow: visible; }
     figcaption { margin-top: 12px; color: $sc-ink-2; font-size: 0.9rem; line-height: 1.5; b { color: $sc-ink; } }
 
-    &__label { fill: $sc-ink; font-family: $sc-sans; font-size: 13px; font-weight: 600; text-anchor: middle; }
+    &__label { fill: $sc-ink; font-family: $sc-sans; font-size: 12px; font-weight: 600; text-anchor: middle; }
     &__tiny { fill: $sc-muted; font-family: $sc-sans; font-size: 10px; text-anchor: middle; }
     &__micro { fill: $sc-bg; font-family: $sc-sans; font-size: 6.5px; font-weight: 700; text-anchor: middle; }
     &__orbit { fill: none; stroke: $sc-line-2; stroke-dasharray: 3 4; }
@@ -2533,9 +2501,85 @@ $sc-hig: #c9b27a;  // Higgs
     &__ends { display: flex; justify-content: space-between; margin-top: 30px; color: $sc-muted; font-size: 0.75rem; }
 }
 
+// Doppelspalt
+.sc-sci {
+    &__wave { fill: none; stroke: rgba($sc-amber, 0.5); }
+    &__barrier { stroke: $sc-ink-2; stroke-width: 4; }
+    &__screen { stroke: $sc-line-2; stroke-width: 3; }
+    &__hit { fill: $sc-bos; }
+    &__box { fill: rgba($sc-bos, 0.04); stroke: $sc-line-2; }
+    &__wall { stroke: $sc-ink-2; stroke-width: 3; }
+    &__gas { fill: #d48a84; }
+    &__substrate { fill: rgba(#d48a84, 0.08); stroke: $sc-line-2; }
+    &__ndope { fill: rgba($sc-bos, 0.18); stroke: rgba($sc-bos, 0.5); }
+    &__channel { fill: rgba($sc-bos, 0.55); }
+    &__oxide { fill: #3a3c42; }
+    &__gate { fill: #2a2b30; stroke: $sc-muted; }
+    &__strand { stroke: $sc-ink-2; stroke-width: 2.5; }
+    &__rung { stroke: #4a4b50; stroke-width: 2; }
+    &__target { fill: rgba($sc-lep, 0.18); stroke: rgba($sc-lep, 0.6); }
+    &__pam { fill: rgba($sc-hig, 0.2); stroke: rgba($sc-hig, 0.7); }
+    &__cas { fill: rgba($sc-q1, 0.3); stroke: $sc-q1; }
+    &__guide { fill: none; stroke: $sc-lep; stroke-width: 2; }
+    &__cell { fill: rgba(#d48a84, 0.05); stroke: rgba(#d48a84, 0.5); stroke-width: 2; }
+    &__nucleus { fill: rgba($sc-q1, 0.12); stroke: rgba($sc-q1, 0.5); }
+    &__lnp { fill: rgba($sc-hig, 0.2); stroke: $sc-hig; }
+    &__rna { fill: none; stroke: $sc-lep; stroke-width: 2; stroke-linecap: round; }
+    &__ribo { fill: rgba($sc-bos, 0.45); stroke: $sc-bos; }
+    &__aa { fill: $sc-hig; }
+    &__spike { stroke: #d48a84; stroke-width: 2.5; }
+    &__spike-head { fill: #d48a84; }
+    &__ab { fill: none; stroke: $sc-bos; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+}
+.sc-sci-shot { animation: sc-sci-shot 0.9s linear infinite; }
+@keyframes sc-sci-shot { from { transform: none; opacity: 1; } 90% { opacity: 1; } to { transform: translateX(108px); opacity: 0; } }
+.sc-sci-ripple { transform-box: fill-box; transform-origin: center; animation: sc-sci-ripple 2.4s linear infinite; }
+@keyframes sc-sci-ripple { from { transform: scale(1); opacity: 0.9; } to { transform: scale(12); opacity: 0; } }
+.sc-sci-hit { opacity: 0; animation: sc-sci-hit 9s linear infinite; }
+@keyframes sc-sci-hit { 0% { opacity: 0; } 1%, 90% { opacity: 1; } 100% { opacity: 0; } }
+// Entropie
+.sc-sci-wall { animation: sc-sci-wall 6s infinite; }
+@keyframes sc-sci-wall { 0%, 25% { opacity: 1; } 30%, 95% { opacity: 0; } 100% { opacity: 1; } }
+.sc-sci-spread { animation: sc-sci-spread 6s ease-out infinite; }
+@keyframes sc-sci-spread { 0%, 30% { transform: none; opacity: 1; } 75%, 93% { transform: translate(var(--dx), var(--dy)); opacity: 1; } 97% { transform: translate(var(--dx), var(--dy)); opacity: 0; } 100% { transform: none; opacity: 0; } }
+.sc-sci--entropy .sc-sci-out { animation: sc-sci-out2 6s infinite; }
+.sc-sci--entropy .sc-sci-in { animation: sc-sci-in2 6s infinite; }
+@keyframes sc-sci-out2 { 0%, 35% { opacity: 1; } 45%, 93% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes sc-sci-in2 { 0%, 35% { opacity: 0; } 45%, 93% { opacity: 1; } 100% { opacity: 0; } }
+// Transistor
+.sc-sci-gate { animation: sc-sci-gate 4s infinite; }
+@keyframes sc-sci-gate { 0%, 50% { fill: #2a2b30; } 55%, 95% { fill: rgba($sc-amber, 0.45); } 100% { fill: #2a2b30; } }
+.sc-sci-chan, .sc-sci-onoff { animation: sc-sci-onoff 4s infinite; }
+@keyframes sc-sci-onoff { 0%, 52% { opacity: 0; } 58%, 94% { opacity: 1; } 100% { opacity: 0; } }
+.sc-sci-flow { animation: sc-sci-flow 2s linear infinite; }
+@keyframes sc-sci-flow { from { transform: none; } to { transform: translateX(210px); } }
+// CRISPR
+.sc-sci-scan { animation: sc-sci-scan 7s ease-in-out infinite; }
+@keyframes sc-sci-scan { 0% { transform: none; opacity: 0; } 5% { opacity: 1; } 45%, 88% { transform: translateX(165px); opacity: 1; } 95%, 100% { transform: translateX(165px); opacity: 0; } }
+.sc-sci-left { animation: sc-sci-split-l 7s ease-in-out infinite; }
+.sc-sci-right { animation: sc-sci-split-r 7s ease-in-out infinite; }
+@keyframes sc-sci-split-l { 0%, 55% { transform: none; } 62%, 80% { transform: translateX(-9px); } 90%, 100% { transform: none; } }
+@keyframes sc-sci-split-r { 0%, 55% { transform: none; } 62%, 80% { transform: translateX(9px); } 90%, 100% { transform: none; } }
+.sc-sci-snip { animation: sc-sci-snip 7s infinite; }
+@keyframes sc-sci-snip { 0%, 55% { opacity: 0; } 60%, 90% { opacity: 1; } 100% { opacity: 0; } }
+// mRNA
+.sc-sci-lnp { animation: sc-sci-lnp 8s ease-in-out infinite; }
+@keyframes sc-sci-lnp { 0% { transform: none; opacity: 1; } 20% { transform: translate(120px, 10px); opacity: 1; } 27%, 100% { transform: translate(120px, 10px); opacity: 0; } }
+.sc-sci-release { animation: sc-sci-release 8s infinite; }
+@keyframes sc-sci-release { 0%, 22% { opacity: 0; } 28%, 94% { opacity: 1; } 100% { opacity: 0; } }
+.sc-sci-ribo { animation: sc-sci-ribo 8s linear infinite; }
+@keyframes sc-sci-ribo { 0%, 28% { transform: none; opacity: 0; } 32% { transform: none; opacity: 1; } 56%, 94% { transform: translateX(60px); opacity: 1; } 100% { transform: translateX(60px); opacity: 0; } }
+.sc-sci-aa { opacity: 0; animation: sc-sci-aa 8s infinite; animation-delay: calc(var(--n) * 0.45s); }
+@keyframes sc-sci-aa { 0%, 34% { opacity: 0; } 37%, 88% { opacity: 1; } 92%, 100% { opacity: 0; } }
+.sc-sci-spike { transform-box: fill-box; transform-origin: bottom; animation: sc-sci-spike 8s infinite; }
+@keyframes sc-sci-spike { 0%, 58% { transform: scaleY(0); opacity: 0; } 64%, 94% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+.sc-sci-ab { animation: sc-sci-ab 8s ease-in-out infinite; }
+@keyframes sc-sci-ab { 0%, 68% { transform: translate(30px, -10px); opacity: 0; } 74% { transform: translate(30px, -10px); opacity: 1; } 86%, 94% { transform: translate(-78px, -18px); opacity: 1; } 100% { transform: translate(-78px, -18px); opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
     .sc-sci *, .sc-sm__cell, .sc-ph__mark { animation: none !important; }
-    .sc-sci-in, .sc-sci-emit-a, .sc-sci-emit-b { opacity: 0; }
+    .sc-sci-in, .sc-sci-emit-a, .sc-sci-emit-b, .sc-sci-snip { opacity: 0; }
+    .sc-sci-hit, .sc-sci-release, .sc-sci-aa { opacity: 1; }
 }
 
 // Kachel-Szenen Physik (Atom) und Chemie (Becherglas)

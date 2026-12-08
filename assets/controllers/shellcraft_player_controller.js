@@ -47,16 +47,6 @@ export default class extends Controller {
         input.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
-    /** write: Enter prüft, Umschalt+Enter macht eine neue Zeile. */
-    submitOnEnter(event) {
-        if (event.key !== 'Enter' || event.shiftKey || event.isComposing) {
-            return;
-        }
-        event.preventDefault();
-        event.target.dispatchEvent(new Event('input', { bubbles: true }));
-        event.target.form?.requestSubmit();
-    }
-
     history(event) {
         if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') {
             return;

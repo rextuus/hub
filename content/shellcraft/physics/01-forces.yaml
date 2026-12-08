@@ -67,6 +67,27 @@ levels:
 
 steps:
   - type: explain
+    title: Vier Kräfte – und sonst nichts
+    body: |
+      Alles, was im Universum geschieht, geht auf **vier Grundkräfte** zurück. Ein fallender Apfel, ein Magnet
+      am Kühlschrank, eine Sonne, die seit Milliarden Jahren brennt, der Zerfall eines Atomkerns – mehr braucht
+      die Natur nicht.
+
+      Zwei davon kennst du aus dem Alltag:
+
+      - **Gravitation** – alles mit Masse zieht sich an.
+      - **Elektromagnetismus** – Plus und Minus ziehen sich an, Gleiches stößt sich ab.
+
+      Die anderen beiden wirken nur im Atomkern und sind deshalb unsichtbar, obwohl ohne sie kein einziges Atom
+      zusammenhielte:
+
+      - **Starke Kraft** – der Kleber im Kern.
+      - **Schwache Kraft** – die Verwandlungskünstlerin.
+
+      Vier Dinge beschreiben jede Kraft: **worauf** sie wirkt, **wie stark** sie ist, **wie weit** sie reicht und
+      welches **Botenteilchen** sie überträgt. Genau darauf schauen wir uns jetzt die vier an.
+
+  - type: explain
     title: Vier Kräfte auf einen Blick
     body: Achte auf zwei Dinge – wie weit jede Kraft reicht, und wie stark sie ist.
     anim: forces
@@ -90,6 +111,23 @@ steps:
       - Schwache Kraft
       - Gravitation
     hint: Die Kraft, die du jeden Tag spürst, ist die schwächste.
+
+  - type: explain
+    title: Was du im Alltag wirklich spürst
+    body: |
+      Fast alles, was du anfassen kannst, ist **Elektromagnetismus**.
+
+      Du sitzt auf einem Stuhl und fällst nicht hindurch – nicht, weil Materie „voll“ wäre (ein Atom ist fast
+      komplett leer), sondern weil sich die **Elektronenhüllen** deiner Atome und die des Stuhls abstoßen.
+      Dasselbe gilt für Reibung, Härte, Kleben, Oberflächenspannung und jede chemische Reaktion.
+
+      Die **Gravitation** dagegen ist die mit Abstand schwächste der vier – rund $10^{36}$-mal schwächer als die
+      elektrische Kraft zwischen zwei Protonen. Du merkst sie nur deshalb so deutlich, weil ein ganzer Planet
+      an dir zieht. Ein kleiner Magnet hebt eine Büroklammer gegen die Anziehung der **gesamten Erde**.
+
+      Warum bestimmt die schwächste Kraft dann das Weltall? Weil sie **nur anzieht**: Es gibt keine negative
+      Masse, also hebt sich nichts auf. Elektrische Ladungen gleichen sich dagegen fast immer aus – ein Stein hat
+      gleich viele Protonen wie Elektronen und wirkt nach außen neutral.
 
   - type: choice
     id: chair
@@ -116,9 +154,23 @@ steps:
   - type: cloze
     id: cloze-beta
     text: Beim Beta-Zerfall verwandelt sich ein Neutron in ein Proton – verantwortlich ist die ___ Kraft.
-    answer: [schwache, Schwache]
+    options: [schwache, starke, elektromagnetische, gravitative]
+    answer: schwache
     hint: Die „Verwandlungskünstlerin“ unter den vier.
     explain: Die schwache Kraft kann die Sorte von Quarks ändern – aus einem Down- wird ein Up-Quark, aus dem Neutron (udd) ein Proton (uud).
+
+  - type: explain
+    title: Im Kern – stark und schwach
+    body: |
+      Im Atomkern sitzen Protonen dicht beieinander – alle positiv geladen, alle stoßen sich heftig ab. Dass
+      ein Kern trotzdem hält, ist die Leistung der **starken Kraft**. Sie wirkt zwischen den **Quarks** im
+      Inneren von Protonen und Neutronen und wird von **Gluonen** übertragen (von englisch *glue*, Kleber).
+      Ihre Reichweite endet nach etwa $10^{-15}$ m – ungefähr dem Durchmesser eines Kerns.
+
+      Die **schwache Kraft** macht etwas, das keine andere kann: Sie **verwandelt Teilchen ineinander**. Beim
+      **Beta-Zerfall** wird aus einem Neutron ein Proton, dazu fliegen ein Elektron und ein Antineutrino weg.
+      Genau so zerfällt das C-14, mit dem man das Alter von Knochen bestimmt – und genau dieser Schritt macht in
+      der Sonne aus zwei Protonen ein Deuterium, den Anfang der Kernfusion.
 
   - type: choice
     id: helium
@@ -145,9 +197,24 @@ steps:
   - type: cloze
     id: cloze-gluon
     text: Die Botenteilchen der starken Kraft heißen ___ – nach dem englischen Wort für Kleber.
-    answer: [Gluonen, Gluon]
+    options: [Gluonen, Photonen, Gravitonen, W-Bosonen]
+    answer: Gluonen
     hint: Englisch *glue*.
     explain: Acht verschiedene Gluonen gibt es; anders als Photonen tragen sie selbst die „Farbladung“ der starken Kraft.
+
+  - type: explain
+    title: Vier Kräfte – oder am Ende doch eine?
+    body: |
+      Physiker vermuten seit Langem, dass die vier Kräfte nur verschiedene Gesichter derselben Sache sind.
+
+      Für zwei davon ist das **bewiesen**: Bei hohen Energien werden Elektromagnetismus und schwache Kraft zu
+      einer einzigen, der *elektroschwachen* Wechselwirkung. Nobelpreis 1979, bestätigt 1983 durch den Nachweis
+      der W- und Z-Bosonen am CERN.
+
+      Für die starke Kraft gibt es Theorien (*GUT*), aber keinen Beweis. Und die **Gravitation** passt bis heute
+      gar nicht ins Bild: Die anderen drei beschreibt die Quantenfeldtheorie, die Gravitation die Allgemeine
+      Relativitätstheorie als Krümmung der Raumzeit. Eine Theorie, die beides verbindet, ist der große offene
+      Wunsch der Physik.
 
   - type: choice
     id: unification

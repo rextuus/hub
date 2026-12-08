@@ -68,6 +68,19 @@ levels:
     - *Anapher* und *Alliteration* sind die Lieblinge von Werbung und Reden: Sie bleiben im Ohr.
 
 steps:
+  - type: explain
+    title: Vier Stilmittel, vier Beispiele
+    body: |
+      Stilmittel merkt man sich am besten über **ein** Beispiel, das hängen bleibt:
+
+      - **Oxymoron** – zwei Wörter, die sich widersprechen: *bittersüß*, *Hassliebe*, **zum Sterben schön**.
+        Griechisch *oxys* (scharf) + *mōros* (dumm) – das Wort ist selbst eins.
+      - **Hyperbel** – maßlose Übertreibung: *„Ich hab's dir tausendmal gesagt.“* Griechisch „darüber hinaus
+        werfen“, dieselbe Wurzel wie *hyper-*.
+      - **Pleonasmus** – eine Ergänzung wiederholt, was im Wort schon steckt: *weißer Schimmel*, *tote
+        Leiche*, *neu renoviert*.
+      - **Tautologie** – zwei gleichwertige Wörter nebeneinander: *nie und nimmer*, *einzig und allein*. Oder
+        eine Aussage, die nur sich selbst wiederholt: *„Gesetz ist Gesetz.“*
   - type: match
     id: match-a
     question: Was gehört zusammen?
@@ -100,6 +113,18 @@ steps:
     answer: Litotes – Lob durch Verneinung des Gegenteils
     explain: '*Litotes* – „nicht schlecht“ heißt „gut“. Im Norden ist das ein großes Kompliment.'
 
+  - type: explain
+    title: Vier Stilmittel, die man ständig hört
+    body: |
+      - **Metapher** – ein Bild aus einem anderen Bereich, **ohne** „wie“: *Datenautobahn*, *Flaschenhals*,
+        *das Herz des Teams*. Mit „wie“ wäre es ein **Vergleich**. Die IT steckt voller Metaphern: Firewall,
+        Cloud, Bug, Speicherleck – man hört das Bild gar nicht mehr.
+      - **Anapher** – mehrere Sätze beginnen gleich: *„Wer kocht? Wer spült? Wer räumt auf?“* Das Gegenstück
+        am Ende heißt **Epipher**.
+      - **Alliteration** – gleicher Anlaut hintereinander: *Milch macht müde Männer munter*, *Kind und Kegel*.
+        Deutsch: Stabreim.
+      - **Litotes** – Bejahung durch Verneinung des Gegenteils: *„nicht schlecht“*, *„kein Unbekannter“*.
+        Typisches norddeutsches Understatement.
   - type: match
     id: match-b
     question: Was gehört zusammen?
@@ -131,48 +156,65 @@ steps:
     answer: eine „tote Leiche“
     explain: Eine Leiche ist immer tot – das Adjektiv wiederholt nur, was schon im Wort steckt. „Bittersüß“ ist ein Oxymoron, die Jahrhunderte eine Hyperbel.
 
+  - type: explain
+    title: Erkennen statt auswendig lernen
+    body: |
+      Zwei Abgrenzungen, die in Klausuren und Quizfragen fast immer drankommen:
+
+      - **Oxymoron oder Paradoxon?** Das Oxymoron steckt in **zwei Wörtern** (*bittersüß*), das Paradoxon in
+        einer **ganzen Aussage** (*„Ich weiß, dass ich nichts weiß.“*).
+      - **Pleonasmus oder Tautologie?** Beim Pleonasmus wiederholt eine **Ergänzung** ein Merkmal (*weißer*
+        Schimmel), bei der Tautologie stehen **zwei gleichwertige Wörter** nebeneinander (*nie und nimmer*).
+        Selbst Lehrbücher grenzen das unterschiedlich ab.
   - type: cloze
     id: cloze-oxymoron
     text: „Beredtes Schweigen“ verbindet zwei Gegensätze – ein klassisches ___.
-    answer: [Oxymoron]
+    options: [Oxymoron, Pleonasmus, Litotes, Metapher]
+    answer: Oxymoron
     hint: Griechisch „scharfsinnige Dummheit“ – beginnt mit „O“.
     explain: '*das Oxymoron*, Plural *Oxymora*.'
 
   - type: cloze
     id: cloze-hyperbel
     text: „Ich habe dich schon hundertmal angerufen!“ – nach zwei Anrufen ist das eine ___.
-    answer: [Hyperbel, Übertreibung]
+    options: [Hyperbel, Litotes, Anapher, Pleonasmus]
+    answer: Hyperbel
     hint: Griechisch für „darüber hinaus werfen“ – wie die Kurve in der Mathematik.
     explain: '*die Hyperbel* – eine starke Übertreibung.'
 
   - type: cloze
     id: cloze-tautologie
     text: „Gesetz ist Gesetz“ sagt nichts Neues – es ist eine ___, die jede Diskussion beenden soll.
-    answer: [Tautologie]
+    options: [Tautologie, Metapher, Hyperbel, Alliteration]
+    answer: Tautologie
     hint: Griechisch *tauto* – dasselbe.
     explain: '*die Tautologie* – die Aussage wiederholt nur sich selbst.'
 
   - type: cloze
     id: cloze-anapher
     text: „Wer hat den Kaffee leer getrunken? Wer hat keinen neuen gekocht? Wer war das?“ – drei gleiche Satzanfänge, also eine ___.
-    answer: [Anapher]
+    options: [Anapher, Alliteration, Epipher, Litotes]
+    answer: Anapher
     hint: Wiederholung am Anfang. Das Gegenstück am Ende heißt Epipher.
     explain: '*die Anapher* – gleiche Anfänge aufeinanderfolgender Sätze.'
 
-  - type: write
-    id: write-hyperbel
-    task: |
-      Dein Kumpel stöhnt nach drei Stunden Arbeit: „Ich bin todmüde, ich schlafe gleich hundert Jahre!“ Sag ihm in
-      einem Satz, welches Stilmittel er da benutzt – mit **Hyperbel**.
-    use: [hyperbel]
-    solution: Hundert Jahre Schlaf nach drei Stunden Arbeit – das ist eine ziemlich kühne Hyperbel, mein Freund.
-    hint: '„Das ist eine Hyperbel, weil …“.'
-
-  - type: write
-    id: write-oxymoron
-    task: |
-      Beschreibe dein Verhältnis zum Montagmorgen mit einem Widerspruch in sich – und benenne ihn: Benutze
-      **Oxymoron**.
-    use: [oxymor]
-    solution: Mein Montagmorgen ist eine wohlige Qual – ein Oxymoron, ich weiß, aber anders lässt es sich nicht beschreiben.
-    hint: Erst den Widerspruch (z. B. „geliebter Feind“), dann „… ist ein Oxymoron“.
+  - type: choice
+    id: hyperbel-schlaf
+    question: Nach drei Stunden Arbeit stöhnt dein Kumpel „Ich bin todmüde, ich schlafe jetzt hundert Jahre!“ – was benutzt er da?
+    options:
+      - eine Hyperbel – eine maßlose Übertreibung
+      - eine Litotes – eine Untertreibung
+      - einen Pleonasmus – doppelt gemoppelt
+      - eine Anapher – mehrere gleiche Satzanfänge
+    answer: eine Hyperbel – eine maßlose Übertreibung
+    explain: Gleich zweimal sogar – „todmüde“ ist auch eine. Hyperbeln sind im Alltag so üblich, dass man sie kaum bemerkt.
+  - type: choice
+    id: oxymoron-montag
+    question: Du willst dein Verhältnis zum Montagmorgen mit einem **Oxymoron** beschreiben. Welcher Ausdruck ist einer?
+    options:
+      - eine wohlige Qual
+      - ein Montag wie jeder andere
+      - ein langer, langer Montag
+      - ein müder Montagmorgen
+    answer: eine wohlige Qual
+    explain: Ein Oxymoron verbindet zwei Gegensätze in **einem** Ausdruck – wohlig und Qual passen nicht zusammen und ergeben trotzdem Sinn.

@@ -62,6 +62,19 @@ levels:
     - *Prekär* ist ernst gemeint – für einen leeren Kühlschrank am Sonntag ist es ironisch, und das darf es auch sein.
 
 steps:
+  - type: explain
+    title: Vier Wörter aus dem Büroalltag
+    body: |
+      Diese vier liest du in jeder zweiten Mail und jedem Protokoll:
+
+      - **obsolet** – überholt, wird nicht mehr gebraucht. *„Mit dem neuen Login ist die alte Passwortliste
+        obsolet.“* Von lateinisch *obsoletus*, abgenutzt. In der IT entspricht dem das englische *deprecated*.
+      - **pragmatisch** – auf das Machbare gerichtet. *„Lass es uns pragmatisch lösen.“* Von griechisch
+        *pragma*, die Handlung. Meist ein Lob – manchmal auch höflich für „ohne Prinzipien“.
+      - **prekär** – heikel, wackelig, unsicher. *„Die Lage der Firma ist prekär.“* Vom lateinischen
+        *precarius*, „nur erbeten“: Was man nur geliehen hat, kann einem jederzeit genommen werden.
+      - **opportun** – in dieser Lage angebracht. *„Es schien nicht opportun, jetzt nach mehr Urlaub zu
+        fragen.“* Ursprünglich vom Wind, der zum Hafen (*portus*) treibt.
   - type: match
     id: match-a
     question: Was gehört zusammen?
@@ -93,6 +106,18 @@ steps:
     answer: Nach der Panne schien es nicht opportun, ausgerechnet jetzt nach mehr Urlaub zu fragen.
     explain: '*opportun* = angebracht, zweckmäßig. Wer seine Meinung nach dem Chef dreht, ist *opportunistisch*.'
 
+  - type: explain
+    title: Vier Wörter für Gerüchte, Tempo und Gewohnheiten
+    body: |
+      - **kolportieren** – ein Gerücht weitererzählen. *„Es wird kolportiert, der Chef gehe in Rente.“* Vom
+        französischen *colporter*, hausieren: Der Kolporteur trug Waren **und** Neuigkeiten von Tür zu Tür.
+        Wer „es wird kolportiert“ sagt, gibt etwas weiter und hält zugleich Abstand.
+      - **sukzessive** – nach und nach, Schritt für Schritt. *„Wir stellen die Server sukzessive um.“* Von
+        *succedere*, nachfolgen.
+      - **Usus** – der Brauch, die Gewohnheit. *„Hier ist es Usus, dass der Neue Kuchen mitbringt.“* Leicht
+        ironisch: Es heißt oft „frag nicht, warum“.
+      - **adäquat** – angemessen. *„Eine adäquate Antwort auf eine unverschämte Mail ist – keine.“* Gegenteil:
+        *inadäquat*. Klingt nach Amtsdeutsch; unter Freunden wirkt „passend“ wärmer.
   - type: match
     id: match-b
     question: Was gehört zusammen?
@@ -113,56 +138,71 @@ steps:
     answer: das Faxgerät im Büro, seit alle Verträge digital unterschrieben werden
     explain: '*obsolet* – überholt, wird nicht mehr gebraucht.'
 
+  - type: explain
+    title: Und jetzt in echten Sätzen
+    body: |
+      Zwei Verwechslungen, auf die es in den nächsten Aufgaben ankommt:
+
+      - **opportun** (angebracht) ≠ **opportunistisch** (nur auf den eigenen Vorteil bedacht).
+      - **sukzessive** beschreibt ein **Tempo** (nach und nach), **adäquat** ein **Maß** (angemessen). Beides
+        klingt gehoben, meint aber ganz Verschiedenes.
   - type: cloze
     id: cloze-pragmatisch
     text: Statt drei Wochen über die perfekte Lösung zu diskutieren, haben wir es ___ gelöst – mit einem Zettel an der Kaffeemaschine.
-    answer: [pragmatisch]
+    options: [pragmatisch, obsolet, prekär, adäquat]
+    answer: pragmatisch
     hint: Auf das Machbare gerichtet – griechisch *pragma*.
     explain: '*pragmatisch* – praktisch, lösungsorientiert.'
 
   - type: cloze
     id: cloze-sukzessive
     text: Wir stellen die Server nicht alle auf einmal um, sondern ___ – einen pro Woche.
-    answer: [sukzessive, sukzessiv, schrittweise]
+    options: [sukzessive, adäquat, obsolet, opportun]
+    answer: sukzessive
     hint: Nach und nach – lateinisch *succedere*, nachfolgen.
     explain: '*sukzessive* – allmählich, Schritt für Schritt.'
 
   - type: cloze
     id: cloze-usus
     text: Es ist hier ___, dass der Neue am ersten Tag Kuchen mitbringt.
-    answer: [Usus, üblich, Brauch]
+    options: [Usus, Konsens, Dilemma, Euphemismus]
+    answer: Usus
     hint: Ein kurzes lateinisches Wort für Brauch, Gewohnheit.
     explain: '*Usus* – der Brauch. „Das ist hier so Usus.“'
 
   - type: cloze
     id: cloze-prekaer
     text: Drei Tage vor dem Release, das halbe Team krank und kein Backup – die Lage ist ___.
-    answer: [prekär, praekär, praekaer]
+    options: [prekär, obsolet, opportun, adäquat]
+    answer: prekär
     hint: Heikel, wackelig – beginnt mit „pr“.
     explain: '*prekär* – heikel, unsicher.'
 
   - type: cloze
     id: cloze-adaequat
     text: Für einen gemeldeten Tippfehler ist eine dreiseitige Entschuldigung nicht ganz ___.
-    answer: [adäquat, adaequat, angemessen]
+    options: [adäquat, obsolet, prekär, pragmatisch]
+    answer: adäquat
     hint: Angemessen – beginnt mit „ad“.
     explain: '*adäquat* – angemessen. Gegenteil: *inadäquat*.'
 
-  - type: write
-    id: write-obsolet
-    task: |
-      Ein Kollege will unbedingt das Faxgerät behalten – „falls mal das Internet ausfällt“. Überzeuge ihn in einem
-      Satz – mit **obsolet**.
-    use: [obsolet]
-    solution: Das Faxgerät ist obsolet – seit zwei Jahren kommt darüber nur Werbung, und Verträge unterschreiben wir längst digital.
-    hint: '„Das Fax ist obsolet, weil …“.'
-
-  - type: write
-    id: write-kolportieren
-    task: |
-      In der Kaffeeküche heißt es, der Chef höre bald auf. Erzähle es weiter – aber so, dass klar ist, dass es nur
-      ein Gerücht ist. Benutze **kolportieren**.
-    use: [kolportier]
-    solution: Es wird kolportiert, dass der Chef bald aufhört – aber gehört habe ich es nur in der Kaffeeküche.
-    hint: '„Es wird kolportiert, dass …“.'
+  - type: choice
+    id: obsolet-fax
+    question: Ein Kollege will das Faxgerät behalten – „falls mal das Internet ausfällt“. Welche Antwort benutzt **obsolet** richtig?
+    options:
+      - Das Fax ist obsolet – seit zwei Jahren kommt darüber nur Werbung, und Verträge unterschreiben wir digital.
+      - Das Fax ist obsolet, deshalb sollten wir dringend ein zweites anschaffen.
+      - Obsolet heißt, dass es nur im Notfall funktioniert – also genau richtig.
+      - Das Fax ist obsolet, also besonders zuverlässig.
+    answer: Das Fax ist obsolet – seit zwei Jahren kommt darüber nur Werbung, und Verträge unterschreiben wir digital.
+    explain: '*obsolet* – überholt, wird nicht mehr gebraucht. In der IT heißt das englische *deprecated* ähnlich, meint aber „wird bald entfernt“.'
+  - type: choice
+    id: kolportieren-geruecht
+    question: In der Kaffeeküche heißt es, der Chef höre bald auf. Welcher Satz gibt das als **Gerücht** weiter?
+    options:
+      - Es wird kolportiert, dass der Chef bald aufhört.
+      - Ich kolportiere dir hiermit offiziell die Kündigung des Chefs.
+      - Kolportieren heißt, etwas amtlich zu bestätigen – also stimmt es.
+      - Ich habe das Gerücht kolportiert und damit widerlegt.
+    answer: Es wird kolportiert, dass der Chef bald aufhört.
     explain: '„Es wird kolportiert“ ist die elegante Form von „angeblich“ – du gibst es weiter und hältst zugleich Abstand.'

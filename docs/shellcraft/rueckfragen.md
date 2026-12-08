@@ -24,23 +24,20 @@ M2. **Homelab-Lektionen – wer darf sie sehen?** Shellcraft sehen alle, die ein
 
 ---
 
-## Offen (07.12.2026) – Naturwissenschaft
+## Offen (08.12.2026)
 
-Was neu ist: [neu-zum-gegenlesen.md](neu-zum-gegenlesen.md) → „Naturwissenschaft“.
+A1. **Lern-Strecke auch für die alten Bereiche?** Terminal, Wissen und Mathe (33 Lektionen) springen nach den
+    vier Erklär-Stufen noch direkt in die Aufgaben. Soll ich sie nach und nach genauso umbauen wie Sprache und
+    Natur? (Mein Vorschlag: ja, modulweise auf Zuruf – „zieh Git nach“.)
 
-N1. **Biologie – auf welchem Niveau?** Du hast Bio studiert, Grundlagen wären also eher langweilig. Das Modul
-    `biology` steht schon als „bald“ auf der Übersicht.
-    - (a) **Auffrischen auf Studiumsniveau**: Zellbiologie, Genetik und Epigenetik, Immunsystem, Neurobiologie,
-      Evolution – mit dem Stand der Forschung in Stufe 4 (**mein Vorschlag**)
-    - (b) „Was ist seit deinem Studium neu?“: CRISPR, mRNA-Impfstoffe, AlphaFold, Mikrobiom, Gen-Drives
-    - (c) Allgemeinbildung wie bei Physik und Chemie – eher für andere Nutzer gedacht
+A2. **Biologie:** Die erste Lektion (CRISPR) ist noch nicht fertig – ich bin beim Schreiben hängen geblieben
+    und habe sie verworfen. Nächster Anlauf: lieber **Zellbiologie/Genetik als Auffrischung** oder lieber
+    **mRNA-Impfstoffe und Immunsystem**?
 
-N2. **Welche Themen als Nächstes?** Ideen: Physik – Quantenmechanik (Doppelspalt, Verschränkung),
-    Thermodynamik (Entropie, warum der Kühlschrank warm hinten ist), Halbleiter und Transistor (passt zum
-    Homelab), Kernspaltung und -fusion. Chemie – Redox im Alltag (Rost, Verbrennung), Katalysatoren, Kunststoffe.
-    Neue Bereiche wie Astronomie (Sterne, Schwarze Löcher, Urknall) oder Geowissenschaften (Klima, Plattentektonik).
-    Sag einfach, was dich reizt – sonst mache ich in dieser Reihenfolge weiter: Quantenmechanik → Thermodynamik →
-    Halbleiter.
+## Geklärt (07.12.2026) – Naturwissenschaft
+
+✅ N1/N2 „mach weiter, wie du meinst“: Biologie auf Studiumsniveau mit Neuem seit dem Studium (CRISPR, mRNA),
+Physik weiter mit Quantenmechanik → Thermodynamik → Halbleiter. Steht in `concept.md`.
 
 ## Geklärt (07.12.2026) – Fremdwörter
 

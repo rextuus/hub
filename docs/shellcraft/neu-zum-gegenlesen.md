@@ -118,3 +118,18 @@ Lokal: <http://localhost:8197/shellcraft/physics> und `/shellcraft/chemistry`.
 Die Animationen laufen in Schleife und stehen bei „Bewegung reduzieren“ still. Die Modul-Kacheln bekommen eigene
 Szenen (Atom mit kreisenden Elektronen, Becherglas mit Bläschen). Biologie steht als „bald“ da – siehe N1.
 
+## Umbau nach deinem Feedback (08.12.2026)
+
+- **Kein Tippen mehr bei Wörtern und Wissen.** Der Lückentext ist jetzt eine Auswahl aus vier Möglichkeiten
+  (Tasten 1–4), die Aufgaben „formuliere selbst einen Satz“ sind weg. An ihre Stelle sind Auswahlfragen mit
+  ganzen Sätzen getreten – die Aufgabe mit den kleinen Eiern gibt es weiter, jetzt als „Welche Antwort benutzt
+  *diffamieren* richtig?“. Getippt wird nur noch, wo es das Lernziel ist: Befehle, Dateien, Mathe-Ergebnisse.
+- **Erst erklären, dann fragen.** Alle 14 Lektionen der Bereiche Sprache und Natur haben jetzt eine
+  Lern-Strecke: zwei bis vier Erklärschritte vor der ersten Aufgabe und weitere zwischen den Aufgabenblöcken
+  (Herkunft der Wörter, Alltagsbeispiele, Formeln, Animationen). Nichts wird mehr gefragt, was nicht vorher
+  erklärt wurde.
+- **Markdown-Korrektur:** *Kursiv* und **fett** über einen Zeilenumbruch hinweg funktionierten in Listen nicht
+  (`Content/Markdown.php`). Das betraf auch ältere Lektionen.
+- Die Bereiche Terminal, Wissen und Mathe haben die neue Lern-Strecke **noch nicht** – dort sind die Lektionen
+  wie bisher aufgebaut. Sag Bescheid, wenn ich sie nachziehen soll.
+

@@ -1,0 +1,25 @@
+{# CRISPR-Cas9 (anim: crispr): Cas9 mit Leit-RNA tastet die DNA ab, erkennt die passende Stelle neben einer PAM,
+   schneidet beide Stränge; die Zelle repariert den Bruch. #}
+<figure class="sc-sci sc-sci--crispr">
+    <svg viewBox="0 0 420 160" role="img" aria-label="CRISPR-Cas9: Das Enzym gleitet an der DNA entlang, bleibt an der Stelle stehen, die zu seiner Leit-RNA passt, und schneidet beide DNA-Stränge durch.">
+        <g class="sc-sci-left">
+            <line x1="10" y1="80" x2="250" y2="80" class="sc-sci__strand"/><line x1="10" y1="100" x2="250" y2="100" class="sc-sci__strand"/>
+            {% for x in range(18, 246, 12) %}<line x1="{{ x }}" y1="80" x2="{{ x }}" y2="100" class="sc-sci__rung"/>{% endfor %}
+        </g>
+        <g class="sc-sci-right">
+            <line x1="250" y1="80" x2="410" y2="80" class="sc-sci__strand"/><line x1="250" y1="100" x2="410" y2="100" class="sc-sci__strand"/>
+            {% for x in range(258, 406, 12) %}<line x1="{{ x }}" y1="80" x2="{{ x }}" y2="100" class="sc-sci__rung"/>{% endfor %}
+        </g>
+        <rect x="200" y="76" width="50" height="28" class="sc-sci__target"/>
+        <rect x="252" y="76" width="22" height="28" class="sc-sci__pam"/>
+        <text x="225" y="122" class="sc-sci__tiny">Zielsequenz</text><text x="263" y="66" class="sc-sci__tiny">PAM</text>
+        <g class="sc-sci-scan">
+            <ellipse cx="60" cy="90" rx="34" ry="28" class="sc-sci__cas"/>
+            <path d="M34 66 q12 -14 26 -4 t26 -2" class="sc-sci__guide"/>
+            <text x="60" y="94" class="sc-sci__label">Cas9</text>
+            <text x="64" y="52" class="sc-sci__tiny">Leit-RNA</text>
+        </g>
+        <text x="250" y="148" class="sc-sci__tiny sc-sci-snip">✂ Doppelstrangbruch – die Zelle repariert ihn</text>
+    </svg>
+    <figcaption>Die <b>Leit-RNA</b> ist die Adresse, <b>Cas9</b> die Schere. Sie schneidet nur dort, wo die Sequenz passt und daneben eine kurze <b>PAM</b> steht. Repariert die Zelle den Bruch, kann ein Gen ausgeschaltet oder – mit Vorlage – umgeschrieben werden.</figcaption>
+</figure>

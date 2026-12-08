@@ -72,6 +72,23 @@ levels:
 
 steps:
   - type: explain
+    title: Zwei Stoffe und ein Umweg
+    body: |
+      In jedem Akku stecken zwei Stoffe mit unterschiedlichem „Appetit“ auf Elektronen: Der eine gibt sie gern
+      ab, der andere nimmt sie gern auf. Würden sie sich berühren, wäre die Reaktion in Sekunden vorbei und die
+      Energie käme als Wärme heraus.
+
+      Der Trick jeder Batterie ist deshalb die **Trennung**: Die Elektronen kommen innen nicht hinüber. Der
+      einzige Weg führt **außen durch das Kabel** – und damit durch dein Gerät. Das ist Strom.
+
+      Fachlich heißt dieses Elektronen-Zuschieben **Redoxreaktion**:
+
+      - **Oxidation** = Elektronen **abgeben**
+      - **Reduktion** = Elektronen **aufnehmen**
+
+      Beides passiert immer gleichzeitig; was der eine abgibt, nimmt der andere auf.
+
+  - type: explain
     title: Ein Lithium-Ionen-Akku beim Entladen
     body: Achte darauf, welchen Weg die Ionen nehmen – und welchen die Elektronen.
     anim: battery
@@ -100,9 +117,27 @@ steps:
   - type: cloze
     id: cloze-electrolyte
     text: Zwischen den beiden Elektroden leitet der ___ die Ionen, aber keine Elektronen.
-    answer: [Elektrolyt]
+    options: [Elektrolyt, Separator, Isolator, Kondensator]
+    answer: Elektrolyt
     hint: Ein Wort aus „Elektro-“ und griechisch *lytos*, lösbar.
     explain: Im Lithium-Ionen-Akku ein organisches Lösungsmittel mit Lithiumsalz – brennbar, deshalb die Brandgefahr.
+
+  - type: explain
+    title: Anode, Kathode, Elektrolyt
+    body: |
+      Drei Bauteile, drei Aufgaben:
+
+      - **Anode** – hier wird **oxidiert** (Elektronen abgegeben). Beim Entladen ist das der Minuspol.
+      - **Kathode** – hier wird **reduziert** (Elektronen aufgenommen). Beim Entladen der Pluspol.
+      - **Elektrolyt** – leitet **Ionen**, aber keine Elektronen. Dazu ein **Separator**, der die beiden Seiten
+        mechanisch trennt und Kurzschlüsse verhindert.
+
+      Eselsbrücke: **A**node – **O**xidation (zwei Vokale), **K**athode – **R**eduktion (zwei Konsonanten).
+
+      Im **Lithium-Ionen-Akku** sitzen die Lithium-Atome zwischen den Schichten einer Graphit-Anode. Beim
+      Entladen gibt jedes ein Elektron ab ($\mathrm{Li \rightarrow Li^+ + e^-}$). Das Ion wandert innen durch
+      den Elektrolyten zur Kathode aus Metalloxid, das Elektron außen durch dein Gerät. Beim **Laden** drückt das
+      Netzteil beides wieder zurück.
 
   - type: order
     id: order-discharge
@@ -132,6 +167,28 @@ steps:
     answer: aus dem Zink, das sich auflöst (oxidiert) – der Saft ist nur der Elektrolyt
     explain: Statt der Zitrone geht auch Salzwasser. Der Nagel wird mit der Zeit dünner, die Zitrone bleibt Zitrone.
 
+  - type: explain
+    title: Spannung, Kapazität, Alterung
+    body: |
+      **Spannung** hängt nur davon ab, **welche** Stoffe beteiligt sind, nicht von der Größe: Lithium gibt
+      Elektronen besonders bereitwillig ab, deshalb liefert eine Li-Ionen-Zelle rund 3,6–3,7 V, eine
+      Alkali-Batterie 1,5 V. Die **Größe** bestimmt dagegen die Ladungsmenge in Amperestunden.
+
+      Energie ist beides zusammen: $\text{Wh} = \text{V} \times \text{Ah}$. Eine Powerbank mit 3,7 V und
+      10 Ah speichert also 37 Wh – die Zahl steht auf dem Gehäuse, weil im Flugzeug ohne Genehmigung 100 Wh die
+      Grenze sind.
+
+      **Warum Akkus altern:**
+
+      - Bei jedem Zyklus wächst an der Anode eine Schutzschicht (*SEI*) und verbraucht etwas Lithium.
+      - Ganz voll und ganz leer bedeuten chemischen Stress, **Hitze** beschleunigt alles. Daher die Faustregel
+        20–80 % und nicht in der Sonne laden.
+      - Schnellladen in der Kälte kann metallisches Lithium abscheiden, das im schlimmsten Fall den Separator
+        durchwächst.
+
+      Den „Memory-Effekt“ hatten alte Nickel-Cadmium-Akkus. Lithium-Ionen-Akkus muss man **nicht** leer fahren –
+      es schadet ihnen sogar.
+
   - type: choice
     id: care
     question: Wie hält ein Handy-Akku am längsten?
@@ -146,7 +203,8 @@ steps:
   - type: cloze
     id: cloze-akku
     text: Eine Batterie kann man nur einmal entladen, einen ___ wieder aufladen.
-    answer: [Akku, Akkumulator]
+    options: [Akku, Kondensator, Generator, Transformator]
+    answer: Akku
     hint: Lateinisch *accumulare* – anhäufen, sammeln.
     explain: Fachlich heißen Batterien *Primärzellen*, Akkus *Sekundärzellen*.
 

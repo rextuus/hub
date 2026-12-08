@@ -1,0 +1,20 @@
+{# mRNA-Impfstoff (anim: mrna): Lipid-Nanopartikel bringt die mRNA in die Zelle, Ribosomen übersetzen sie in das
+   Spike-Protein, das Spike erscheint auf der Oberfläche, ein Antikörper bindet. #}
+<figure class="sc-sci sc-sci--mrna">
+    <svg viewBox="0 0 420 200" role="img" aria-label="mRNA-Impfstoff: Ein Fettkügelchen bringt die mRNA in eine Zelle, Ribosomen bauen danach das Spike-Protein, die Zelle zeigt es außen, und Antikörper lernen, es zu erkennen.">
+        <circle cx="200" cy="105" r="80" class="sc-sci__cell"/>
+        <circle cx="215" cy="120" r="24" class="sc-sci__nucleus"/><text x="215" y="124" class="sc-sci__tiny">Zellkern</text>
+        <g class="sc-sci-lnp"><circle cx="30" cy="70" r="14" class="sc-sci__lnp"/><path d="M22 70 q4 -6 8 0 t8 0" class="sc-sci__rna"/></g>
+        <path d="M140 80 q10 -10 20 0 t20 0 t20 0 t20 0" class="sc-sci__rna sc-sci-release"/>
+        <g class="sc-sci-ribo"><ellipse cx="150" cy="72" rx="9" ry="6" class="sc-sci__ribo"/><ellipse cx="150" cy="84" rx="11" ry="7" class="sc-sci__ribo"/></g>
+        {% for i in 0..4 %}<circle cx="{{ 152 + i * 12 }}" cy="58" r="3" class="sc-sci__aa sc-sci-aa" style="--n: {{ i }}"/>{% endfor %}
+        {% for a in [-60, -20, 20] %}
+            <g transform="rotate({{ a }} 200 105)"><g class="sc-sci-spike"><line x1="200" y1="25" x2="200" y2="12" class="sc-sci__spike"/><circle cx="200" cy="10" r="4" class="sc-sci__spike-head"/></g></g>
+        {% endfor %}
+        <g class="sc-sci-ab"><path d="M300 30 l10 12 l10 -12 M310 42 v16" class="sc-sci__ab"/></g>
+        <text x="30" y="100" class="sc-sci__tiny">Lipid-Nanopartikel</text>
+        <text x="350" y="80" class="sc-sci__tiny">Antikörper</text>
+        <text x="200" y="196" class="sc-sci__tiny">Muskelzelle am Oberarm</text>
+    </svg>
+    <figcaption>Die mRNA ist nur eine <b>Bauanleitung</b>: Sie kommt nicht in den Zellkern und wird nach Tagen abgebaut. Die Zelle baut danach das Spike-Protein und zeigt es vor – das Immunsystem lernt daran, ohne je das Virus gesehen zu haben.</figcaption>
+</figure>

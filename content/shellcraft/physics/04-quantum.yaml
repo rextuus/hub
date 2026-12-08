@@ -1,0 +1,223 @@
+id: physics.quantum
+title: Quantenmechanik – die Regeln im ganz Kleinen
+summary: Welle oder Teilchen, Überlagerung, Unschärfe, Tunneln und Verschränkung – und warum das in deinem Handy steckt.
+
+levels:
+  - |
+    Im ganz Kleinen – bei Atomen, Elektronen, Lichtteilchen – gelten andere Regeln als bei Fußbällen.
+
+    - **Energie kommt in Portionen.** Licht besteht aus kleinen Päckchen, den *Photonen*. Ein Elektron im Atom
+      kann nur auf bestimmten „Stufen“ sitzen, nicht dazwischen – wie auf einer Treppe statt einer Rampe.
+    - **Welle und Teilchen zugleich.** Ein Elektron landet als Punkt irgendwo auf einem Schirm, wie eine kleine
+      Kugel. Viele Elektronen zusammen bilden aber Streifen – wie Wasserwellen.
+    - **Vor dem Messen ist vieles offen.** Ein Teilchen kann sozusagen „mehrere Möglichkeiten gleichzeitig“ haben.
+      Erst eine Messung legt fest, was man findet – und das ist echter Zufall.
+
+    Klingt wie Philosophie, ist aber die am genauesten geprüfte Theorie der Physik. Ohne sie gäbe es keine
+    Laser, keine LEDs, keine Computerchips und kein MRT.
+  - |
+    **Wichtige Begriffe:**
+
+    - **Quant:** kleinste Portion. Ein Photon hat die Energie $E = h \cdot f$ – je höher die Frequenz, desto mehr
+      Energie (UV-Licht mehr als rotes Licht; daher Sonnenbrand durch UV).
+    - **Welle-Teilchen-Dualismus:** Licht und Materie zeigen je nach Versuch Wellen- oder Teilcheneigenschaften.
+    - **Überlagerung (Superposition):** Ein Quantensystem kann in einer Mischung mehrerer Zustände sein. Beim
+      Doppelspalt geht das Elektron als Welle durch **beide** Spalte.
+    - **Messung:** liefert immer **ein** Ergebnis, mit einer Wahrscheinlichkeit, die die Theorie genau vorhersagt
+      – welches, bleibt Zufall.
+    - **Unschärferelation:** Ort und Impuls lassen sich nicht gleichzeitig beliebig genau festlegen. Das ist keine
+      Schwäche der Messgeräte, sondern eine Eigenschaft der Natur.
+    - **Tunneleffekt:** Ein Teilchen kann durch eine Barriere gelangen, für die seine Energie eigentlich nicht
+      reicht.
+    - **Verschränkung:** Zwei Teilchen teilen sich einen gemeinsamen Zustand. Misst man das eine, weiß man sofort
+      etwas über das andere – egal, wie weit es weg ist.
+  - |
+    **Der Fotoeffekt (Nobelpreis für Einstein, 1921 – nicht für die Relativitätstheorie):** Rotes Licht schlägt aus
+    einer Zinkplatte **keine** Elektronen heraus, egal wie hell es ist. Schwaches UV-Licht schon. Erklärung: Es
+    kommt auf die Energie **eines** Photons an, nicht auf die Menge. Helleres Licht heißt mehr Photonen, nicht
+    stärkere.
+
+    **Tunneln im Alltag:**
+
+    - Die **Sonne** brennt nur, weil Protonen durch ihre elektrische Abstoßung „hindurchtunneln“ – klassisch
+      wäre es selbst im Sonnenkern zu kalt für Fusion.
+    - **Flash-Speicher** (USB-Stick, SSD) schreibt Bits, indem Elektronen durch eine dünne Isolierschicht tunneln.
+    - Das **Rastertunnelmikroskop** macht einzelne Atome sichtbar.
+
+    **Missverständnisse:**
+
+    - „Beobachten“ heißt nicht, dass ein Mensch hinschaut. Jede Wechselwirkung, die Information über den Weg
+      hinterlässt, zerstört die Überlagerung (*Dekohärenz*). Deshalb verhalten sich große Dinge klassisch.
+    - Verschränkung erlaubt **keine** Nachricht schneller als das Licht: Die Ergebnisse sind einzeln zufällig, den
+      Zusammenhang sieht man erst beim Vergleichen – und dafür braucht man einen normalen Kanal.
+    - „Quanten-“ vor einem Produktnamen (Quantenheilung, Quantenwasser) ist fast immer Unsinn.
+  - |
+    **Bell-Tests:** Einstein hielt die Quantenmechanik für unvollständig („Gott würfelt nicht“) und vermutete
+    verborgene Eigenschaften, die schon vorher feststehen. John Bell zeigte 1964, wie man das prüfen kann.
+    Experimente (Clauser, Aspect, Zeilinger – Nobelpreis 2022) haben gezeigt: Lokale verborgene Variablen gibt es
+    nicht. Die Welt ist wirklich so seltsam.
+
+    **Deutungen:** Was bei einer Messung „wirklich“ passiert, ist bis heute umstritten – Kopenhagener Deutung,
+    Viele-Welten-Interpretation, Bohmsche Mechanik und andere sagen für alle Experimente dasselbe vorher. Die
+    Rechenregeln sind unstrittig, die Bedeutung nicht.
+
+    **Quantencomputer:** Ein Qubit kann eine Überlagerung aus 0 und 1 sein, $n$ Qubits beschreiben $2^n$
+    Zustände zugleich. Für bestimmte Aufgaben (Faktorisieren großer Zahlen, Simulation von Molekülen) wäre das
+    enorm schneller. Das Problem ist die Dekohärenz: Qubits verlieren ihren Zustand nach Mikrosekunden, deshalb
+    braucht man Fehlerkorrektur mit vielen physischen Qubits pro logischem Qubit. Für die IT relevant: Ein großer
+    Quantencomputer könnte RSA und elliptische Kurven brechen – daher die Umstellung auf **Post-Quanten-
+    Kryptografie**, die OpenSSH schon heute standardmäßig nutzt.
+
+    **Biologie:** Ob Quanteneffekte in der Photosynthese oder beim Magnetsinn der Zugvögel (Radikalpaar-
+    Mechanismus im Cryptochrom) eine Rolle spielen, ist ein aktives Forschungsfeld.
+
+steps:
+  - type: explain
+    title: Im Kleinen gelten andere Regeln
+    body: |
+      Um 1900 war die Physik zufrieden mit sich – bis ein paar Messungen nicht passen wollten. Max Planck löste
+      1900 ein Problem der Wärmestrahlung nur mit einem Trick: Energie wird nicht beliebig fein abgegeben,
+      sondern in **Portionen**. Er hielt das selbst für einen Rechenkniff. Es war der Anfang der Quantenmechanik.
+
+      Drei Dinge sind anders als im Alltag:
+
+      - **Energie kommt in Portionen.** Licht besteht aus **Photonen**, ein Elektron im Atom sitzt auf festen
+        Stufen – wie eine Treppe, nicht wie eine Rampe.
+      - **Welle und Teilchen zugleich.** Ein Elektron trifft als Punkt auf, viele Elektronen bilden
+        Wellenmuster.
+      - **Vor der Messung ist vieles offen.** Ein System kann in einer Überlagerung mehrerer Zustände sein. Was
+        gemessen wird, ist echter Zufall – nur die Wahrscheinlichkeiten stehen fest.
+
+      Das klingt nach Philosophie, ist aber die am genauesten geprüfte Theorie der Physik: ohne sie kein Laser,
+      keine LED, kein Computerchip, kein MRT.
+
+  - type: explain
+    title: Der Doppelspalt
+    body: Das berühmteste Experiment der Physik – Richard Feynman nannte es „das einzige Rätsel“ der Quantenmechanik.
+    anim: double-slit
+
+  - type: choice
+    id: slit
+    question: Elektronen werden **einzeln** durch einen Doppelspalt geschickt. Was sieht man nach vielen Elektronen auf dem Schirm?
+    options:
+      - ein Streifenmuster, als wäre jedes Elektron als Welle durch beide Spalte gegangen
+      - zwei Streifen, einen hinter jedem Spalt
+      - eine gleichmäßig graue Fläche
+      - nichts – einzelne Elektronen kommen nicht durch
+    answer: ein Streifenmuster, als wäre jedes Elektron als Welle durch beide Spalte gegangen
+    explain: Jedes einzelne Elektron landet als Punkt – aber an Stellen, die das Wellenmuster vorgibt. 1989 wurde das mit einzelnen Elektronen gefilmt (Tonomura).
+
+  - type: choice
+    id: watch
+    question: Man misst, durch welchen Spalt jedes Elektron fliegt. Was passiert mit dem Streifenmuster?
+    options:
+      - Es verschwindet – es bleiben zwei Streifen wie bei Kugeln.
+      - Es wird deutlicher.
+      - Nichts, die Messung ist egal.
+      - Die Elektronen bleiben stehen.
+    answer: Es verschwindet – es bleiben zwei Streifen wie bei Kugeln.
+    explain: Weg-Information zerstört die Überlagerung. Ob ein Mensch hinsieht, ist egal – es reicht, dass die Information irgendwo festgehalten wird.
+
+  - type: explain
+    title: Licht in Portionen
+    body: |
+      Der Versuch, der den Dualismus auch für Licht zeigte, ist der **Fotoeffekt**: Licht trifft auf eine
+      Metallplatte und schlägt Elektronen heraus.
+
+      Das Verblüffende: Sehr helles **rotes** Licht schafft das nicht – schwaches **UV**-Licht schon. Nach der
+      Wellenvorstellung müsste viel Licht irgendwann reichen, egal welche Farbe.
+
+      Einstein erklärte es 1905 so: Es kommt auf die Energie **eines einzelnen** Photons an, und die hängt nur
+      von der Frequenz ab:
+
+      $$E = h \cdot f$$
+
+      Helleres Licht heißt **mehr** Photonen, nicht energiereichere. Reicht ein einzelnes nicht aus, passiert
+      gar nichts. Genau dafür bekam Einstein 1921 den Nobelpreis – nicht für die Relativitätstheorie.
+
+  - type: choice
+    id: photoeffect
+    question: Sehr helles rotes Licht schlägt keine Elektronen aus Zink, schwaches UV-Licht schon. Warum?
+    options:
+      - Es kommt auf die Energie eines einzelnen Photons an – und die hängt von der Frequenz ab, nicht von der Helligkeit.
+      - Rotes Licht ist zu langsam.
+      - Zink reflektiert rotes Licht vollständig.
+      - UV-Licht ist heißer.
+    answer: Es kommt auf die Energie eines einzelnen Photons an – und die hängt von der Frequenz ab, nicht von der Helligkeit.
+    explain: $E = h \cdot f$. Helleres Licht heißt mehr Photonen, nicht stärkere. Für diese Erklärung bekam Einstein 1921 den Nobelpreis.
+
+  - type: match
+    id: match-terms
+    question: Was gehört zusammen?
+    pairs:
+      - ['Superposition', 'mehrere Zustände gleichzeitig, bis gemessen wird']
+      - ['Unschärferelation', 'Ort und Impuls nie zugleich beliebig genau']
+      - ['Tunneleffekt', 'durch eine Barriere, obwohl die Energie nicht reicht']
+      - ['Verschränkung', 'zwei Teilchen teilen sich einen Zustand']
+
+  - type: choice
+    id: flash
+    question: Wo nutzt du den Tunneleffekt jeden Tag?
+    options:
+      - in der SSD – Elektronen tunneln durch eine Isolierschicht, um ein Bit zu speichern
+      - im WLAN-Router – Funkwellen tunneln durch Wände
+      - im Kühlschrank – Kälte tunnelt durch die Tür
+      - in Glasfaserkabeln – Licht tunnelt durch die Erde
+    answer: in der SSD – Elektronen tunneln durch eine Isolierschicht, um ein Bit zu speichern
+    explain: Flash-Speicher (SSD, USB-Stick, Handy) arbeitet mit Quantentunneln. Dass WLAN durch Wände geht, ist dagegen ganz normale Wellenphysik.
+
+  - type: choice
+    id: ftl
+    question: Kann man mit verschränkten Teilchen Nachrichten schneller als das Licht schicken?
+    options:
+      - Nein – jedes Einzelergebnis ist zufällig, den Zusammenhang sieht man erst beim Vergleichen über einen normalen Kanal.
+      - Ja, das ist das Prinzip von Quanten-Internet.
+      - Ja, aber nur über kurze Strecken.
+      - Nein, weil Verschränkung nur im Labor existiert.
+    answer: Nein – jedes Einzelergebnis ist zufällig, den Zusammenhang sieht man erst beim Vergleichen über einen normalen Kanal.
+    explain: Verschränkung ist echt (Nobelpreis 2022), aber sie überträgt keine Information. Die Relativitätstheorie bleibt heil.
+
+  - type: explain
+    title: Tunneln, Unschärfe, Verschränkung
+    body: |
+      Drei Effekte, die es im Alltag nicht gibt – und die trotzdem in deinem Alltag stecken:
+
+      - **Unschärferelation:** Ort und Impuls lassen sich nicht gleichzeitig beliebig genau festlegen. Das ist
+        keine Schwäche der Messgeräte, sondern eine Eigenschaft der Natur.
+      - **Tunneleffekt:** Ein Teilchen kann durch eine Barriere gelangen, für die seine Energie eigentlich nicht
+        reicht. Die Sonne brennt nur deshalb (Protonen tunneln durch ihre Abstoßung), deine SSD speichert so
+        ihre Bits, und das Rastertunnelmikroskop macht einzelne Atome sichtbar.
+      - **Verschränkung:** Zwei Teilchen teilen sich einen gemeinsamen Zustand. Misst man das eine, weiß man
+        sofort etwas über das andere – egal wie weit entfernt. Einstein hielt das für „spukhafte Fernwirkung“
+        und vermutete verborgene Eigenschaften. Die Bell-Tests haben gezeigt: Es gibt sie nicht (Nobelpreis
+        2022).
+
+      Wichtig zum Mitnehmen: „Beobachten“ heißt **nicht**, dass ein Mensch hinschaut. Jede Wechselwirkung, die
+      Information über den Weg hinterlässt, zerstört die Überlagerung – das nennt man **Dekohärenz**. Deshalb
+      verhalten sich große Dinge ganz klassisch.
+
+  - type: number
+    id: qubits
+    question: Ein Qubit beschreibt eine Überlagerung aus 2 Zuständen, $n$ Qubits aus $2^n$. Wie viele Zustände überlagern **10 Qubits**?
+    answer: 1024
+    hint: $2^{10}$
+    explain: $2^{10} = 1024$. Bei 300 Qubits wären es mehr Zustände, als es Atome im sichtbaren Universum gibt.
+
+  - type: cloze
+    id: cloze-decoherence
+    text: Dass große Dinge sich nicht quantenhaft verhalten, liegt an der ___ – ständige Wechselwirkung mit der Umgebung zerstört jede Überlagerung.
+    options: [Dekohärenz, Superposition, Verschränkung, Unschärfe]
+    answer: Dekohärenz
+    hint: Das Gegenteil von Kohärenz.
+    explain: Dekohärenz ist auch der größte Feind von Quantencomputern.
+
+  - type: choice
+    id: pqc
+    question: Warum stellt OpenSSH schon heute auf Post-Quanten-Kryptografie um, obwohl es noch keinen großen Quantencomputer gibt?
+    options:
+      - Weil Angreifer verschlüsselte Daten heute mitschneiden und später entschlüsseln könnten.
+      - Weil normale Computer RSA schon gebrochen haben.
+      - Weil Quantenkryptografie schneller ist.
+      - Weil SSH sonst nicht mehr über Glasfaser funktioniert.
+    answer: Weil Angreifer verschlüsselte Daten heute mitschneiden und später entschlüsseln könnten.
+    explain: „Harvest now, decrypt later“. Ein ausreichend großer Quantencomputer könnte RSA und elliptische Kurven mit dem Shor-Algorithmus brechen.

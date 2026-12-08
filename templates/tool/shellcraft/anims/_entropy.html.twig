@@ -1,0 +1,18 @@
+{# Entropie (anim: entropy): Gas links eingesperrt, die Trennwand verschwindet, die Teilchen verteilen sich –
+   von allein nie wieder zurück. #}
+{% set ps = [[36, 75, 58, 6], [64, 25, -44, 80], [37, 42, 184, 25], [80, 68, 68, -34], [65, 108, 60, -13], [68, 25, 105, 55], [40, 21, 154, 46], [71, 109, 92, 4], [47, 101, 61, 14], [83, 28, -37, 12], [89, 63, 56, -14], [56, 58, 34, 21], [61, 112, 96, 3], [81, 121, 74, -86], [82, 118, 121, -41], [71, 40, 117, 38]] %}
+<figure class="sc-sci sc-sci--entropy">
+    <svg viewBox="0 0 420 150" role="img" aria-label="Entropie: Gasteilchen sind links eingesperrt. Fällt die Trennwand, verteilen sie sich im ganzen Kasten und kehren nie von selbst zurück.">
+        <rect x="10" y="10" width="220" height="120" rx="6" class="sc-sci__box"/>
+        <line x1="120" y1="10" x2="120" y2="130" class="sc-sci__wall sc-sci-wall"/>
+        {% for p in ps %}
+            <g class="sc-sci-spread" style="--dx: {{ p[2] }}px; --dy: {{ p[3] }}px"><circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="4" class="sc-sci__gas"/></g>
+        {% endfor %}
+        <text x="328" y="50" class="sc-sci__label sc-sci-out">wenige Anordnungen</text>
+        <text x="328" y="50" class="sc-sci__label sc-sci-in">unzählige Anordnungen</text>
+        <text x="328" y="72" class="sc-sci__tiny sc-sci-out">niedrige Entropie</text>
+        <text x="328" y="72" class="sc-sci__tiny sc-sci-in">hohe Entropie</text>
+        <text x="328" y="110" class="sc-sci__tiny">Rückweg: nie beobachtet</text>
+    </svg>
+    <figcaption>Es gibt unvorstellbar viel mehr Anordnungen, in denen das Gas <b>überall</b> ist, als solche, in denen es nur links sitzt. Deshalb verteilt es sich – und kommt von allein nicht zurück. Das ist der <b>Zweite Hauptsatz</b>.</figcaption>
+</figure>

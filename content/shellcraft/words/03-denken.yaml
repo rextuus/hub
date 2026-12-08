@@ -65,6 +65,19 @@ levels:
       aus, dass … – aber stimmt das überhaupt?“
 
 steps:
+  - type: explain
+    title: Vier Wörter fürs Nachdenken
+    body: |
+      Diese vier helfen, **Gedanken genauer zu beschreiben**:
+
+      - **ambivalent** – zwiespältig, beides gilt zugleich. *„Mein Verhältnis zu Montagen ist ambivalent.“*
+        Von lateinisch *ambo* (beide) + *valere* (gelten). Es heißt **nicht** „egal“ oder „unentschlossen“.
+      - **implizit** – mitgemeint, aber nicht ausgesprochen. *„Hast du schon gegessen?“ ist implizit eine
+        Einladung.* Von *implicare*, einwickeln. Das Gegenteil: **explizit** (ausgewickelt, ausdrücklich).
+      - **redundant** – mehrfach vorhanden. Im Text ein Makel („weißer Schimmel“), in der Technik ein
+        Qualitätsmerkmal (zwei Netzteile, damit eins ausfallen darf).
+      - **plausibel** – klingt einleuchtend. Von lateinisch *plaudere*, Beifall klatschen. Achtung: plausibel
+        heißt nur „glaubhaft“, nicht „bewiesen“.
   - type: match
     id: match-a
     question: Was gehört zusammen?
@@ -96,6 +109,19 @@ steps:
     answer: Sie würde euch gern am Sonntag sehen.
     explain: '*Implizit* = mitgemeint, aber nicht ausgesprochen. *Explizit* wäre: „Kommt ihr am Sonntag?“'
 
+  - type: explain
+    title: Vier Wörter fürs Argumentieren
+    body: |
+      Die zweite Hälfte brauchst du, wenn es um **Begründungen und Widersprüche** geht:
+
+      - **Prämisse** – die Annahme, von der man ausgeht. *„Unter der Prämisse, dass das Budget bleibt, schaffen
+        wir es.“* In der Logik führen die Prämissen zur **Konklusion**, dem Schluss. Profi-Trick: Wer in einer
+        Diskussion weiterkommen will, greift die Prämisse an, nicht die Schlussfolgerung.
+      - **Dilemma** – Zwangslage zwischen zwei Wegen, die **beide** etwas kosten. Griechisch *di-* (zwei) +
+        *lēmma* (Annahme). Ein bloßes Ärgernis ist noch kein Dilemma.
+      - **kohärent** – hängt stimmig zusammen. *„Ein kohärentes Konzept.“* Von *cohaerere*, zusammenhängen.
+      - **Paradoxon** – ein **scheinbarer** Widerspruch, der trotzdem stimmt. *„Je mehr Straßen man baut, desto
+        mehr Stau.“* Adjektiv: *paradox*, Plural: *Paradoxa*.
   - type: match
     id: match-b
     question: Was gehört zusammen?
@@ -116,56 +142,71 @@ steps:
     answer: Die Stromversorgung im Rechenzentrum ist redundant – fällt ein Netzteil aus, übernimmt das zweite.
     explain: In der Technik heißt *redundant* „absichtlich doppelt, als Reserve“. Im Text ist es Wiederholung – ein Makel.
 
+  - type: explain
+    title: Und jetzt in echten Sätzen
+    body: |
+      Beim Einsetzen hilft die Frage, **was für ein Wort** an die Lücke gehört:
+
+      - Steht davor „die“, „ein“ oder „das“, suchst du ein **Nomen**: Prämisse, Dilemma, Paradoxon.
+      - Beschreibt die Lücke, wie etwas **ist**, suchst du ein Adjektiv: ambivalent, implizit, redundant,
+        plausibel, kohärent, paradox.
   - type: cloze
     id: cloze-ambivalent
     text: Meine Gefühle zum Umzug sind ___ – ich freue mich auf die neue Stadt, aber ich vermisse meine Freunde jetzt schon.
-    answer: [ambivalent, zwiespältig]
+    options: [ambivalent, redundant, implizit, kohärent]
+    answer: ambivalent
     hint: Lateinisch *ambo* – beide.
     explain: '*ambivalent* – beides gilt zugleich.'
 
   - type: cloze
     id: cloze-plausibel
     text: „Der Hund hat meine Hausaufgaben gefressen“ wäre ja ___ gewesen – hätte er einen Hund und nicht nur einen Goldfisch.
-    answer: [plausibel]
+    options: [plausibel, redundant, ambivalent, implizit]
+    answer: plausibel
     hint: Glaubhaft, einleuchtend – beginnt mit „p“.
     explain: '*plausibel* – klingt glaubhaft (heißt aber nicht, dass es stimmt).'
 
   - type: cloze
     id: cloze-praemisse
     text: Dein ganzer Plan steht auf der ___, dass die Bahn pünktlich ist. Mutig.
-    answer: [Prämisse, Annahme, Voraussetzung]
+    options: [Prämisse, Konklusion, Paradoxon, Dilemma]
+    answer: Prämisse
     hint: Die Ausgangsannahme – lateinisch „das Vorausgeschickte“.
     explain: '*Prämisse* – wer sie angreift, bringt das ganze Argument ins Wanken.'
 
   - type: cloze
     id: cloze-paradox
     text: Es ist ___, aber wahr – je mehr Zeit ich für eine Aufgabe habe, desto später fange ich an.
-    answer: [paradox]
+    options: [paradox, plausibel, kohärent, implizit]
+    answer: paradox
     hint: Ein scheinbarer Widerspruch – Adjektiv zu *Paradoxon*.
     explain: '*paradox* – widerspricht sich scheinbar und stimmt trotzdem. Nomen: das *Paradoxon*, Plural *Paradoxa*.'
 
   - type: cloze
     id: cloze-kohaerent
     text: Der Film hat tolle Bilder, aber die Handlung ist nicht ___ – nach der Hälfte wusste keiner mehr, worum es geht.
-    answer: [kohärent, schlüssig]
+    options: [kohärent, redundant, ambivalent, plausibel]
+    answer: kohärent
     hint: Zusammenhängend – lateinisch *cohaerere*.
     explain: '*kohärent* – hängt stimmig zusammen.'
 
-  - type: write
-    id: write-redundant
-    task: |
-      Deine Oma fragt, warum in deinem Server zwei Festplatten mit genau denselben Daten stecken – „Ist das nicht
-      Verschwendung?“. Erklär es ihr in einem Satz – mit **redundant** (oder *Redundanz*).
-    use: [redundan]
-    solution: Die Platten sind absichtlich redundant, Oma – geht eine kaputt, hat die andere noch alles.
-    hint: '„Die Daten liegen redundant …“ – und dann, wozu das gut ist.'
-    explain: Und der Profi-Zusatz für die Oma – Redundanz ersetzt kein Backup. Was gelöscht wird, ist auf beiden Platten weg.
-
-  - type: write
-    id: write-dilemma
-    task: |
-      Es ist Freitagabend: Pizza bestellen und sich schlecht fühlen – oder kochen und erst um zehn essen.
-      Beschreibe deine Lage in einem Satz – mit **Dilemma**.
-    use: [dilemma]
-    solution: Freitagabend, das alte Dilemma – Pizza mit schlechtem Gewissen oder Gemüse um zehn Uhr nachts.
-    hint: '„Mein Dilemma: …“ oder „Ich stecke in einem Dilemma …“.'
+  - type: choice
+    id: redundant-oma
+    question: Deine Oma fragt, warum in deinem Server zwei Platten mit genau denselben Daten stecken. Welche Antwort benutzt **redundant** richtig?
+    options:
+      - Die Daten liegen redundant – geht eine Platte kaputt, hat die andere noch alles.
+      - Die Daten liegen redundant, dadurch ist der Server doppelt so schnell.
+      - Redundant heißt, dass die zweite Platte überflüssig ist und weg kann.
+      - Redundant heißt, dass gelöschte Dateien auf der zweiten Platte erhalten bleiben.
+    answer: Die Daten liegen redundant – geht eine Platte kaputt, hat die andere noch alles.
+    explain: Und der Zusatz für die Oma – Redundanz ersetzt **kein Backup**. Was du löschst, ist auf beiden Platten weg.
+  - type: choice
+    id: dilemma-abend
+    question: Welcher Satz benutzt **Dilemma** richtig?
+    options:
+      - Mein Freitagabend-Dilemma – Pizza mit schlechtem Gewissen oder Gemüse um zehn Uhr nachts.
+      - Ich habe ein Dilemma, mein Zug ist zehn Minuten zu spät.
+      - Ein Dilemma ist eine Wahl, bei der eine Möglichkeit klar besser ist.
+      - Das Dilemma war schnell gelöst, es kostete mich ja nichts.
+    answer: Mein Freitagabend-Dilemma – Pizza mit schlechtem Gewissen oder Gemüse um zehn Uhr nachts.
+    explain: Ein Dilemma braucht **zwei Wege, die beide etwas kosten**. Ärger allein ist noch keins.

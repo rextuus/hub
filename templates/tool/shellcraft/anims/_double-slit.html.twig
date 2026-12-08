@@ -1,0 +1,25 @@
+{# Doppelspalt (anim: double-slit): Elektronen kommen einzeln an – und trotzdem entsteht ein Streifenmuster,
+   als wäre jedes durch beide Spalte gegangen. Punkte vorab nach cos²-Verteilung gewürfelt. #}
+{% set dots = [[1.2,58.2],[0.1,63.3],[2.9,139.1],[0.7,119.2],[0.4,97.2],[0.6,104.7],[-3.5,76.8],[-0.3,100.9],[-3.5,38.8],[-2.0,113.3],[-2.1,39.9],[-1.9,78.1],[3.6,63.8],[1.1,67.5],[-1.3,43.9],[-2.8,24.5],[-2.0,94.1],[-3.0,61.1],[-3.3,75.8],[3.6,38.0],[0.3,83.5],[-1.1,104.3],[2.5,58.9],[-3.8,82.2],[1.0,42.4],[2.4,77.5],[-3.0,61.5],[3.5,98.6],[-2.0,120.4],[-3.9,83.9],[0.4,58.4],[0.5,115.2],[-0.4,81.5],[3.5,84.1],[-3.0,122.2],[-2.1,72.8],[3.1,99.9],[-0.5,121.2],[-2.4,81.9],[-1.3,72.6],[-3.5,95.4],[-3.5,104.9],[0.4,74.3],[-2.4,38.0],[2.1,56.7],[-0.2,86.3],[-0.9,79.4],[3.9,80.8],[-4.0,56.4],[0.0,80.3],[-1.6,23.2],[3.0,99.5],[2.4,80.5],[-3.8,104.0],[2.4,78.7],[-3.1,75.6],[-4.0,78.3],[-1.6,79.0],[3.4,122.0],[-3.6,97.9],[-1.6,76.6],[-2.7,66.9],[3.3,79.6],[-1.3,83.0],[2.9,80.4],[1.7,20.7],[-0.9,90.8],[2.3,86.4],[-3.0,98.0],[-3.4,104.6],[-0.9,83.0],[-2.0,76.9],[0.0,56.1],[-1.9,101.6],[-1.3,46.1],[-0.7,41.2],[-3.5,35.6],[3.5,58.8],[-1.0,100.4],[-4.0,59.1],[-3.7,113.1],[1.7,94.5],[-4.0,57.2],[-2.5,79.2],[2.3,57.6],[0.4,26.0],[2.7,100.4],[-2.0,42.7],[2.5,80.9],[-2.5,54.4]] %}
+<figure class="sc-sci sc-sci--slit">
+    <svg viewBox="0 0 420 165" role="img" aria-label="Doppelspalt: Elektronen treffen einzeln als Punkte auf den Schirm, zusammen ergeben sie ein Streifenmuster.">
+        <circle cx="30" cy="80" r="8" class="sc-sci__light"/>
+        <text x="30" y="108" class="sc-sci__tiny">Quelle</text>
+        <g class="sc-sci-shot"><circle cx="38" cy="80" r="2.5" class="sc-sci__electron"/></g>
+        <clipPath id="sc-slit-clip"><rect x="152" y="0" width="178" height="165"/></clipPath>
+        <g clip-path="url(#sc-slit-clip)">
+        {% for r in [0, 1, 2, 3] %}
+            <circle cx="150" cy="66" r="10" class="sc-sci__wave sc-sci-ripple" style="animation-delay: {{ r * 0.6 }}s"/>
+            <circle cx="150" cy="94" r="10" class="sc-sci__wave sc-sci-ripple" style="animation-delay: {{ r * 0.6 }}s"/>
+        {% endfor %}
+        </g>
+        <path d="M150 10 V60 M150 72 V88 M150 100 V150" class="sc-sci__barrier"/>
+        <text x="150" y="162" class="sc-sci__tiny">zwei Spalte</text>
+        <line x1="330" y1="14" x2="330" y2="146" class="sc-sci__screen"/>
+        {% for d in dots %}
+            <circle cx="{{ 338 + d[0] * 1.6 }}" cy="{{ d[1] }}" r="1.7" class="sc-sci__hit sc-sci-hit" style="animation-delay: {{ loop.index0 * 0.09 }}s"/>
+        {% endfor %}
+        <text x="365" y="162" class="sc-sci__tiny">Schirm</text>
+    </svg>
+    <figcaption>Jedes Elektron landet als <b>ein Punkt</b> – wie ein Teilchen. Aber zusammen bilden die Punkte <b>Streifen</b>, wie bei Wellen, die durch beide Spalte gehen und sich überlagern. Schaut man nach, durch welchen Spalt es fliegt, verschwinden die Streifen.</figcaption>
+</figure>

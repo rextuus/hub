@@ -174,6 +174,16 @@
             </div>
             {{ include('tool/shellcraft/components/_hint.html.twig') }}
 
+        {# ------------------------------------------------ Lückentext: passendes Wort auswählen #}
+        {% elseif step.type == 'cloze' %}
+            {% set gap = this.gap %}
+            {% set filled = done ? step.solution : (this.selected|first) %}
+            <p class="sc-eyebrow-q">Welches Wort passt in die Lücke?</p>
+            <div class="sc-cloze{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ done ? ' is-right' : '' }}">
+                <p class="sc-cloze__text">{{ gap[0]|sc_inline }}<span class="sc-cloze__gap{{ filled ? ' is-filled' : '' }}">{{ filled ?: '?' }}</span>{{ gap[1]|sc_inline }}</p>
+            </div>
+            {{ include('tool/shellcraft/components/_options.html.twig') }}
+
         {# ------------------------------------------------ Auswahl / Was gibt das aus? #}
         {% elseif step.choice %}
             <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
@@ -203,28 +213,6 @@
                 Rechnen geht: <code>3/4</code> <code>sqrt(2)</code> <code>2pi</code> <code>x^2</code> <code>1,5</code>
             </p>
             {% if not done %}{{ include('tool/shellcraft/components/_symbols.html.twig', {chars: ['√', 'π', '^', '/', '(', ')', ';', '-', 'x']}) }}{% endif %}
-            {{ include('tool/shellcraft/components/_hint.html.twig') }}
-
-        {# ------------------------------------------------ Lückentext #}
-        {% elseif step.type == 'cloze' %}
-            <p class="sc-eyebrow-q">Setz das passende Wort ein – in der richtigen Form.</p>
-            {% set gap = this.gap %}
-            <form class="sc-cloze{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ done ? ' is-right' : '' }}" data-action="live#action:prevent" data-live-action-param="check">
-                <p class="sc-cloze__text">{{ gap[0]|sc_inline }}<input class="sc-cloze__input" type="text" name="answer" value="{{ this.answer }}" data-model="norender|answer"
-                       autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Wort für die Lücke"
-                       style="width: {{ max(9, step.solution|length + 3) }}ch" {% if done %}readonly{% endif %} data-sc-focus>{{ gap[1]|sc_inline }}</p>
-            </form>
-            {{ include('tool/shellcraft/components/_hint.html.twig') }}
-
-        {# ------------------------------------------------ Selbst formulieren #}
-        {% elseif step.type == 'write' %}
-            <h1 class="sc-title sc-title--q">{{ step.text|sc_inline }}</h1>
-            <form class="sc-write{{ this.status == 'wrong' ? ' is-wrong sc-shake' : '' }}{{ done ? ' is-right' : '' }}" data-action="live#action:prevent" data-live-action-param="check">
-                <textarea class="sc-write__text" name="answer" data-model="norender|answer" rows="3" aria-label="Dein Satz"
-                          placeholder="{{ done ? '' : 'Dein Satz …' }}" data-action="keydown->shellcraft-player#submitOnEnter"
-                          {% if done %}readonly{% endif %} data-sc-focus>{{ this.answer }}</textarea>
-            </form>
-            <p class="sc-small sc-muted">Ein ganzer Satz, mindestens {{ step.minWords }} Wörter · {{ sc.kbd('Enter') }} prüft, {{ sc.kbd('⇧') }}+{{ sc.kbd('Enter') }} neue Zeile</p>
             {{ include('tool/shellcraft/components/_hint.html.twig') }}
 
         {# ------------------------------------------------ Befehl tippen #}
@@ -317,12 +305,11 @@
                     {% elseif step.type == 'order' %}Tippe die Schritte der Reihe nach an ({{ sc.kbd('1') }}–{{ sc.kbd(this.orderPool|length ?: 1) }}), dann prüfen.
                     {% elseif step.type == 'match' %}Links einen Begriff ({{ sc.kbd('1') }}…), dann rechts den passenden ({{ sc.kbd('a') }}…).
                     {% elseif step.type == 'spot' %}Klicke die Zeile an, die nicht stimmt.
+                    {% elseif step.type == 'cloze' %}Welches Wort passt? {{ sc.kbd('1') }}–{{ sc.kbd(step.options|length) }} wählt aus.
                     {% elseif step.choice and not step.multiple %}Wähle eine Antwort – oder drücke {{ sc.kbd('1') }}–{{ sc.kbd(step.options|length) }}.
                     {% elseif step.choice %}Wähle alle richtigen Antworten.
                     {% elseif step.type == 'fix' %}Korrigiere die Datei und prüfe mit {{ sc.kbd('Strg') }}+{{ sc.kbd('Enter') }}.
                     {% elseif step.type == 'number' %}Rechne in Ruhe – {{ sc.kbd('Enter') }} prüft.
-                    {% elseif step.type == 'cloze' %}Tippe das Wort in die Lücke – {{ sc.kbd('Enter') }} prüft.
-                    {% elseif step.type == 'write' %}Formuliere frei – danach siehst du eine Musterantwort.
                     {% elseif step.type == 'terminal' %}Tippe Befehle – {{ sc.kbd('Enter') }} führt sie aus, {{ sc.kbd('Tab') }} ergänzt.
                     {% else %}Tippe den Befehl und drücke {{ sc.kbd('Enter') }} – {{ sc.kbd('Tab') }} ergänzt.{% endif %}
                 </p>
@@ -330,7 +317,7 @@
                     <button type="button" class="sc-btn sc-btn--primary sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
                         {{ step.type == 'levels' ? 'Los geht’s' : 'Weiter' }}
                     </button>
-                {% elseif step.multiple or step.type in ['command', 'fix', 'number', 'cloze', 'write'] or (step.type == 'order' and this.selected|length == step.items|length) or (step.type == 'match' and this.pairs|length == step.pairs|length) %}
+                {% elseif step.multiple or step.type in ['command', 'fix', 'number'] or (step.type == 'order' and this.selected|length == step.items|length) or (step.type == 'match' and this.pairs|length == step.pairs|length) %}
                     <button type="button" class="sc-btn sc-btn--primary sc-btn--big" data-action="live#action" data-live-action-param="check" data-sc-key="enter">Prüfen</button>
                 {% endif %}
 
@@ -341,7 +328,6 @@
                         {{ ['Richtig!', 'Genau!', 'Sauber!', 'Stark!', 'Läuft!']|slice(this.index % 5, 1)|first }}
                         {% if this.lastXp > 0 %}<span class="sc-feedback__xp">+{{ this.lastXp }} XP</span>{% endif %}
                     </p>
-                    {% if step.type == 'write' %}<div class="sc-feedback__text"><span class="sc-muted">So könnte man es sagen:</span> {{ step.solution|sc_inline }}</div>{% endif %}
                     {% if step.explain %}<div class="sc-feedback__text">{{ step.explain|sc_inline }}</div>{% endif %}
                     <p class="sc-feedback__note">
                         {% if not this.lastDue %}Schon gelernt – das war Übung, Punkte gibt es wieder, wenn die Aufgabe fällig ist.
@@ -363,9 +349,7 @@
                         {% elseif step.type == 'match' %}Die roten Paare passen nicht – die richtigen bleiben verbunden.
                         {% elseif step.type == 'spot' %}Das ist nicht die gesuchte Zeile.
                         {% elseif step.type == 'number' %}Das Ergebnis stimmt noch nicht – rechne noch einmal nach.
-                        {% elseif step.type == 'cloze' %}Das passt noch nicht – achte auch auf die Form (Zeit, Person, Endung).
-                        {% elseif this.writeProblem == 'short' %}Schreib einen ganzen Satz – mindestens {{ step.minWords }} Wörter.
-                        {% elseif step.type == 'write' %}Das gesuchte Wort fehlt noch in deinem Satz.
+                        {% elseif step.type == 'cloze' %}Das passt noch nicht – lies den Satz noch einmal ganz.
                         {% elseif step.choice %}Versuch es noch einmal.
                         {% else %}Vergleiche noch einmal mit der Aufgabe.{% endif %}
                     </div>
@@ -384,7 +368,6 @@
                         {% elseif step.type == 'match' %}die richtigen Paare sind verbunden.
                         {% elseif step.type == 'number' %}{{ step.solution|sc_inline }}
                         {% elseif step.type == 'cloze' %}<strong>{{ step.solution }}</strong>
-                        {% elseif step.type == 'write' %}{{ step.solution|sc_inline }}
                         {% elseif step.choice and rich %}{{ step.answers|join(' · ')|sc_inline }}
                         {% elseif step.choice %}<code>{{ step.answers|join(', ') }}</code>
                         {% elseif step.type == 'fix' %}steht jetzt im Editor.

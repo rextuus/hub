@@ -34,36 +34,8 @@ final class AnswerChecker
             Step::TERMINAL === $step->type => $this->matches($step->goal, (string) $answer),
             Step::COMMAND === $step->type, Step::FIX === $step->type => $this->matches($step->accept, (string) $answer),
             Step::NUMBER === $step->type => NumberAnswer::matches($step->answers, (string) $answer, $step->tolerance),
-            Step::CLOZE === $step->type => \in_array(self::word((string) $answer), array_map(self::word(...), $step->answers), true),
-            Step::WRITE === $step->type => self::usesWord($step, (string) $answer),
             default => false,
         };
-    }
-
-    /** cloze: Vergleichsform eines eingesetzten Worts – klein, Leerzeichen zusammengefasst, Satzzeichen am Rand weg. */
-    public static function word(string $text): string
-    {
-        return mb_strtolower(trim(self::normalizeSpace($text), " \t.,;:!?\"'„“‚‘»«()"));
-    }
-
-    /** write: Einer der Wortstämme kommt am Anfang eines Worts vor, und der Satz hat genug Wörter. */
-    public static function usesWord(Step $step, string $text): bool
-    {
-        $words = preg_split('/[^\p{L}\p{N}-]+/u', mb_strtolower($text), -1, \PREG_SPLIT_NO_EMPTY) ?: [];
-        if (\count($words) < $step->minWords) {
-            return false;
-        }
-        foreach ($step->stems as $stem) {
-            $stem = mb_strtolower($stem);
-            foreach ($words as $word) {
-                // auch in Zusammensetzungen wie „Diffamierungskampagne“ oder „un-diffamierbar“
-                if (str_contains($word, $stem)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
     }
 
     /** @param list<string> $selected */

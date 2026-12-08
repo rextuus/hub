@@ -26,16 +26,15 @@ final readonly class Step
     public const string NUMBER = 'number';
     // Bereich „Sprache“
     public const string CLOZE = 'cloze';
-    public const string WRITE = 'write';
 
     /** Animationen für `anim:` (templates/tool/shellcraft/anims/_<name>.html.twig). */
-    public const array ANIMS = ['forces', 'standard-model', 'light-clock', 'proton-hop', 'ph-scale', 'battery'];
+    public const array ANIMS = ['forces', 'standard-model', 'light-clock', 'proton-hop', 'ph-scale', 'battery', 'double-slit', 'entropy', 'transistor', 'crispr', 'mrna'];
 
     /** Lücke in einem cloze-Text. */
     public const string GAP = '___';
 
     /** Typen, die immer geprüft werden; flow nur mit Frage (askAt). */
-    public const array EXERCISE_TYPES = [self::CHOICE, self::PREDICT, self::COMMAND, self::TERMINAL, self::FIX, self::ORDER, self::MATCH, self::SPOT, self::NUMBER, self::CLOZE, self::WRITE];
+    public const array EXERCISE_TYPES = [self::CHOICE, self::PREDICT, self::COMMAND, self::TERMINAL, self::FIX, self::ORDER, self::MATCH, self::SPOT, self::NUMBER, self::CLOZE];
 
     /**
      * @param list<string>                     $options  choice/predict: Antwortmöglichkeiten
@@ -49,7 +48,6 @@ final readonly class Step
      * @param list<array{from: int, to: int, label: string, note: ?string}> $messages flow: Nachrichten (Index in $actors)
      * @param array<string, mixed>|null        $graph    Funktionsgraph (Math\Graph::normalize), für explain/choice/number
      * @param list<string>                     $files    command/terminal: Datei- und Ordnernamen für die Tab-Vervollständigung
-     * @param list<string>                     $stems    write: Wortstämme, von denen einer vorkommen muss
      */
     public function __construct(
         public string $type,
@@ -81,8 +79,6 @@ final readonly class Step
         public ?string $unit = null,
         public ?array $graph = null,
         public array $files = [],
-        public array $stems = [],
-        public int $minWords = 0,
         public ?string $anim = null,
     ) {
     }
@@ -92,10 +88,10 @@ final readonly class Step
         return \in_array($this->type, self::EXERCISE_TYPES, true) || $this->isFlowQuestion();
     }
 
-    /** Auswahl aus Optionen: choice, predict und flow mit Frage „Was kommt als Nächstes?“. */
+    /** Auswahl aus Optionen: choice, predict, cloze (Lücke) und flow mit Frage „Was kommt als Nächstes?“. */
     public function isChoice(): bool
     {
-        return self::CHOICE === $this->type || self::PREDICT === $this->type || $this->isFlowQuestion();
+        return \in_array($this->type, [self::CHOICE, self::PREDICT, self::CLOZE], true) || $this->isFlowQuestion();
     }
 
     public function isFlowQuestion(): bool

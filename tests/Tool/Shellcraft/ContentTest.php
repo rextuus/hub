@@ -48,9 +48,10 @@ final class ContentTest extends KernelTestCase
         yield 'match: doppelt' => [['steps' => [['type' => 'match', 'id' => 'm', 'pairs' => [['a', 'x'], ['b', 'x']]]]] + $ok, 'doppelte'];
         yield 'spot: Zeile gibt es nicht' => [['steps' => [['type' => 'spot', 'id' => 's', 'code' => "a\nb", 'answer' => 3]]] + $ok, '1–2'];
         // Bereiche „Sprache“ und „Natur“
-        yield 'cloze: keine Lücke' => [['steps' => [['type' => 'cloze', 'id' => 'c', 'text' => 'Ohne Lücke.', 'answer' => 'x']]] + $ok, 'genau eine Lücke'];
-        yield 'cloze: zwei Lücken' => [['steps' => [['type' => 'cloze', 'id' => 'c', 'text' => '___ und ___', 'answer' => 'x']]] + $ok, 'genau eine Lücke'];
-        yield 'write: Stamm zu kurz' => [['steps' => [['type' => 'write', 'id' => 'w', 'task' => 't', 'use' => 'ab', 'solution' => 's']]] + $ok, 'Wortstamm'];
+        $cloze = ['type' => 'cloze', 'id' => 'c', 'options' => ['a', 'b'], 'answer' => 'a'];
+        yield 'cloze: keine Lücke' => [['steps' => [['text' => 'Ohne Lücke.'] + $cloze]] + $ok, 'genau eine Lücke'];
+        yield 'cloze: zwei Lücken' => [['steps' => [['text' => '___ und ___'] + $cloze]] + $ok, 'genau eine Lücke'];
+        yield 'cloze: Lösung nicht in options' => [['steps' => [['text' => 'Ein ___ Satz.', 'answer' => 'c'] + $cloze]] + $ok, 'steht nicht in options'];
         yield 'anim: unbekannt' => [['steps' => [['type' => 'explain', 'body' => 'x', 'anim' => 'feuerwerk']]] + $ok, 'anim „feuerwerk“ gibt es nicht'];
         yield 'spot: unbekannte Sprache' => [['steps' => [['type' => 'spot', 'id' => 's', 'code' => 'a', 'answer' => 1, 'language' => 'cobol']]] + $ok, 'language muss'];
     }

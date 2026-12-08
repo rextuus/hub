@@ -75,6 +75,21 @@ levels:
 
 steps:
   - type: explain
+    title: Ein Ball im Zug – und ein Lichtstrahl
+    body: |
+      Du sitzt im fahrenden Zug und wirfst einen Ball nach vorn. Für dich fliegt er mit 10 km/h. Für jemanden am
+      Bahnsteig fliegt er mit 10 km/h **plus** dem Tempo des Zugs. Geschwindigkeiten addieren sich – das ist
+      unsere Alltagserfahrung.
+
+      Für **Licht** gilt das nicht. Michelson und Morley suchten 1887 nach genau diesem Effekt und fanden ihn
+      nicht: Licht ist für **jeden** Beobachter gleich schnell, rund 300 000 km/s, egal wie schnell er selbst
+      unterwegs ist. Auch wenn du mit halber Lichtgeschwindigkeit hinterherfliegst, entfernt es sich von dir mit
+      voller Lichtgeschwindigkeit.
+
+      Einstein nahm das 1905 ernst und zog die Konsequenz: Wenn die Geschwindigkeit für alle gleich ist, müssen
+      **Zeit und Länge** nachgeben. Sehen wir uns an, wie das aussieht.
+
+  - type: explain
     title: Die Lichtuhr
     body: |
       Eine Uhr, die mit Licht tickt: Ein Lichtpuls läuft zwischen zwei Spiegeln hin und her. Links steht die Uhr
@@ -103,6 +118,26 @@ steps:
     answer: Das Licht läuft schräg, also einen längeren Weg – bei gleicher Lichtgeschwindigkeit dauert jeder Tick länger.
     explain: Weil *c* für alle gleich ist, muss die Zeit nachgeben – das ist die Zeitdilatation.
 
+  - type: explain
+    title: Wie stark ist der Effekt?
+    body: |
+      Wie sehr Zeit und Länge nachgeben, beschreibt der **Lorentz-Faktor**:
+
+      $$\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}$$
+
+      Ein Gefühl für die Zahlen:
+
+      - Im ICE (300 km/h) ist $\gamma$ so nah an 1, dass man in einem ganzen Leben ein paar **Nanosekunden**
+        gewinnt.
+      - Bei $0{,}6\,c$ ist $\gamma = 1{,}25$: Vergehen im Raumschiff 4 Jahre, sind auf der Erde 5 vergangen.
+      - Bei $0{,}99\,c$ ist $\gamma \approx 7$.
+      - Bei $v = c$ wäre der Nenner null – deshalb erreicht nichts mit Masse die Lichtgeschwindigkeit.
+
+      Gemessen wurde das längst: **Myonen** aus der Höhenstrahlung leben nur 2,2 Mikrosekunden und dürften
+      höchstens 660 m weit kommen – sie erreichen trotzdem den Erdboden aus 15 km Höhe, weil ihre innere Uhr für
+      uns verlangsamt läuft. Und zwei Atomuhren, von denen eine um die Welt flog, zeigten danach messbar
+      Verschiedenes (Hafele-Keating, 1971).
+
   - type: number
     id: twin
     question: Ein Raumschiff fliegt mit $0{,}6\,c$ – dabei ist $\gamma = 1{,}25$. An Bord vergehen **8 Jahre**. Wie viele Jahre vergehen auf der Erde?
@@ -118,6 +153,23 @@ steps:
     tolerance: 0.01
     hint: $0{,}8^2 = 0{,}64$, also $1 - 0{,}64 = 0{,}36$ – und davon die Wurzel.
     explain: $\sqrt{0{,}36} = 0{,}6$, also $\gamma = 1/0{,}6 = 5/3 \approx 1{,}67$.
+
+  - type: explain
+    title: Masse krümmt die Zeit – und dein Navi merkt es
+    body: |
+      Zehn Jahre nach der Speziellen folgte 1915 die **Allgemeine Relativitätstheorie**: Masse krümmt Raum und
+      Zeit. Die Erde kreist nicht, weil ein Seil an ihr zöge, sondern weil sie in der „Delle“ der Sonne der
+      geradesten möglichen Bahn folgt. Und: **Uhren in starker Gravitation gehen langsamer** – im Keller
+      minimal langsamer als auf dem Dachboden.
+
+      Beide Effekte zusammen kannst du täglich benutzen. GPS-Satelliten:
+
+      - fliegen schnell → ihre Uhren gehen rund **7 µs pro Tag langsamer**,
+      - sind weit weg von der Erdmasse → ihre Uhren gehen rund **45 µs pro Tag schneller**.
+
+      Unterm Strich **+38 µs pro Tag**. Licht legt in dieser Zeit gut 11 km zurück. Ohne Korrektur wäre dein
+      Navi nach einem Tag um rund zehn Kilometer daneben – deshalb laufen die Uhren an Bord bewusst etwas
+      langsamer.
 
   - type: choice
     id: gps
@@ -153,7 +205,8 @@ steps:
   - type: cloze
     id: cloze-dilation
     text: Dass bewegte Uhren langsamer gehen, nennt man ___.
-    answer: [Zeitdilatation]
+    options: [Zeitdilatation, Längenkontraktion, Rotverschiebung, Trägheit]
+    answer: Zeitdilatation
     hint: Lateinisch *dilatare* – ausdehnen. Die Zeit wird „gedehnt“.
     explain: '*Zeitdilatation* – das Gegenstück im Raum ist die *Längenkontraktion*.'
 

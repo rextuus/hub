@@ -46,11 +46,6 @@ final readonly class ContentValidator
                         $errors[] = $where.': Schon die kaputte Datei besteht die Prüfung – die Regeln sind zu locker.';
                     }
                     break;
-                case Step::WRITE:
-                    if (!$this->checker->check($step, (string) $step->solution)) {
-                        $errors[] = \sprintf('%s: Die Musterantwort benutzt keinen der Wortstämme (%s) oder ist kürzer als %d Wörter.', $where, implode(', ', $step->stems), $step->minWords);
-                    }
-                    break;
                 case Step::CLOZE:
                     [$before, $after] = $step->gapParts();
                     foreach ($step->answers as $answer) {

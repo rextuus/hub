@@ -62,6 +62,20 @@ levels:
       wirken prätentiös.
 
 steps:
+  - type: explain
+    title: Vier Wörter fürs Wortgefecht
+    body: |
+      Wir gehen die acht Wörter in zwei Hälften durch. Diese vier beschreiben, **wie** jemand angreift:
+
+      - **diffamieren** – jemanden mit Unwahrheiten oder Gemeinheiten öffentlich schlechtmachen.
+        *„Die Kampagne sollte die Kandidatin diffamieren.“* Merkhilfe: Darin steckt das lateinische *fama*,
+        der Ruf. Wer diffamiert, ruiniert den Ruf.
+      - **polemisch** – scharf und unsachlich angreifend; es geht ums Austeilen, nicht ums Überzeugen.
+        *„Sein Kommentar war polemisch, aber nicht falsch.“* Von griechisch *polemos*, der Krieg.
+      - **insinuieren** – etwas Übles andeuten, ohne es auszusprechen. *„Er insinuierte, sie habe
+        abgeschrieben.“* Das ist die Technik des „Ich sag ja nichts, aber …“.
+      - **relativieren** – etwas in Beziehung setzen und dadurch kleiner machen. *„So schlimm war das doch gar
+        nicht.“* Achtung: Das ist nicht automatisch unfair – Zahlen einzuordnen ist oft genau richtig.
   - type: match
     id: match-a
     question: Was gehört zusammen?
@@ -94,6 +108,19 @@ steps:
     answer: '„Nein“, sagte sie lapidar – und ging.'
     explain: '*Lapidar* heißt **knapp und bündig** – wie eine Inschrift in Stein (*lapis*). Nicht: unwichtig oder lässig.'
 
+  - type: explain
+    title: Vier Wörter für den Ton
+    body: |
+      Die zweite Hälfte beschreibt weniger den Angriff als die **Art**, wie jemand redet:
+
+      - **süffisant** – selbstgefällig-spöttisch, mit überlegenem Lächeln. *„Sie lächelte süffisant, als er
+        sich verhaspelte.“* Vom französischen *suffisant*, „sich selbst genügend“.
+      - **lapidar** – kurz und bündig, fast trocken. *„‚Geht nicht‘, war die lapidare Antwort.“* Von lateinisch
+        *lapis*, der Stein: knapp wie eine Inschrift. Es heißt **nicht** „lässig“ oder „belanglos“.
+      - **eloquent** – redegewandt. *„Eine eloquente Rednerin überzeugt auch Skeptiker.“* Das Nomen ist die
+        *Eloquenz*.
+      - **Euphemismus** – ein beschönigender Ausdruck. *„Negatives Wachstum“* statt Schrumpfen. Griechisch
+        *eu* (gut) + *phēmē* (Rede); das Gegenteil heißt *Dysphemismus* („Bullenwagen“ für Polizeiauto).
   - type: match
     id: match-b
     question: Was gehört zusammen?
@@ -114,56 +141,76 @@ steps:
     answer: „sozialverträglicher Personalabbau“ für Entlassungen
     explain: Ein Euphemismus lässt etwas Unangenehmes harmloser klingen. *Stau* oder *Rechner* beschönigen nichts.
 
+  - type: explain
+    title: Und jetzt in echten Sätzen
+    body: |
+      Ein Wort sitzt erst, wenn es an der richtigen Stelle im Satz steht. In den nächsten Aufgaben fehlt jeweils
+      ein Wort – such dir aus den vier Möglichkeiten die passende aus.
+
+      Zwei Hinweise, die dabei helfen:
+
+      - Achte auf die **Form**: „Wer … diffamier**t**“, „sie hat … insinuier**t**“.
+      - Achte darauf, **wen oder was** das Wort verlangt: Man diffamiert eine **Person**, man relativiert eine
+        **Aussage**, man ist polemisch – das Wort beschreibt dann einen **Menschen oder seinen Stil**.
   - type: cloze
     id: cloze-diffamieren
     text: Wer einen Kollegen mit erfundenen Geschichten im ganzen Büro ___, muss mit einer Abmahnung rechnen.
-    answer: [diffamiert]
+    options: [diffamiert, insinuiert, relativiert, kolportiert]
+    answer: diffamiert
     hint: Jemanden schlechtmachen, seinen Ruf (*fama*) ruinieren – beginnt mit „d“.
     explain: '*diffamieren* – hier in der 3. Person: „wer … **diffamiert**“.'
 
   - type: cloze
     id: cloze-insinuieren
     text: Sie hat es nicht direkt gesagt, aber sie hat ___, dass ich das Geld genommen habe.
-    answer: [insinuiert]
+    options: [insinuiert, diffamiert, relativiert, euphemisiert]
+    answer: insinuiert
     hint: Etwas andeuten, ohne es auszusprechen – beginnt mit „i“.
     explain: '*insinuieren* = durch Andeutungen unterstellen. Perfekt: „sie hat **insinuiert**“.'
 
   - type: cloze
     id: cloze-relativieren
     text: Bitte ___ das nicht – es war kein „kleiner Fehler“, die Datenbank ist komplett weg.
-    answer: [relativier, relativiere]
-    hint: Etwas kleiner reden, als es ist – beginnt mit „r“.
-    explain: Aufforderung an eine Person – „**relativier** das nicht“ (oder „relativiere“).
+    options: [relativiere, diffamiere, insinuiere, kolportiere]
+    answer: relativiere
+    hint: Etwas kleiner reden, als es ist.
+    explain: '*relativieren* – etwas in Beziehung setzen und dadurch abschwächen.'
 
   - type: cloze
     id: cloze-polemisch
     text: Statt sachlich zu argumentieren, wurde der Abgeordnete ___ und beleidigte seine Gegner.
-    answer: [polemisch]
+    options: [polemisch, lapidar, süffisant, eloquent]
+    answer: polemisch
     hint: Griechisch *polemos* – der Krieg.
     explain: '*polemisch* – scharf und unsachlich. Das Nomen dazu ist die *Polemik*.'
 
   - type: cloze
     id: cloze-eloquent
     text: Sie ist so ___, dass sie selbst einen Steuerbescheid spannend erklären kann.
-    answer: [eloquent]
+    options: [eloquent, lapidar, polemisch, süffisant]
+    answer: eloquent
     hint: Redegewandt – beginnt mit „e“.
     explain: '*eloquent* – lateinisch *eloqui*, „heraussprechen“.'
 
-  - type: write
-    id: write-diffamieren
-    task: |
-      Jemand hat herumerzählt, du hättest **kleine Eier**. Wie zeigst du Größe – und protzt dabei trotzdem ein
-      bisschen? Antworte in einem Satz und benutze **diffamieren** (in irgendeiner Form).
-    use: [diffamier]
-    solution: Wer mich so plump diffamieren muss, hat offenbar Angst vor meiner Größe – aber keine Sorge, ich trage es mit Fassung.
-    hint: Zum Beispiel „Wer mich diffamiert, …“ oder „Diese Diffamierung …“ – Hauptsache, das Wort kommt vor.
-    explain: Souverän ist, wer den Vorwurf benennt (*diffamieren*), statt ihn zu widerlegen – das Protzen erledigt der Rest des Satzes.
-
-  - type: write
-    id: write-lapidar
-    task: |
-      Dein Chef will wissen, warum der Server am Wochenende ausgefallen ist – und erwartet einen langen Bericht.
-      Beschreibe, wie du antwortest, und benutze **lapidar**.
-    use: [lapidar]
-    solution: Ich antwortete lapidar „Festplatte voll“ und schickte ihm den Link zum Monitoring.
-    hint: '„Ich antwortete lapidar: …“ – und dann etwas sehr Kurzes.'
+  - type: choice
+    id: souveraen
+    question: |
+      Jemand hat herumerzählt, du hättest **kleine Eier**. Welche Antwort benutzt *diffamieren* richtig – und
+      zeigt dabei Größe?
+    options:
+      - Wer mich so plump diffamieren muss, hat offenbar Angst vor meiner Größe.
+      - Ich diffamiere diese Behauptung als glatte Lüge.
+      - Das ist eine Diffamierung, die ich hiermit insinuiere.
+      - Ich fühle mich diffamiert, also habe ich ihn lapidar gemacht.
+    answer: Wer mich so plump diffamieren muss, hat offenbar Angst vor meiner Größe.
+    explain: Man diffamiert immer **jemanden**, nie eine Aussage – eine Behauptung weist man zurück. Und souverän ist, wer den Vorwurf benennt, statt ihn zu widerlegen.
+  - type: choice
+    id: lapidar-antwort
+    question: Dein Chef erwartet einen langen Bericht über den Serverausfall. Du antwortest **lapidar**. Wie sieht das aus?
+    options:
+      - '„Festplatte voll.“ – mehr schreibst du nicht.'
+      - Drei Seiten mit Zeitstrahl, Screenshots und Danksagung.
+      - Eine lange Entschuldigung, in der du dich mehrfach erklärst.
+      - Eine süffisante Bemerkung über die Fragen des Chefs.
+    answer: '„Festplatte voll.“ – mehr schreibst du nicht.'
+    explain: '*lapidar* ist kurz und bündig – wie in Stein gemeißelt (*lapis*). Es sagt nichts darüber, ob die Antwort freundlich oder frech ist.'
