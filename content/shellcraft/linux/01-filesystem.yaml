@@ -63,6 +63,41 @@ levels:
     Konfigurationen in `/etc` bleiben bei Updates erhalten (`.dpkg-dist`-Dateien neben der eigenen Fassung).
 
 steps:
+  - type: explain
+    title: Ein Baum statt Laufwerken
+    body: |
+      Unter Windows hat jede Platte einen Buchstaben: `C:`, `D:`. Unter Linux gibt es **einen einzigen Baum** mit der
+      Wurzel `/` ganz oben. Eine zweite Festplatte, ein USB-Stick, eine Netzwerkfreigabe – alles bekommt einen Ordner
+      irgendwo in diesem Baum und ist von dort aus zu erreichen. Das nennt man **einhängen** (*mounten*).
+
+      Deshalb sagt dir ein Pfad allein nicht, auf welchem Datenträger etwas liegt. `findmnt` zeigt den Baum mit allem,
+      was gerade eingehängt ist, und `/etc/fstab` legt fest, was beim Start dazukommt.
+
+      Der Vorteil: Du musst nie überlegen, auf welchem Laufwerk etwas liegt. Der Preis: Die Ordner direkt unter `/`
+      müssen eine feste Bedeutung haben, sonst findet niemand mehr etwas. Genau das regelt eine Konvention, der
+      **Filesystem Hierarchy Standard**.
+
+  - type: explain
+    title: Die wichtigsten Zimmer
+    body: |
+      Stell dir `/` als Haus vor, in dem jedes Zimmer eine Aufgabe hat. Diese fünf erklären schon die meisten Pfade,
+      die du im Alltag siehst:
+
+      - `/etc` – der **Schaltschrank**: Einstellungen, immer als Textdateien. `/etc/ssh/sshd_config`, `/etc/hosts`,
+        `/etc/fstab`.
+      - `/var` – der **Keller**: alles, was sich ständig ändert. `/var/log` für Logdateien, `/var/lib` für
+        Programmdaten wie `/var/lib/mysql` oder `/var/lib/docker`.
+      - `/home` – die **Wohnzimmer**: pro Benutzer ein Ordner, `/home/wolfgang`, abgekürzt `~`. Für root ist es `/root`.
+      - `/usr` – die **Werkstatt**: die installierten Programme. `/usr/bin` für alle, `/usr/local` für selbst
+        installiertes außerhalb des Paketmanagers.
+      - `/tmp` – die **Ablage im Flur**: Wegwerf-Dateien, die beim Neustart verschwinden dürfen.
+
+      Dazu kommen `/opt` und `/srv` für große Fremdpakete bzw. Daten, die ein Server ausliefert, und `/boot` für
+      Kernel und Bootloader.
+
+      Die wichtigste Unterscheidung in der Praxis ist die zwischen `/etc` und `/var`: **Konfiguration gegen Daten.**
+      Ein Dienst wie MySQL hat beides – die Einstellungen in `/etc/mysql`, die Datenbanken selbst in `/var/lib/mysql`.
+
   - type: match
     id: rooms
     question: Welcher Ordner ist wofür da?
@@ -87,6 +122,24 @@ steps:
     options: ['`/var/lib/mysql`', '`/etc/mysql`', '`/usr/lib/mysql`', '`/tmp/mysql`']
     answer: '`/var/lib/mysql`'
     explain: Veränderliche Programmdaten gehören nach `/var/lib`. In `/etc/mysql` liegt nur die Konfiguration.
+
+  - type: explain
+    title: Alles ist eine Datei
+    body: |
+      Jetzt der Teil, der anfangs verblüfft: Nicht alles, was wie eine Datei aussieht, liegt auf der Platte. Linux
+      zeigt auch Kernel-Zustand und Geräte als Dateien an – damit man sie mit denselben Werkzeugen (`cat`, `ls`,
+      `echo`) anfassen kann wie alles andere.
+
+      - `/proc` – ein Fenster in den Kernel. `cat /proc/meminfo` zeigt den Speicher **im Moment des Lesens**; der
+        Inhalt wird frisch erzeugt. Für jeden laufenden Prozess gibt es `/proc/<PID>`.
+      - `/sys` – Geräte und Treiber-Einstellungen, oft schreibbar.
+      - `/dev` – Gerätedateien: `/dev/sda` die Festplatte, `/dev/random` Zufall, `/dev/null` der Eimer, der alles
+        schluckt (`befehl > /dev/null` wirft die Ausgabe weg).
+      - `/run` – Laufzeitdaten seit dem letzten Start: PID-Dateien und Sockets wie `/run/docker.sock`.
+
+      Diese vier liegen im Arbeitsspeicher und werden bei jedem Start neu aufgebaut. Daraus folgt direkt eine
+      Backup-Regel: Sichern lohnt nur, was sich **nicht** neu erzeugen lässt – `/etc`, `/home`, `/var/lib` und deine
+      Projektordner. `/proc`, `/sys`, `/dev`, `/run` und `/tmp` niemals.
 
   - type: choice
     id: proc
@@ -134,6 +187,26 @@ steps:
       - Die Ausgabe wird an alle Benutzer geschickt
     answer: Die Ausgabe wird verworfen
     explain: '`/dev/null` ist eine Gerätedatei, die alles schluckt. Klassiker – `cron`-Jobs mit `> /dev/null 2>&1` stumm schalten.'
+
+  - type: explain
+    title: Im Container sieht der Baum anders aus
+    body: |
+      Ein Container bringt seinen **eigenen** Dateibaum mit (technisch: einen eigenen Mount-Namespace). `/etc/nginx`
+      im Container und `/etc/nginx` auf dem Host sind zwei verschiedene Orte, die nur zufällig gleich heißen.
+
+      Verbunden werden sie über **Volumes**: Links in der `compose.yaml` steht der Ort auf dem Host, rechts der im
+      Container.
+
+      ```yaml
+      services:
+        caddy:
+          volumes:
+            - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      ```
+
+      Ohne diese Zeile ändert die Host-Datei gar nichts – ein Klassiker bei „ich habe es doch konfiguriert, es tut
+      aber nichts“. Benannte Volumes ohne Host-Pfad landen in `/var/lib/docker/volumes`; deshalb gehört dieser Ordner
+      (oder das Ergebnis eines Datenbank-Dumps) ins Backup.
 
   - type: choice
     id: container-etc

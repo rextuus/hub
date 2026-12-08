@@ -57,6 +57,47 @@ steps:
       **wer** du bist (`wolfgang`), auf **welchem Rechner** (`abyss`) und **wo** (`~/hub`). Das `$` am Ende heißt:
       normaler Benutzer. Bei `#` bist du root – dann doppelt aufpassen.
 
+  - type: explain
+    title: Drei Wörter, und du kannst dich bewegen
+    body: |
+      Für den Anfang reichen wirklich drei Befehle. Sie beantworten die drei Fragen, die man im Dunkeln stellt:
+
+      - `pwd` – **Wo bin ich?** Antwort ist immer ein vollständiger Pfad, z. B. `/home/wolfgang/hub`.
+      - `ls` – **Was liegt hier?** Ohne weitere Angabe der aktuelle Ordner, mit Angabe ein beliebiger: `ls config`.
+      - `cd` – **Geh dorthin.** `cd config` hinein, `cd ..` eine Ebene hoch, `cd` ohne Ziel nach Hause.
+
+      ```terminal
+      $ pwd
+      /home/wolfgang
+      $ cd hub
+      $ ls
+      bin  config  public  src  templates
+      $ pwd
+      /home/wolfgang/hub
+      ```
+
+      Die Shell hat also immer ein **aktuelles Verzeichnis**, in dem du gedanklich stehst. Alle Befehle beziehen sich
+      darauf, solange du nichts anderes sagst – auch `rm` und `cp` später. Darum lohnt sich der Reflex, bei Unsicherheit
+      kurz `pwd` zu tippen.
+
+  - type: explain
+    title: Wie ein Pfad gelesen wird
+    body: |
+      Ein Pfad ist eine Wegbeschreibung, und es gibt zwei Arten:
+
+      - **Absolut** beginnt mit `/` und gilt von überall: `/etc/caddy/Caddyfile`. Wie eine Postadresse.
+      - **Relativ** beginnt beim aktuellen Ordner: `config/packages`. Wie „zweite Tür rechts“.
+
+      Dazu vier Abkürzungen, die du dauernd brauchst:
+
+      - `~` – dein Home-Verzeichnis, also `/home/wolfgang`
+      - `.` – der Ordner, in dem du gerade stehst
+      - `..` – der Ordner eine Ebene darüber
+      - `-` – der Ordner, in dem du **vorher** warst
+
+      `cd -` ist der Pendel-Befehl: Du springst zwischen zwei Orten hin und her, ohne zu tippen. Die Shell merkt sich
+      den vorherigen Ordner dafür in `$OLDPWD`.
+
   - type: choice
     id: pwd
     question: Mit welchem Befehl findest du heraus, in welchem Ordner du gerade bist?
@@ -74,6 +115,26 @@ steps:
     hint: Zwei Punkte stehen für den Ordner darüber.
     solution: cd ..
     explain: '`..` ist immer der übergeordnete Ordner, `.` der aktuelle.'
+
+  - type: explain
+    title: ls wird mit Schaltern gesprächig
+    body: |
+      `ls` allein zeigt nur Namen. Die drei wichtigsten **Schalter** machen daraus eine echte Auskunft:
+
+      - `-l` – eine Zeile pro Eintrag mit Rechten, Besitzer, Größe und Datum (*long*)
+      - `-a` – auch **versteckte** Dateien, also alle, die mit einem Punkt beginnen (`.env`, `.git`)
+      - `-h` – Größen für Menschen: `4.0K` statt `4096`
+
+      Schalter darf man zusammenziehen, die Reihenfolge ist dabei egal: `ls -lah` ist dasselbe wie `ls -l -a -h`.
+
+      ```terminal
+      $ ls -lah
+      drwxr-xr-x  12 wolfgang wolfgang 4.0K Dec  8 10:12 .
+      -rw-r--r--   1 wolfgang wolfgang  412 Dec  8 09:58 .env
+      -rw-r--r--   1 wolfgang wolfgang 2.1K Dec  7 21:03 compose.yaml
+      ```
+
+      Der erste Eintrag `.` ist der Ordner selbst – deshalb taucht er mit `-a` mit auf.
 
   - type: command
     id: ls-all

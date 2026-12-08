@@ -45,6 +45,64 @@ levels:
     einem Durchgang ohne vorheriges Sortieren.
 
 steps:
+  - type: explain
+    title: Vier Werkzeuge, eine Rangliste
+    body: |
+      Die häufigste Frage an eine Logdatei ist eine Rangliste: **Welche IP kommt am häufigsten vor? Welcher Fehler
+      tritt am meisten auf?** Dafür gibt es keinen einzigen Befehl, sondern vier kleine, die man aneinanderhängt:
+
+      - `sort` – sortiert Zeilen
+      - `uniq` – fasst gleiche Zeilen zusammen, `uniq -c` schreibt die Anzahl davor (*count*)
+      - `sort` – noch einmal, jetzt nach dieser Anzahl
+      - `head -3` – zeigt nur die ersten drei Zeilen
+
+      Entscheidend ist die Eigenart von `uniq`: Es vergleicht nur **direkt aufeinanderfolgende** Zeilen. Steht
+      zwischen zwei „rot“ ein „blau“, bleiben beide „rot“ stehen. `uniq` hat kein Gedächtnis und braucht keines –
+      dadurch kommt es mit beliebig großen Dateien zurecht, ohne Speicher zu fressen.
+
+      Deshalb gilt ausnahmslos: **erst `sort`, dann `uniq`.**
+
+  - type: explain
+    title: Wie sort vergleicht
+    body: |
+      Standardmäßig vergleicht `sort` Zeichen für Zeichen wie ein Wörterbuch. Bei Zahlen geht das schief: `9` steht
+      dann hinter `42`, weil „4“ vor „9“ kommt. Vier Schalter lösen das:
+
+      - `-n` – als **Zahl** vergleichen (*numeric*)
+      - `-r` – Reihenfolge **umdrehen**, größte zuerst (*reverse*)
+      - `-h` – menschenlesbare Größen verstehen: `1.2G` ist größer als `900M` (*human-numeric*)
+      - `-u` – Duplikate direkt weglassen (*unique*), spart ein `| uniq`
+
+      Zusammengezogen ergibt `sort -rn` „größte Zahl oben“ – die Zeile, die in jeder Top-10-Pipeline steht. Und
+      `du -sh * | sort -h` ist der schnellste Weg zu der Frage, welcher Ordner den Platz belegt.
+
+  - type: explain
+    title: Die Pipeline einmal in Zeitlupe
+    body: |
+      Am besten versteht man das, wenn man die Pipeline Station für Station wachsen lässt. Beispiel: Welche
+      Log-Stufen kommen in `prod.log` wie oft vor?
+
+      ```terminal
+      $ cut -d' ' -f2 prod.log
+      INFO
+      ERROR
+      INFO
+      $ cut -d' ' -f2 prod.log | sort
+      ERROR
+      INFO
+      INFO
+      $ cut -d' ' -f2 prod.log | sort | uniq -c
+            1 ERROR
+            2 INFO
+      $ cut -d' ' -f2 prod.log | sort | uniq -c | sort -rn
+            2 INFO
+            1 ERROR
+      ```
+
+      So baust du jede dieser Ketten: eine Station anhängen, Ergebnis ansehen, nächste Station. `cut -d' ' -f2` holt
+      dabei das zweite durch Leerzeichen getrennte Feld heraus – damit zerlegst du auch Access-Logs in die Spalte, um
+      die es dir geht.
+
   - type: predict
     id: uniq-unsorted
     code: |

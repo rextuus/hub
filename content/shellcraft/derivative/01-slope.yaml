@@ -65,6 +65,28 @@ steps:
         - { f: 2x - 2, label: t, dashed: true }
       points: [[2, 2, 'P(2|2)']]
 
+  - type: explain
+    title: Vom Durchschnitt zum Augenblick
+    body: |
+      Du fährst 180 km in zwei Stunden. Die **Durchschnittsgeschwindigkeit** ist 90 km/h – das rechnet jeder sofort:
+      Strecke durch Zeit. Was der Tacho in einem bestimmten Moment anzeigt, ist damit aber nicht beantwortet.
+
+      Genau dieser Unterschied ist das ganze Thema der Differentialrechnung:
+
+      - Die **mittlere Änderungsrate** zwischen zwei Stellen ist die Steigung der **Sekante**, also der Geraden durch
+        die beiden Punkte:
+
+        $$\frac{f(x_2) - f(x_1)}{x_2 - x_1}$$
+
+        Für $f(x) = x^2$ zwischen 1 und 3: $\frac{9-1}{3-1} = 4$.
+
+      - Die **momentane Änderungsrate** an einer einzigen Stelle ist die Steigung der **Tangente** – der Geraden, die
+        die Kurve dort nur berührt. Sie heißt **Ableitung** $f'(x)$.
+
+      Die Ableitung an einer Stelle **ist** also die Tangentensteigung dort. Deshalb kannst du jede Frage nach
+      $f'(1)$ auch so lesen: „Wie steil ist die Kurve an dieser Stelle?“ Und umgekehrt: Ist die Tangente
+      $t(x) = 3x - 1$, dann ist $f'$ an dieser Stelle 3 – mehr ist dazu nicht zu rechnen.
+
   - type: number
     id: secant
     question: Wie groß ist die mittlere Änderungsrate von $f(x) = x^2$ zwischen $x = 1$ und $x = 3$?
@@ -98,6 +120,28 @@ steps:
     hint: Wo ist die Tangente waagrecht?
     explain: Am Tiefpunkt $(1 \mid -2)$ ist die Tangente waagrecht – dort ist $f'(1) = 0$.
 
+  - type: explain
+    title: Die h-Methode – wie man die Tangente einfängt
+    body: |
+      Eine Sekante braucht zwei Punkte, eine Tangente hat nur einen. Der Ausweg ist ein Grenzübergang: Man nimmt
+      einen zweiten Punkt im Abstand $h$ und lässt $h$ immer kleiner werden.
+
+      $$\frac{f(x+h) - f(x)}{h} \qquad \text{für } h \to 0$$
+
+      Am Beispiel $f(x) = x^2$ Schritt für Schritt:
+
+      $$\frac{(x+h)^2 - x^2}{h} = \frac{x^2 + 2xh + h^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h$$
+
+      Jetzt – und erst jetzt – darf $h$ gegen null gehen: $f'(x) = 2x$.
+
+      Der entscheidende Schritt ist das **Kürzen** durch $h$. Vorher darf man $h = 0$ nicht einsetzen, dort stünde
+      $\frac{0}{0}$. Nach dem Kürzen ist der Ausdruck harmlos, und der Grenzwert ist einfach der Wert bei $h = 0$.
+      Das ist genau dieselbe Situation wie beim Kürzen von $\frac{x^2-9}{x-3}$: eine Lücke, die nach dem Faktorisieren
+      verschwindet.
+
+      Für $f(x) = x^2$ ist also $f'(x) = 2x$ – an der Stelle 3 beträgt die Steigung 6. Diese Rechnung macht man
+      einmal von Hand und benutzt danach die Regeln, die daraus folgen.
+
   - type: order
     id: h-method
     question: Bring die Schritte der h-Methode für $f(x) = x^2$ in die richtige Reihenfolge.
@@ -111,6 +155,27 @@ steps:
     id: f-prime-3
     question: Für $f(x) = x^2$ ist $f'(x) = 2x$. Wie steil ist der Graph an der Stelle $x = 3$?
     answer: 6
+
+  - type: explain
+    title: Was f' über f erzählt
+    body: |
+      Die Ableitung ist selbst eine Funktion – und ihr **Vorzeichen** beschreibt, was die ursprüngliche Kurve tut:
+
+      - $f'(x) > 0$ – $f$ **steigt** dort
+      - $f'(x) < 0$ – $f$ **fällt** dort
+      - $f'(x) = 0$ – waagrechte Tangente. Mit **Vorzeichenwechsel** von $f'$ ist das ein Hoch- oder Tiefpunkt:
+        von plus nach minus ein Hochpunkt, von minus nach plus ein Tiefpunkt.
+
+      Dass $f'(x) = 0$ ist, genügt also nicht für einen Extrempunkt – es kann auch ein Sattelpunkt sein, wie bei
+      $x^3$ im Ursprung. Darüber entscheidet der Wechsel des Vorzeichens.
+
+      Eine Stufe weiter: Wo **$f'$ selbst** einen Hoch- oder Tiefpunkt hat, ist $f$ am **steilsten**. Das ist der
+      Wendepunkt – etwa beim Wachstum einer Bakterienkultur der Moment der stärksten Zunahme.
+
+      Umgekehrt kann man aus einem Bild den Graphen von $f'$ erkennen: Man sucht die Nullstellen dort, wo $f$ einen
+      Extrempunkt hat, und prüft die Vorzeichen links und rechts davon. Für die Parabel $f(x) = x^2 - 1$ muss $f'$
+      also links von null negativ sein, bei null eine Nullstelle haben und rechts positiv – das trifft auf die
+      Gerade $g(x) = 2x$ zu.
 
   - type: match
     id: read-graph

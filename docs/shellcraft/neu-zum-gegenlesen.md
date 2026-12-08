@@ -130,6 +130,34 @@ Szenen (Atom mit kreisenden Elektronen, Becherglas mit Bläschen). Biologie steh
   erklärt wurde.
 - **Markdown-Korrektur:** *Kursiv* und **fett** über einen Zeilenumbruch hinweg funktionierten in Listen nicht
   (`Content/Markdown.php`). Das betraf auch ältere Lektionen.
-- Die Bereiche Terminal, Wissen und Mathe haben die neue Lern-Strecke **noch nicht** – dort sind die Lektionen
-  wie bisher aufgebaut. Sag Bescheid, wenn ich sie nachziehen soll.
+
+## Lern-Strecke für die alten Bereiche (08.12.2026, nachgezogen)
+
+Terminal, Wissen und Mathe sind nachgezogen: **33 Lektionen, 128 neue Erklärschritte.** Aufgaben, Lösungen und IDs
+sind unverändert – der Fortschritt bleibt also erhalten, und es ist nur Erklärung dazugekommen. Jede Lektion hat
+jetzt zwei bis sechs `explain`-Schritte, die erste Aufgabe kommt nach mindestens zwei davon, und zwischen den
+Aufgabenblöcken steht wieder eine Erklärung.
+
+Worauf du beim Durchklicken achten könntest – das sind die Stellen, an denen ich etwas erklärt habe, das vorher
+nur in den vier Stufen stand oder gar nicht:
+
+| Bereich | Neu erklärt |
+| --- | --- |
+| Shell | Pfade absolut/relativ mit `~ . .. -`, `ls`-Schalter, „kein Papierkorb“ (`-i -v -f`, `rm -rf "$DIR/"`), Exit-Codes hinter `&&`/`\|\|` |
+| Text | g/re/p als Herkunft, die sechs grep-Schalter, `find` als Satz (Ort–Bedingung–Aktion), `+`/`-` als Vorzeichen, Top-N-Pipeline Station für Station |
+| Linux | ein Baum statt Laufwerke, `/etc` gegen `/var` (Konfiguration gegen Daten), „alles ist eine Datei“, Container haben ihr eigenes `/etc` |
+| Git | die drei Orte, warum `git diff` nach `add` leer ist, Branch als Zeiger, Fast-forward gegen Merge-Commit, Konfliktmarkierungen lesen, goldene Rebase-Regel, `reset` in drei Stärken, Reflog und seine Grenze |
+| Docker | Image gegen Container und die beschreibbare Schicht, die vier Diagnose-Befehle, warum `-it` nötig ist, Volume gegen Bind-Mount, Servicename statt `localhost`, `prune` von harmlos bis heikel |
+| Compose | YAML-Einrückung als Fehlerquelle, Ports links/rechts, `depends_on` ist Start und nicht Bereitschaft, Healthcheck-Felder, `.env` gegen `environment:`, Listen werden zusammengeführt |
+| Make | Target und Rezept, die Tab-Regel, Voraussetzungen, `?=`, `.PHONY` |
+| systemd | Unit-Dateien und Sorten, `Loaded`/`Active` lesen, `enabled` ≠ `active`, Journal-Filter, `reload` gegen `daemon-reload`, Timer mit `Persistent=true`, `After=` ist keine Abhängigkeit |
+| Netzwerk | die fünf Stufen von unten nach oben, ein Werkzeug pro Stufe, „refused heißt angekommen“, ping ist ICMP |
+| SSH | Schloss und Schlüssel, Rechte 600/700, `~/.ssh/config`, Tunnel von links nach rechts gelesen, `rsync`-Schrägstrich, zweite Sitzung offen lassen |
+| WireGuard | Schlüsselpaare statt Konten, `[Interface]` gegen `[Peer]`, `AllowedIPs` als Route **und** Filter, `wg show` lesen, NAT und Keepalive |
+| Homelab | warum ein VPS davorsteht, die drei Adressräume, Docker veröffentlicht vor der Firewall, Startreihenfolge nach dem Reboot (drop-in für `docker.service`) |
+| Identity | HTTP hat kein Gedächtnis (Garderobenmarke), die vier Cookie-Attribute, Session Fixation, was ein Token besser kann als ein Passwort, exakte `redirect_uri`/`state`/PKCE, JWT in drei Teilen, Base64 ist keine Verschlüsselung, Prüfreihenfolge und `alg: none` |
+| Mathe | Potenzen als Faktorenzählen, warum $a^0=1$, Wurzel aus einer Summe, Waage-Modell, Satz vom Nullprodukt, pq-Vorzeichenfalle, Diskriminante, Substitution, Logarithmus im Alltag (pH, dB, Richter, Bits), Basiswechsel, Verdopplungszeit, Scheitelpunktform und Verschiebungen, Sekante gegen Tangente, h-Methode, was $f'$ über $f$ sagt, Kettenregel-Falle, Integral als Streifensumme, Hauptsatz, Integral ≠ Fläche, Gesetz der großen Zahlen, Baumdiagramm, Grundraten-Täuschung, Vektorrechnung und Skalarprodukt als Winkelmaß |
+
+Zwei Dinge habe ich dabei bewusst **nicht** angefasst: die vier Erklär-Stufen (die bleiben die Zusammenfassung des
+Themas) und die Aufgaben selbst.
 

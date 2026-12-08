@@ -64,6 +64,29 @@ steps:
         - { f: 0.5x^2 + 1, label: f }
       area: { f: 1, from: 0, to: 2 }
 
+  - type: explain
+    title: Ein Integral ist eine Summe von Streifen
+    body: |
+      Die Fläche unter einer Geraden kann man mit Dreieck und Rechteck ausrechnen. Unter einer Kurve geht das nicht
+      mehr – also nähert man sie an: Man legt schmale Rechtecke darunter, addiert ihre Flächen und macht sie dann
+      immer schmaler.
+
+      Genau diesen Grenzübergang schreibt das Integralzeichen auf:
+
+      $$\int_a^b f(x)\,dx$$
+
+      - Das $\int$ ist ein langgezogenes **S** für *Summe*.
+      - $f(x)$ ist die Höhe eines Streifens, $dx$ seine (unendlich kleine) Breite – zusammen also „Höhe mal Breite“.
+      - $a$ und $b$ sind die **Grenzen**, zwischen denen summiert wird.
+
+      Bei einer konstanten Funktion ist das Ergebnis direkt nachvollziehbar: $\int_1^4 3\,dx$ ist die Fläche eines
+      Rechtecks, 3 breit und 3 hoch, also 9. Der ganze Aufwand lohnt sich für die Fälle, in denen die obere Kante
+      krumm ist.
+
+      Und die Idee ist nicht auf Flächen beschränkt: Summiert man Geschwindigkeit über die Zeit, kommt eine Strecke
+      heraus; summiert man Leistung über die Zeit, kommt Energie heraus. Deshalb taucht das Integral in jeder
+      Naturwissenschaft auf.
+
   - type: number
     id: rectangle
     question: Wie groß ist $\int_1^4 3\,dx$? (Tipp – zeichne die Fläche als Rechteck.)
@@ -76,6 +99,28 @@ steps:
       area: { f: 1, from: 1, to: 4 }
     hint: Breite mal Höhe.
     explain: Das Rechteck ist 3 breit (von 1 bis 4) und 3 hoch.
+
+  - type: explain
+    title: Stammfunktion – ableiten, nur rückwärts
+    body: |
+      Eine **Stammfunktion** $F$ ist eine Funktion, deren Ableitung wieder $f$ ergibt: $F' = f$. Man sucht also
+      rückwärts. Aus der Potenzregel wird dadurch:
+
+      $$\int x^n\,dx = \frac{x^{\,n+1}}{n+1} + C$$
+
+      **Exponent um eins hoch, dann durch den neuen Exponenten teilen** – genau umgekehrt zum Ableiten. Aus $x^3$
+      wird $\frac{x^4}{4}$, aus $x$ wird $\frac{x^2}{2}$, aus einer Konstanten $a$ wird $ax$.
+
+      Summanden werden wieder einzeln behandelt:
+
+      $$f(x) = 6x^2 - 4x + 1 \qquad \Rightarrow \qquad F(x) = 2x^3 - 2x^2 + x$$
+
+      Das Beste daran: **Du kannst dich selbst prüfen.** Leite dein Ergebnis ab – kommt $f$ heraus, war es richtig.
+      Diese Probe dauert Sekunden und sollte zur Gewohnheit werden.
+
+      Das $+C$ steht dort, weil eine Konstante beim Ableiten verschwindet: $x^2+5$ und $x^2-3$ haben dieselbe
+      Ableitung. Es gibt also unendlich viele Stammfunktionen, die sich nur in der Höhe unterscheiden. Für die
+      Flächenberechnung ist das gleichgültig – die Konstante kürzt sich beim Subtrahieren wieder heraus.
 
   - type: number
     id: antiderivative-power
@@ -92,6 +137,26 @@ steps:
     solution: $F(x) = 2x^3 - 2x^2 + x$
     hint: Jeden Summanden einzeln. Aus $6x^2$ wird $6 \cdot \frac{x^3}{3}$.
 
+  - type: explain
+    title: Der Hauptsatz – zwei Werte, eine Fläche
+    body: |
+      Jetzt kommen die beiden Teile zusammen, und das Ergebnis ist eines der schönsten Resultate der Schulmathematik:
+      Um eine **Fläche** zu bestimmen, braucht man nur eine Stammfunktion an zwei Stellen auszuwerten.
+
+      $$\int_a^b f(x)\,dx = \Big[F(x)\Big]_a^b = F(b) - F(a)$$
+
+      Die eckige Klammer ist nur eine Notiz an sich selbst: „Hier ist die Stammfunktion, die Grenzen setze ich gleich
+      ein.“
+
+      $$\int_0^3 x^2\,dx = \left[\frac{x^3}{3}\right]_0^3 = \frac{27}{3} - 0 = 9$$
+
+      Der Ablauf ist damit immer derselbe: **Stammfunktion bilden, obere Grenze einsetzen, untere Grenze einsetzen,
+      subtrahieren.** Die Reihenfolge der Subtraktion nicht vertauschen – sonst stimmt das Vorzeichen nicht.
+
+      Dass Flächenberechnung und Ableiten exakt umgekehrte Operationen sind, war historisch die Entdeckung: Zwei
+      Fragen, die nichts miteinander zu tun zu haben schienen – Steigung und Fläche – erwiesen sich als zwei Seiten
+      derselben Sache.
+
   - type: number
     id: main-theorem
     question: Berechne $\displaystyle\int_0^3 x^2\,dx$.
@@ -105,6 +170,29 @@ steps:
     answer: 3
     hint: Stammfunktion von $2x$ ist $x^2$.
     explain: $2^2 - 1^2 = 4 - 1 = 3$.
+
+  - type: explain
+    title: Integral und Fläche sind nicht dasselbe
+    body: |
+      Ein Integral zählt Flächen **mit Vorzeichen**: Was über der x-Achse liegt, zählt positiv, was darunter liegt,
+      negativ. Das ist sinnvoll, sobald man an die Bedeutung denkt – fließt Wasser hinein und wieder heraus, soll sich
+      das aufheben.
+
+      Für eine **Fläche** ist es aber eine Falle. Bei $f(x) = x^3$ zwischen $-1$ und $1$ heben sich beide Hälften
+      genau auf, das Integral ist null – obwohl dort sichtbar Fläche liegt.
+
+      Deshalb geht man bei einer Flächenaufgabe immer so vor:
+
+      1. **Nullstellen bestimmen** – dort wechselt das Vorzeichen
+      2. **Stammfunktion** bilden
+      3. **Abschnittsweise integrieren** und von jedem Teil den **Betrag** nehmen
+      4. die Beträge addieren
+
+      Bei $f(x) = x^2 - 4$ zwischen den Nullstellen $-2$ und $2$ liegt die ganze Fläche unterhalb der Achse: Das
+      Integral ergibt $-\frac{32}{3}$, die Fläche ist $\frac{32}{3} \approx 10{,}67$.
+
+      Merksatz: **Fragt die Aufgabe nach dem Integral, rechne das Integral. Fragt sie nach der Fläche, teile an den
+      Nullstellen und nimm Beträge.**
 
   - type: choice
     id: signed

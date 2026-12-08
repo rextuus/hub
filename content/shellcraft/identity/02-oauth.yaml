@@ -82,6 +82,21 @@ steps:
       OAuth löst das mit einem **Token**: einem Schlüssel, der nur für bestimmte Dinge gilt, abläuft und sich
       einzeln widerrufen lässt.
 
+  - type: explain
+    title: Was ein Token besser macht
+    body: |
+      Ein Token ist kein kürzeres Passwort, sondern etwas anderes. Drei Eigenschaften, die ein Passwort alle nicht hat:
+
+      - **Begrenzt** – ein **Scope** legt fest, was damit geht: `calendar.readonly` erlaubt Termine lesen und nichts
+        weiter. Kein Löschen, keine Mails, kein Zugriff auf das Konto.
+      - **Befristet** – ein Access-Token lebt typischerweise Minuten bis eine Stunde. Wird er abgefangen, ist der
+        Schaden zeitlich begrenzt.
+      - **Einzeln widerrufbar** – du kannst *dieser einen App* den Zugriff entziehen, ohne dein Passwort zu ändern
+        und damit alles andere mit auszusperren.
+
+      Und der wichtigste Punkt: Dein Passwort tippst du **nur beim Anbieter selbst** ein. Die App sieht es nie, kann
+      es also auch nicht speichern, nicht verlieren und nicht weitergeben.
+
   - type: choice
     id: why-not-password
     question: Warum sollte man einer fremden App nicht das eigene Passwort geben? Wähle alle zutreffenden Gründe.
@@ -203,6 +218,25 @@ steps:
       - Einen Refresh-Token
     answer: OpenID Connect mit dem Scope openid (ID-Token)
     explain: Der ID-Token ist für die App gedacht und sagt, wer du bist. Der Access-Token ist für die API und sagt nur, was erlaubt ist.
+
+  - type: explain
+    title: Drei Schutzmaßnahmen im Ablauf
+    body: |
+      Der Code wandert durch den Browser – also durch eine Umgebung, der man nicht trauen kann. Drei Vorkehrungen
+      halten ihn trotzdem sicher, und alle drei sieht man in echten Konfigurationen:
+
+      - **Exakte `redirect_uri`.** Der Login-Server schickt den Code nur an eine Adresse, die **zeichengenau**
+        eingetragen ist. Eine Wildcard wie `https://*.example.org/*` hebt diesen Schutz auf: Dann genügt eine einzige
+        offene Weiterleitung auf irgendeiner Subdomain, um Codes abzufangen.
+      - **`state`.** Die App erzeugt vor der Weiterleitung einen Zufallswert, merkt sich ihn und erwartet ihn zurück.
+        Kommt eine Antwort ohne passenden `state`, hat die App diese Anmeldung nicht selbst begonnen – jemand will dir
+        seinen Code unterschieben. Das ist CSRF auf den OAuth-Ablauf angewandt.
+      - **PKCE.** Eine Handy- oder Browser-App kann kein `client_secret` geheim halten, jeder kann sie auseinandernehmen.
+        Also erzeugt sie pro Anmeldung ein Geheimnis, schickt zunächst nur dessen Hash mit (`code_challenge`) und muss
+        beim Tausch das Original vorzeigen (`code_verifier`). Ein abgefangener Code ist damit wertlos. OAuth 2.1
+        empfiehlt PKCE inzwischen für **alle** Apps, auch für Server.
+
+      Alle drei beantworten dieselbe Frage: *Was, wenn jemand den Code in die Hand bekommt?*
 
   - type: spot
     id: redirect-wildcard

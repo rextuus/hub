@@ -58,6 +58,49 @@ levels:
     Anwendung selbst sichern lassen (z. B. `mysqldump`) oder den Container kurz stoppen.
 
 steps:
+  - type: explain
+    title: Daten müssen aus dem Container heraus
+    body: |
+      Ein Container lebt in einer beschreibbaren Schicht, die mit ihm stirbt. Für eine Datenbank wäre das fatal – also
+      hängt man ihr einen Ort von außen hinein. Dafür gibt es zwei Formen, und der Unterschied steht links vom
+      Doppelpunkt:
+
+      - **Benanntes Volume** – `db_data:/var/lib/mysql`. Docker verwaltet den Speicherort selbst (unter
+        `/var/lib/docker/volumes`). Richtig für Datenbanken und alles, was du nie direkt anfassen willst.
+      - **Bind-Mount** – `./caddy:/etc/caddy`. Ein konkreter Ordner vom Host. Richtig für Konfiguration, die neben dem
+        Projekt im Git liegt. Links ein Pfad mit `.` oder `/`, erkennbar am Schrägstrich.
+
+      Rechts steht immer der Pfad **im Container**. Ein angehängtes `:ro` macht den Mount dort nur lesbar
+      (*read only*) – gut für Konfigurationsdateien, die ein Dienst nicht verändern soll.
+
+      `docker volume ls` zeigt alle Volumes auf dem Host. Und `docker compose down` lässt benannte Volumes stehen –
+      erst `down -v` löscht sie mit.
+
+  - type: explain
+    title: Container finden sich über ihren Namen
+    body: |
+      Compose legt für jedes Projekt ein eigenes Netz an und betreibt darin einen kleinen DNS-Server. Jeder Service
+      ist dort unter seinem **Servicenamen** erreichbar:
+
+      ```yaml
+      services:
+        app:
+          environment:
+            DATABASE_URL: mysql://hub:geheim@db:3306/hub
+        db:
+          image: mysql:8.4
+      ```
+
+      Also `db:3306`, nicht `localhost:3306` – `localhost` wäre im App-Container die App selbst. Das gilt auch ohne
+      jeden `ports:`-Eintrag: **Innerhalb** des Netzes sind alle Ports offen.
+
+      `ports:` ist etwas anderes, nämlich eine **Veröffentlichung nach draußen**. Daraus folgt direkt die
+      Sicherheitsregel: Eine Datenbank, die nur die App braucht, bekommt keinen `ports:`-Eintrag. Und ein Admin-Tool,
+      das nur über einen SSH-Tunnel erreichbar sein soll, bindet man an die lokale Adresse:
+
+      - `"8081:80"` – von überall erreichbar, oft auch an der Firewall vorbei
+      - `"127.0.0.1:8081:80"` – nur vom Server selbst
+
   - type: choice
     id: why-volume
     question: Du startest einen MySQL-Container ohne Volume, legst Daten an und ersetzt den Container später durch einen neuen. Was passiert mit den Daten?
@@ -115,6 +158,30 @@ steps:
     answer: 9
     hint: Wer muss die Datenbank von außen erreichen?
     explain: Die App erreicht `db` über das interne Netz. Der veröffentlichte Port macht die Datenbank (je nach Firewall) von außen erreichbar.
+
+  - type: explain
+    title: Wenn die Platte vollläuft
+    body: |
+      Docker sammelt: alte Images, verwaiste `<none>`-Schichten, Build-Cache. Auf einem Server, der ein halbes Jahr
+      deployt hat, sind das schnell zweistellige Gigabytes.
+
+      Zuerst nachsehen, wohin es gegangen ist:
+
+      ```terminal
+      $ docker system df
+      TYPE            TOTAL   ACTIVE  SIZE      RECLAIMABLE
+      Images          41      9       18.2GB    14.7GB (80%)
+      Build Cache     88      0       3.4GB     3.4GB
+      ```
+
+      Dann gezielt aufräumen – die Reihenfolge ist auch die von harmlos nach heikel:
+
+      - `docker builder prune` – nur den Build-Cache. Immer gefahrlos.
+      - `docker image prune` – hängende `<none>`-Images; mit `-a` alle, die kein Container benutzt.
+      - `docker system prune --volumes` – **Finger weg auf einem Server.** Es löscht auch Volumes, an denen gerade kein
+        Container hängt. Ist ein Projekt für ein Update kurz gestoppt, ist danach seine Datenbank weg.
+
+      Merksatz: Images und Cache kann man jederzeit neu bauen, Volumes nicht.
 
   - type: terminal
     id: disk-full

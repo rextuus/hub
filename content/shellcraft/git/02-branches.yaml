@@ -53,6 +53,47 @@ levels:
     Konflikte.
 
 steps:
+  - type: explain
+    title: Ein Branch ist nur ein Zeiger
+    body: |
+      Ein Branch klingt nach einer Kopie des Projekts – er ist aber nur ein **Name, der auf einen Commit zeigt**.
+      Deshalb ist das Anlegen sofort fertig, egal wie groß das Projekt ist, und deshalb kostet ein Branch auch nichts.
+
+      Dazu gibt es `HEAD`: den Zeiger darauf, wo **du** gerade stehst. Beim Committen passiert zweierlei – der neue
+      Commit entsteht, und der Branch-Zeiger rückt eine Position vor.
+
+      ```terminal
+      $ git switch -c feature/login
+      $ git branch
+      * feature/login
+        main
+      ```
+
+      Der Stern in `git branch` markiert immer den Branch, auf dem du gerade bist. `git switch -c name` legt an und
+      wechselt in einem Schritt (das ältere `git checkout -b name` tut dasselbe; `switch` ist die neuere, eindeutigere
+      Form).
+
+  - type: explain
+    title: Wieder zusammenführen
+    body: |
+      Irgendwann soll die Arbeit zurück nach `main`. Dazu wechselst du **auf den Branch, der etwas bekommen soll**,
+      und holst den anderen herein:
+
+      ```terminal
+      $ git switch main
+      $ git merge feature/login
+      ```
+
+      Jetzt gibt es zwei Fälle, und den Unterschied solltest du erkennen können:
+
+      - **Fast-forward:** `main` hat sich seit der Abzweigung nicht bewegt. Dann gibt es nichts zu verschmelzen – Git
+        schiebt den Zeiger einfach vor. Kein zusätzlicher Commit, die Geschichte bleibt eine Linie.
+      - **Merge-Commit:** Auf `main` ist inzwischen auch etwas passiert. Dann baut Git einen neuen Commit mit **zwei
+        Eltern**, der beide Stränge zusammenbindet.
+
+      Ein Merge-Commit entsteht also nicht wegen Konflikten, sondern weil beide Seiten weitergelaufen sind. Konflikte
+      sind ein unabhängiges Problem.
+
   - type: command
     id: new-branch
     task: Lege einen neuen Branch `feature/login` an und wechsle direkt dorthin.
@@ -114,6 +155,29 @@ steps:
     answer: Wenn der Ziel-Branch seit der Abzweigung keine eigenen Commits bekommen hat
     explain: Dann reicht ein Fast-forward. Auch ohne Konflikte gibt es sonst einen Merge-Commit – mit zwei Eltern.
 
+  - type: explain
+    title: Wenn beide dieselbe Zeile angefasst haben
+    body: |
+      Git führt Änderungen automatisch zusammen, solange sie an verschiedenen Stellen liegen. Haben beide Seiten
+      **dieselbe Zeile** geändert, kann es nicht entscheiden – und schreibt beide Fassungen untereinander in die Datei:
+
+      ```sh
+      APP_ENV=dev
+      <<<<<<< HEAD
+      APP_PORT=8197
+      =======
+      APP_PORT=8080
+      >>>>>>> feature/login
+      APP_DEBUG=1
+      ```
+
+      Zu lesen ist das so: Zwischen `<<<<<<< HEAD` und `=======` steht **dein** Stand, darunter bis `>>>>>>>` der des
+      anderen Branches. Deine Aufgabe ist es, die Datei in den Zustand zu bringen, den sie haben soll – und die drei
+      Markierungszeilen zu entfernen.
+
+      Danach sind es immer dieselben drei Schritte: bearbeiten, `git add` auf die gelöste Datei, `git commit`
+      schließt den Merge ab. Steckengeblieben? `git merge --abort` setzt alles auf den Stand vor dem Merge zurück.
+
   - type: fix
     id: conflict
     task: Beim Merge gab es einen Konflikt in der `.env`. Behalte den Port **8197** und entferne die Konfliktmarkierungen.
@@ -145,6 +209,26 @@ steps:
       - Die Dateien bearbeiten und die Konfliktmarkierungen entfernen
       - Die gelösten Dateien mit `git add` vormerken
       - Mit `git commit` den Merge abschließen
+
+  - type: explain
+    title: Rebase – neue Basis statt Zusammenfluss
+    body: |
+      Beim Merge treffen sich zwei Linien. Beim **Rebase** nimmt Git deine Commits ab, setzt sie auf den aktuellen
+      Stand des anderen Branches und spielt sie dort neu ein:
+
+      ```terminal
+      $ git switch feature/login
+      $ git rebase main
+      ```
+
+      Danach sieht es aus, als hättest du erst heute von `main` abgezweigt – eine gerade Linie, kein Merge-Commit.
+      Dasselbe im Kleinen macht `git pull --rebase`: Es holt den Server-Stand und setzt deinen lokalen Commit
+      obendrauf, statt einen Merge-Commit für zwei Zeilen Code zu erzeugen.
+
+      **Der Preis:** Deine Commits werden dabei neu erzeugt und haben neue Hashes. Für jeden, der die alten schon hat,
+      sind das plötzlich fremde Commits. Daraus folgt die goldene Regel:
+
+      > **Rebase nur, was noch niemand anderes hat.** Was geteilt ist, wird gemergt.
 
   - type: command
     id: rebase

@@ -65,6 +65,55 @@ levels:
     `SystemMaxUse=` in `/etc/systemd/journald.conf`. Ausgabe als JSON: `-o json`, Priorität filtern: `-p err`.
 
 steps:
+  - type: explain
+    title: systemd ist der Chef aller Dienste
+    body: |
+      Auf einem Linux-Server startet **ein** Prozess als erster und bleibt bis zum Herunterfahren: `systemd`, mit der
+      Prozess-ID 1. Alles andere ist sein Kind. Seine Aufgabe: Dienste starten, in der richtigen Reihenfolge,
+      überwachen und bei Bedarf neu starten.
+
+      Jeder Dienst wird in einer **Unit-Datei** beschrieben – einer kleinen INI-Datei:
+
+      ```ini
+      [Unit]
+      Description=Backup jede Nacht
+      After=network-online.target
+
+      [Service]
+      ExecStart=/usr/local/bin/backup.sh
+
+      [Install]
+      WantedBy=multi-user.target
+      ```
+
+      Davon gibt es mehrere Sorten, erkennbar an der Endung: `.service` für Dienste, `.timer` für Zeitpläne,
+      `.socket`, `.mount`, `.target` (eine Sammlung, auf die andere Units sich beziehen). Mitgelieferte Units liegen
+      unter `/lib/systemd/system`, eigene unter `/etc/systemd/system` – und die dort gewinnen.
+
+  - type: explain
+    title: Eine Statusausgabe lesen
+    body: |
+      `systemctl status dienst` ist die erste Anlaufstelle. Zwei Zeilen daraus sind die wichtigen:
+
+      ```terminal
+      $ systemctl status backup
+      × backup.service - Backup-Skript
+           Loaded: loaded (/etc/systemd/system/backup.service; static)
+           Active: failed (Result: exit-code) since Sat 2026-12-05 03:00:04 CET
+          Process: 4711 ExecStart=/usr/local/bin/backup.sh (code=exited, status=1/FAILURE)
+      ```
+
+      - **Loaded** – ist die Unit-Datei gefunden und gültig? Dahinter steht in Klammern, ob sie `enabled` ist, also
+        beim Booten gestartet wird.
+      - **Active** – läuft sie **jetzt**? `active (running)` für Daueraufgaben, `active (exited)` für fertige
+        Einmal-Jobs, `failed` für abgebrochene, `inactive` für gestoppte.
+
+      Dazu das Symbol in der ersten Zeile: `●` normal, `×` fehlgeschlagen.
+
+      **`enabled` und `active` sind unabhängig voneinander.** Ein Dienst kann laufen, ohne nach dem Neustart
+      wiederzukommen – der Klassiker, wenn ein Server wochenlang gut läuft und nach einem Reboot plötzlich nicht mehr.
+      `status=1/FAILURE` heißt übrigens nur: Das Programm hat sich mit Fehlercode beendet. **Warum**, steht im Journal.
+
   - type: command
     id: status
     task: Schau nach, ob der Dienst `docker` läuft.
@@ -91,6 +140,24 @@ steps:
       - Der Dienst wurde von Hand gestoppt
     answer: Das Skript ist mit einem Fehler (Exit-Code 1) beendet worden
     explain: '`failed` mit `status=1/FAILURE` heißt – das Programm hat sich mit Fehlercode beendet. Warum, steht im Journal.'
+
+  - type: explain
+    title: Alles landet im Journal
+    body: |
+      systemd fängt alles ein, was ein Dienst auf stdout und stderr schreibt, und legt es im **Journal** ab – einem
+      binären, indizierten Log für das ganze System. Gelesen wird es mit `journalctl`:
+
+      - `journalctl -u backup` – nur diese Unit (*unit*). Der wichtigste Schalter überhaupt.
+      - `journalctl -u caddy -f` – live mitlesen (*follow*), wie `tail -f`
+      - `journalctl -u caddy -e` – ans Ende springen (*end*)
+      - `journalctl -u caddy --since "10:00"` – ab einem Zeitpunkt; auch `--since yesterday`
+      - `journalctl -p err -b` – nur Fehler, nur dieser Bootvorgang (*priority*, *boot*)
+
+      Weil es ein Index und keine Textdatei ist, lassen sich diese Filter kombinieren, ohne durch Gigabytes zu
+      greppen: `journalctl -u caddy -p err --since yesterday`.
+
+      Die typische Fehlersuche ist damit ein Zweischritt: `systemctl status` sagt **dass** etwas kaputt ist,
+      `journalctl -u` sagt **warum**.
 
   - type: command
     id: journal-unit
@@ -126,6 +193,23 @@ steps:
     solution: journalctl -u caddy -f
     explain: '„connection refused“ auf 8197 heißt – Caddy läuft, aber der Hub dahinter nicht. Nächster Blick also auf `docker ps`.'
 
+  - type: explain
+    title: Die Verben – und zwei, die man verwechselt
+    body: |
+      `systemctl` nimmt ein Verb und eine Unit. Die fünf, die du brauchst:
+
+      - `start` / `stop` – **jetzt** starten oder stoppen. Gilt nur bis zum Neustart.
+      - `enable` / `disable` – **beim Booten** starten oder eben nicht. Ändert am laufenden Betrieb nichts.
+      - `restart` – stoppen und starten, mit kurzer Unterbrechung
+      - `reload` – nur die Konfiguration neu einlesen, **ohne** Unterbrechung. Kann nicht jeder Dienst, Caddy und
+        nginx schon.
+      - `enable --now` – beides auf einmal: jetzt starten und künftig beim Booten
+
+      Und jetzt die Verwechslung, die jeden einmal Zeit kostet: `systemctl reload caddy` lädt die **Caddy**-Konfiguration
+      neu. `systemctl daemon-reload` lädt die geänderten **Unit-Dateien** neu ein. Hast du eine `.service`-Datei
+      bearbeitet, brauchst du `daemon-reload` – sonst arbeitet systemd weiter mit der alten Fassung und wundert dich,
+      warum deine Änderung nichts bewirkt.
+
   - type: match
     id: verbs
     question: Was bewirkt der Befehl?
@@ -144,6 +228,27 @@ steps:
       - 'sudo systemctl enable --now homelab-check.service'
     hint: '`enable` hat einen Schalter, der zusätzlich sofort startet.'
     solution: sudo systemctl enable --now homelab-check
+
+  - type: explain
+    title: Timer statt Cron
+    body: |
+      Für wiederkehrende Aufgaben braucht man keinen Cron mehr. Ein **Timer** ist eine eigene Unit, die eine
+      gleichnamige `.service` startet: `backup.timer` startet `backup.service`.
+
+      ```ini
+      [Timer]
+      OnCalendar=*-*-* 03:00
+      Persistent=true
+      ```
+
+      - `OnCalendar=` legt den Zeitpunkt fest. Das Format ist `Wochentag Jahr-Monat-Tag Stunde:Minute:Sekunde`, wobei
+        `*` „jeder“ heißt. Es gibt Kurzformen wie `daily` – das ist aber Mitternacht, nicht 3 Uhr.
+      - `Persistent=true` holt einen **verpassten** Lauf nach, wenn der Rechner zur geplanten Zeit aus war. Genau das
+        kann Cron nicht.
+
+      Zwei Befehle dazu: `systemctl list-timers` zeigt, was wann als Nächstes läuft, und
+      `systemd-analyze calendar "*-*-* 03:00"` sagt dir, wie systemd deinen Ausdruck versteht – bevor du eine Woche
+      auf ein Backup wartest, das nie kam. Scharf gemacht wird der Timer mit `systemctl enable --now backup.timer`.
 
   - type: fix
     id: timer
@@ -173,6 +278,26 @@ steps:
       [Install]
       WantedBy=timers.target
     explain: '`daily` hieße Mitternacht. Prüfen mit `systemd-analyze calendar "*-*-* 03:00"`, danach `systemctl enable --now backup.timer`.'
+
+  - type: explain
+    title: Reihenfolge ist nicht Abhängigkeit
+    body: |
+      In Unit-Dateien stehen oft Zeilen wie `After=network-online.target`. Dabei werden zwei verschiedene Dinge
+      geregelt, die man leicht verwechselt:
+
+      - **Reihenfolge:** `After=` und `Before=` sagen nur, *in welcher Folge* gestartet wird – falls beides überhaupt
+        gestartet wird.
+      - **Abhängigkeit:** `Wants=` möchte die andere Unit mitstarten (scheitert sie, läuft deine trotzdem).
+        `Requires=` verlangt sie (scheitert sie, startet deine nicht).
+
+      Ein `After=` allein sorgt also **nicht** dafür, dass das Netzwerk hochkommt. Deshalb steht in der Praxis meist
+      beides zusammen:
+
+      ```ini
+      [Unit]
+      Wants=network-online.target
+      After=network-online.target
+      ```
 
   - type: choice
     id: after-vs-requires

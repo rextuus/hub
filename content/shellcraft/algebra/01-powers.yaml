@@ -52,6 +52,20 @@ levels:
 
 steps:
   - type: explain
+    title: Eine Potenz ist eine Abkürzung
+    body: |
+      $2^5$ heißt nichts anderes als „fünfmal die 2 malgenommen“: $2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$. Unten die
+      **Basis**, oben der **Exponent** – und der Exponent zählt nur, **wie oft** die Basis als Faktor auftritt.
+
+      Wenn du dir das als Zählaufgabe vorstellst, brauchst du fast keine Regel auswendig zu lernen. Die Regeln
+      ergeben sich von selbst, weil man Faktoren zusammenschiebt:
+
+      $$a^3 \cdot a^2 = (a \cdot a \cdot a) \cdot (a \cdot a) = a^5$$
+
+      Ein Hinweis, der später Punkte retten kann: Wo keine Klammer steht, gehört der Exponent **nur** zur Zahl direkt
+      davor. Deshalb ist $-3^2 = -(3 \cdot 3) = -9$, aber $(-3)^2 = +9$.
+
+  - type: explain
     title: Die Gesetze auf einen Blick
     body: |
       Alles beruht aufs Faktorenzählen. $a^3 \cdot a^2$ sind drei $a$ und noch zwei $a$ – zusammen fünf:
@@ -62,6 +76,25 @@ steps:
       wird Minus, aus Potenzieren wird Mal.
 
       $$a^{-n} = \frac{1}{a^n} \qquad a^{\frac{1}{n}} = \sqrt[n]{a} \qquad a^0 = 1$$
+
+  - type: explain
+    title: Null, negativ, gebrochen
+    body: |
+      Die drei Exponenten, die erst merkwürdig aussehen, folgen alle aus derselben Regel „beim Teilen werden die
+      Exponenten subtrahiert“:
+
+      - **$a^0 = 1$** – denn $\frac{a^3}{a^3} = a^{3-3} = a^0$, und ein Bruch mit gleichem Zähler und Nenner ist 1.
+      - **$a^{-n} = \frac{1}{a^n}$** – denn $\frac{a^2}{a^5} = a^{-3}$, und gekürzt bleibt $\frac{1}{a^3}$ stehen.
+        Ein Minus im Exponenten heißt also „eins durch“, **nicht** „negatives Ergebnis“: $4^{-2} = \frac{1}{16}$.
+      - **$a^{\frac{1}{n}} = \sqrt[n]{a}$** – denn $\left(a^{\frac12}\right)^2 = a^1 = a$, und genau das tut die
+        Wurzel.
+
+      Ein Bruch im Exponenten lässt sich dann zerlegen, Zähler und Nenner tun jeder ihre Arbeit:
+
+      $$8^{\frac23} = \left(\sqrt[3]{8}\right)^2 = 2^2 = 4$$
+
+      Praktischer Rat: immer **erst die Wurzel, dann die Potenz**. $\sqrt[3]{8}$ ist eine freundliche Zahl,
+      $8^2 = 64$ führt zur dritten Wurzel aus 64 – dasselbe Ergebnis, mehr Arbeit.
 
   - type: number
     id: two-to-five
@@ -126,6 +159,26 @@ steps:
       - ['$a^0$', '$1$']
       - ['$(a^2)^3$', '$a^6$']
     hint: Wurzel = Bruch im Exponenten, „eins durch“ = negativer Exponent.
+
+  - type: explain
+    title: Was man mit Wurzeln darf – und was nicht
+    body: |
+      Weil eine Wurzel nur eine Potenz mit Bruchexponent ist, gelten für sie die Potenzgesetze. Und die reden
+      ausschließlich über **Produkte und Quotienten**:
+
+      $$\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b} \qquad \sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}$$
+
+      Für **Summen** gibt es kein solches Gesetz, und das ist der häufigste Fehler überhaupt:
+
+      $$\sqrt{16 + 9} = \sqrt{25} = 5 \qquad \text{aber} \qquad \sqrt{16} + \sqrt{9} = 4 + 3 = 7$$
+
+      Die Gegenprobe mit kleinen Zahlen entlarvt solche Umformungen in zehn Sekunden – das lohnt sich bei jeder Regel,
+      bei der du unsicher bist.
+
+      Das Produktgesetz nutzt man andersherum, um **teilweise zu radizieren**: Man sucht in der Zahl eine Quadratzahl
+      und zieht sie heraus.
+
+      $$\sqrt{50} = \sqrt{25 \cdot 2} = \sqrt{25} \cdot \sqrt{2} = 5\sqrt{2}$$
 
   - type: spot
     id: root-of-sum

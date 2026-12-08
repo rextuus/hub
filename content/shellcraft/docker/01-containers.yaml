@@ -48,6 +48,41 @@ levels:
     einen zusätzlichen Prozess in denselben Namespaces; `nsenter` kann das sogar ohne Docker.
 
 steps:
+  - type: explain
+    title: Image, Container, Schicht
+    body: |
+      Zwei Begriffe muss man auseinanderhalten, dann fällt der Rest leicht:
+
+      - Ein **Image** ist die Vorlage: ein fertiges, unveränderliches Paket aus Programm, Bibliotheken und einem
+        Mini-Betriebssystem. `mysql:8.4` ist so ein Image.
+      - Ein **Container** ist eine laufende Instanz davon. Aus einem Image kannst du zehn Container starten.
+
+      Der Container legt über das Image nur eine dünne **beschreibbare Schicht**. Alles, was im Betrieb entsteht –
+      Logs, temporäre Dateien, Datenbankdateien – landet dort. Und diese Schicht gehört dem Container: Wird er
+      ersetzt, ist sie weg.
+
+      Anders als bei einer virtuellen Maschine läuft darunter **kein eigener Kernel**. Ein Container ist nur ein
+      Prozess auf deinem Host, dem der Kernel eine eigene Sicht auf Dateisystem, Netzwerk und Prozessliste vorspielt.
+      Daher startet er in Millisekunden – und daher ist er auch nichts, was man wie einen Server „pflegt“.
+
+  - type: explain
+    title: Vier Befehle, um nachzusehen
+    body: |
+      Wenn etwas nicht läuft, brauchst du diese vier – immer in dieser Reihenfolge:
+
+      - `docker ps` – welche Container **laufen**? Mit Image, Status und Namen.
+      - `docker ps -a` – **alle**, auch die gestoppten und abgestürzten (*all*). Hier steht in der STATUS-Spalte auch
+        der Exit-Code, z. B. `Exited (1) 3 minutes ago`.
+      - `docker logs name` – was hat der Container ausgegeben? `--tail 50` zeigt nur die letzten 50 Zeilen, `-f` folgt
+        dem Log live (*follow*).
+      - `docker exec -it name sh` – eine Shell **im** Container öffnen und sich umsehen.
+
+      Das `-it` bei `exec` ist kein Zierrat: `-i` hält die Eingabe offen, `-t` gibt ein Terminal. Ohne beides würde
+      `sh` sofort wieder beenden, weil es nichts zu lesen gibt.
+
+      Der Reflex bei jedem Problem lautet also: `docker ps -a`, Exit-Code ansehen, `docker logs` auf den Schuldigen.
+      Fast jede Container-Diagnose besteht aus genau diesen zwei Schritten.
+
   - type: choice
     id: ps-a
     question: Ein Container ist abgestürzt und taucht in `docker ps` nicht mehr auf. Wie siehst du ihn trotzdem?
@@ -104,6 +139,25 @@ steps:
     hint: 'Zwei Schalter: einer für interaktiv, einer für ein Terminal. Dann Name und Programm.'
     solution: docker exec -it hub-app-1 sh
     explain: Ohne `-it` würde `sh` sofort wieder beenden, weil es keine Eingabe bekommt.
+
+  - type: explain
+    title: Container sind Wegwerfware
+    body: |
+      Das ist der Denkfehler, den fast jeder einmal macht: Man geht per `exec` in den Container, bearbeitet dort eine
+      Konfiguration oder installiert ein Paket – und ist beim nächsten Deploy überrascht.
+
+      Denn `docker compose up -d --force-recreate` baut den Container **neu** aus dem Image. Die beschreibbare Schicht
+      wird dabei nicht übernommen, sie ist frisch und leer. Alles, was du von Hand hineingetippt hast, ist weg.
+
+      Darum gilt: Änderungen im Container sind nur zum **Nachschauen und Ausprobieren** gut. Was bleiben soll, gehört
+      an einen der drei haltbaren Orte:
+
+      - ins **Image** (also ins `Dockerfile`), wenn es Programm oder Abhängigkeit ist
+      - in ein **Volume**, wenn es Daten sind
+      - in die **compose.yaml** bzw. `.env`, wenn es Konfiguration ist
+
+      Genau das macht Container so angenehm: Weil nichts Wertvolles in ihnen liegt, darf man sie jederzeit wegwerfen
+      und neu bauen.
 
   - type: predict
     id: ephemeral

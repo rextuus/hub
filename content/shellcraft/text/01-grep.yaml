@@ -51,6 +51,45 @@ levels:
     schneller und respektiert `.gitignore` – die Schalter sind aber größtenteils dieselben.
 
 steps:
+  - type: explain
+    title: grep sucht Zeilen, nicht Wörter
+    body: |
+      `grep` nimmt ein **Muster** und gibt jede Zeile aus, in der es vorkommt. Die Zeile ist die Einheit – das ist der
+      Grund, warum grep so gut mit Logdateien und Konfigurationen zusammenpasst.
+
+      ```terminal
+      $ grep ERROR prod.log
+      [12:04:11] ERROR db down
+      [12:04:19] ERROR db down
+      ```
+
+      Die Grundform ist `grep muster datei`. Fehlt die Datei, liest grep aus der **Pipe** – damit wird es zum Filter
+      hinter jedem anderen Befehl: `docker ps | grep hub`.
+
+      Der merkwürdige Name kommt aus dem alten Editor `ed`, wo der Befehl `g/re/p` hieß: *global, regular expression,
+      print*. Übersetzt: „Geh alles durch, such dieses Muster, gib es aus.“ Daraus wurde ein eigenes Programm – und das
+      meistbenutzte Werkzeug der Unix-Welt.
+
+  - type: explain
+    title: Die Schalter für jeden Tag
+    body: |
+      Das Muster ist nur die halbe Arbeit, die Schalter sind die andere. Diese sechs deckst du damit zu 95 % ab:
+
+      - `-i` – Groß- und Kleinschreibung ignorieren (*ignore case*): findet `Error`, `ERROR` und `error`
+      - `-v` – die Suche **umkehren**: zeige alle Zeilen, die **nicht** passen
+      - `-c` – nur **zählen**, wie viele Zeilen passen (*count*), nicht die Zeilen selbst zeigen
+      - `-l` – nur die **Dateinamen** nennen, in denen es Treffer gab (*list*)
+      - `-n` – die **Zeilennummer** mit ausgeben
+      - `-r` – **rekursiv** durch einen ganzen Ordner suchen
+
+      Dazu drei für den Zusammenhang: `-B 3` zeigt die 3 Zeilen **davor** (*before*), `-A 3` die danach (*after*),
+      `-C 3` beides (*context*). Bei einem Fehler im Log ist `-B` meist das Wichtigere – die Ursache steht vor der
+      Fehlermeldung, nicht dahinter.
+
+      Für Muster gilt: Ein `^` steht für den Zeilenanfang, `$` für das Zeilenende. `grep -v '^#' .env` zeigt also eine
+      Konfigurationsdatei ohne Kommentarzeilen. Muster mit Sonderzeichen gehören in einfache Anführungszeichen, damit
+      die Shell sie nicht selbst anfasst.
+
   - type: choice
     id: flag-i
     question: Welcher Schalter macht grep unabhängig von Groß- und Kleinschreibung?

@@ -45,6 +45,49 @@ levels:
     Pseudo-Datei: `diff <(sort a) <(sort b)`.
 
 steps:
+  - type: explain
+    title: Das Fließband
+    body: |
+      Unix-Werkzeuge sind absichtlich klein: `grep` sucht, `sort` sortiert, `wc` zählt. Keines kann alles – aber man
+      kann sie **hintereinanderschalten** wie in einer Fließband-Küche, in der einer schält, der Nächste schneidet und
+      der Dritte frittiert.
+
+      Der senkrechte Strich `|` ist dieses Fließband: Was links herauskommt, geht rechts hinein.
+
+      ```terminal
+      $ docker ps | grep hub
+      a1b2c3  hub-php    Up 2 hours
+      $ ls config | wc -l
+      7
+      ```
+
+      Gelesen: „Zeig alle Container – und davon nur die Zeilen mit *hub*.“ Und: „Listet den Ordner – und zähl die
+      Zeilen.“ Die Pipe ist der Grund, warum man mit wenigen Befehlen so weit kommt: Du kombinierst sie, statt für
+      jede Frage ein eigenes Programm zu suchen.
+
+  - type: explain
+    title: Drei Kanäle und zwei Pfeile
+    body: |
+      Jedes Programm hat drei Kanäle: **Eingabe** (stdin), **Ausgabe** (stdout) und – getrennt davon – **Fehler**
+      (stderr). Die Trennung ist Absicht: So kannst du Ergebnisse weiterverarbeiten, während Fehlermeldungen weiter
+      auf dem Bildschirm landen.
+
+      Umgeleitet wird mit Pfeilen:
+
+      - `befehl > datei` – Ausgabe in eine Datei. **Überschreibt** sie ohne Rückfrage.
+      - `befehl >> datei` – Ausgabe **anhängen**, der alte Inhalt bleibt.
+      - `befehl < datei` – die Datei als Eingabe.
+      - `befehl 2> datei` – nur die Fehler (Kanal `2`).
+
+      Beides zusammen in eine Datei: `befehl > log.txt 2>&1`. Das liest sich als „stdout in die Datei, und stderr
+      dorthin, wo stdout schon hinzeigt“. Die Reihenfolge ist wichtig – andersherum zeigt `2>&1` noch auf den
+      Bildschirm. Fehler wegwerfen: `2>/dev/null`.
+
+      ```terminal
+      $ echo "Backup ok" >> backup.log
+      $ make test > test.log 2>&1
+      ```
+
   - type: command
     id: pipe-grep
     task: Zeige alle laufenden Container mit `docker ps` – aber nur die Zeilen, die **hub** enthalten.
@@ -71,6 +114,22 @@ steps:
     hint: Erst stdout in die Datei, dann stderr (`2`) dorthin, wo stdout hingeht (`&1`).
     solution: make test > test.log 2>&1
     explain: 'Die Reihenfolge zählt: `2>&1 > test.log` würde die Fehler noch auf den Bildschirm schicken.'
+
+  - type: explain
+    title: Und dann – aber nur, wenn es geklappt hat
+    body: |
+      Jeder Befehl hinterlässt beim Beenden eine Zahl, den **Exit-Code**: `0` heißt Erfolg, alles andere Fehler. Du
+      siehst ihn nie, aber die Shell rechnet damit – und daraus werden drei Verknüpfungen:
+
+      - `a && b` – `b` läuft nur, wenn `a` **geklappt** hat: `make test && make deploy`
+      - `a || b` – `b` läuft nur, wenn `a` **fehlgeschlagen** ist: `ping -c1 host || echo offline`
+      - `a ; b` – beides nacheinander, egal wie `a` ausging
+
+      Damit baust du kleine Sicherungen in eine Zeile: Mit `&&` landet kein kaputter Stand auf dem Server, weil der
+      Deploy übersprungen wird, sobald die Tests rot sind.
+
+      Kombiniert ergibt `a && b || c` ein „wenn – dann – sonst“, aber Vorsicht: Das `|| c` greift auch dann, wenn `a`
+      geklappt hat und erst `b` schiefgeht.
 
   - type: predict
     id: and-or

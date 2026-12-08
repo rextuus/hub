@@ -26,13 +26,14 @@ M2. **Homelab-Lektionen – wer darf sie sehen?** Shellcraft sehen alle, die ein
 
 ## Offen (08.12.2026)
 
-A1. **Lern-Strecke auch für die alten Bereiche?** Terminal, Wissen und Mathe (33 Lektionen) springen nach den
-    vier Erklär-Stufen noch direkt in die Aufgaben. Soll ich sie nach und nach genauso umbauen wie Sprache und
-    Natur? (Mein Vorschlag: ja, modulweise auf Zuruf – „zieh Git nach“.)
-
 A2. **Biologie:** Die erste Lektion (CRISPR) ist noch nicht fertig – ich bin beim Schreiben hängen geblieben
     und habe sie verworfen. Nächster Anlauf: lieber **Zellbiologie/Genetik als Auffrischung** oder lieber
     **mRNA-Impfstoffe und Immunsystem**?
+
+## Geklärt (08.12.2026)
+
+✅ A1 „ja zieh die alten Bereiche auch nach“: Terminal, Wissen und Mathe haben jetzt dieselbe Lern-Strecke wie
+Sprache und Natur – 33 Lektionen, 128 neue Erklärschritte. Aufgaben und IDs blieben unverändert.
 
 ## Geklärt (07.12.2026) – Naturwissenschaft
 

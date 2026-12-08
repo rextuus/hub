@@ -64,6 +64,49 @@ levels:
     Routen nicht. `MTU` zu groß äußert sich als „Ping geht, große Seiten hängen“.
 
 steps:
+  - type: explain
+    title: Ein VPN ohne Zeremonie
+    body: |
+      WireGuard ist ein VPN, das in wenige Zeilen Konfiguration passt. Es gibt keine Benutzer, keine Zertifikate und
+      keine Anmeldung – nur **Schlüsselpaare**, wie bei SSH: Jeder Rechner hat einen privaten Schlüssel, und alle
+      kennen die öffentlichen der anderen.
+
+      Was dabei entsteht, ist eine neue **Netzwerkschnittstelle**, meist `wg0`, mit eigener Adresse. Für alle
+      Programme sieht sie aus wie eine ganz normale Netzwerkkarte: Du erreichst den anderen Rechner unter
+      `10.8.0.2`, egal wo er steht. Dass die Pakete dabei verschlüsselt in UDP-Pakete verpackt übers Internet
+      reisen, merkt niemand.
+
+      Zwei Eigenschaften erklären den Rest der Lektion:
+
+      - Es läuft über **UDP** auf einem Port, und es antwortet nur auf Pakete mit gültiger Signatur. Ein Scanner
+        bekommt gar keine Antwort – der Port sieht aus wie geschlossen.
+      - Es ist **zustandslos gedacht**: Es gibt keinen „Verbindungsaufbau“ wie bei einem Telefon, sondern nur Pakete,
+        die passen oder nicht.
+
+  - type: explain
+    title: Zwei Blöcke, vier Zeilen
+    body: |
+      Eine Konfiguration unter `/etc/wireguard/wg0.conf` besteht aus einem `[Interface]`-Block für **dich** und je
+      einem `[Peer]`-Block pro Gegenstelle:
+
+      ```ini
+      [Interface]
+      PrivateKey = YAb3…      # dein privater Schlüssel
+      Address = 10.8.0.1/24   # deine Adresse im Tunnel
+      ListenPort = 51820      # UDP-Port, auf dem du lauschst
+
+      [Peer]
+      PublicKey = kX9q…       # der ÖFFENTLICHE Schlüssel der Gegenseite
+      Endpoint = vps.example.com:51820
+      AllowedIPs = 10.8.0.2/32
+      ```
+
+      Die Aufteilung ist die ganze Logik: **`[Interface]` ist, wer du bist. `[Peer]` ist, wen du kennst.** Private
+      Schlüssel verlassen nie ihren Rechner – im Peer-Block steht deshalb immer nur ein öffentlicher.
+
+      `Endpoint` braucht nur die Seite, die den Kontakt aufnimmt. Wer hinter einem Router zu Hause sitzt, hat keine
+      feste Adresse und lässt die Zeile weg: Der Server lernt die Adresse beim ersten Paket von selbst.
+
   - type: choice
     id: which-key
     question: Was steht im `[Peer]`-Block?
@@ -83,6 +126,31 @@ steps:
       - ['`[Interface]` → `ListenPort`', 'UDP-Port, auf dem dieser Rechner lauscht']
       - ['`[Peer]` → `Endpoint`', 'wo die Gegenseite im Internet erreichbar ist']
       - ['`[Peer]` → `AllowedIPs`', 'welche Adressen zu diesem Peer gehören']
+
+  - type: explain
+    title: AllowedIPs ist Route und Türsteher
+    body: |
+      `AllowedIPs` ist die Zeile, an der die meisten Konfigurationen scheitern – weil sie **zwei** Dinge gleichzeitig
+      bedeutet:
+
+      - **Nach außen** (senden): Pakete an diese Adressen schicke ich in den Tunnel zu diesem Peer. Also eine Route.
+      - **Nach innen** (empfangen): Von diesem Peer akzeptiere ich nur Pakete mit **Absendern** aus diesen Netzen.
+        Alles andere wird verworfen.
+
+      Diese zweite Hälfte heißt *Cryptokey Routing* und ist der eigentliche Sicherheitsgewinn: Selbst wenn ein Peer
+      übernommen wird, kann er nicht die Adresse eines anderen vortäuschen.
+
+      Daraus folgt direkt die Praxis:
+
+      - `AllowedIPs = 10.8.0.2/32` – nur dieser eine Tunnel-Rechner
+      - `AllowedIPs = 10.8.0.2/32, 192.168.1.0/24` – zusätzlich das ganze Heimnetz **hinter** diesem Peer. Mehrere
+        Netze trennt ein Komma.
+      - `AllowedIPs = 0.0.0.0/0` – **aller** Verkehr geht zu diesem Peer. Das gehört auf einen Laptop, der alles durchs
+        VPN schicken soll, und auf keinen Server: Der schickt damit auch seine SSH-Antworten in den Tunnel und ist
+        sofort unerreichbar.
+
+      Soll ein Netz hinter einem Peer erreichbar sein, muss dort zusätzlich IP-Forwarding aktiv sein – sonst reicht
+      der Rechner die Pakete nicht weiter.
 
   - type: choice
     id: allowedips-double
@@ -144,6 +212,29 @@ steps:
     hint: Welche Adressen schickt der VPS jetzt in den Tunnel?
     explain: '`0.0.0.0/0` leitet **jeden** Verkehr des VPS zum Homelab-Peer – auch die Antworten an deinen SSH-Client. Das gehört nur auf Clients, die alles durchs VPN schicken sollen.'
 
+  - type: explain
+    title: Starten und nachsehen
+    body: |
+      Zwei Werkzeuge genügen im Betrieb:
+
+      ```terminal
+      $ sudo wg-quick up wg0
+      $ sudo wg show
+      ```
+
+      `wg-quick up wg0` liest `/etc/wireguard/wg0.conf`, legt die Schnittstelle an und setzt die Routen. Für den
+      Autostart beim Booten gibt es die passende Unit: `sudo systemctl enable --now wg-quick@wg0`.
+
+      `wg show` ist die Diagnose. Zwei Zeilen darin sind entscheidend:
+
+      - **`latest handshake`** – wann hat die Gegenseite das letzte Mal geantwortet? Alle paar Minuten ist normal.
+        Fehlt die Zeile ganz, hat es **nie** funktioniert.
+      - **`transfer: … received, … sent`** – kommt etwas zurück? Steht dort „0 B received“, kommen deine Pakete nicht
+        an oder die Antwort nicht zurück.
+
+      Nie ein Handshake heißt praktisch immer eines von drei Dingen: der UDP-Port ist in der Firewall zu, der
+      `Endpoint` ist falsch, oder die Schlüssel passen nicht zueinander.
+
   - type: command
     id: up
     task: Starte die Schnittstelle `wg0` aus `/etc/wireguard/wg0.conf` (einmalig, ohne Autostart).
@@ -174,6 +265,27 @@ steps:
       - Die AllowedIPs sind zu groß
     answer: Es kam nie eine Antwort – kein Handshake, nichts empfangen
     explain: 'Es fehlt die Zeile `latest handshake`, und empfangen wurde 0 B. Typisch – Port in der Firewall zu, falscher Endpoint oder falscher Schlüssel.'
+
+  - type: explain
+    title: Wer hinter NAT sitzt, muss klopfen
+    body: |
+      Ein Rechner zu Hause ist aus dem Internet nicht von sich aus erreichbar: Der Router merkt sich nur, wohin eine
+      **ausgehende** Verbindung ging, und lässt die Antworten dieser Zuordnung zurück. Nach einigen Minuten ohne
+      Verkehr vergisst er sie wieder – und ein Server von außen kommt nicht mehr durch.
+
+      Deshalb trägt die Seite hinter dem Router ein:
+
+      ```ini
+      [Peer]
+      PersistentKeepalive = 25
+      ```
+
+      Alle 25 Sekunden geht damit ein winziges Paket nach draußen, und die Zuordnung im Router bleibt frisch. Die
+      Zeile gehört in den Peer-Block **auf der Seite hinter NAT** – also beim Rechner zu Hause für den Server, nicht
+      umgekehrt. Der Server mit fester Adresse braucht sie nicht.
+
+      Das ist genau der Trick, mit dem ein Homelab erreichbar wird, ohne am Router eine einzige Portweiterleitung
+      einzurichten.
 
   - type: choice
     id: keepalive

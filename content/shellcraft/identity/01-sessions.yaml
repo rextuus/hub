@@ -60,6 +60,44 @@ levels:
     sind serverseitige Sessions meist die einfachere und sicherere Wahl.
 
 steps:
+  - type: explain
+    title: HTTP hat kein Gedächtnis
+    body: |
+      Jede HTTP-Anfrage steht für sich. Der Server weiß beim zweiten Klick nicht mehr, dass es derselbe Besucher war –
+      das Protokoll ist **zustandslos**. Trotzdem soll man sich einmal anmelden und danach angemeldet bleiben. Dafür
+      braucht es etwas, das der Browser bei jeder Anfrage von selbst mitschickt: ein **Cookie**.
+
+      Das klassische Verfahren ist die **Session**, und das Bild dazu ist die Garderobe:
+
+      - Du gibst deinen Mantel ab (= meldest dich an). Die Garderobe behält ihn.
+      - Du bekommst eine **Marke mit einer Nummer** – das Cookie. Auf der Marke steht nichts über dich, nur eine
+        lange Zufallsnummer.
+      - Bei jedem Besuch zeigst du die Marke, und die Garderobe schaut in ihrer Liste nach, zu wem sie gehört.
+
+      Die Daten bleiben also beim Server (im Session-Speicher), im Cookie steht nur die **ID**. Das ist auch die
+      wichtigste Konsequenz: Wer die Marke hat, ist angemeldet – ohne Passwort, ohne alles. Deshalb muss die ID lang
+      und zufällig sein, und deshalb gibt es die Schutzattribute, um die es gleich geht.
+
+  - type: explain
+    title: Vier Attribute, die das Cookie schützen
+    body: |
+      Ein `Set-Cookie` kann Attribute mitbringen, und drei davon sind kein Beiwerk, sondern der eigentliche Schutz:
+
+      ```http
+      Set-Cookie: PHPSESSID=a8f3…; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3600
+      ```
+
+      - **`HttpOnly`** – JavaScript in der Seite kommt nicht an das Cookie heran (`document.cookie` sieht es nicht).
+        Das ist die Bremse für den Fall, dass es einem Angreifer gelingt, Skript in deine Seite einzuschmuggeln (XSS):
+        Er kann dann vielleicht Unfug treiben, aber die Session-ID nicht mitnehmen.
+      - **`Secure`** – das Cookie geht nie über unverschlüsseltes HTTP, also auch nicht im offenen WLAN.
+      - **`SameSite=Lax`** – bei Anfragen, die eine **fremde** Seite auslöst, legt der Browser das Cookie nicht dazu.
+        Das ist der Schutz gegen CSRF, gleich im nächsten Schritt.
+      - **`Max-Age`** – wann das Cookie von selbst verfällt.
+
+      Fehlt eines davon, funktioniert die Anmeldung übrigens einwandfrei. Nur die Schutzwirkung ist weg – deshalb
+      sieht man solche Fehler nie im Betrieb, sondern nur beim Hinsehen.
+
   - type: flow
     title: Anmelden und wiedererkannt werden
     body: Du meldest dich im Hub an und öffnest danach Shellcraft. Achte darauf, was der Browser bei der zweiten Anfrage **von sich aus** mitschickt.
@@ -145,6 +183,27 @@ steps:
       - Ein CSRF-Token im Formular, den nur die echte Seite kennt
       - Prüfen, ob der `Origin`-Header die eigene Seite ist
     explain: Das Passwort spielt bei CSRF keine Rolle – du bist ja schon angemeldet. Der Hub nutzt Origin-Prüfung plus Double-Submit-Cookie.
+
+  - type: explain
+    title: Anmelden, abmelden, und was dazwischen schiefgehen kann
+    body: |
+      Zwei Stellen im Lebenslauf einer Session sind heikel, und an beiden macht der Server dasselbe: Er sorgt dafür,
+      dass eine ID, die jemand kennen könnte, **wertlos** wird.
+
+      **Beim Anmelden** vergibt er eine **neue** ID, statt die bestehende weiterzuverwenden. Der Grund heißt *Session
+      Fixation*: Ein Angreifer könnte dir vorher eine ID unterschieben (per Link, per Skript) und wäre nach deinem
+      Login mit angemeldet – denn es wäre dieselbe Session. Mit einer neuen ID beim Login ist seine Kopie nach dem
+      Anmelden nichts mehr wert.
+
+      **Beim Abmelden** reicht es nicht, das Cookie im Browser zu löschen. Entscheidend ist, dass die Session **auf
+      dem Server** verschwindet – sonst wäre eine kopierte ID weiter gültig. Der Ablauf:
+
+      1. Der Browser schickt `POST /logout` mit dem Session-Cookie (ein POST, damit das kein fremder Link auslösen kann)
+      2. Der Server prüft das CSRF-Token des Formulars
+      3. Der Server **löscht die Session im Speicher**
+      4. Die Antwort setzt das Cookie mit einem Ablaufdatum in der Vergangenheit, damit der Browser es wegwirft
+
+      Danach ist die alte ID wertlos, selbst wenn sie jemand mitgeschrieben hat.
 
   - type: order
     id: logout

@@ -46,6 +46,62 @@ levels:
     `lsof +L1` findet solche Leichen. Für Ordnerbäume mit Rechten und Links ist `rsync -a` oft die bessere Wahl als `cp`.
 
 steps:
+  - type: explain
+    title: Vier Handgriffe für Dateien
+    body: |
+      Bis jetzt bist du nur herumgelaufen. Jetzt fasst du an. Vier Befehle decken fast alles ab, und alle vier haben
+      dieselbe Form: **Befehl, Quelle, Ziel**.
+
+      - `mkdir ordner` – einen neuen Ordner anlegen
+      - `cp quelle ziel` – kopieren, das Original bleibt liegen
+      - `mv quelle ziel` – verschieben
+      - `rm datei` – löschen
+
+      ```terminal
+      $ mkdir backup
+      $ cp compose.yaml backup/
+      $ mv notizen.txt alt.txt
+      $ rm alt.txt
+      ```
+
+      Der Clou bei `mv`: **Umbenennen ist auch nur Verschieben.** `mv alt.txt neu.txt` verschiebt die Datei an den Ort
+      „gleicher Ordner, neuer Name“. Einen eigenen Umbenennen-Befehl braucht es deshalb nicht.
+
+      Für eine leere Datei gibt es `touch datei` – existiert sie schon, wird nur ihr Änderungsdatum aktualisiert.
+
+  - type: explain
+    title: Ordner brauchen ein -r
+    body: |
+      `cp` und `rm` arbeiten von sich aus nur auf **einzelnen Dateien**. Zeigst du auf einen Ordner, weigern sie sich:
+
+      ```terminal
+      $ rm logs
+      rm: cannot remove 'logs': Is a directory
+      ```
+
+      Mit `-r` (*rekursiv*) nehmen sie den Ordner und alles darin: `cp -r config config.bak`, `rm -r cache`.
+      Rekursiv heißt hier „und dann in jedem Unterordner noch mal dasselbe“.
+
+      Bei `mkdir` gibt es dafür `-p` (*parents*): `mkdir -p backup/2026/12` legt alle drei Ebenen in einem Zug an und
+      meckert auch dann nicht, wenn es die oberen schon gibt. Genau deshalb steht `mkdir -p` in jedem Skript – es ist
+      wiederholbar.
+
+  - type: explain
+    title: Es gibt keinen Papierkorb
+    body: |
+      Das ist der Punkt, an dem das Terminal unfreundlich wird: `rm` löscht **sofort und endgültig**. Keine Rückfrage,
+      kein Papierkorb, kein „Rückgängig“.
+
+      Drei Schalter, die dich davor schützen:
+
+      - `-i` fragt vor jedem Löschen oder Überschreiben nach (*interactive*)
+      - `-v` sagt, was es gerade tut (*verbose*) – gut, um es hinterher nachlesen zu können
+      - `-f` macht das Gegenteil: keine Rückfragen, kein Meckern (*force*). Nur bewusst einsetzen.
+
+      Die gefährlichste Zeile im Unix-Universum ist `rm -rf "$DIR/"` mit leerem `$DIR` – dann steht dort `rm -rf /`.
+      Deshalb: Variablen immer in Anführungszeichen, und bei Platzhaltern vorher mit `ls` oder `echo` prüfen, was
+      getroffen würde.
+
   - type: command
     id: mkdir-p
     task: Lege die Ordnerstruktur `backup/2026/12` an – in **einem** Befehl, inklusive der Zwischenordner.

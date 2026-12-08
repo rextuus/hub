@@ -66,6 +66,76 @@ levels:
     Umgebung, die `docker inspect` jedem zeigt.
 
 steps:
+  - type: explain
+    title: Ein Healthcheck macht „bereit“ messbar
+    body: |
+      Ein **Healthcheck** ist ein Befehl, den Docker regelmäßig im Container ausführt. Endet er mit Exit-Code 0, gilt
+      der Container als gesund.
+
+      ```yaml
+      db:
+        image: mysql:8.4
+        healthcheck:
+          test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+          interval: 5s
+          retries: 10
+      ```
+
+      - `test` – der Befehl. Er muss **im Container** vorhanden sein, deshalb `mysqladmin` bei MySQL und
+        `curl`/`wget` bei Webdiensten.
+      - `interval` – wie oft geprüft wird, `retries` – wie oft es scheitern darf, bevor der Container als `unhealthy`
+        gilt. Dazu gibt es `start_period` für Dienste, die lange brauchen.
+
+      Den Zustand siehst du in `docker compose ps`: direkt nach dem Start steht dort `health: starting`, nach dem
+      ersten erfolgreichen Durchlauf `healthy`.
+
+  - type: explain
+    title: Darauf warten – condition statt Liste
+    body: |
+      Jetzt lässt sich `depends_on` an diesen Zustand knüpfen. Dafür braucht es allerdings die **lange Form**: Die
+      Listenform `- db` kennt keine Bedingungen, die Zuordnungsform schon.
+
+      ```yaml
+      app:
+        depends_on:
+          db:
+            condition: service_healthy
+      ```
+
+      Statt `- db` steht dort also `db:` mit `condition:` darunter. Drei Bedingungen gibt es:
+
+      - `service_started` – wie die alte Listenform
+      - `service_healthy` – wartet auf den Healthcheck
+      - `service_completed_successfully` – für Einmal-Jobs wie Migrationen, die vorher durchlaufen müssen
+
+      Damit verschwindet die ganze Klasse von Fehlern, bei denen beim Hochfahren des Stacks mal alles klappt und mal
+      nicht, je nachdem, wer schneller war.
+
+  - type: explain
+    title: Woher die Werte kommen
+    body: |
+      Zwei Dinge sehen ähnlich aus und sind verschieden:
+
+      - Die **`.env` neben der compose.yaml** füllt die `${…}`-Platzhalter **in der compose.yaml**. Compose liest sie
+        automatisch, bevor es die Datei auswertet.
+      - `environment:` beim Service setzt Umgebungsvariablen **im Container**.
+
+      ```yaml
+      services:
+        app:
+          ports:
+            - "${APP_PORT:-8080}:80"
+          environment:
+            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      ```
+
+      `${APP_PORT:-8080}` heißt: nimm `APP_PORT`, und falls es nicht gesetzt ist, `8080`. So bleibt die Datei auf
+      jedem Rechner brauchbar.
+
+      Passwörter gehören aus diesem Grund nie in die `compose.yaml` – die liegt im Git. Sie kommen in die `.env`,
+      und die `.env` kommt in die `.gitignore`. Wenn ein Wert nicht ankommt, zeigt `docker compose config` die fertig
+      zusammengesetzte Konfiguration mit allen eingesetzten Werten.
+
   - type: choice
     id: depends-on-limit
     question: 'Die App hat `depends_on: [db]` und meldet beim Start trotzdem „Connection refused“. Warum?'
@@ -161,6 +231,28 @@ steps:
       - 'docker compose config'
     hint: Der Unterbefehl heißt wie die Konfiguration selbst.
     solution: docker compose config
+
+  - type: explain
+    title: Mehrere Dateien übereinanderlegen
+    body: |
+      Dev und Produktion unterscheiden sich meist nur in Details – andere Ports, kein Debug, andere Volumes. Statt
+      zwei vollständiger Dateien legt man eine **Grunddatei** und darüber eine, die nur die Unterschiede enthält:
+
+      ```terminal
+      $ docker compose -f compose.yaml -f compose.prod.yaml up -d
+      ```
+
+      Jede Datei braucht ihr eigenes `-f`, und die **Reihenfolge entscheidet**: spätere überschreiben frühere. Eine
+      Datei namens `compose.override.yaml` wird sogar automatisch dazugeladen, solange du gar kein `-f` angibst –
+      praktisch für lokale Extras wie einen Debugger-Port.
+
+      Beim Zusammenführen gibt es eine Regel, die man kennen muss:
+
+      - **Einfache Werte** (`image`, `restart`, einzelne `environment`-Einträge) werden **ersetzt**.
+      - **Listen** wie `ports` und `volumes` werden **zusammengeführt**, nicht ersetzt.
+
+      Wer in der Override-Datei `ports: ["9003:9003"]` schreibt und denkt, der Port aus der Grunddatei sei damit weg,
+      irrt – es sind danach beide veröffentlicht. Im Zweifel: `docker compose -f … -f … config` ansehen.
 
   - type: command
     id: prod-files

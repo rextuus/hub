@@ -58,6 +58,16 @@ Ein `explain`-Schritt darf ruhig lang sein (Beispiel aus dem Alltag, Herkunft ei
 Animation). Die vier Stufen oben bleiben die *Zusammenfassung* des Themas in vier Tiefen, die Strecke darunter
 führt Schritt für Schritt hindurch.
 
+**Ausnahme Wortpakete:** In `words/*` erklärt jeder Erklärschritt **vier Wörter** und wird direkt danach abgefragt,
+dann folgen die nächsten vier. Dort steht also nur ein `explain` vor der ersten Aufgabe – die Strecke wechselt
+blockweise zwischen Erklären und Fragen (erklärt 08.12.2026, bewusst so gebaut).
+
+**Stand 08.12.2026:** Alle 47 Lektionen haben eine Strecke. Zum Prüfen:
+
+```bash
+grep -c '^  - type: explain' content/shellcraft/*/*.yaml
+```
+
 ## Schritt-Typen
 
 Gemeinsam für alle Aufgaben: `id` (kurz, `a-z0-9-`, eindeutig in der Lektion), optional `hint` (wird nach dem

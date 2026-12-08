@@ -57,6 +57,42 @@ levels:
     1000 Commits in etwa 10 Schritten.
 
 steps:
+  - type: explain
+    title: Die Werkzeugkiste für Unfälle
+    body: |
+      Das Beruhigende an Git: Fast nichts ist wirklich weg. Commits sind unveränderlich, und Git merkt sich sogar die
+      Zeiger-Bewegungen – deshalb gibt es für jeden Unfall ein Werkzeug. Die fünf, um die es hier geht:
+
+      - `git stash` – Änderungen **beiseitelegen**, ohne zu committen
+      - `git commit --amend` – den **letzten** Commit nachbessern
+      - `git reset` – den Branch-Zeiger **zurückschieben**
+      - `git revert` – einen Commit durch einen **Gegen-Commit** aufheben
+      - `git reflog` – nachsehen, **wo HEAD vorher stand**
+
+      Die entscheidende Frage bei allen: **War es schon gepusht?** Alles, was nur bei dir liegt, darfst du frei
+      umschreiben. Was andere schon haben, wird nicht umgeschrieben, sondern durch einen neuen Commit korrigiert.
+
+  - type: explain
+    title: Beiseitelegen mit stash
+    body: |
+      Der häufigste Fall: Du bist mitten in einer Änderung, und es muss dringend etwas anderes repariert werden.
+      Committen willst du den halben Stand nicht.
+
+      ```terminal
+      $ git stash
+      Saved working directory and index state WIP on main
+      $ git switch hotfix
+      ```
+
+      Dein Arbeitsverzeichnis ist jetzt sauber, die Änderungen liegen auf einem Stapel. Zurück holst du sie mit:
+
+      - `git stash pop` – zurückholen **und** vom Stapel nehmen
+      - `git stash apply` – zurückholen, aber auf dem Stapel liegen lassen
+      - `git stash list` – sehen, was alles dort liegt
+
+      Weil es ein Stapel ist, kann man mehrere Sachen beiseitelegen – `pop` nimmt immer das Neueste. Vorsicht:
+      Neue, noch nie hinzugefügte Dateien nimmt `git stash` standardmäßig **nicht** mit, dafür braucht es `-u`.
+
   - type: command
     id: stash
     task: Du bist mitten in einer Änderung und musst schnell einen anderen Fehler reparieren. Lege deine Änderungen beiseite, ohne sie zu committen.
@@ -76,6 +112,24 @@ steps:
     solution: git stash pop
     explain: '`git stash apply` holt sie auch zurück, lässt sie aber zusätzlich in der Liste.'
 
+  - type: explain
+    title: Den letzten Commit nachbessern
+    body: |
+      Eine Datei vergessen oder einen Tippfehler in der Nachricht? `git commit --amend` ersetzt den letzten Commit
+      durch einen neuen, der zusätzlich enthält, was gerade vorgemerkt ist.
+
+      ```terminal
+      $ git add README.md
+      $ git commit --amend --no-edit
+      ```
+
+      `--no-edit` heißt dabei „Nachricht so lassen“. Ohne den Schalter öffnet sich der Editor, und du kannst sie
+      ändern.
+
+      Streng genommen wird nichts „geändert“: Commits sind unveränderlich, `--amend` erzeugt einen **neuen** mit neuem
+      Hash – der alte bleibt im Reflog erreichbar. Genau deshalb gilt auch hier die Regel: nur, solange der Commit
+      noch nicht gepusht ist.
+
   - type: command
     id: amend
     task: Du hast gerade committet und dabei `README.md` vergessen. Die Datei ist schon mit `git add` vorgemerkt. Füge sie dem **letzten** Commit hinzu, ohne die Nachricht zu ändern.
@@ -84,6 +138,24 @@ steps:
     hint: '`git commit` hat einen Schalter zum Nachbessern – und einen, um die Nachricht zu behalten.'
     solution: git commit --amend --no-edit
     explain: Ohne `--no-edit` öffnet sich der Editor für die Nachricht. Nur machen, solange der Commit nicht gepusht ist.
+
+  - type: explain
+    title: reset in drei Stärken
+    body: |
+      `git reset HEAD~1` schiebt den Branch-Zeiger einen Commit zurück. Was mit deinen Änderungen passiert, entscheidet
+      der Schalter – und das ist die Stelle, an der die meisten Unfälle passieren:
+
+      - `--soft` – der Commit ist aufgelöst, die Änderungen bleiben **vorgemerkt**. Gut, um zwei Commits zu einem
+        zusammenzufassen.
+      - `--mixed` (Standard) – die Änderungen bleiben **in den Dateien**, aber nicht mehr vorgemerkt.
+      - `--hard` – Commit **und** Änderungen sind weg. Das Arbeitsverzeichnis wird überschrieben.
+
+      Eselsbrücke: Je härter, desto mehr fällt weg. Nur `--hard` fasst deine Dateien an.
+
+      **Und der große Unterschied zu `revert`:** `reset` schreibt Geschichte um, `git revert <hash>` erzeugt einen
+      neuen Commit, der die Änderung rückwärts anwendet. Für alles, was schon gepusht und von anderen gezogen wurde,
+      ist `revert` deshalb die richtige Antwort – auch wenn in der Geschichte dann sichtbar bleibt, dass da etwas
+      schiefging.
 
   - type: match
     id: reset-modes
@@ -99,6 +171,27 @@ steps:
     options: ['git revert <hash>', 'git reset --hard HEAD~1', 'git commit --amend', 'git stash']
     answer: 'git revert <hash>'
     explain: '`revert` erzeugt einen neuen Gegen-Commit und schreibt keine geteilte Geschichte um.'
+
+  - type: explain
+    title: Das Reflog ist das Gedächtnis
+    body: |
+      Jetzt der Rettungsring. Git schreibt **jede Bewegung von HEAD** mit – jeden Commit, jeden Wechsel, jeden Reset.
+      Diese Liste ist das Reflog:
+
+      ```terminal
+      $ git reflog
+      3e1f7a2 HEAD@{0}: reset: moving to HEAD~3
+      c8d2f19 HEAD@{1}: commit: Mathe: Graphen
+      5a0e7b3 HEAD@{2}: commit: Mathe: KaTeX
+      ```
+
+      `HEAD@{1}` heißt „dort stand HEAD einen Schritt vorher“. Damit ist ein versehentliches `reset --hard` kein
+      Drama: `git reset --hard HEAD@{1}` (oder direkt der Hash) holt den Stand zurück. Dasselbe funktioniert nach
+      einem missglückten Rebase oder einem gelöschten Branch.
+
+      **Die Grenze:** Das Reflog kennt nur Commits. Was nie committet wurde, taucht dort nicht auf – nach
+      `git restore` oder `git reset --hard` auf nicht committete Änderungen hilft nichts mehr. Im Zweifel also lieber
+      einmal mehr committen oder stashen; aufräumen kann man später immer noch.
 
   - type: terminal
     id: reflog
@@ -135,6 +228,18 @@ steps:
       - Den Stand vor einem missglückten Rebase
     answer: Änderungen, die nie committet wurden und mit `git restore` verworfen sind
     explain: Das Reflog kennt nur Commits. Was nie committet war, ist nach `restore` oder `reset --hard` weg – im Zweifel lieber einmal mehr committen oder stashen.
+
+  - type: explain
+    title: Pushen, ohne fremde Arbeit zu überschreiben
+    body: |
+      Wenn du einen Commit umgeschrieben hast, der schon auf dem Server liegt, weigert sich `git push` – zu Recht,
+      denn deine Geschichte passt nicht mehr zu seiner. `git push --force` setzt sich darüber hinweg und überschreibt
+      alles, was dort steht. Auch das, was ein anderer in der Zwischenzeit gepusht hat.
+
+      Die vorsichtige Variante heißt `git push --force-with-lease`: Sie bricht ab, wenn der Server-Stand nicht mehr
+      der ist, den du zuletzt gesehen hast. Du überschreibst damit nur deine eigene Arbeit.
+
+      Faustregel für den Alltag: `--force` nie, `--force-with-lease` auf eigenen Feature-Branches ja.
 
   - type: command
     id: force-with-lease

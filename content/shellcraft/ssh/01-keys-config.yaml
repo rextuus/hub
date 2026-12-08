@@ -58,6 +58,59 @@ levels:
     vielen `ssh`/`rsync`-Aufrufen.
 
 steps:
+  - type: explain
+    title: Schloss und Schlüssel
+    body: |
+      Ein SSH-Schlüsselpaar besteht aus zwei Dateien, und die ganze Sicherheit hängt daran, sie nicht zu verwechseln:
+
+      - `id_ed25519` – der **private** Schlüssel. Bleibt für immer auf deinem Rechner.
+      - `id_ed25519.pub` – der **öffentliche**. Das ist das Schloss: Es darf überall hängen.
+
+      Den öffentlichen Schlüssel hinterlegst du auf dem Server in `~/.ssh/authorized_keys`. Beim Anmelden stellt der
+      Server eine Rechenaufgabe, die nur mit dem privaten Schlüssel lösbar ist – der Schlüssel selbst wird dabei
+      **nie übertragen**. Deshalb ist das sicherer als ein Passwort, das jedes Mal über die Leitung geht.
+
+      ```terminal
+      $ ssh-keygen -t ed25519
+      $ ssh-copy-id wolfgang@abyss
+      ```
+
+      `-t ed25519` wählt das heutige Verfahren – kurze Schlüssel, schnell, sicher; RSA braucht man nur noch für alte
+      Gegenstellen. `ssh-copy-id` hängt den öffentlichen Schlüssel auf dem Server an die richtige Stelle an und setzt
+      gleich die Rechte korrekt.
+
+      Die Passphrase beim Erzeugen schützt den privaten Schlüssel auf der Platte. Damit du sie nicht ständig tippen
+      musst, hält der `ssh-agent` ihn entsperrt im Speicher.
+
+  - type: explain
+    title: Rechte und die ~/.ssh/config
+    body: |
+      SSH ist bei den **Dateirechten** unbestechlich: Wenn andere Benutzer deinen privaten Schlüssel lesen könnten,
+      verweigert es den Dienst – „UNPROTECTED PRIVATE KEY FILE!“. Der private Schlüssel braucht `600` (nur du darfst
+      lesen und schreiben), der Ordner `~/.ssh` selbst `700`:
+
+      ```terminal
+      $ chmod 600 ~/.ssh/id_ed25519
+      $ chmod 700 ~/.ssh
+      ```
+
+      Und dann der Teil, der den Alltag wirklich angenehm macht: `~/.ssh/config`. Statt jedes Mal Benutzer, Port und
+      Adresse zu tippen, schreibst du sie einmal auf:
+
+      ```text
+      Host abyss
+          HostName 192.168.1.20
+          Port 2222
+          User wolfgang
+          IdentityFile ~/.ssh/id_ed25519
+      ```
+
+      Danach reicht `ssh abyss` – und `scp datei abyss:` und `rsync … abyss:` benutzen denselben Eintrag. Alles unter
+      einem `Host` gehört zu diesem; die Einrückung ist dabei nur Optik.
+
+      In `known_hosts` sammelt SSH nebenbei die Fingerprints der Server, bei denen du schon warst. Die Warnung bei
+      einer Änderung ist genau der Schutz, um den es geht – nach einer Neuinstallation ist sie harmlos, sonst nicht.
+
   - type: choice
     id: which-key-where
     question: Welcher Schlüssel kommt auf den Server?
@@ -116,6 +169,34 @@ steps:
     hint: Welche Datei dürfen andere auf keinen Fall lesen?
     explain: Der private Schlüssel ist für alle lesbar (`r--` am Ende). `chmod 600 ~/.ssh/id_ed25519` behebt es.
 
+  - type: explain
+    title: Tunnel und Dateien
+    body: |
+      SSH kann mehr als eine Shell öffnen – es kann Ports und Dateien transportieren.
+
+      **Ein Tunnel** holt einen Dienst zu dir, der auf dem Server nur lokal lauscht:
+
+      ```terminal
+      $ ssh -L 8080:localhost:8080 abyss
+      ```
+
+      Zu lesen von links nach rechts: `-L meinPort:Ziel:Zielport`. Dabei ist das Ziel **aus Sicht des Servers**
+      gemeint – `localhost` ist also der Server, nicht dein Rechner. Danach öffnest du bei dir
+      `http://localhost:8080`. Mit `-N` kommt keine Shell dazu, der Tunnel läuft einfach.
+
+      Genau so erreicht man Admin-Oberflächen, die absichtlich nicht im Internet stehen. Kein veröffentlichter Port,
+      kein Risiko.
+
+      **Dateien** kopiert `rsync` über dieselbe Verbindung:
+
+      ```terminal
+      $ rsync -avz backup/ abyss:/srv/backup/
+      ```
+
+      `-a` behält Rechte, Zeitstempel und Unterordner (*archive*), `-v` erzählt davon, `-z` komprimiert unterwegs.
+      Beim zweiten Durchlauf überträgt `rsync` nur, was sich geändert hat. Auf den Schrägstrich achten:
+      `backup/` kopiert den **Inhalt**, `backup` den Ordner selbst in das Ziel hinein.
+
   - type: command
     id: tunnel
     task: Die Admin-Oberfläche lauscht auf dem Server `abyss` nur auf `localhost:8080`. Leite deinen lokalen Port **8080** dorthin weiter.
@@ -137,6 +218,26 @@ steps:
     hint: Die üblichen drei Schalter – Archiv, gesprächig, komprimiert.
     solution: rsync -avz backup/ abyss:/srv/backup/
     explain: '`rsync` überträgt beim nächsten Mal nur Geändertes. Der Schrägstrich hinter `backup/` heißt: den **Inhalt** kopieren, nicht den Ordner selbst.'
+
+  - type: explain
+    title: Den Server abdichten – mit Netz
+    body: |
+      Sobald der Login per Schlüssel sicher klappt, kann die Passwort-Anmeldung weg. Das ist die wirksamste einzelne
+      Maßnahme gegen die Anmeldeversuche, die auf jedem erreichbaren Server den ganzen Tag laufen. In
+      `/etc/ssh/sshd_config`:
+
+      ```text
+      PasswordAuthentication no
+      PermitRootLogin no
+      ```
+
+      Danach `systemctl reload ssh`. Achtung – das ist die Datei des **Servers** (`sshd_config`), nicht deine
+      `~/.ssh/config`.
+
+      Und die Regel, die man sich nach dem ersten Mal von selbst merkt: **Lass eine zweite SSH-Sitzung offen,
+      bevor du neu lädst.** Eine bestehende Sitzung bleibt bestehen, auch wenn die neue Konfiguration kaputt ist – und
+      du kannst sie darüber zurücknehmen. Testest du den Schlüssel-Login nicht vorher und schließt dann das Fenster,
+      bleibt nur noch die Konsole beim Hoster.
 
   - type: choice
     id: harden

@@ -50,6 +50,48 @@ levels:
     Commit, der einen Fehler eingeführt hat, per Binärsuche.
 
 steps:
+  - type: explain
+    title: Git kennt drei Orte
+    body: |
+      Alles an Git wird verständlich, sobald man diese drei Orte auseinanderhält:
+
+      - Das **Arbeitsverzeichnis** – die Dateien, wie sie gerade auf der Platte liegen. Hier tippst du.
+      - Die **Staging Area** – die Vormerkliste: was in den nächsten Commit soll. Technisch die Datei `.git/index`.
+      - Das **Repository** – alle Commits, also die festgehaltene Geschichte.
+
+      Eine Änderung wandert immer in dieser Richtung durch: Datei bearbeiten → `git add` (vormerken) →
+      `git commit` (festhalten).
+
+      ```terminal
+      $ git status
+      modified:   src/Kernel.php
+      $ git add src/Kernel.php
+      $ git commit -m "Kernel aufgeräumt"
+      [main 8d75987] Kernel aufgeräumt
+      ```
+
+      Der Zwischenschritt mit der Vormerkliste sieht unnötig aus, ist aber der Grund, warum Git-Commits so sauber
+      sind: Du hast fünf Dateien angefasst, aber nur drei gehören zu *dieser* einen Sache – dann committest du nur die
+      drei.
+
+  - type: explain
+    title: Vier Befehle, ein Arbeitstag
+    body: |
+      Mehr als diese vier brauchst du an normalen Tagen nicht:
+
+      - `git status` – **Wo stehe ich?** Was ist geändert, was ist vorgemerkt. Im Zweifel immer zuerst.
+      - `git diff` – **Was genau habe ich geändert?** Zeigt alles, was **noch nicht** vorgemerkt ist.
+        `git diff --staged` zeigt dagegen, was im nächsten Commit landet.
+      - `git add datei` – vormerken. `git add -p` geht die Änderungen stückweise durch und fragt bei jeder nach –
+        die beste Gelegenheit, den eigenen Code noch einmal zu lesen.
+      - `git commit -m "Nachricht"` – festhalten. Ohne `-m` öffnet Git einen Editor für die Nachricht.
+
+      Dass `git diff` nach einem `git add` plötzlich nichts mehr zeigt, verwirrt am Anfang jeden. Es ist aber logisch:
+      `diff` beantwortet die Frage „was fehlt noch in der Vormerkliste?“ – und die Antwort ist dann nichts.
+
+      Eine gute Commit-Nachricht sagt **warum**, nicht nur was: „Login: Weiterleitung für Nicht-Admins“ statt „fix“.
+      Du schreibst sie für dich selbst in sechs Monaten.
+
   - type: choice
     id: status
     question: Du hast an ein paar Dateien gearbeitet. Welcher Befehl zeigt dir, was sich geändert hat und was schon vorgemerkt ist?
@@ -87,6 +129,26 @@ steps:
     answer: Nichts von compose.yaml – die Änderungen sind schon vorgemerkt
     explain: '`git diff` zeigt nur, was **nicht** vorgemerkt ist. Für den Rest: `git diff --staged`.'
 
+  - type: explain
+    title: Im Album blättern
+    body: |
+      `git log` zeigt die Geschichte – in der Vollform allerdings sehr ausführlich. Die drei Schalter, die es benutzbar
+      machen:
+
+      - `--oneline` – eine Zeile pro Commit: kurzer Hash und Nachricht
+      - `--graph` – zeichnet links die Linien, an denen Branches abzweigen und zusammenlaufen
+      - `-p` – zeigt zu jedem Commit den Diff (*patch*)
+
+      In der Praxis tippt man meist `git log --oneline --graph --all` für den Überblick oder `git log -p datei`, wenn
+      man wissen will, wie eine bestimmte Datei zu ihrem heutigen Zustand kam.
+
+      ```terminal
+      $ git log --oneline
+      8d75987 Kernel aufgeräumt
+      c7c4075 Shellcraft: Lückentext mit vier Optionen
+      b5b1a89 Erste Version
+      ```
+
   - type: command
     id: log-oneline
     task: Zeige die Geschichte kompakt – **eine Zeile pro Commit**.
@@ -97,6 +159,18 @@ steps:
     hint: Es gibt eine Option, deren Name genau das beschreibt.
     solution: git log --oneline
     explain: Mit `--graph --all` siehst du zusätzlich, wie Branches zusammenlaufen.
+
+  - type: explain
+    title: Einen Schritt zurück
+    body: |
+      Zwei Befehle machen den Weg durch die drei Orte wieder rückwärts:
+
+      - `git restore datei` – verwirft die lokalen Änderungen und holt den Stand des letzten Commits zurück.
+      - `git restore --staged datei` – nimmt die Datei nur aus der Vormerkliste, die Änderungen bleiben erhalten.
+
+      **Der Unterschied ist wichtig:** Das zweite ist harmlos und jederzeit umkehrbar. Das erste nicht – was nie
+      committet war, kennt Git auch nicht, und nach `git restore` ist es endgültig weg. Wenn du unsicher bist, ob du
+      die Änderung noch brauchst, committe sie lieber erst einmal oder leg sie mit `git stash` beiseite.
 
   - type: choice
     id: restore

@@ -62,6 +62,29 @@ steps:
         - { f: 0.5x + 1, label: f }
       points: [[0, 1, 'b = 1'], [-2, 0, 'N(−2|0)']]
 
+  - type: explain
+    title: Zwei Zahlen beschreiben jede Gerade
+    body: |
+      $f(x) = mx + b$ – mehr braucht eine Gerade nicht, und beide Zahlen kann man direkt am Graphen ablesen:
+
+      - **$b$** ist der **y-Achsenabschnitt**: der Wert bei $x = 0$, also wo die Gerade die y-Achse kreuzt.
+      - **$m$** ist die **Steigung**: Wie viel geht es nach oben, wenn man einen Schritt nach rechts geht?
+
+      Berechnet wird die Steigung aus zwei Punkten als „Höhe durch Breite“ – im Zähler die y-Werte, im Nenner die
+      x-Werte, **beide in derselben Reihenfolge**:
+
+      $$m = \frac{y_2 - y_1}{x_2 - x_1}$$
+
+      Von $(0 \mid 3)$ nach $(3 \mid 0)$ ergibt das $\frac{0-3}{3-0} = -1$: Pro Schritt nach rechts geht es eine
+      Einheit **nach unten**, deshalb ist die Steigung negativ. $m = 0$ wäre eine waagrechte Gerade.
+
+      **Aus zwei Punkten eine Gleichung** wird damit ein Zweischritt: erst $m$ berechnen, dann einen der Punkte
+      einsetzen und nach $b$ auflösen. Für $(1 \mid 2)$ und $(3 \mid 8)$: $m = \frac{8-2}{3-1} = 3$, und aus
+      $2 = 3 \cdot 1 + b$ folgt $b = -1$, also $f(x) = 3x - 1$.
+
+      Die **Nullstelle** ist schließlich nur die Frage „wo ist $f(x) = 0$?“ – eine lineare Gleichung, wie du sie
+      schon gelöst hast.
+
   - type: number
     id: read-line
     question: Welche Steigung $m$ hat diese Gerade?
@@ -89,6 +112,32 @@ steps:
     hint: Erst $m = \frac{8 - 2}{3 - 1}$, dann einen Punkt einsetzen, um $b$ zu finden.
     explain: $m = 3$; aus $2 = 3 \cdot 1 + b$ folgt $b = -1$.
 
+  - type: explain
+    title: Parabeln liest man am Scheitel ab
+    body: |
+      Bei $x^2$ wird der Graph krumm. Am bequemsten ist die **Scheitelpunktform**, denn dort steht alles Wichtige
+      direkt:
+
+      $$f(x) = a\,(x - d)^2 + e \qquad \text{Scheitel } S(d \mid e)$$
+
+      Zwei Dinge muss man dabei richtig lesen:
+
+      - **Das Vorzeichen in der Klammer ist umgekehrt.** $(x - 2)^2$ hat den Scheitel bei $x = +2$, nicht bei $-2$.
+        Logisch wird es, wenn man fragt: Was muss ich für $x$ einsetzen, damit die Klammer null wird?
+      - **$a$ entscheidet über Öffnung und Breite.** $a > 0$ nach oben, $a < 0$ nach unten; $|a| > 1$ schmaler als
+        die Normalparabel, $|a| < 1$ breiter.
+
+      Dieselbe Logik gilt für **jede** Funktion, nicht nur für Parabeln:
+
+      - $f(x) + 3$ – um 3 nach **oben**
+      - $f(x - 3)$ – um 3 nach **rechts** (das ist die, die man falsch rät)
+      - $f(x + 3)$ – um 3 nach **links**
+      - $3 \cdot f(x)$ – in y-Richtung gestreckt
+      - $-f(x)$ – an der x-Achse gespiegelt
+
+      Merkhilfe: Alles, was **in der Klammer bei $x$** steht, wirkt waagrecht und entgegengesetzt. Alles, was
+      **außerhalb** steht, wirkt senkrecht und so, wie es dasteht.
+
   - type: choice
     id: which-parabola
     question: Welche Funktion gehört zu diesem Graphen?
@@ -111,6 +160,24 @@ steps:
       - ['$f(x + 3)$', 'um 3 nach links']
       - ['$3 \cdot f(x)$', 'in y-Richtung um 3 gestreckt']
       - ['$-f(x)$', 'an der x-Achse gespiegelt']
+
+  - type: explain
+    title: Von der Normalform zum Scheitel
+    body: |
+      Meist ist eine Parabel in der **Normalform** $f(x) = x^2 + px + q$ gegeben – da steht der Scheitel nicht drin.
+      Hinüber kommt man mit der quadratischen Ergänzung: halbieren, quadrieren, wieder abziehen.
+
+      $$x^2 - 6x + 5 = \underbrace{(x-3)^2 - 9}_{x^2-6x} + 5 = (x-3)^2 - 4$$
+
+      Scheitel also $S(3 \mid -4)$.
+
+      Damit sind auch die **Nullstellen** bequem zu haben, ohne pq-Formel:
+
+      $$(x-3)^2 - 4 = 0 \;\Rightarrow\; (x-3)^2 = 4 \;\Rightarrow\; x - 3 = \pm 2 \;\Rightarrow\; x_1 = 1,\; x_2 = 5$$
+
+      Schau auf die beiden Werte: 1 und 5 liegen **symmetrisch** um den Scheitel bei 3. Das ist immer so – eine
+      Parabel ist spiegelsymmetrisch zur Senkrechten durch ihren Scheitel. Deshalb lässt sich die zweite Nullstelle
+      aus der ersten erraten, und deshalb liegt der Scheitel genau in der Mitte zwischen beiden.
 
   - type: number
     id: vertex-form

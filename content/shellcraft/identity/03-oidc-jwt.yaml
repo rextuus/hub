@@ -63,6 +63,75 @@ levels:
     selbst – bei Schlüsselwechsel (`kid` neu) einfach JWKS neu laden.
 
 steps:
+  - type: explain
+    title: Vom Zugriff zur Identität
+    body: |
+      OAuth regelt **Erlaubnis**: Ein Access-Token sagt „der Inhaber darf Termine lesen“ – nicht, wer der Inhaber ist.
+      Für „Mit Google anmelden“ braucht eine App aber genau das.
+
+      Diese Lücke füllt **OpenID Connect** (OIDC), eine schmale Schicht auf OAuth 2. Derselbe Ablauf, dieselben
+      Weiterleitungen – nur mit dem Scope `openid` dabei. Dann liefert der Login-Server zusätzlich zum Access-Token
+      einen **ID-Token**: ein signiertes Dokument, das sagt, wer sich wann angemeldet hat.
+
+      Die Arbeitsteilung bleibt dabei streng:
+
+      - Der **ID-Token** ist der Ausweis **für die App**. Er geht nie an eine API.
+      - Der **Access-Token** ist der Schlüssel **für die API**. Er sagt nichts über Identität.
+
+      Technisch ist ein ID-Token immer ein **JWT** – und das ist das Format, das du danach überall wiedersiehst, auch
+      in APIs, die mit OIDC nichts zu tun haben.
+
+  - type: explain
+    title: Ein JWT hat drei Teile
+    body: |
+      Ein JWT ist eine lange Zeichenkette mit **zwei Punkten** darin:
+
+      ```text
+      eyJhbGciOiJSUzI1NiIsImtpZCI6ImFiYyJ9 . eyJpc3MiOiJodHRwczovL2…  . Qm9vZ2ll…
+      └──────── Header ────────┘             └──── Payload ────┘        └ Signatur ┘
+      ```
+
+      - Der **Header** sagt, womit signiert wurde (`alg`) und mit welchem Schlüssel (`kid`).
+      - Der **Payload** enthält die Aussagen über den Benutzer, die **Claims**.
+      - Die **Signatur** deckt Header und Payload ab.
+
+      Die ersten zwei Teile sind nur **Base64url-kodiert**, nicht verschlüsselt. Jeder, der den Token sieht, kann sie
+      lesen – ein Kopieren in einen Decoder genügt. Das ist der Punkt, an dem die meisten Missverständnisse entstehen:
+
+      > Die Signatur schützt davor, dass jemand den Inhalt **ändert** – nicht davor, dass jemand ihn **liest**.
+
+      Ein signiertes JWT ist also eine Postkarte mit Siegel. Es gibt auch verschlüsselte JWTs (JWE), aber die richtige
+      Antwort ist meist einfacher: Was niemand sehen soll, schreibt man gar nicht hinein.
+
+  - type: explain
+    title: Die Claims, die immer drinstehen
+    body: |
+      Die Namen im Payload sind standardisiert und wirken kryptisch, bis man sie einmal zugeordnet hat:
+
+      - **`iss`** (*issuer*) – wer den Token ausgestellt hat, z. B. `https://accounts.google.com`
+      - **`sub`** (*subject*) – die eindeutige ID des Benutzers **bei diesem Aussteller**
+      - **`aud`** (*audience*) – für welche App der Token gedacht ist, also die eigene `client_id`
+      - **`exp`** (*expires*) – bis wann er gilt, als Unix-Zeit in Sekunden
+      - **`iat`** (*issued at*) – wann er ausgestellt wurde
+      - **`nonce`** – Zufallswert der App gegen wiederverwendete Tokens
+
+      ```json
+      {
+        "iss": "https://accounts.google.com",
+        "sub": "110169484474386276334",
+        "aud": "hub-client-id",
+        "iat": 1732996000,
+        "exp": 1732999600
+      }
+      ```
+
+      `exp` und `iat` sind **Sekunden seit dem 1. Januar 1970**. Die Differenz der beiden oben ist 3600 – der Token
+      galt also eine Stunde. Ob er jetzt noch gilt, ist eine simple Subtraktion.
+
+      Und eine Besonderheit zu `sub`: Es ist nur **pro Aussteller** eindeutig. Ein Benutzer wird deshalb über das Paar
+      `iss` + `sub` wiedererkannt – nie über die E-Mail-Adresse, denn die kann sich ändern oder bei einem anderen
+      Anbieter jemand anderem gehören.
+
   - type: choice
     id: oauth-vs-oidc
     question: Eine Seite bietet „Mit Google anmelden“ an. Was braucht sie dafür zusätzlich zu OAuth 2?
@@ -115,6 +184,28 @@ steps:
     hint: Vergleiche `exp` mit der aktuellen Zeit.
     explain: 1.733.000.000 − 1.732.999.600 = 400 – `exp` liegt 400 Sekunden in der Vergangenheit. Ausgestellt wurde er für genau eine Stunde (`exp` − `iat` = 3600).
 
+  - type: explain
+    title: Prüfen, in dieser Reihenfolge
+    body: |
+      Ein JWT ist nur so viel wert wie seine Prüfung. Und die Reihenfolge ist nicht Geschmackssache: **Solange die
+      Signatur nicht geprüft ist, ist jeder Claim wertlos** – ein Angreifer könnte sie alle frei hineingeschrieben
+      haben.
+
+      1. **Schlüssel holen.** Der Header nennt mit `kid` den Schlüssel; die öffentlichen Schlüssel liegen beim
+         Aussteller unter einer bekannten Adresse (der **JWKS**, `/.well-known/jwks.json`).
+      2. **Signatur prüfen** – mit dem Algorithmus, den **deine App** erwartet.
+      3. **`iss` und `aud` vergleichen** – kommt der Token vom richtigen Aussteller, und ist er für dich ausgestellt?
+         Ein Token für eine andere App darfst du nicht akzeptieren.
+      4. **`exp` und `nonce` prüfen** – noch gültig, und gehört er zu *dieser* Anmeldung?
+      5. **Benutzer über `iss` + `sub`** finden oder anlegen.
+
+      Zu Schritt 2 gehört die bekannteste JWT-Lücke überhaupt: Der Header darf den Algorithmus **nicht bestimmen**.
+      Wer einfach übernimmt, was dort steht, akzeptiert irgendwann einen Token mit `"alg": "none"` – also einen
+      völlig unsignierten, den jeder selbst bauen kann. Die App gibt den erwarteten Algorithmus fest vor.
+
+      In der Praxis macht das alles eine Bibliothek. Wichtig ist, dass du weißt, was sie prüfen **muss** – und dass
+      „ich dekodiere den Payload und lese die E-Mail aus“ keine Prüfung ist.
+
   - type: order
     id: validate
     question: In welcher Reihenfolge prüft eine App einen ID-Token sinnvollerweise?
@@ -145,6 +236,21 @@ steps:
     answer: 2
     hint: Womit wurde dieser Token unterschrieben?
     explain: '`alg: none` heißt – gar nicht signiert. Jeder kann so einen Token bauen. Den Algorithmus gibt die App fest vor, nie der Token selbst.'
+
+  - type: explain
+    title: Zwei Tokens, zwei Empfänger
+    body: |
+      Zum Schluss die Unterscheidung, die im Alltag am häufigsten verwechselt wird – und dann zu merkwürdigen Fehlern
+      führt:
+
+      - Der **ID-Token** ist **für die App**. Seine `aud` ist die `client_id` der App. Er beantwortet: *Wer hat sich
+        gerade angemeldet?* Nach dem Login hat er seinen Zweck erfüllt – danach läuft die Sitzung in der App meist
+        über eine normale Session weiter.
+      - Der **Access-Token** ist **für die API**. Seine `aud` ist die API. Er beantwortet: *Was darf der Inhaber?*
+        Er wird als `Authorization: Bearer <token>` mitgeschickt.
+
+      Schickt man den ID-Token an eine API, lehnt die ihn ab, weil die `aud` nicht passt – und das ist richtig so,
+      denn sonst ließe sich ein Ausweis als Schlüssel verwenden.
 
   - type: choice
     id: id-vs-access

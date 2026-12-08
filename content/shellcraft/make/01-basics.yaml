@@ -39,6 +39,67 @@ levels:
     `grep`/`awk`, das sie auflistet – genau so wie im Makefile dieses Hubs.
 
 steps:
+  - type: explain
+    title: Ein Makefile ist ein Notizbuch für Befehle
+    body: |
+      Jedes Projekt hat eine Handvoll Befehle, die man dauernd braucht – Container starten, Tests laufen lassen, Cache
+      leeren. Niemand merkt sich alle Schalter. Ein `Makefile` schreibt sie unter kurze Namen auf:
+
+      ```make
+      up:
+      	docker compose up -d
+
+      test:
+      	docker compose exec -T php bin/phpunit
+      ```
+
+      Aufgerufen wird das mit `make up` oder `make test`. Jeder Name vor dem Doppelpunkt ist ein **Target**, die
+      eingerückten Zeilen darunter sind das **Rezept**.
+
+      Ursprünglich wurde `make` zum Kompilieren gebaut – daher kann es viel mehr (Abhängigkeiten zwischen Dateien,
+      nur neu bauen, was sich geändert hat). Im Alltag ist es aber vor allem das: ein durchsuchbares, versioniertes
+      Notizbuch für die Befehle eines Projekts, das auch der neue Kollege findet.
+
+  - type: explain
+    title: Die Tab-Regel
+    body: |
+      Jetzt die eine Eigenheit, über die jeder einmal stolpert: **Rezeptzeilen müssen mit einem echten Tabulator
+      beginnen.** Nicht mit vier Leerzeichen, nicht mit acht.
+
+      ```terminal
+      $ make up
+      Makefile:2: *** missing separator.  Stop.
+      ```
+
+      Diese Fehlermeldung heißt praktisch immer: Da stehen Leerzeichen, wo ein Tab hingehört. Sehen kann man es nicht –
+      und viele Editoren wandeln Tabs stillschweigend in Leerzeichen um. Für Makefiles schaltet man das besser ab
+      (in einer `.editorconfig`: `[Makefile]` mit `indent_style = tab`).
+
+      Dass `make` nach fünfzig Jahren noch so empfindlich ist, hat seinen Autor später selbst gewundert – er sprach von
+      einem Fehler, den er nur deshalb nicht korrigierte, weil es schon ein Dutzend Nutzer gab.
+
+  - type: explain
+    title: Voraussetzungen, Variablen, PHONY
+    body: |
+      Drei Dinge machen aus der Befehlssammlung ein nützliches Werkzeug:
+
+      **Voraussetzungen** stehen rechts vom Doppelpunkt und werden **vorher** ausgeführt:
+
+      ```make
+      deploy: test
+      	@echo deploy
+      ```
+
+      `make deploy` lässt also erst `test` laufen, dann `deploy`. (Das `@` unterdrückt nur, dass make den Befehl vor
+      der Ausführung ausdruckt.)
+
+      **Variablen** machen Werte austauschbar. `PORT ?= 8197` setzt einen Standard, der sich von außen überschreiben
+      lässt – mit `make up PORT=9000`. Ein einfaches `=` würde dagegen immer gewinnen.
+
+      **`.PHONY`** klärt einen Sonderfall: `make` denkt in Dateien und hält ein Target für erledigt, sobald eine Datei
+      mit diesem Namen existiert. Liegt also ein Ordner `test` im Projekt, läuft `make test` nicht mehr. `.PHONY: test`
+      sagt: Das ist keine Datei, führ es immer aus.
+
   - type: choice
     id: run-target
     question: Im Makefile steht ein Target `test:`. Wie rufst du es auf?

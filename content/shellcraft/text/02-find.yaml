@@ -49,6 +49,48 @@ levels:
     und GNU find kann mit `-printf '%s %p\n'` beliebige Ausgaben formatieren.
 
 steps:
+  - type: explain
+    title: find liest sich wie ein Satz
+    body: |
+      `find` ist anders gebaut als die meisten Befehle. Es hat drei Teile, und die stehen immer in dieser Reihenfolge:
+
+      ```terminal
+      $ find . -name '*.yaml' -delete
+      #     ↑        ↑           ↑
+      #    Ort   Bedingung    Aktion
+      ```
+
+      Also: **Wo** soll gesucht werden, **was** soll zutreffen, und **was** passiert damit. Lässt du die Aktion weg,
+      werden die Treffer nur ausgegeben. Der Ort ist fast immer `.` (hier und darunter) oder ein absoluter Pfad wie
+      `/var`.
+
+      Eine Falle gleich am Anfang: Das Muster muss in **Anführungszeichen**. Ohne sie würde die Shell `*.yaml` schon
+      durch die Dateinamen im aktuellen Ordner ersetzen, und `find` bekäme etwas völlig anderes zu sehen.
+
+  - type: explain
+    title: Bedingungen – Name, Typ, Größe, Alter
+    body: |
+      Die vier Bedingungen, mit denen du praktisch alles findest:
+
+      - `-name '*.log'` – nach Namen, mit Platzhaltern. `-iname` ignoriert Groß- und Kleinschreibung.
+      - `-type f` – nur Dateien, `-type d` nur Ordner (*file*, *directory*)
+      - `-size +500M` – größer als 500 MB. `-500M` wäre kleiner als, `k`/`M`/`G` sind die Einheiten.
+      - `-mtime +14` – vor **mehr** als 14 Tagen geändert, `-mtime -1` innerhalb des letzten Tages
+
+      Das Vorzeichen ist der Trick, den man sich einmal merken muss: **`+` heißt mehr, `-` heißt weniger.** Bei
+      `-mtime` heißt „mehr“ mehr Tage, also älter.
+
+      Mehrere Bedingungen hintereinander gelten automatisch zusammen (und-verknüpft):
+
+      ```terminal
+      $ find /var -type f -size +500M
+      /var/log/journal/system@0005.journal
+      /var/lib/docker/overlay2/9f1c/diff/dump.sql
+      ```
+
+      Damit beantwortest du die zwei häufigsten Fragen auf einem Server überhaupt: „Wer frisst meinen Platz?“ und
+      „Was ist hier seit gestern passiert?“
+
   - type: command
     id: by-name
     task: Finde ab dem aktuellen Ordner alle Dateien, die auf `.yaml` enden.
@@ -88,6 +130,21 @@ steps:
       - Alle .sql-Dateien, die größer als 14 KB sind
     answer: Alle .sql-Dateien in backups, die vor mehr als 14 Tagen geändert wurden
     explain: '`+14` = älter als 14 Tage, `-14` = jünger. Perfekt, um alte Backups aufzuräumen.'
+
+  - type: explain
+    title: Und dann gleich etwas damit tun
+    body: |
+      Am Ende darf eine **Aktion** stehen, die auf jeden Treffer angewandt wird:
+
+      - `-delete` – löscht den Treffer
+      - `-exec ls -lh {} +` – führt einen beliebigen Befehl aus; `{}` ist der Platzhalter für den Treffer, `+` sammelt
+        möglichst viele Treffer in einen Aufruf
+
+      Damit wird aus „alte Backups finden“ ein Aufräum-Job, der in einen Cron passt.
+
+      **Die Regel dabei:** erst ohne Aktion laufen lassen und die Liste ansehen, dann die Aktion anhängen. `-delete`
+      fragt nicht nach und kennt kein Rückgängig – und eine Bedingung, die du um ein Zeichen falsch getippt hast,
+      trifft schnell viel mehr als gedacht.
 
   - type: command
     id: delete-old

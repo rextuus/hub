@@ -48,6 +48,47 @@ levels:
     Schalldruck wie 0 dB.
 
 steps:
+  - type: explain
+    title: Der Logarithmus fragt nach dem Exponenten
+    body: |
+      Bei Potenzen kennt man Basis und Exponent und sucht das Ergebnis: $2^3 = 8$. Der Logarithmus dreht die Frage um:
+
+      > **$\log_2 8$ heißt: 2 hoch wie viel ergibt 8?** Antwort: 3.
+
+      Das ist die ganze Definition. Jede Logarithmus-Aufgabe darfst du in diesen Satz übersetzen – und damit wird aus
+      einer fremd aussehenden Schreibweise eine Frage, die du im Kopf beantworten kannst:
+
+      $$\log_a b = c \quad \Longleftrightarrow \quad a^c = b$$
+
+      Drei Basen haben eigene Namen, weil sie so oft vorkommen:
+
+      - **$\lg$** – Basis 10, der Zehnerlogarithmus. $\lg 1000 = 3$.
+      - **$\ln$** – Basis $e \approx 2{,}718$, der *natürliche* Logarithmus. $\ln(e^5) = 5$.
+      - **$\log_2$** – Basis 2, in der Informatik überall: Wie oft kann ich halbieren?
+
+      Auch negative Ergebnisse sind normal, sie kommen von Brüchen: $\log_3 \frac19 = -2$, denn
+      $3^{-2} = \frac{1}{3^2} = \frac19$. Und $\log_a 1 = 0$ für jede Basis, denn $a^0 = 1$. Nicht definiert ist der
+      Logarithmus von null und von negativen Zahlen – keine Potenz einer positiven Basis landet dort.
+
+  - type: explain
+    title: Wo Logarithmen im Alltag stecken
+    body: |
+      Der Logarithmus ist keine Schulschikane, sondern die Antwort auf eine ganz praktische Schwierigkeit: Manche
+      Größen überstreichen so viele Zehnerpotenzen, dass eine normale Skala nutzlos wäre. Also misst man den
+      **Exponenten** statt der Zahl.
+
+      - **pH-Wert** – $\mathrm{pH} = -\lg c(\mathrm{H_3O^+})$. Von pH 7 auf pH 4 heißt: **tausendmal** mehr
+        Oxonium-Ionen. Jede Stufe ist ein Faktor 10.
+      - **Dezibel** – ebenfalls logarithmisch. 10 dB mehr sind die zehnfache Schallleistung, empfunden als etwa
+        doppelt so laut.
+      - **Richterskala** – Magnitude 7 setzt rund 32-mal so viel Energie frei wie Magnitude 6.
+      - **Informatik** – $\log_2 n$ ist die Zahl der Halbierungen: wie viele Schritte eine binäre Suche in $n$
+        Einträgen braucht, oder wie viele Bits eine Zahl benötigt.
+
+      In allen Fällen macht der Logarithmus aus einem Multiplizieren ein Addieren – und aus einem unhandlichen
+      Zahlenbereich eine Skala, die auf ein Blatt passt. Wer ihn also einmal verstanden hat, liest damit auch
+      Diagramme richtig, deren Achse in Zehnerpotenzen beschriftet ist.
+
   - type: number
     id: log2-8
     question: Wie viel ist $\log_2 8$?
@@ -73,6 +114,25 @@ steps:
     answer: 5
     hint: ln fragt – e hoch wie viel?
 
+  - type: explain
+    title: Drei Gesetze – eine Stufe tiefer
+    body: |
+      Weil der Logarithmus den Exponenten herausholt, erbt er die Potenzgesetze – nur eine Rechenstufe **niedriger**.
+      Aus Malnehmen wird Plus, aus Teilen Minus, aus Potenzieren Mal:
+
+      $$\log(a \cdot b) = \log a + \log b$$
+      $$\log \frac{a}{b} = \log a - \log b$$
+      $$\log(a^n) = n \cdot \log a$$
+
+      Das dritte Gesetz ist das wichtigste, denn es holt ein $x$ aus dem Exponenten heraus – genau das braucht man zum
+      Lösen von Gleichungen.
+
+      Vor der Erfindung des Taschenrechners war das erste Gesetz Weltwirtschaft: Mit Logarithmentafeln wurde aus einer
+      mühsamen Multiplikation eine Addition. Der Rechenschieber baut genau darauf auf.
+
+      **Für Summen gibt es kein Gesetz.** $\log(a + b)$ lässt sich nicht zerlegen – und $\ln a + \ln b$ ist
+      $\ln(a \cdot b)$, nicht $\ln(a+b)$. Das ist dieselbe Falle wie bei der Wurzel aus einer Summe.
+
   - type: match
     id: laws
     question: Welche Seiten gehören zusammen?
@@ -83,6 +143,28 @@ steps:
       - ['$\log_b b$', '$1$']
       - ['$\log_b 1$', '$0$']
     hint: Malnehmen wird Plus, Teilen wird Minus – wie bei den Potenzgesetzen.
+
+  - type: explain
+    title: Wenn das x im Exponenten steht
+    body: |
+      Für Gleichungen wie $3^{x+1} = 81$ gibt es zwei Wege, und man probiert immer erst den bequemen.
+
+      **Weg 1 – gleiche Basis herstellen.** $81$ ist $3^4$. Stehen links und rechts Potenzen derselben Basis, müssen
+      die Exponenten gleich sein:
+
+      $$3^{x+1} = 3^4 \quad \Rightarrow \quad x + 1 = 4 \quad \Rightarrow \quad x = 3$$
+
+      **Weg 2 – logarithmieren.** Geht das nicht glatt auf, nimmt man auf beiden Seiten den Logarithmus und holt mit
+      dem dritten Gesetz den Exponenten nach vorn:
+
+      $$2^x = 10 \;\;\Rightarrow\;\; \ln(2^x) = \ln 10 \;\;\Rightarrow\;\; x \cdot \ln 2 = \ln 10 \;\;\Rightarrow\;\; x = \frac{\ln 10}{\ln 2}$$
+
+      Welche Basis du dabei nimmst, ist gleichgültig, solange es auf beiden Seiten dieselbe ist – mit $\lg$ käme
+      $\frac{\lg 10}{\lg 2}$ heraus, dieselbe Zahl. Diesen Bruch nennt man **Basiswechsel**; so rechnet ein
+      Taschenrechner jeden Logarithmus aus, auch wenn er nur $\ln$ und $\lg$ kennt.
+
+      Aufpassen beim Aufschreiben: $\frac{\ln 10}{\ln 2}$ ist ein **Quotient** und etwas völlig anderes als
+      $\ln 10 - \ln 2 = \ln 5$.
 
   - type: number
     id: same-base
@@ -106,6 +188,30 @@ steps:
     unit: Stunden
     hint: $2^t = 1024$ – wie oft muss man 2 malnehmen?
     explain: $2^{10} = 1024$, also nach 10 Stunden.
+
+  - type: explain
+    title: Wachstum, Halbwertszeit, Verdopplungszeit
+    body: |
+      Hier wird der Logarithmus zum Alltagswerkzeug. Alles, was sich pro Zeitschritt mit einem **festen Faktor**
+      ändert, wächst exponentiell: Bakterien, Zinsen, Zerfall, die Ladung eines Kondensators.
+
+      $$N(t) = N_0 \cdot e^{kt}$$
+
+      $N_0$ ist der Startwert, $k$ die Rate ($k > 0$ Wachstum, $k < 0$ Zerfall). Nach $t$ gefragt, kommt immer
+      derselbe Dreischritt:
+
+      1. durch $N_0$ teilen, damit die Potenz allein steht
+      2. auf beiden Seiten $\ln$
+      3. durch $k$ teilen
+
+      $$5 \cdot e^{0{,}1t} = 10 \;\Rightarrow\; e^{0{,}1t} = 2 \;\Rightarrow\; 0{,}1t = \ln 2 \;\Rightarrow\; t = \frac{\ln 2}{0{,}1} \approx 6{,}93$$
+
+      Was dabei herauskommt, ist die **Verdopplungszeit** $t_2 = \frac{\ln 2}{k}$ – und $\ln 2 \approx 0{,}693$ ist
+      der Grund für die Bankregel „70 durch den Zinssatz“: Bei 2 % Zinsen verdoppelt sich das Geld in etwa 35 Jahren.
+      Beim Zerfall steht an derselben Stelle die **Halbwertszeit** $t_{1/2} = \frac{\ln 2}{|k|}$.
+
+      Der Witz an der Verdopplungszeit: Sie hängt **nicht** vom Startwert ab. Eine Kultur braucht für den Weg von
+      1000 auf 2000 Zellen genauso lange wie von einer Million auf zwei.
 
   - type: number
     id: growth

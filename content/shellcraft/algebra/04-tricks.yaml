@@ -78,6 +78,28 @@ steps:
 
       Steht ein Plus dazwischen, zuerst ausklammern. Merksatz aus der Schule: „Aus Summen kürzen nur die Dummen.“
 
+  - type: explain
+    title: Brüche – kürzen, teilen, erweitern
+    body: |
+      Drei Handgriffe, die man blind beherrschen sollte:
+
+      **Kürzen** heißt Zähler und Nenner durch dieselbe Zahl teilen. In **einem** Schritt fertig wird man mit dem
+      größten gemeinsamen Teiler – und den findet man über die Primfaktoren:
+
+      $$84 = 2 \cdot 2 \cdot 3 \cdot 7 \qquad 126 = 2 \cdot 3 \cdot 3 \cdot 7 \qquad \Rightarrow \quad \text{gemeinsam } 2 \cdot 3 \cdot 7 = 42$$
+
+      **Durch einen Bruch teilen** heißt mit dem Kehrbruch malnehmen – „umdrehen und malnehmen“:
+
+      $$\frac{3}{4} : \frac{9}{8} = \frac{3}{4} \cdot \frac{8}{9} = \frac{2}{3}$$
+
+      Hier lohnt es, **vor** dem Ausmultiplizieren über Kreuz zu kürzen (3 gegen 9, 4 gegen 8). Dann bleiben kleine
+      Zahlen stehen, statt dass man $\frac{24}{36}$ hinterher wieder zusammenkürzt.
+
+      **Erweitern** ist das Gegenteil des Kürzens und ändert den Wert nicht. Damit macht man Wurzeln im Nenner weg
+      (*rationalisieren*), indem man mit der Wurzel erweitert:
+
+      $$\frac{6}{\sqrt{3}} = \frac{6 \cdot \sqrt{3}}{\sqrt{3} \cdot \sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}$$
+
   - type: number
     id: ggt
     question: Durch welche Zahl musst du $\frac{84}{126}$ teilen, um in **einem** Schritt vollständig zu kürzen?
@@ -103,6 +125,25 @@ steps:
     answer: 2/3
     hint: Durch einen Bruch teilt man, indem man mit dem Kehrbruch $\frac{8}{9}$ malnimmt.
     explain: '$\frac{3}{4} \cdot \frac{8}{9}$ – über Kreuz kürzen (3 mit 9, 4 mit 8) ergibt $\frac{1}{1} \cdot \frac{2}{3} = \frac{2}{3}$.'
+
+  - type: explain
+    title: Die drei binomischen Formeln, von rechts gelesen
+    body: |
+      $$(a+b)^2 = a^2 + 2ab + b^2 \qquad (a-b)^2 = a^2 - 2ab + b^2 \qquad (a+b)(a-b) = a^2 - b^2$$
+
+      Von links nach rechts ist das nur Ausmultiplizieren. Der eigentliche Nutzen liegt in der **anderen Richtung**:
+      Du siehst $x^2 + 6x + 9$ und erkennst $(x+3)^2$. Dafür schaust du auf das letzte Glied – ist es ein Quadrat? –
+      und prüfst, ob das mittlere das **doppelte Produkt** ist.
+
+      Das mittlere Glied ist auch der häufigste Fehler: $(x+3)^2$ ist **nicht** $x^2 + 9$. Da fehlt das $6x$.
+
+      Die dritte Formel ist dazu ein Rechentrick für den Kopf, sobald zwei Zahlen symmetrisch um eine runde liegen:
+
+      $$98 \cdot 102 = (100-2)(100+2) = 100^2 - 2^2 = 9996$$
+
+      Und die erste macht Quadrate krummer Zahlen bequem:
+
+      $$41^2 = (40+1)^2 = 1600 + 2 \cdot 40 + 1 = 1681$$
 
   - type: match
     id: binomial-back
@@ -139,6 +180,25 @@ steps:
     answer: 2
     hint: Was ergibt $(x + 3)^2$ ausmultipliziert?
     explain: 'Das Mittelglied fehlt – richtig ist $x^2 + 6x + 9 - x^2 = 15$, also $6x = 6$ und $x = 1$.'
+
+  - type: explain
+    title: Faktorisieren heißt Nullstellen sehen
+    body: |
+      Ein Term als **Produkt** geschrieben verrät seine Nullstellen auf den ersten Blick – denn ein Produkt ist null,
+      sobald ein Faktor null ist. Deshalb lautet die Reihenfolge immer gleich:
+
+      1. **Gemeinsamen Faktor ausklammern**: $3x^2 - 12 = 3(x^2 - 4)$
+      2. **Binomische Formel suchen**: $x^2 - 4 = (x-2)(x+2)$
+      3. zusammen also $3(x-2)(x+2)$ – und die Nullstellen $x = \pm 2$ stehen da, ohne eine Formel zu benutzen
+
+      Das zahlt sich auch beim Kürzen aus. $\frac{x^2-9}{x-3}$ sieht nach Arbeit aus, ist aber nach dem Faktorisieren
+      erledigt:
+
+      $$\frac{x^2-9}{x-3} = \frac{(x-3)(x+3)}{x-3} = x+3$$
+
+      Bemerkenswert daran: Der ursprüngliche Bruch ist bei $x = 3$ **nicht definiert** – dort stünde $\frac{0}{0}$.
+      Der gekürzte Term liefert an dieser Stelle 6, und genau dieser Wert ist der **Grenzwert**, dem sich der Bruch
+      nähert, wenn $x$ gegen 3 läuft. Das ist der Gedanke, auf dem später die Ableitung aufbaut.
 
   - type: choice
     id: factor-fully
@@ -182,6 +242,27 @@ steps:
       - ['$\sqrt{x}$', '$x^{\frac12}$']
       - ['$\frac{1}{\sqrt{x}}$', '$x^{-\frac12}$']
       - ['$\sqrt[3]{x^2}$', '$x^{\frac23}$']
+
+  - type: explain
+    title: Quadratische Ergänzung und Prozent im Kopf
+    body: |
+      **Quadratische Ergänzung** macht aus $x^2 + 8x$ ein vollständiges Quadrat. Du nimmst die Zahl vor dem $x$,
+      halbierst sie und quadrierst:
+
+      $$\left(\frac{8}{2}\right)^2 = 16 \qquad \Rightarrow \qquad x^2 + 8x + 16 = (x+4)^2$$
+
+      Weil man die 16 nicht einfach dazuerfinden darf, zieht man sie wieder ab:
+      $x^2 + 8x = (x+4)^2 - 16$. Damit steht $x$ nur noch an **einer** Stelle – so löst man quadratische Gleichungen
+      ohne Formel, und so findet man den Scheitelpunkt einer Parabel. Die pq-Formel selbst ist nichts anderes als
+      diese Ergänzung, einmal allgemein durchgerechnet.
+
+      **Prozent** zum Schluss, weil es dieselbe Denkweise ist: „Prozent“ heißt nur „mal $\frac{1}{100}$“. Und beim
+      Malnehmen ist die Reihenfolge beliebig – deshalb darf man die Zahlen tauschen:
+
+      $$16\,\% \text{ von } 25 = \frac{16 \cdot 25}{100} = 25\,\% \text{ von } 16 = \frac{16}{4} = 4$$
+
+      Wer das einmal gesehen hat, rechnet solche Aufgaben im Kopf: Man dreht sie einfach so, dass die bequemere Seite
+      vorne steht.
 
   - type: number
     id: completing-square

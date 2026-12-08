@@ -49,6 +49,47 @@ levels:
     bei Wurzelgleichungen wie $\sqrt{x+2} = x$ ist die Probe deshalb Pflicht.
 
 steps:
+  - type: explain
+    title: Eine Gleichung ist eine Waage
+    body: |
+      Das Gleichheitszeichen bedeutet: Links und rechts steht derselbe Wert. Wie bei einer Waage im Gleichgewicht –
+      solange du auf **beiden** Seiten dasselbe tust, bleibt sie im Gleichgewicht.
+
+      Erlaubt ist deshalb alles, was beide Seiten gleich behandelt: dieselbe Zahl addieren oder subtrahieren, mit
+      derselben Zahl multiplizieren oder (außer durch Null) dividieren. Solche Schritte heißen
+      **Äquivalenzumformungen** – die Lösungsmenge bleibt dabei dieselbe.
+
+      Das Ziel ist immer dasselbe: $x$ allein auf eine Seite bringen.
+
+      $$3x + 5 = 20 \quad |-5 \qquad 3x = 15 \quad |:3 \qquad x = 5$$
+
+      Die Reihenfolge ist dabei nicht beliebig: Erst alles **ohne** $x$ auf die andere Seite (plus und minus), dann
+      durch den Faktor vor dem $x$ teilen. Steht eine Klammer da, wird sie zuerst aufgelöst.
+
+      Und zum Schluss die **Probe** – Lösung in die ursprüngliche Gleichung einsetzen. Das kostet zehn Sekunden und
+      findet jeden Vorzeichenfehler.
+
+  - type: explain
+    title: Erst vereinfachen, dann umstellen
+    body: |
+      Zwei Wörter, die oft verwechselt werden: Ein **Term** ist ein Rechenausdruck ohne Gleichheitszeichen
+      ($3x + 5$). Eine **Gleichung** behauptet, dass zwei Terme gleich sind – und fragt, für welche $x$ das stimmt.
+      Die Antwort kann ein Wert sein, mehrere, keiner oder jeder.
+
+      Bevor du umstellst, bringst du jede Seite für sich in Ordnung:
+
+      - **Klammern auflösen.** Der Faktor davor gilt für **alles** in der Klammer: $2(x-1) = 2x - 2$. Das zweite
+        Glied zu vergessen ist der häufigste Fehler überhaupt. Bei einem Minus vor der Klammer drehen sich **alle**
+        Vorzeichen: $-(x-3) = -x + 3$.
+      - **Zusammenfassen**, was zusammengehört: $4x - x = 3x$, aber $4x + 3$ bleibt stehen – $x$-Glieder und Zahlen
+        sind verschiedene Sorten.
+
+      Danach sortierst du: alle $x$ auf eine Seite, alle Zahlen auf die andere. Bei $2(x-1) = x+4$ also erst
+      $2x - 2 = x + 4$, dann $x - 2 = 4$, dann $x = 6$.
+
+      Zum Schluss immer die Probe in der **ursprünglichen** Gleichung – nicht in einer Zwischenzeile, denn dort
+      könnte schon der Fehler stecken.
+
   - type: number
     id: linear
     question: Löse $3x + 5 = 20$.
@@ -70,6 +111,28 @@ steps:
       - 'Auf beiden Seiten $+7$, ergibt $2x = 12$'
       - 'Beide Seiten durch 2, ergibt $x = 6$'
       - 'Probe, $4 \cdot 6 - 7 = 17 = 2 \cdot 6 + 5$'
+
+  - type: explain
+    title: Sobald ein x² auftaucht
+    body: |
+      Mit dem Quadrat ändern sich zwei Dinge: Es kann **zwei** Lösungen geben, und das Umformen nach der Waage-Methode
+      reicht nicht mehr.
+
+      **Reine Form $x^2 = c$:** Wurzel ziehen – und beide Vorzeichen mitnehmen.
+
+      $$x^2 = 49 \quad \Rightarrow \quad x = \pm 7$$
+
+      Dass die $-7$ dazugehört, vergisst man leicht: Auch $(-7)^2 = 49$. Für $c < 0$ gibt es dagegen keine reelle
+      Lösung, denn ein Quadrat ist nie negativ.
+
+      **Ohne konstantes Glied:** ausklammern und den **Satz vom Nullprodukt** benutzen – ein Produkt ist genau dann
+      null, wenn einer der Faktoren null ist.
+
+      $$x^2 - 5x = 0 \quad \Rightarrow \quad x(x-5) = 0 \quad \Rightarrow \quad x = 0 \;\text{oder}\; x = 5$$
+
+      Hier lauert die klassische Falle: Wer $x^2 = 5x$ einfach **durch $x$ teilt**, erhält $x = 5$ und hat die Lösung
+      $x = 0$ verloren. Teilen setzt immer voraus, dass der Teiler nicht null ist – und genau dieser Fall war eine
+      Lösung. Deshalb: bei Gleichungen **nie durch eine Variable teilen**, sondern ausklammern.
 
   - type: number
     id: pure-square
@@ -95,6 +158,31 @@ steps:
       - 'Nichts – $x = 5$ ist die einzige Lösung'
     answer: 'Die Lösung $x = 0$ geht verloren'
     explain: Durch $x$ teilen setzt $x \neq 0$ voraus – genau dieser Fall ist aber eine Lösung. Besser ausklammern.
+
+  - type: explain
+    title: Die pq-Formel – und die Stelle, an der jeder stolpert
+    body: |
+      Für die vollständige quadratische Gleichung gibt es eine Formel. Voraussetzung: Die Gleichung muss in der
+      **Normalform** stehen, also mit einer blanken $1$ vor dem $x^2$ (sonst vorher durch den Vorfaktor teilen).
+
+      $$x^2 + px + q = 0 \qquad \Rightarrow \qquad x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}$$
+
+      Beispiel $x^2 + 2x - 15 = 0$, also $p = 2$ und $q = -15$:
+
+      $$x = -1 \pm \sqrt{1 + 15} = -1 \pm 4 \quad \Rightarrow \quad x_1 = 3,\; x_2 = -5$$
+
+      **Die Stolperstelle sind die Vorzeichen.** $p$ und $q$ werden **mit** ihrem Vorzeichen eingesetzt. Bei
+      $x^2 - 6x + 8 = 0$ ist $p = -6$, also $-\frac{p}{2} = -\frac{-6}{2} = \mathbf{+3}$ – nicht $-3$. Wer hier das
+      Minus verliert, bekommt zwei falsche Lösungen, die sich erst bei der Probe verraten.
+
+      Der Ausdruck unter der Wurzel heißt **Diskriminante** $D = \left(\frac{p}{2}\right)^2 - q$ und sagt allein
+      schon, wie viele Lösungen es gibt:
+
+      - $D > 0$ – zwei Lösungen
+      - $D = 0$ – eine (doppelte) Lösung
+      - $D < 0$ – keine reelle Lösung
+
+      Wenn also nur die **Anzahl** gefragt ist, rechnet man nur $D$ aus und ist fertig.
 
   - type: number
     id: pq
@@ -124,6 +212,24 @@ steps:
     answer: 'keine'
     hint: Rechne nur den Teil unter der Wurzel aus, $\left(\frac{p}{2}\right)^2 - q$.
     explain: $D = 2^2 - 5 = -1 < 0$ – aus einer negativen Zahl gibt es keine reelle Wurzel.
+
+  - type: explain
+    title: Substitution – bekannt machen, was fremd aussieht
+    body: |
+      $x^4 - 5x^2 + 4 = 0$ ist keine quadratische Gleichung. Sie **sieht** aber aus wie eine, wenn man $x^2$ als einen
+      Block liest – denn $x^4 = (x^2)^2$.
+
+      Also gibt man dem Block einen Namen: $z = x^2$.
+
+      $$z^2 - 5z + 4 = 0 \quad \Rightarrow \quad z_1 = 1,\; z_2 = 4$$
+
+      Und dann der Schritt, den man nicht vergessen darf: **zurücksubstituieren.** Gesucht war $x$, nicht $z$.
+
+      $$x^2 = 1 \Rightarrow x = \pm 1 \qquad x^2 = 4 \Rightarrow x = \pm 2$$
+
+      Vier Lösungen. Aus jedem positiven $z$ werden zwei $x$, ein negatives $z$ liefert keines. Diese Technik –
+      etwas Unbekanntes benennen, bis die Aufgabe eine bekannte Form hat – ist eine der nützlichsten in der ganzen
+      Mathematik; du siehst sie später bei Integralen genauso wieder.
 
   - type: number
     id: substitution

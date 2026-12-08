@@ -54,6 +54,40 @@ levels:
     wenn sich alle Schichten darüber widersprechen.
 
 steps:
+  - type: explain
+    title: Immer von unten nach oben
+    body: |
+      „Die Seite geht nicht“ kann an einem Dutzend Stellen liegen. Statt zu raten, arbeitest du die Kette von unten
+      ab – jede Stufe setzt die darunter voraus:
+
+      1. **Adresse und Route** – hat der Rechner überhaupt eine IP und weiß er, wohin mit fremden Paketen?
+      2. **IP-Verbindung** – kommen Pakete raus und zurück? Noch ohne jeden Namen.
+      3. **Namensauflösung (DNS)** – wird aus `hub.example.com` eine IP?
+      4. **Port und Dienst** – lauscht auf der Zieladresse jemand auf dem Port?
+      5. **Antwort der Anwendung** – was sagt der Webserver?
+
+      Der Gewinn dieser Reihenfolge: Jede Stufe, die klappt, schließt alles darunter aus. Wenn Stufe 2 geht und Stufe 3
+      nicht, brauchst du Netzwerkkarte, Kabel und Gateway nicht mehr anzusehen – es ist DNS. Genau das ist der Grund,
+      warum erfahrene Leute Netzwerkprobleme so schnell einkreisen: Sie springen nicht, sie halbieren.
+
+  - type: explain
+    title: Fünf Werkzeuge, eine Stufe pro Werkzeug
+    body: |
+      Für jede Stufe gibt es genau einen Befehl:
+
+      - `ip a` – welche Adressen hat der Rechner? `ip r` – welche Routen, insbesondere das `default via …`-Gateway.
+      - `ping 1.1.1.1` – IP-Verbindung testen, **absichtlich ohne Namen**. Klappt das und `ping github.com` nicht,
+        ist es DNS.
+      - `dig +short hub.example.com` – was antwortet der DNS-Server? `+short` lässt alles außer der Antwort weg.
+      - `ss -tlnp` – was lauscht **auf diesem Rechner**? `t` = TCP, `l` = lauschend, `n` = Zahlen statt Namen,
+        `p` = welches Programm. Ohne `sudo` fehlt der Programmname bei fremden Prozessen.
+      - `curl -I https://hub.example.com` – nur die HTTP-Kopfzeilen holen, also die Antwort der Anwendung.
+
+      Bei `ss` lohnt der Blick auf die **Adresse** vor dem Port, nicht nur auf die Portnummer: `0.0.0.0:443` ist von
+      überall erreichbar, `127.0.0.1:8197` nur vom Rechner selbst. Ein Dienst, der von außen nicht erreichbar ist,
+      obwohl die Firewall offen steht, lauscht fast immer nur auf `127.0.0.1` – im Homelab oft gewollt, weil ein
+      Reverse Proxy davorsitzt.
+
   - type: order
     id: bottom-up
     question: Der Hub ist nicht erreichbar. In welcher Reihenfolge prüfst du sinnvollerweise?
@@ -105,6 +139,25 @@ steps:
     answer: 4
     hint: Auf welcher Adresse lauscht 8197?
     explain: '`127.0.0.1` heißt – nur lokal. Hier ist das sogar gewollt, weil Caddy (Port 443) davor sitzt und weiterleitet.'
+
+  - type: explain
+    title: Was die Fehlermeldung schon verrät
+    body: |
+      Die Meldungen von `curl` und `ping` sind präziser, als sie aussehen. Jede zeigt auf eine andere Stufe:
+
+      - **`Could not resolve host`** – DNS. Der Name wurde nicht aufgelöst, es ging nie ein Paket zum Ziel.
+      - **`Connection refused`** – der Rechner ist erreichbar und hat **aktiv abgelehnt**: Auf diesem Port lauscht
+        nichts. Das ist eine gute Nachricht, denn das Netz funktioniert.
+      - **`Connection timed out`** – es kommt gar keine Antwort. Firewall, falsche Route oder falsche IP.
+      - **`502 Bad Gateway`** – schon eine HTTP-Antwort, also läuft der Reverse Proxy. Nur der Dienst dahinter
+        antwortet nicht.
+
+      „Refused“ gegen „timed out“ ist dabei die nützlichste Unterscheidung überhaupt: **abgelehnt heißt angekommen.**
+      Beim Timeout suchst du im Netz, bei Refused auf dem Zielrechner.
+
+      Eine Eigenheit noch: `ping` benutzt ein eigenes Protokoll (ICMP), das viele Server und Firewalls schlicht nicht
+      beantworten. Ein stummes `ping` ist deshalb kein Beweis, dass ein Host down ist – im Zweifel direkt den Port
+      testen, etwa mit `curl` oder `nc -vz host 443`.
 
   - type: match
     id: curl-errors

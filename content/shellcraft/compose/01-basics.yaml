@@ -47,6 +47,76 @@ levels:
     man optionale Services nur bei Bedarf.
 
 steps:
+  - type: explain
+    title: Eine Datei für den ganzen Stack
+    body: |
+      Ohne Compose startet man jeden Container mit einer langen `docker run`-Zeile – und muss sie sich merken. Die
+      `compose.yaml` schreibt diese Zeilen auf: **welche Dienste es gibt und wie sie zusammenhängen.**
+
+      ```yaml
+      services:
+        web:
+          image: nginx
+          ports:
+            - "8080:80"
+        db:
+          image: mysql:8.4
+      ```
+
+      Unter `services:` steht pro Dienst ein frei gewählter Name (`web`, `db`), darunter seine Einstellungen. Gestartet
+      wird alles zusammen:
+
+      - `docker compose up -d` – alles starten, im Hintergrund (*detached*)
+      - `docker compose ps` – was läuft, in welchem Zustand
+      - `docker compose logs -f` – den Ausgaben aller Dienste live folgen
+      - `docker compose down` – alles stoppen und entfernen
+
+      In YAML entscheidet allein die **Einrückung**, was wozu gehört. Alles, was zu `web` gehört, steht weiter rechts
+      als `web:` – und untereinander gleich weit. Deshalb kommt die häufigste Compose-Fehlermeldung überhaupt,
+      *Additional property image is not allowed*, fast immer von einer verrutschten Einrückung, nicht von einem
+      falschen Schlüsselwort.
+
+  - type: explain
+    title: Ports – links Host, rechts Container
+    body: |
+      `ports: - "8080:80"` liest sich von außen nach innen: **links der Port auf deinem Rechner, rechts der Port im
+      Container.**
+
+      Welche Zahl rechts stehen muss, gibt das Programm im Container vor, nicht du: nginx lauscht auf 80, MySQL auf
+      3306, PHP-FPM auf 9000. Links darfst du frei wählen, solange der Port auf dem Host noch frei ist.
+
+      ```yaml
+      ports:
+        - "8197:80"    # Browser: http://localhost:8197
+      ```
+
+      Vertauscht man die Zahlen (`"80:8080"`), startet der Container anstandslos – nur erreichbar ist er nicht, denn
+      im Container lauscht niemand auf 8080. Das ist der Klassiker beim Debuggen: Es gibt keine Fehlermeldung, nur
+      Stille.
+
+  - type: explain
+    title: Damit Daten den Neustart überleben
+    body: |
+      Ein Service ohne Volume verliert beim Ersetzen des Containers alles. Für eine Datenbank hängt man deshalb ein
+      **benanntes Volume** hinein – und meldet es unten auf oberster Ebene an:
+
+      ```yaml
+      services:
+        database:
+          image: mysql:8.4
+          volumes:
+            - db_data:/var/lib/mysql
+
+      volumes:
+        db_data:
+      ```
+
+      Beide Stellen gehören zusammen: Der Eintrag beim Service hängt das Volume ein, der Block am Dateiende meldet es
+      beim Projekt an. Fehlt der untere, meckert Compose beim Start.
+
+      `docker compose down` lässt solche Volumes stehen, die Daten sind danach noch da. Nur `down -v` löscht sie –
+      ein Schalter, bei dem man auf einem Server zweimal hinsehen sollte.
+
   - type: choice
     id: port-direction
     question: 'In `ports: - "8443:443"` – auf welchem Port erreichst du den Dienst von deinem Rechner aus?'
@@ -101,6 +171,26 @@ steps:
       volumes:
         db_data:
     explain: Benannte Volumes überleben `down`. Erst `down -v` würde sie löschen.
+
+  - type: explain
+    title: Startreihenfolge ist nicht Bereitschaft
+    body: |
+      Mit `depends_on` legst du fest, dass ein Dienst **nach** einem anderen startet:
+
+      ```yaml
+      services:
+        app:
+          image: hub-app
+          depends_on:
+            - database
+      ```
+
+      Was dabei gern missverstanden wird: Compose wartet nur, bis der Container der Datenbank **gestartet** ist –
+      nicht, bis MySQL darin Verbindungen annimmt. Zwischen beidem liegen leicht zehn Sekunden, in denen die App
+      „Connection refused“ meldet und möglicherweise aufgibt.
+
+      Für echtes Warten braucht es einen `healthcheck` bei der Datenbank und `condition: service_healthy` bei der App –
+      darum geht es in der nächsten Lektion. Für den Moment reicht die Unterscheidung: **gestartet ist nicht bereit.**
 
   - type: predict
     id: depends-on

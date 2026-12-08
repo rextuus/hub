@@ -53,6 +53,43 @@ levels:
     deployen → Caddy-Änderung erst prüfen, dann anwenden → Check muss grün sein.
 
 steps:
+  - type: explain
+    title: Warum ein Server im Rechenzentrum davorsteht
+    body: |
+      Das Homelab steht zu Hause. Genau dort kann es aber nicht direkt aus dem Internet angesprochen werden:
+
+      - Die Adresse des Anschlusses **wechselt**, und bei vielen Anschlüssen gibt es nicht einmal eine eigene
+        IPv4-Adresse mehr.
+      - Jede Portfreigabe am Router wäre eine **offene Tür** auf einen Rechner im Wohnzimmernetz.
+
+      Deshalb gibt es eine klare Arbeitsteilung mit einem kleinen gemieteten Server (VPS), der eine feste Adresse hat:
+
+      - **DNS zeigt auf den VPS.** Immer. Nie auf das Heimnetz.
+      - Auf dem VPS läuft **Caddy** als Reverse Proxy: Er nimmt HTTPS auf Port 443 an, holt und erneuert die
+        Zertifikate und schaut im Caddyfile nach, welche Domain zu welchem internen Ziel gehört.
+      - Vom VPS geht es durch den **WireGuard-Tunnel** nach Hause, zum Rechner `abyss`.
+
+      Der entscheidende Punkt dabei: Den Tunnel baut **abyss von sich aus nach draußen** auf. Ausgehende Verbindungen
+      erlaubt jeder Router – deshalb braucht es am Anschluss zu Hause keine einzige Portfreigabe. Mit
+      `PersistentKeepalive` bleibt die Leitung offen, und der VPS kann Anfragen hineinschicken, wann er will.
+
+  - type: explain
+    title: Drei Adressräume übereinander
+    body: |
+      Auf dem Weg einer Anfrage liegen drei Netze hintereinander, und jede Adresse gehört zu genau einem davon:
+
+      1. **Das Internet** – hier gibt es nur den VPS, erreichbar auf Port 443. Nichts anderes ist von außen zu sehen.
+      2. **Das Tunnelnetz** `10.0.0.0/24` – der VPS ist `10.0.0.1`, abyss ist `10.0.0.2`. Nur diese beiden. Der
+         Web-Container des Hubs lauscht auf `10.0.0.2:8197`, also ausschließlich im Tunnel.
+      3. **Das Docker-Netz** auf abyss – hier reden App und Datenbank miteinander, über Servicenamen und ohne
+         veröffentlichten Port.
+
+      Dazu kommt `127.0.0.1` für Oberflächen, die niemand außer dem Rechner selbst sehen soll – etwa ein
+      Verwaltungswerkzeug auf `127.0.0.1:9120`, an das man nur per SSH-Tunnel kommt.
+
+      Eine Anfrage wandert also von außen nach innen durch diese Schichten, und jede Schicht gibt nur das weiter,
+      was sie weitergeben soll. Das ist der ganze Entwurf.
+
   - type: flow
     title: Eine Anfrage an den Hub
     body: Jemand öffnet `https://wh-company.com`. So reist die Anfrage – und die Antwort denselben Weg zurück.
@@ -89,6 +126,30 @@ steps:
       - ['Web-Container des Hubs', '`10.0.0.2:8197`, nur im Tunnel']
       - ['Komodo-Oberfläche', '`127.0.0.1:9120`, nur per SSH-Tunnel']
       - ['Datenbank des Hubs', 'gar kein Host-Port, nur im Docker-Netz']
+
+  - type: explain
+    title: Zwei Regeln für jeden Port-Eintrag
+    body: |
+      Docker veröffentlicht Ports mit eigenen iptables-Regeln – und zwar **vor** der üblichen Firewall. Ein `ports:`-
+      Eintrag kann deshalb von außen erreichbar sein, obwohl `ufw status` behauptet, alles sei dicht. Das ist die
+      Falle, die hinter den beiden Regeln auf abyss steht:
+
+      - **Nie `0.0.0.0`** und nie ein Port-Eintrag ohne Adresse. Immer eine konkrete angeben: die Tunneladresse
+        `10.0.0.2` für alles, was der VPS erreichen soll, `127.0.0.1` für alles, was nur lokal gehört.
+      - **Die Datenbank bekommt gar keinen Host-Port.** Die App erreicht sie über das Docker-Netz unter ihrem
+        Servicenamen. Ein veröffentlichter Port auf 3306 bringt null Nutzen und ein echtes Risiko.
+
+      ```yaml
+      services:
+        web:
+          ports:
+            - "10.0.0.2:8197:80"   # nur im Tunnel
+        db:
+          image: mysql:8.4         # kein ports-Eintrag
+      ```
+
+      Wenn du im Zweifel bist, was tatsächlich nach außen lauscht, fragst du nicht die compose.yaml, sondern den
+      Rechner: `sudo ss -tlnp` zeigt die Wahrheit, inklusive Adresse vor dem Port.
 
   - type: spot
     id: wrong-bind
@@ -132,6 +193,29 @@ steps:
       - Nur Port 1 ist im Tunnel offen
     answer: Über den Tunnel nimmt abyss nur Pakete vom VPS an und schickt nur Pakete an ihn
     explain: AllowedIPs filtert in beide Richtungen. Selbst wenn der VPS übernommen würde, käme er nur an das, was auf `10.0.0.2` lauscht.
+
+  - type: explain
+    title: Nach dem Neustart zählt die Reihenfolge
+    body: |
+      Diese Bauweise hat eine Nebenwirkung, die genau einmal im Monat zuschlägt – nach automatischen Updates mit
+      Neustart.
+
+      Der Web-Container soll auf `10.0.0.2:8197` lauschen. Diese Adresse gehört aber nicht der Netzwerkkarte, sondern
+      der **WireGuard-Schnittstelle** – sie existiert erst, wenn der Tunnel oben ist. Startet Docker vorher, findet es
+      die Adresse nicht und der Container scheitert mit „Cannot assign requested address“.
+
+      Deshalb steht auf abyss eine Abhängigkeit in systemd: Docker startet erst **nach** `wg-quick@wg0`. Dafür gibt
+      es eine Ergänzungsdatei (*drop-in*), die die mitgelieferte Unit nicht anfasst:
+
+      ```ini
+      # /etc/systemd/system/docker.service.d/after-wg.conf
+      [Unit]
+      After=wg-quick@wg0.service
+      Requires=wg-quick@wg0.service
+      ```
+
+      `After=` ordnet die Reihenfolge, `Requires=` sorgt dafür, dass der Tunnel überhaupt mitgestartet wird – beides
+      zusammen, weil `After=` allein nichts starten würde.
 
   - type: flow
     id: boot-order
