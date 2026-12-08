@@ -66,6 +66,7 @@ steps:
 
       Eine Falle gleich am Anfang: Das Muster muss in **Anführungszeichen**. Ohne sie würde die Shell `*.yaml` schon
       durch die Dateinamen im aktuellen Ordner ersetzen, und `find` bekäme etwas völlig anderes zu sehen.
+    anim: find-walk
 
   - type: explain
     title: Bedingungen – Name, Typ, Größe, Alter

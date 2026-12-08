@@ -1,0 +1,20 @@
+{# Die Verben (anim: systemd-verbs): was jetzt wirkt, was beim Booten wirkt – und die drei, die man verwechselt. #}
+<figure class="sc-sci sc-sci--verbs">
+    <div class="sc-dia__matrix" style="grid-template-columns: 1fr 1fr 1fr">
+        <span><b>wirkt jetzt</b></span>
+        <span><b>wirkt beim Booten</b></span>
+        <span><b>beides</b></span>
+        <div><b>start</b> / <b>stop</b><br>Der Dienst läuft (oder nicht) – nach einem Neustart ist alles wie vorher.</div>
+        <div><b>enable</b> / <b>disable</b><br>Setzt nur den Autostart. Ein laufender Dienst wird dabei <strong>nicht</strong> angefasst.</div>
+        <div class="is-keep"><b>enable --now</b><br>Das, was man meistens meint: jetzt starten und künftig automatisch.</div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box sc-dia__box--good"><b>reload</b><em>Der Dienst liest seine Konfiguration neu und läuft weiter – keine Unterbrechung. Kann nicht jeder Dienst</em></div>
+        <div class="sc-dia__box sc-dia__box--warn"><b>restart</b><em>Stoppen und starten. Kurze Lücke, dafür bei jedem Dienst verlässlich</em></div>
+        <div class="sc-dia__box sc-dia__box--cool"><b>daemon-reload</b><em>Nicht der Dienst, sondern <strong>systemd</strong> liest die geänderte Unit-Datei neu. Ohne das ändert sich nach dem Bearbeiten gar nichts</em></div>
+    </div>
+    <figcaption>Die beiden Verwechslungen, die Stunden kosten, stehen hier nebeneinander: <code>enable</code> startet
+        nichts – und <code>restart</code> hilft nicht, wenn systemd die neue Unit-Datei noch nicht gelesen hat. In
+        dieser Reihenfolge arbeitet man also: Datei bearbeiten → <code>daemon-reload</code> →
+        <code>restart</code> → <code>status</code>.</figcaption>
+</figure>

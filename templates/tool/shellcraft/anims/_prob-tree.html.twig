@@ -1,0 +1,39 @@
+{# Baumdiagramm (anim: prob-tree): Urne mit 3 roten und 2 blauen Kugeln, zweimal ohne Zurücklegen. Längs eines
+   Pfades multiplizieren, mehrere Pfade zum selben Ergebnis addieren. #}
+<figure class="sc-sci sc-sci--tree">
+    <svg viewBox="0 0 430 215" role="img" aria-label="Baumdiagramm: erste Stufe rot mit drei Fünfteln und blau mit zwei Fünfteln, zweite Stufe ohne Zurücklegen mit Vierteln. Die vier Pfadwahrscheinlichkeiten sind 6, 6, 6 und 2 Zwanzigstel.">
+        <path d="M44 100 L150 55 M44 100 L150 150" class="sc-fn__edge"/>
+        <path d="M172 55 L288 28 M172 55 L288 84 M172 150 L288 122 M172 150 L288 178" class="sc-fn__edge"/>
+        <text x="92" y="66" class="sc-sci__tiny">3/5</text>
+        <text x="92" y="139" class="sc-sci__tiny">2/5</text>
+        <text x="226" y="32" class="sc-sci__tiny">2/4</text>
+        <text x="222" y="80" class="sc-sci__tiny">2/4</text>
+        <text x="226" y="128" class="sc-sci__tiny">3/4</text>
+        <text x="230" y="176" class="sc-sci__tiny">1/4</text>
+
+        <circle cx="30" cy="100" r="14" class="sc-fn__box--m sc-fn__box"/>
+        <text x="30" y="104" class="sc-sci__tiny">Urne</text>
+        <text x="30" y="128" class="sc-sci__tiny">3 rot · 2 blau</text>
+
+        <circle cx="161" cy="55" r="13" class="sc-ptree__r"/><text x="161" y="59" class="sc-sci__label">R</text>
+        <circle cx="161" cy="150" r="13" class="sc-ptree__b"/><text x="161" y="154" class="sc-sci__label">B</text>
+        <circle cx="299" cy="28" r="13" class="sc-ptree__r"/><text x="299" y="32" class="sc-sci__label">R</text>
+        <circle cx="299" cy="84" r="13" class="sc-ptree__b"/><text x="299" y="88" class="sc-sci__label">B</text>
+        <circle cx="299" cy="122" r="13" class="sc-ptree__r"/><text x="299" y="126" class="sc-sci__label">R</text>
+        <circle cx="299" cy="178" r="13" class="sc-ptree__b"/><text x="299" y="182" class="sc-sci__label">B</text>
+
+        <text x="372" y="32" class="sc-sci__tiny">3/5 · 2/4 = 6/20</text>
+        <text x="372" y="88" class="sc-sci__tiny">3/5 · 2/4 = 6/20</text>
+        <text x="372" y="126" class="sc-sci__tiny">2/5 · 3/4 = 6/20</text>
+        <text x="372" y="182" class="sc-sci__tiny">2/5 · 1/4 = 2/20</text>
+    </svg>
+    <div class="sc-dia">
+        <div class="sc-dia__box sc-dia__box--good"><b>längs mal</b><em>„erst das, dann das“: beide rot = 3/5 · 2/4 = <strong>3/10</strong></em></div>
+        <div class="sc-dia__box sc-dia__box--warn"><b>quer plus</b><em>„dieser oder jener Weg“: genau eine rote = 6/20 + 6/20 = <strong>3/5</strong> – der zweite Pfad ist die klassische Falle</em></div>
+        <div class="sc-dia__box sc-dia__box--cool"><b>Summe 20/20</b><em>alle Pfade zusammen ergeben immer 1. Eine schnelle Kontrolle, ob der Baum stimmt</em></div>
+    </div>
+    <figcaption>Auf der zweiten Stufe stehen <b>Viertel</b>, nicht Fünftel – eine Kugel ist weg, Zähler
+        <b>und</b> Nenner ändern sich. Wer das übersieht, rechnet versehentlich „mit Zurücklegen“. Und es lohnt sich,
+        im Bild auf die Zahlen an <b>einer</b> Verzweigung zu achten: Sie müssen zusammen immer 1 ergeben
+        (2/4 + 2/4, 3/4 + 1/4).</figcaption>
+</figure>

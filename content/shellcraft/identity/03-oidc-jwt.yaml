@@ -102,6 +102,7 @@ steps:
 
       Ein signiertes JWT ist also eine Postkarte mit Siegel. Es gibt auch verschlüsselte JWTs (JWE), aber die richtige
       Antwort ist meist einfacher: Was niemand sehen soll, schreibt man gar nicht hinein.
+    anim: jwt
 
   - type: explain
     title: Die Claims, die immer drinstehen

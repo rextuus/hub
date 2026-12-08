@@ -77,6 +77,7 @@ steps:
       Die Daten bleiben also beim Server (im Session-Speicher), im Cookie steht nur die **ID**. Das ist auch die
       wichtigste Konsequenz: Wer die Marke hat, ist angemeldet – ohne Passwort, ohne alles. Deshalb muss die ID lang
       und zufällig sein, und deshalb gibt es die Schutzattribute, um die es gleich geht.
+    anim: session
 
   - type: explain
     title: Vier Attribute, die das Cookie schützen

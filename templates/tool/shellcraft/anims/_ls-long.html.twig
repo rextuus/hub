@@ -1,0 +1,34 @@
+{# ls -l Spalte für Spalte (anim: ls-long), darunter die Rechte-Zeichen in ihren vier Gruppen. #}
+<figure class="sc-sci sc-sci--ls">
+    <div class="sc-dia sc-dia--col">
+        <div class="sc-dia__tree" aria-label="Beispielzeile aus ls -lah"><span><b>-rw-r--r--  1 wolfgang wolfgang 2.1K Dec  7 21:03 compose.yaml</b></span></div>
+        <div class="sc-dia__cols">
+            {% for c in [
+                {t: '-rw-r--r--', l: 'Typ und Rechte'},
+                {t: '1', l: 'Anzahl der Namen (Hardlinks)'},
+                {t: 'wolfgang', l: 'Besitzer'},
+                {t: 'wolfgang', l: 'Gruppe'},
+                {t: '2.1K', l: 'Größe – lesbar nur mit -h'},
+                {t: 'Dec  7 21:03', l: 'letzte Änderung'},
+                {t: 'compose.yaml', l: 'Name'}
+            ] %}
+                <div><b>{{ c.t }}</b><i></i><em>{{ c.l }}</em></div>
+            {% endfor %}
+        </div>
+        <div class="sc-dia sc-dia--tight">
+            {% for g in [
+                {t: '-', n: 'Typ', d: '<code>-</code> Datei, <code>d</code> Ordner, <code>l</code> Verweis'},
+                {t: 'rw-', n: 'Besitzer', d: 'darf lesen und schreiben'},
+                {t: 'r--', n: 'Gruppe', d: 'darf nur lesen'},
+                {t: 'r--', n: 'alle anderen', d: 'dürfen nur lesen'}
+            ] %}
+                <div class="sc-dia__box{{ loop.first ? ' sc-dia__box--ghost' : '' }}"><b>{{ g.t }}</b><em>{{ g.n }}</em><em>{{ g.d|raw }}</em></div>
+            {% endfor %}
+        </div>
+        <p class="sc-dia__cap">Jede Gruppe sind drei Plätze: <code>r</code> lesen, <code>w</code> schreiben,
+            <code>x</code> ausführen – ein <code>-</code> heißt „darf nicht“. Als Zahl: <code>rw- r-- r--</code> =
+            <code>644</code>.</p>
+    </div>
+    <figcaption><b>ls -l</b> hat immer dieselben sieben Spalten. Wer sie einmal gelesen hat, sieht danach auf einen
+        Blick, warum ein Skript „Permission denied“ sagt: ganz links fehlt ein <code>x</code>.</figcaption>
+</figure>

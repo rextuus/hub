@@ -75,6 +75,7 @@ steps:
       als `web:` – und untereinander gleich weit. Deshalb kommt die häufigste Compose-Fehlermeldung überhaupt,
       *Additional property image is not allowed*, fast immer von einer verrutschten Einrückung, nicht von einem
       falschen Schlüsselwort.
+    anim: compose-stack
 
   - type: explain
     title: Ports – links Host, rechts Container
@@ -93,6 +94,7 @@ steps:
       Vertauscht man die Zahlen (`"80:8080"`), startet der Container anstandslos – nur erreichbar ist er nicht, denn
       im Container lauscht niemand auf 8080. Das ist der Klassiker beim Debuggen: Es gibt keine Fehlermeldung, nur
       Stille.
+    anim: ports-map
 
   - type: explain
     title: Damit Daten den Neustart überleben

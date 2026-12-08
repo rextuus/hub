@@ -81,6 +81,7 @@ steps:
 
       Die Passphrase beim Erzeugen schützt den privaten Schlüssel auf der Platte. Damit du sie nicht ständig tippen
       musst, hält der `ssh-agent` ihn entsperrt im Speicher.
+    anim: ssh-keys
 
   - type: explain
     title: Rechte und die ~/.ssh/config
@@ -196,6 +197,7 @@ steps:
       `-a` behält Rechte, Zeitstempel und Unterordner (*archive*), `-v` erzählt davon, `-z` komprimiert unterwegs.
       Beim zweiten Durchlauf überträgt `rsync` nur, was sich geändert hat. Auf den Schrägstrich achten:
       `backup/` kopiert den **Inhalt**, `backup` den Ordner selbst in das Ziel hinein.
+    anim: ssh-tunnel
 
   - type: command
     id: tunnel

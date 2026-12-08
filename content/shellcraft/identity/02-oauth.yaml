@@ -185,6 +185,7 @@ steps:
 
       Deshalb kommt über den Browser nur ein **Code**: Minuten gültig, nur einmal einlösbar, und nur zusammen mit
       dem Geheimnis der App. Der Tausch gegen den Token läuft im **Back-Channel**, direkt zwischen Hub und Google.
+    anim: oauth-code
 
   - type: order
     id: flow-order

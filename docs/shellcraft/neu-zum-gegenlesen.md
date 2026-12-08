@@ -161,3 +161,38 @@ nur in den vier Stufen stand oder gar nicht:
 Zwei Dinge habe ich dabei bewusst **nicht** angefasst: die vier Erklär-Stufen (die bleiben die Zusammenfassung des
 Themas) und die Aufgaben selbst.
 
+
+## Bilder und Animationen in den Erklärschritten (08.12.2026)
+
+Die Erklärschritte waren reiner Text – ein Schulbuch macht das besser. Jetzt haben **40 Erklärschritte ein
+eigenes Bild**: gezeichnet als SVG und HTML, ohne JavaScript, mit einer kurzen Bildunterschrift, die einen
+Gedanken bringt, der nicht schon im Text steht. Die elf Natur-Animationen von vorher bleiben, wie sie waren.
+
+Damit das nicht nach vierzig verschiedenen Baukästen aussieht, liegt allem derselbe Satz Bausteine zugrunde
+(`.sc-dia` in `_shellcraft.scss`, dokumentiert in [inhalte.md](inhalte.md)): Kisten mit Titel und Satz, Pfeile mit
+Beschriftung, Stapel, Bäume, kleine Tabellen. Vier Dinge gelten überall: gedeckte Farben mit fester Bedeutung
+(grün = so ist es richtig, rot = das geht schief, amber = Vorsicht, blau = Hintergrund), Ketten leuchten langsam
+der Reihe nach durch statt zu blinken, alles bricht auf dem Telefon um, und bei
+`prefers-reduced-motion` steht jede Bewegung still.
+
+| Bereich | Was jetzt zu sehen ist |
+| --- | --- |
+| Shell | Verzeichnisbaum mit „du bist hier“ (absolut gegen relativ) · `ls -l` Spalte für Spalte mit den rwx-Gruppen · Name → Inode → Datenblöcke (warum `rm` nichts zurückholt) · Pipeline, bei der die Datenmenge von Glied zu Glied schrumpft · die drei Kanäle mit `>`, `2>`, `2>&1` |
+| Text | grep läuft als Suchbalken über eine Logdatei, Treffer bleiben markiert · `find` als Satz, darunter der Baum, den es abläuft · die Rangliste nach jeder Station der Pipeline |
+| Linux | der Baum mit Kommentaren, daneben „welche Frage beantwortet welches Zimmer“ |
+| Git | die drei Orte mit `add`/`commit` auf den Pfeilen und `diff`/`restore` darunter · drei Commit-Graphen: abzweigen, vorspulen, Merge-Commit · `reset` als Matrix (was `--soft/--mixed/--hard` je zurücksetzt) |
+| Docker | Image-Schichten, von zwei Containern geteilt · die drei Wege für Daten mit ihrer Lebensdauer · das Container-Netz mit Servicenamen und dem einen veröffentlichten Port |
+| Compose | `compose.yaml` links, die fünf entstehenden Dinge rechts · Portangabe in ihre vier Teile zerlegt · Healthcheck als Zustandskette `running → starting → healthy` |
+| Make | Zeitstempel-Vergleich: welches Ziel neu gebaut wird und warum `.PHONY` nötig ist |
+| systemd | Zustände `inactive → activating → active → failed` mit dem Restart-Kreis · die Verben als Tabelle (jetzt / beim Booten / beides) |
+| Netzwerk | die fünf Stufen als Leiter mit Werkzeug und typischer Meldung · dieselben Meldungen rückwärts gelesen: Stufe, wie weit das Paket kam, was du als Nächstes tust |
+| SSH | privat/öffentlich und die Zufallszahl, die unterschrieben wird · `-L` in seine vier Teile zerlegt, mit dem `localhost`, das den Server meint |
+| WireGuard | das Verpacken: außen UDP zwischen zwei öffentlichen Adressen, innen das vollständige Paket · `AllowedIPs` als Route **und** Türsteher, mit drei Beispielzielen |
+| Homelab | der Weg einer Anfrage über fünf Stationen, darunter die drei Adressräume |
+| Identity | die Sitzung in zwei Anfragen (Marke hin, Marke zurück, Abmelden beim Server) · vorderer gegen hinteren Kanal beim Code-Tausch · das JWT in seinen drei Teilen mit entschlüsseltem Inhalt |
+| Mathe | Potenzleiter von 2³ hinunter zu 2⁻² · Zehnerleiter für Logarithmen · das Quadrat zur ersten binomischen Formel · drei Sekanten, die in die Tangente kippen · Unter- und Obersumme bei 3, 6 und 12 Streifen · Vektoren als geschlossenes Dreieck, dazu dehnen und umdrehen · Skalarprodukt in drei Winkeln · Baumdiagramm der Urne · Grundrate als Balken und Hundertfeld |
+
+Zum Gegenlesen am besten einmal durch eine Lektion je Bereich klicken, etwa
+<http://localhost:8197/shellcraft/git/basics>, <http://localhost:8197/shellcraft/network/diagnosis> und
+<http://localhost:8197/shellcraft/stochastics/probability>. Wenn ein Bild dir eher im Weg steht als hilft, sag es –
+`anim:` ist eine Zeile und jederzeit wieder draußen.

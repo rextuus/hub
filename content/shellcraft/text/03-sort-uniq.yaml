@@ -102,6 +102,7 @@ steps:
       So baust du jede dieser Ketten: eine Station anhängen, Ergebnis ansehen, nächste Station. `cut -d' ' -f2` holt
       dabei das zweite durch Leerzeichen getrennte Feld heraus – damit zerlegst du auch Access-Logs in die Spalte, um
       die es dir geht.
+    anim: sort-uniq
 
   - type: predict
     id: uniq-unsorted

@@ -1,0 +1,39 @@
+{# Pfade lesen (anim: path-tree): links der Baum mit „du bist hier“, rechts dieselbe Stelle als absoluter und als
+   relativer Pfad, darunter die vier Abkürzungen. #}
+<figure class="sc-sci sc-sci--path">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia__tree" aria-label="Verzeichnisbaum: unter der Wurzel liegen etc, home und var; du stehst in /home/wolfgang/hub">
+            <span><b>/</b> <em>die Wurzel – hier beginnt jeder absolute Pfad</em></span>
+            <span><i>├──</i> <b>etc/</b></span>
+            <span><i>│   └──</i> <b>caddy/</b> <i>└──</i> <mark>Caddyfile</mark></span>
+            <span><i>├──</i> <b>home/</b></span>
+            <span><i>│   └──</i> <b>wolfgang/</b> <em>= ~</em></span>
+            <span><i>│       └──</i> <ins>hub/</ins> <em>← du bist hier</em></span>
+            <span><i>│           ├──</i> <ins>config/</ins> <i>└──</i> <ins>packages/</ins></span>
+            <span><i>│           └──</i> <b>src/</b></span>
+            <span><i>└──</i> <b>var/</b></span>
+        </div>
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box sc-dia__box--warn">
+                <b>/etc/caddy/Caddyfile</b>
+                <em>absolut: beginnt bei <code>/</code> und stimmt von überall – egal, wo du gerade stehst</em>
+            </div>
+            <div class="sc-dia__box sc-dia__box--good">
+                <b>config/packages</b>
+                <em>relativ: gilt nur von <code>hub</code> aus. Einen Ordner weiter zeigt derselbe Pfad ins Leere</em>
+            </div>
+            <div class="sc-dia__box">
+                <dl>
+                    <dt>~</dt><dd>/home/wolfgang</dd>
+                    <dt>.</dt><dd>hier</dd>
+                    <dt>..</dt><dd>eine Ebene höher</dd>
+                    <dt>-</dt><dd>wo du vorher warst</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <figcaption>Derselbe Ordner, zwei Schreibweisen: <b>/home/wolfgang/hub/config</b> oder einfach <b>config</b>.
+        Im Bild sieht man auch, warum <code>cd ..</code> und <code>cd /etc/caddy</code> etwas völlig Verschiedenes
+        tun – eine Zeile nach oben gegen einen Sprung quer durch den Baum. Und <code>~</code> ist keine Abkürzung für
+        „irgendwo“, sondern genau für die eine markierte Zeile.</figcaption>
+</figure>

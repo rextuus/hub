@@ -99,6 +99,7 @@ steps:
       **`.PHONY`** klärt einen Sonderfall: `make` denkt in Dateien und hält ein Target für erledigt, sobald eine Datei
       mit diesem Namen existiert. Liegt also ein Ordner `test` im Projekt, läuft `make test` nicht mehr. `.PHONY: test`
       sagt: Das ist keine Datei, führ es immer aus.
+    anim: make-dag
 
   - type: choice
     id: run-target

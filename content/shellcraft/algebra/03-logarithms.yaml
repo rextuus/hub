@@ -88,6 +88,7 @@ steps:
       In allen Fällen macht der Logarithmus aus einem Multiplizieren ein Addieren – und aus einem unhandlichen
       Zahlenbereich eine Skala, die auf ein Blatt passt. Wer ihn also einmal verstanden hat, liest damit auch
       Diagramme richtig, deren Achse in Zehnerpotenzen beschriftet ist.
+    anim: log-scale
 
   - type: number
     id: log2-8

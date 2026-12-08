@@ -1,0 +1,24 @@
+{# Portweiterleitung (anim: ssh-tunnel): -L öffnet einen Port bei dir, der hinten beim Server herauskommt.
+   Entscheidend ist, dass „localhost“ hinten die Sicht des Servers ist. #}
+<figure class="sc-sci sc-sci--sshtun">
+    <div class="sc-dia__cols">
+        <div><b>ssh -L</b><i></i><em>local: Port bei mir</em></div>
+        <div><b>8080</b><i></i><em>den öffne ich hier</em></div>
+        <div><b>:localhost</b><i></i><em>wie der <strong>Server</strong> das Ziel sieht</em></div>
+        <div><b>:3306</b><i></i><em>Port am Ziel</em></div>
+        <div><b>abyss</b><i></i><em>durch wen der Tunnel geht</em></div>
+    </div>
+    <div class="sc-dia sc-dia--seq sc-dia--seq3 sc-dia--center">
+        <div class="sc-dia__box" style="--i: 0"><b>localhost:8080</b><em>dein Datenbank-Programm verbindet sich hierhin – als wäre die Datenbank bei dir</em></div>
+        <span class="sc-dia__arrow">verschlüsselt</span>
+        <div class="sc-dia__box sc-dia__box--cool" style="--i: 1"><b>SSH-Verbindung</b><em>alles läuft durch die bestehende Sitzung auf Port 22</em></div>
+        <span class="sc-dia__arrow">kommt heraus</span>
+        <div class="sc-dia__box sc-dia__box--good" style="--i: 2"><b>db:3306 auf abyss</b><em>die Datenbank muss keinen Port nach außen öffnen</em></div>
+    </div>
+    <p class="sc-dia__cap"><code>scp datei abyss:/tmp/</code> kopiert hin, <code>scp abyss:/tmp/datei .</code>
+        zurück · <code>rsync -av</code> überträgt nur die Unterschiede</p>
+    <figcaption>Weil der Tunnel in der bestehenden SSH-Sitzung läuft, braucht niemand einen neuen Port zu öffnen –
+        und die Firewall muss nichts erlauben, was sie nicht schon erlaubt. Dasselbe geht auch rückwärts:
+        <code>ssh -R</code> öffnet einen Port auf dem <b>Server</b>, der bei dir herauskommt. Beides ist jeweils nur
+        so lange offen, wie die Verbindung steht.</figcaption>
+</figure>

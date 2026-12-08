@@ -69,6 +69,7 @@ steps:
       Der Gewinn dieser Reihenfolge: Jede Stufe, die klappt, schließt alles darunter aus. Wenn Stufe 2 geht und Stufe 3
       nicht, brauchst du Netzwerkkarte, Kabel und Gateway nicht mehr anzusehen – es ist DNS. Genau das ist der Grund,
       warum erfahrene Leute Netzwerkprobleme so schnell einkreisen: Sie springen nicht, sie halbieren.
+    anim: osi-ladder
 
   - type: explain
     title: Fünf Werkzeuge, eine Stufe pro Werkzeug
@@ -158,6 +159,7 @@ steps:
       Eine Eigenheit noch: `ping` benutzt ein eigenes Protokoll (ICMP), das viele Server und Firewalls schlicht nicht
       beantworten. Ein stummes `ping` ist deshalb kein Beweis, dass ein Host down ist – im Zweifel direkt den Port
       testen, etwa mit `curl` oder `nc -vz host 443`.
+    anim: net-errors
 
   - type: match
     id: curl-errors

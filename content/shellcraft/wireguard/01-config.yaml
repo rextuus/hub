@@ -82,6 +82,7 @@ steps:
         bekommt gar keine Antwort – der Port sieht aus wie geschlossen.
       - Es ist **zustandslos gedacht**: Es gibt keinen „Verbindungsaufbau“ wie bei einem Telefon, sondern nur Pakete,
         die passen oder nicht.
+    anim: wg-tunnel
 
   - type: explain
     title: Zwei Blöcke, vier Zeilen
@@ -151,6 +152,7 @@ steps:
 
       Soll ein Netz hinter einem Peer erreichbar sein, muss dort zusätzlich IP-Forwarding aktiv sein – sonst reicht
       der Rechner die Pakete nicht weiter.
+    anim: wg-allowed
 
   - type: choice
     id: allowedips-double

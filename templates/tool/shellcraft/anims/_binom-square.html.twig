@@ -1,0 +1,28 @@
+{# Erste binomische Formel als Bild (anim: binom-square): ein Quadrat der Seite a+b zerfällt in a², zwei gleiche
+   Rechtecke ab und b². Das doppelte Produkt ist also nichts Erfundenes, es sind die beiden Streifen. #}
+<figure class="sc-sci sc-sci--binom">
+    <div class="sc-dia sc-dia--center">
+        <svg viewBox="0 0 240 230" role="img" aria-label="Ein Quadrat mit der Seite a plus b zerfällt in vier Teile: a Quadrat, zwei Rechtecke a mal b und b Quadrat">
+            <rect x="30" y="20" width="130" height="130" class="sc-fn__box"/>
+            <rect x="160" y="20" width="60" height="130" class="sc-fn__box--b sc-fn__box"/>
+            <rect x="30" y="150" width="130" height="60" class="sc-fn__box--b sc-fn__box"/>
+            <rect x="160" y="150" width="60" height="60" class="sc-fn__box--m sc-fn__box"/>
+            <text x="95" y="90" class="sc-sci__label">a²</text>
+            <text x="190" y="90" class="sc-sci__label">a · b</text>
+            <text x="95" y="185" class="sc-sci__label">a · b</text>
+            <text x="190" y="185" class="sc-sci__label">b²</text>
+            <text x="95" y="12" class="sc-sci__tiny">a</text>
+            <text x="190" y="12" class="sc-sci__tiny">b</text>
+            <text x="20" y="90" class="sc-sci__tiny">a</text>
+            <text x="20" y="185" class="sc-sci__tiny">b</text>
+        </svg>
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box sc-dia__box--good"><b>(a + b)² = a² + 2ab + b²</b><em>Fläche des ganzen Quadrats = die vier Teile. Das <strong>2ab</strong> sind die beiden gleich großen Streifen – wer sie vergisst, hat ein Loch im Quadrat.</em></div>
+            <div class="sc-dia__box"><b>(a − b)² = a² − 2ab + b²</b><em>dasselbe Bild, nur wird abgeschnitten statt angebaut</em></div>
+            <div class="sc-dia__box sc-dia__box--cool"><b>(a + b)(a − b) = a² − b²</b><em>von rechts gelesen der nützlichste Trick überhaupt: <code>x² − 9 = (x+3)(x−3)</code> – und damit sind die Nullstellen da</em></div>
+        </div>
+    </div>
+    <figcaption>Die Formeln von <b>links</b> nach rechts zu lesen ist Rechnen. Von <b>rechts</b> nach links gelesen
+        sind sie ein Werkzeug: Sie machen aus einer Summe ein Produkt – und Produkte kann man kürzen und
+        nullsetzen.</figcaption>
+</figure>

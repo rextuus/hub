@@ -1,0 +1,32 @@
+{# Die drei Kanäle (anim: streams): 0 hinein, 1 und 2 hinaus – und wohin die Pfeile sie umleiten. #}
+<figure class="sc-sci sc-sci--streams">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia__box sc-dia__box--ghost">
+            <b>0 · stdin</b>
+            <em>Tastatur, eine Datei (<code>&lt; datei</code>) oder die vorige Pipe</em>
+        </div>
+        <span class="sc-dia__arrow">hinein</span>
+        <div class="sc-dia__box sc-dia__box--cool">
+            <b>find /etc -name "*.conf"</b>
+            <em>ein Programm, drei offene Kanäle</em>
+        </div>
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box sc-dia__box--good">
+                <b>1 · stdout</b>
+                <em>die Ergebnisse. <code>&gt; liste.txt</code> schreibt sie in eine Datei, <code>|</code> schiebt sie weiter</em>
+            </div>
+            <div class="sc-dia__box sc-dia__box--bad">
+                <b>2 · stderr</b>
+                <em>die Fehler („Permission denied“). Bleiben im Terminal, bis du <code>2&gt; fehler.log</code> sagst</em>
+            </div>
+        </div>
+    </div>
+    <p class="sc-dia__cap"><code>befehl &gt; aus.txt 2&gt; fehler.log</code> trennt beides ·
+        <code>2&gt;&amp;1</code> schickt Kanal 2 dorthin, wo 1 schon hinzeigt ·
+        <code>2&gt;/dev/null</code> wirft die Fehler weg</p>
+    <figcaption>Im Bild steckt die Antwort auf eine Frage, die sonst verwirrt: Warum landen bei
+        <code>find / -name … | wc -l</code> die „Permission denied“-Zeilen auf dem Schirm, während die Zählung
+        stimmt? Weil nur Kanal 1 durch die Pipe geht. Und warum ist <code>befehl > datei</code> schon leer, bevor der
+        Befehl läuft? Weil die Shell die Datei <b>zuerst</b> anlegt – deshalb kann man eine Datei nie mit sich selbst
+        filtern.</figcaption>
+</figure>

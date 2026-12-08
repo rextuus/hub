@@ -88,6 +88,7 @@ steps:
 
       Den Zustand siehst du in `docker compose ps`: direkt nach dem Start steht dort `health: starting`, nach dem
       ersten erfolgreichen Durchlauf `healthy`.
+    anim: health
 
   - type: explain
     title: Darauf warten – condition statt Liste

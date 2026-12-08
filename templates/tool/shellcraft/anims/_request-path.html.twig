@@ -1,0 +1,25 @@
+{# Der Weg einer Anfrage (anim: request-path): vom Browser über den öffentlichen Server durch den Tunnel bis in den
+   Container – und die drei Adressräume, die dabei übereinander liegen. #}
+<figure class="sc-sci sc-sci--reqpath">
+    <div class="sc-dia sc-dia--seq sc-dia--seq5 sc-dia--center">
+        <div class="sc-dia__box" style="--i: 0"><b>Browser</b><em>fragt DNS: welche Adresse hat der Name?</em></div>
+        <span class="sc-dia__arrow">:443</span>
+        <div class="sc-dia__box sc-dia__box--cool" style="--i: 1"><b>VPS (öffentlich)</b><em>Caddy nimmt an, beendet hier das TLS und holt das Zertifikat</em></div>
+        <span class="sc-dia__arrow">wg0</span>
+        <div class="sc-dia__box sc-dia__box--warn" style="--i: 2"><b>Tunnel</b><em>verschlüsseltes UDP zum Rechner zu Hause – der braucht keine offene Tür</em></div>
+        <span class="sc-dia__arrow">:8197</span>
+        <div class="sc-dia__box" style="--i: 3"><b>Host zu Hause</b><em>der veröffentlichte Port des Containers</em></div>
+        <span class="sc-dia__arrow">:80</span>
+        <div class="sc-dia__box sc-dia__box--good" style="--i: 4"><b>Container</b><em>die Anwendung – und dahinter <code>db:3306</code> im Container-Netz</em></div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box"><b>öffentlich</b><em>die eine Adresse, die die Welt kennt. Nur hier gibt es Zertifikate und Ärger</em></div>
+        <div class="sc-dia__box sc-dia__box--warn"><b>10.x · wg0</b><em>das Tunnelnetz: nur die Geräte, die einen Schlüssel haben</em></div>
+        <div class="sc-dia__box sc-dia__box--good"><b>172.x · docker</b><em>pro Stack ein eigenes Netz, Namen statt Adressen</em></div>
+    </div>
+    <figcaption>Fünf Stationen, und die Antwort läuft denselben Weg zurück. Zwei Folgen davon sind im Alltag
+        wichtig: Das <b>TLS endet vorne</b> am Proxy – weiter hinten läuft unverschlüsseltes HTTP durch den Tunnel,
+        und im Container gibt es kein Zertifikat zu suchen. Und wenn etwas kaputt ist, sagt dir die Station, wo:
+        Zertifikatsfehler vorne, <code>502</code> zwischen Proxy und Container, Datenbankfehler ganz
+        hinten.</figcaption>
+</figure>

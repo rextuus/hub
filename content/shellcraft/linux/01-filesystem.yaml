@@ -97,6 +97,7 @@ steps:
 
       Die wichtigste Unterscheidung in der Praxis ist die zwischen `/etc` und `/var`: **Konfiguration gegen Daten.**
       Ein Dienst wie MySQL hat beides – die Einstellungen in `/etc/mysql`, die Datenbanken selbst in `/var/lib/mysql`.
+    anim: fs-tree
 
   - type: match
     id: rooms

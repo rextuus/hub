@@ -1,0 +1,48 @@
+{# Vektoren addieren (anim: vector-add): Pfeile aneinanderhängen. Links a + b, rechts dehnen und umdrehen. #}
+<figure class="sc-sci sc-sci--vectors">
+    <div class="sc-dia">
+        <div class="sc-dia__box">
+            <b>a + b: hintereinander ausführen</b>
+            <svg viewBox="0 0 290 185" role="img" aria-label="Der Vektor a drei nach rechts und eins nach oben, daran der Vektor b eins nach links und zwei nach oben; die Summe zeigt zwei nach rechts und drei nach oben">
+                <defs>
+                    <marker id="vadd-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="sc-fn__head"/></marker>
+                    <marker id="vadd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="sc-fn__head sc-fn__head--b"/></marker>
+                    <marker id="vadd-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="sc-fn__head sc-fn__head--s"/></marker>
+                </defs>
+                {% for i in 0..6 %}<path d="M{{ 14 + i * 36 }} 16 V178" class="sc-fn__grid"/>{% endfor %}
+                {% for i in 0..4 %}<path d="M10 {{ 16 + i * 36 }} H266" class="sc-fn__grid"/>{% endfor %}
+                <path d="M50 178 V16 M10 160 H266" class="sc-fn__ax"/>
+                <path d="M50 160 L158 124" class="sc-fn__vec" marker-end="url(#vadd-g)"/>
+                <path d="M158 124 L122 52" class="sc-fn__vec sc-fn__vec--b" marker-end="url(#vadd-b)"/>
+                <path d="M50 160 L122 52" class="sc-fn__vec sc-fn__vec--s" marker-end="url(#vadd-s)"/>
+                <text x="112" y="155" class="sc-sci__tiny">a (3|1)</text>
+                <text x="168" y="86" class="sc-sci__tiny">b (−1|2)</text>
+                <text x="56" y="96" class="sc-sci__tiny">a + b (2|3)</text>
+            </svg>
+            <em>Komponentenweise: 3 + (−1) = 2 und 1 + 2 = 3. Gezeichnet hängt man b an die <strong>Spitze</strong> von a – und landet am selben Punkt wie bei b + a.</em>
+        </div>
+        <div class="sc-dia__box">
+            <b>r · a: dehnen oder umdrehen</b>
+            <svg viewBox="0 0 290 160" role="img" aria-label="Der Vektor a, daneben der doppelt so lange Vektor 2a in dieselbe Richtung und der gleich lange Vektor minus a in die Gegenrichtung">
+                <defs>
+                    <marker id="vscale-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="sc-fn__head"/></marker>
+                    <marker id="vscale-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="sc-fn__head sc-fn__head--b"/></marker>
+                    <marker id="vscale-x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="sc-fn__head sc-fn__head--g"/></marker>
+                </defs>
+                {% for i in 0..9 %}<path d="M14 {{ 16 + i * 28 }} H282" class="sc-fn__grid"/>{% endfor %}
+                <path d="M110 150 V16 M14 100 H282" class="sc-fn__ax"/>
+                <path d="M110 100 L278 44" class="sc-fn__vec sc-fn__vec--b" marker-end="url(#vscale-b)"/>
+                <path d="M110 100 L194 72" class="sc-fn__vec" marker-end="url(#vscale-g)"/>
+                <path d="M110 100 L26 128" class="sc-fn__vec sc-fn__vec--ghost" marker-end="url(#vscale-x)"/>
+                <text x="232" y="38" class="sc-sci__tiny">2a (6|2)</text>
+                <text x="172" y="92" class="sc-sci__tiny">a</text>
+                <text x="44" y="146" class="sc-sci__tiny">−a</text>
+            </svg>
+            <em>Mal einer Zahl ändert nur die <strong>Länge</strong>: 2a ist doppelt so weit, −a genau entgegengesetzt. Solche Vektoren heißen <strong>parallel</strong>.</em>
+        </div>
+    </div>
+    <figcaption>Links steckt eine Kontrolle, die man sich für Klausuren merken sollte: Die drei Pfeile bilden ein
+        <b>geschlossenes Dreieck</b>. Kommst du über a und b nicht an derselben Spitze heraus wie über a + b, hast du
+        dich verrechnet. Rechts ist <code>−a</code> der Grund, warum man Subtrahieren nicht eigens lernen muss:
+        a − b ist a + (−b).</figcaption>
+</figure>

@@ -89,6 +89,7 @@ steps:
       Davon gibt es mehrere Sorten, erkennbar an der Endung: `.service` für Dienste, `.timer` für Zeitpläne,
       `.socket`, `.mount`, `.target` (eine Sammlung, auf die andere Units sich beziehen). Mitgelieferte Units liegen
       unter `/lib/systemd/system`, eigene unter `/etc/systemd/system` – und die dort gewinnen.
+    anim: systemd-states
 
   - type: explain
     title: Eine Statusausgabe lesen
@@ -209,6 +210,7 @@ steps:
       neu. `systemctl daemon-reload` lädt die geänderten **Unit-Dateien** neu ein. Hast du eine `.service`-Datei
       bearbeitet, brauchst du `daemon-reload` – sonst arbeitet systemd weiter mit der alten Fassung und wundert dich,
       warum deine Änderung nichts bewirkt.
+    anim: systemd-verbs
 
   - type: match
     id: verbs

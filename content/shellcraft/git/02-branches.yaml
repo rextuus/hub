@@ -72,6 +72,7 @@ steps:
       Der Stern in `git branch` markiert immer den Branch, auf dem du gerade bist. `git switch -c name` legt an und
       wechselt in einem Schritt (das ältere `git checkout -b name` tut dasselbe; `switch` ist die neuere, eindeutigere
       Form).
+    anim: git-graph
 
   - type: explain
     title: Wieder zusammenführen

@@ -1,0 +1,27 @@
+{# Schlüsselpaar (anim: ssh-keys): der öffentliche Teil darf überall liegen, der private bleibt bei dir. Angemeldet
+   wird mit einer Unterschrift, nicht mit einem Geheimnis, das übertragen wird. #}
+<figure class="sc-sci sc-sci--sshkeys">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box sc-dia__box--bad"><b>~/.ssh/id_ed25519</b><em>privat – verlässt deinen Rechner <strong>nie</strong>. Rechte 600</em></div>
+            <div class="sc-dia__box sc-dia__box--good"><b>id_ed25519.pub</b><em>öffentlich – darf per Mail, Chat, Pull Request überall hin</em></div>
+        </div>
+        <span class="sc-dia__arrow">ssh-copy-id</span>
+        <div class="sc-dia__box sc-dia__box--cool">
+            <b>Server: ~/.ssh/authorized_keys</b>
+            <em>eine Zeile pro erlaubtem Schlüssel. Ordner 700, Datei 600 – sonst verweigert der Server den Dienst, ohne zu erklären, warum</em>
+        </div>
+    </div>
+    <div class="sc-dia sc-dia--seq sc-dia--seq3 sc-dia--center">
+        <div class="sc-dia__box" style="--i: 0"><b>1. Zufallszahl</b><em>der Server schickt eine Aufgabe</em></div>
+        <span class="sc-dia__arrow">unterschreibt</span>
+        <div class="sc-dia__box" style="--i: 1"><b>2. Signatur</b><em>dein privater Schlüssel rechnet – wird aber nicht mitgeschickt</em></div>
+        <span class="sc-dia__arrow">prüft</span>
+        <div class="sc-dia__box sc-dia__box--good" style="--i: 2"><b>3. passt</b><em>der öffentliche Schlüssel bestätigt die Unterschrift</em></div>
+    </div>
+    <figcaption>Die Zufallszahl ist der Grund, warum ein mitgelesener Anmeldevorgang wertlos ist: Beim nächsten Mal
+        kommt eine andere Aufgabe, und die alte Unterschrift passt nicht mehr. Auf dem Server liegt nichts Geheimes –
+        <code>authorized_keys</code> darf jeder lesen. Nur <b>schreiben</b> darf dort niemand außer dir, und genau
+        deshalb prüft der Server die Rechte so streng: 700 auf den Ordner, 600 auf die Datei, sonst lehnt er die
+        Anmeldung stillschweigend ab.</figcaption>
+</figure>

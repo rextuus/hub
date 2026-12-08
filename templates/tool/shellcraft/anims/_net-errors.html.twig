@@ -1,0 +1,35 @@
+{# Meldung → Stufe → nächster Schritt (anim: net-errors): dieselbe Leiter wie eben, nur von der Meldung aus
+   gelesen. Entscheidend ist, wie weit das Paket gekommen ist. #}
+<figure class="sc-sci sc-sci--neterr">
+    <div class="sc-dia__matrix" style="grid-template-columns: 1.1fr 0.7fr 1fr 1.1fr">
+        <span><b>Meldung</b></span>
+        <span><b>Stufe</b></span>
+        <span><b>Wie weit kam das Paket?</b></span>
+        <span><b>Was du als Nächstes tust</b></span>
+
+        <div class="is-reset"><b>Could not resolve host</b></div>
+        <div>3 · DNS</div>
+        <div>gar nicht losgeschickt</div>
+        <div><code>dig +short name</code>, Tippfehler, <code>/etc/hosts</code></div>
+
+        <div class="is-reset"><b>Connection timed out</b></div>
+        <div>2 · Netz</div>
+        <div>losgeschickt, nichts zurück</div>
+        <div>Firewall und Route prüfen, <code>traceroute</code></div>
+
+        <div class="is-keep"><b>Connection refused</b></div>
+        <div>4 · Port</div>
+        <div>angekommen, aktiv abgelehnt</div>
+        <div>auf dem Zielrechner: <code>ss -tlnp</code>, Dienst läuft?</div>
+
+        <div class="is-keep"><b>502 Bad Gateway</b></div>
+        <div>5 · Anwendung</div>
+        <div>bis zum Proxy, der antwortet ja</div>
+        <div>Logs des Dienstes dahinter, nicht des Proxys</div>
+    </div>
+    <p class="sc-dia__cap">Grün heißt: gute Nachricht. Die Verbindung stand – du suchst <b>auf dem Zielrechner</b>
+        weiter und kannst Kabel, Route und Firewall abhaken.</p>
+    <figcaption>Die Meldung sagt dir nicht nur, <b>dass</b> etwas nicht geht, sondern auf welcher Stufe der Leiter du
+        stehst. Deshalb lohnt es sich, sie wörtlich zu lesen, statt gleich alles neu zu starten – und deshalb ist
+        <code>curl -v</code> praktischer als der Browser: Es zeigt jeden Schritt einzeln.</figcaption>
+</figure>

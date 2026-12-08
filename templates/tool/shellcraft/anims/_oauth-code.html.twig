@@ -1,0 +1,25 @@
+{# Der Umweg über den Code (anim: oauth-code): was durch den Browser läuft, ist sichtbar – deshalb wandert dort nur
+   ein kurzlebiger Code, und das Token holt der Server im Hintergrund. #}
+<figure class="sc-sci sc-sci--oauth">
+    <div class="sc-dia sc-dia--col">
+        <div class="sc-dia sc-dia--center">
+            <div class="sc-dia__box sc-dia__box--warn"><b>Vorderer Kanal</b><em>über den Browser – landet in der Adresszeile, in der Chronik, im Log des Proxys</em></div>
+            <span class="sc-dia__arrow">trägt nur</span>
+            <div class="sc-dia__box sc-dia__box--ghost"><b>?code=xy9…</b><em>einmal verwendbar, wenige Minuten gültig, ohne das Geheimnis der App wertlos</em></div>
+        </div>
+        <div class="sc-dia sc-dia--center">
+            <div class="sc-dia__box sc-dia__box--good"><b>Hinterer Kanal</b><em>Server zu Server, kein Browser dazwischen</em></div>
+            <span class="sc-dia__arrow">tauscht</span>
+            <div class="sc-dia__box sc-dia__box--cool"><b>code + client_secret<br>→ access_token</b><em>das Token selbst sieht der Browser nie</em></div>
+        </div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box"><b>state</b><em>dein eigener Zufallswert, der zurückkommen muss – gegen untergeschobene Rückleitungen</em></div>
+        <div class="sc-dia__box"><b>redirect_uri</b><em>vorher registriert, exakt verglichen – damit der Code nicht woanders landet</em></div>
+        <div class="sc-dia__box"><b>PKCE</b><em>für Apps ohne Geheimnis: wer den Code einlöst, muss das Rätsel von vorher auflösen</em></div>
+    </div>
+    <figcaption>Der Umweg kostet eine einzige zusätzliche Anfrage und macht das Mitlesen des Browserverkehrs
+        wertlos. Die drei Werte unten sind das, was den Code überhaupt wertvoll hält – ohne sie könnte jemand eine
+        eigene Anmeldung starten und dir seinen Code unterschieben; <b>state</b> und <b>redirect_uri</b> kommen
+        gleich noch genauer.</figcaption>
+</figure>

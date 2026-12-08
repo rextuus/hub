@@ -1,0 +1,34 @@
+{# reset in drei Stärken (anim: git-reset): welcher der drei Orte mitgezogen wird – und wo das Reflog noch hilft. #}
+<figure class="sc-sci sc-sci--gitreset">
+    <div class="sc-dia__matrix" style="grid-template-columns: 1.4fr 1fr 1fr 1fr">
+        <span></span>
+        <span><b>--soft</b></span>
+        <span><b>--mixed</b><br>(Standard)</span>
+        <span><b>--hard</b></span>
+
+        <div><b>HEAD</b> – der Zeiger auf den Commit</div>
+        <div class="is-reset">zurück</div>
+        <div class="is-reset">zurück</div>
+        <div class="is-reset">zurück</div>
+
+        <div><b>Vormerkliste</b> – was im nächsten Commit wäre</div>
+        <div class="is-keep">bleibt</div>
+        <div class="is-reset">geleert</div>
+        <div class="is-reset">geleert</div>
+
+        <div><b>Arbeitsverzeichnis</b> – deine Dateien</div>
+        <div class="is-keep">bleibt</div>
+        <div class="is-keep">bleibt</div>
+        <div class="is-reset">überschrieben</div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box sc-dia__box--good"><b>--soft</b><em>„Commit war zu früh.“ Alles liegt noch vorgemerkt bereit – du committest neu.</em></div>
+        <div class="sc-dia__box sc-dia__box--warn"><b>--mixed</b><em>„Falsche Dateien drin.“ Änderungen bleiben, die Liste ist leer – du merkst neu vor.</em></div>
+        <div class="sc-dia__box sc-dia__box--bad"><b>--hard</b><em>„Weg damit.“ Der einzige Schalter, der Arbeit vernichtet, die nie committet war.</em></div>
+    </div>
+    <p class="sc-dia__cap">Was einmal committet war, findet <code>git reflog</code> wieder:
+        <code>git reset --hard HEAD@{1}</code> holt den Stand von vorher zurück. Was <b>nie</b> committet war, kennt
+        Git nicht – da hilft auch das Reflog nicht.</p>
+    <figcaption>Ein Commit „verschwindet“ nie wirklich: <code>reset</code> verschiebt nur den Zeiger. Deshalb ist fast
+        jeder Git-Unfall umkehrbar – solange du vorher committet hast.</figcaption>
+</figure>

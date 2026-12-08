@@ -72,6 +72,7 @@ steps:
       Der entscheidende Punkt dabei: Den Tunnel baut **abyss von sich aus nach draußen** auf. Ausgehende Verbindungen
       erlaubt jeder Router – deshalb braucht es am Anschluss zu Hause keine einzige Portfreigabe. Mit
       `PersistentKeepalive` bleibt die Leitung offen, und der VPS kann Anfragen hineinschicken, wann er will.
+    anim: request-path
 
   - type: explain
     title: Drei Adressräume übereinander

@@ -1,0 +1,30 @@
+{# Healthcheck (anim: health): „läuft“ ist nicht „bereit“. Der Container wandert durch starting → healthy, und erst
+   dann startet, was mit condition darauf wartet. #}
+<figure class="sc-sci sc-sci--health">
+    <div class="sc-dia sc-dia--seq sc-dia--seq3 sc-dia--center">
+        <div class="sc-dia__box" style="--i: 0">
+            <b>created → running</b>
+            <em>Der Prozess läuft. Das heißt noch nicht, dass er Anfragen beantwortet.</em>
+        </div>
+        <span class="sc-dia__arrow">test alle 5 s</span>
+        <div class="sc-dia__box sc-dia__box--warn" style="--i: 1">
+            <b>starting</b>
+            <em>Der Test läuft schon, aber Fehlschläge zählen noch nicht – so lange, wie <code>start_period</code> erlaubt.</em>
+        </div>
+        <span class="sc-dia__arrow">Test ok</span>
+        <div class="sc-dia__box sc-dia__box--good" style="--i: 2">
+            <b>healthy</b>
+            <em>Erst jetzt startet, was mit <code>condition: service_healthy</code> wartet.</em>
+        </div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box sc-dia__box--bad"><b>unhealthy</b><em><code>retries</code> Fehlschläge hintereinander. Der Container läuft weiter – Docker stoppt ihn nicht von allein</em></div>
+        <div class="sc-dia__box sc-dia__box--ghost"><b>depends_on: [db]</b><em>wartet nur auf „gestartet“ – das ist der Fehler, den fast jeder einmal macht</em></div>
+        <div class="sc-dia__box sc-dia__box--good"><b>condition: service_healthy</b><em>wartet auf den Haken. Dafür braucht <code>db</code> einen <code>healthcheck</code></em></div>
+    </div>
+    <p class="sc-dia__cap"><code>interval</code> wie oft · <code>timeout</code> wie lange ein Versuch dauern darf ·
+        <code>retries</code> wie viele Fehlschläge „krank“ bedeuten · <code>start_period</code> Schonzeit am
+        Anfang</p>
+    <figcaption>Eine Datenbank braucht nach dem Start Sekunden, bis sie Verbindungen annimmt. Ohne Healthcheck
+        startet die App genau in dieses Loch hinein – und stirbt mit „Connection refused“.</figcaption>
+</figure>

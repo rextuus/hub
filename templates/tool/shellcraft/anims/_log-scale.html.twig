@@ -1,0 +1,36 @@
+{# Zehnerleiter (anim: log-scale): auf einer logarithmischen Achse ist der Abstand immer derselbe Faktor, nicht die
+   gleiche Differenz. Darum passen Erdbeben, Lautstärke und pH überhaupt auf ein Blatt. #}
+{% set steps = [
+    {v: '1', ex: 'ein Blatt'},
+    {v: '10', ex: ''},
+    {v: '100', ex: 'ein Buch'},
+    {v: '1 000', ex: ''},
+    {v: '10 000', ex: 'ein Dorf'},
+    {v: '100 000', ex: ''},
+    {v: '1 Mio', ex: 'Großstadt'},
+    {v: '10 Mio', ex: ''},
+    {v: '100 Mio', ex: ''},
+    {v: '1 Mrd', ex: 'ein Kontinent'}
+] %}
+<figure class="sc-sci sc-sci--log">
+    <div class="sc-log">
+        {% for s in steps %}
+            <div class="sc-log__cell">
+                <i class="sc-log__bar" style="--h: {{ loop.index }}; --i: {{ loop.index0 }}"></i>
+                <b>10<sup>{{ loop.index0 }}</sup></b>
+                <em>{{ s.ex ?: s.v }}</em>
+            </div>
+        {% endfor %}
+    </div>
+    <p class="sc-dia__cap">Jede Sprosse ist <b>zehnmal</b> so viel wie die vorige – aber immer gleich breit. Genau
+        das macht der Logarithmus: Er fragt nach der <b>Zahl der Sprossen</b>.</p>
+    <div class="sc-dia">
+        <div class="sc-dia__box"><b>pH</b><em>eine Stufe = Faktor 10 bei den H₃O⁺. Zitrone (2) ist tausendmal saurer als Kaffee (5)</em></div>
+        <div class="sc-dia__box"><b>Dezibel</b><em>+10 dB = zehnfache Leistung. Deshalb ist 100 dB nicht „etwas lauter“ als 90</em></div>
+        <div class="sc-dia__box"><b>Richterskala</b><em>+1 = etwa 32-fache Energie. Magnitude 7 gegen 5: rund tausendfach</em></div>
+        <div class="sc-dia__box"><b>log₂</b><em>wie oft halbieren? 1024 Einträge → 10 Schritte. Das ist die binäre Suche</em></div>
+    </div>
+    <figcaption>So liest man eine logarithmische Achse: Gleicher <b>Abstand</b> heißt gleicher <b>Faktor</b>, nicht
+        gleiche Differenz – und die Ticks stehen bei 1, 10, 100. Eine <b>Gerade</b> in so einem Diagramm bedeutet
+        darum nicht gleichmäßiges, sondern exponentielles Wachstum: immer dasselbe Mal, pro Schritt.</figcaption>
+</figure>

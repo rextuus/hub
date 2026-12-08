@@ -1,0 +1,29 @@
+{# grep (anim: grep-scan): ein Suchbalken läuft Zeile für Zeile durch die Datei, Treffer bleiben markiert.
+   grep arbeitet zeilenweise – die ganze Zeile kommt heraus, nicht das gefundene Wort. #}
+{% set lines = [
+    {t: '10.0.0.4 - GET /start 200', hit: false},
+    {t: '10.0.0.9 - GET /favicon.ico 404', hit: true},
+    {t: '10.0.0.4 - POST /login 302', hit: false},
+    {t: '10.0.0.7 - GET /alt/seite 404', hit: true},
+    {t: '10.0.0.4 - GET /hub 200', hit: false},
+    {t: '10.0.0.2 - GET /robots.txt 404', hit: true},
+    {t: '10.0.0.4 - GET /stats 200', hit: false}
+] %}
+<figure class="sc-sci sc-sci--grep">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia__tree" aria-label="grep durchsucht access.log Zeile für Zeile und gibt die drei Zeilen mit 404 aus">
+            <span><em>$ grep " 404 " access.log</em></span>
+            {% for l in lines %}
+                <span class="sc-scan__line" style="--i: {{ loop.index0 }}">{% if l.hit %}<mark class="sc-scan__hit" style="--i: {{ loop.index0 }}">{{ l.t }}</mark>{% else %}<em>{{ l.t }}</em>{% endif %}</span>
+            {% endfor %}
+        </div>
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box"><b>Zeile für Zeile</b><em>grep liest von oben nach unten und fragt bei jeder Zeile: passt das Muster irgendwo hinein?</em></div>
+            <div class="sc-dia__box sc-dia__box--good"><b>3 von 7</b><em>Ausgabe ist die <strong>ganze</strong> Zeile, nicht das Wort. Mit <code>-o</code> nur den Treffer, mit <code>-c</code> nur die Anzahl</em></div>
+        </div>
+    </div>
+    <figcaption>Jede Zeile wird für sich entschieden – ein Treffer in Zeile 2 ändert nichts an Zeile 3. Das Muster
+        darf dabei <b>irgendwo</b> in der Zeile stehen, auch mitten in einem Wort: <code>grep 404</code> findet auch
+        <code>/404.html</code> und die Zeit <code>14:04:40</code>. Darum das Leerzeichen im Muster
+        <code>" 404 "</code> – es grenzt das Feld ein.</figcaption>
+</figure>

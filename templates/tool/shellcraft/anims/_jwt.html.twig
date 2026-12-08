@@ -1,0 +1,34 @@
+{# JWT (anim: jwt): drei Teile, mit Punkten getrennt. Base64 ist keine Verschlüsselung – jeder kann mitlesen,
+   aber niemand unbemerkt ändern. #}
+<figure class="sc-sci sc-sci--jwt">
+    <div class="sc-dia__tree" aria-label="Ein JWT besteht aus Header, Payload und Signatur, mit Punkten getrennt">
+        <span><mark>eyJhbGciOiJSUzI1NiJ9</mark><b>.</b><ins>eyJzdWIiOiI0MiIsImV4cCI6MTc2NX0</ins><b>.</b><em>Qm9iX3NpZ25lZF90aGlz…</em></span>
+    </div>
+    <div class="sc-dia">
+        <div class="sc-dia__box sc-dia__box--warn">
+            <b>1 · Header</b>
+            <em>Wie ist unterschrieben?</em>
+            <div class="sc-dia__mono"><span>{"alg": "RS256",</span><span> "kid": "k3"}</span></div>
+            <dl><dt>Achtung</dt><dd><code>alg</code> steht im Token – also vorgeben, nicht glauben</dd></dl>
+        </div>
+        <div class="sc-dia__box sc-dia__box--good">
+            <b>2 · Payload</b>
+            <em>Die Behauptungen (Claims)</em>
+            <div class="sc-dia__mono"><span>{"sub": "42",</span><span> "iss": "…",</span><span> "aud": "hub",</span><span> "exp": 1765…}</span></div>
+            <dl><dt>lesbar</dt><dd>für jeden – nur Base64, kein Schloss</dd></dl>
+        </div>
+        <div class="sc-dia__box sc-dia__box--cool">
+            <b>3 · Signatur</b>
+            <em>Über Teil 1 und 2 gerechnet</em>
+            <div class="sc-dia__mono"><span>sign(</span><span>  header + "." + payload,</span><span>  privater Schlüssel)</span></div>
+            <dl><dt>schützt</dt><dd>gegen Ändern, nicht gegen Lesen</dd></dl>
+        </div>
+    </div>
+    <p class="sc-dia__cap">Prüfen immer in dieser Reihenfolge: <b>Signatur</b> (mit dem öffentlichen Schlüssel aus
+        dem JWKS) → <b>iss</b> → <b>aud</b> → <b>exp</b> → erst dann den Claims glauben.</p>
+    <figcaption>Die Signatur rechnet über die <b>Zeichenkette</b> der ersten zwei Teile, Punkt eingeschlossen –
+        darum darf an einem Token nicht einmal die Groß- und Kleinschreibung verändert werden. Und sie steht in Teil
+        1: Welches Verfahren gilt, behauptet der Token über sich selbst. Deshalb gibt dein Code das erwartete
+        Verfahren <b>vor</b>, statt dem Header zu glauben – sonst genügt ein Token mit
+        <code>"alg": "none"</code>.</figcaption>
+</figure>

@@ -1,0 +1,23 @@
+{# Die Rangliste in Zeitlupe (anim: sort-uniq): dieselben Daten nach jedem Glied der Pipeline. Wichtig ist, dass
+   uniq nur direkt benachbarte Zeilen vergleicht – deshalb muss sort davor. #}
+{% set cols = [
+    {c: 'cut -d" " -f1 access.log', n: 'rohe Liste', good: false, rows: ['10.0.0.4', '10.0.0.9', '10.0.0.4', '10.0.0.2', '10.0.0.4', '10.0.0.9']},
+    {c: 'sort', n: 'Gleiches steht beieinander', good: false, rows: ['10.0.0.2', '10.0.0.4', '10.0.0.4', '10.0.0.4', '10.0.0.9', '10.0.0.9']},
+    {c: 'uniq -c', n: 'Nachbarn zusammengezählt', good: false, rows: ['   1 10.0.0.2', '   3 10.0.0.4', '   2 10.0.0.9']},
+    {c: 'sort -rn | head -2', n: 'die größten zuerst', good: true, rows: ['   3 10.0.0.4', '   2 10.0.0.9']}
+] %}
+<figure class="sc-sci sc-sci--sortuniq">
+    <div class="sc-dia sc-dia--seq sc-dia--seq4">
+        {% for col in cols %}
+            {% if not loop.first %}<span class="sc-dia__arrow">|</span>{% endif %}
+            <div class="sc-dia__box{{ col.good ? ' sc-dia__box--good' : '' }}" style="--i: {{ loop.index0 }}">
+                <b>{{ col.c }}</b>
+                <em>{{ col.n }}</em>
+                <div class="sc-dia__mono">{% for r in col.rows %}<span>{{ r }}</span>{% endfor %}</div>
+            </div>
+        {% endfor %}
+    </div>
+    <figcaption><code>uniq</code> vergleicht nur <b>direkt benachbarte</b> Zeilen – ohne <code>sort</code> davor
+        findet es fast nichts. Und <code>sort -rn</code> am Ende sortiert nach der <b>Zahl</b> (<code>-n</code>),
+        nicht nach dem Zeichen: sonst käme 9 vor 37.</figcaption>
+</figure>

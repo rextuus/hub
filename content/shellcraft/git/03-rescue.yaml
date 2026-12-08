@@ -156,6 +156,7 @@ steps:
       neuen Commit, der die Änderung rückwärts anwendet. Für alles, was schon gepusht und von anderen gezogen wurde,
       ist `revert` deshalb die richtige Antwort – auch wenn in der Geschichte dann sichtbar bleibt, dass da etwas
       schiefging.
+    anim: git-reset
 
   - type: match
     id: reset-modes

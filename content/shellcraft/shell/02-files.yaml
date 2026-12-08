@@ -101,6 +101,7 @@ steps:
       Die gefährlichste Zeile im Unix-Universum ist `rm -rf "$DIR/"` mit leerem `$DIR` – dann steht dort `rm -rf /`.
       Deshalb: Variablen immer in Anführungszeichen, und bei Platzhaltern vorher mit `ls` oder `echo` prüfen, was
       getroffen würde.
+    anim: inode
 
   - type: command
     id: mkdir-p

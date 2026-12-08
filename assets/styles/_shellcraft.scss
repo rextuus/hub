@@ -2594,3 +2594,336 @@ $sc-hig: #c9b27a;  // Higgs
 .sc-beaker__liquid { fill: color-mix(in srgb, var(--c) 35%, transparent); }
 .sc-beaker__bubble { fill: none; stroke: var(--c); }
 @keyframes sc-bubble { 0% { transform: none; opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-24px); opacity: 0; } }
+
+// ---------------------------------------------------------------- Lern-Diagramme (anim: …)
+// Baukasten für Terminal, Wissen und Mathe (templates/tool/shellcraft/anims/). Rahmen und Bildunterschrift kommen
+// von .sc-sci; .sc-dia ist die Reihe (oder mit --col die Spalte), .sc-dia__box eine beschriftete Kiste,
+// .sc-dia__arrow der Pfeil dazwischen. Ketten leuchten der Reihe nach: .sc-dia--seqN am Rahmen, --i an jeder Kiste.
+.sc-dia {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    &--col { flex-direction: column; flex-wrap: nowrap; }
+    &--center { align-items: center; }
+    &--tight { gap: 6px; }
+
+    &__box {
+        --k: #{$sc-line-2};
+        flex: 1 1 180px;   // Basis statt 0, damit die Reihe auf schmalen Schirmen umbricht
+        min-width: 0;
+        padding: 9px 11px;
+        border: 1px solid var(--k);
+        border-radius: 10px;
+        background: $sc-surface;
+        color: $sc-ink-2;
+        font-size: 0.8rem;
+        line-height: 1.45;
+
+        b { display: block; color: $sc-ink; font-family: $sc-mono; font-size: 0.8rem; font-weight: 700; }
+        em { display: block; color: $sc-muted; font-size: 0.72rem; font-style: normal; }
+        code { color: $sc-ink; }
+        dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 8px; margin: 6px 0 0; font-size: 0.72rem; }
+        dt { color: $sc-muted; font-family: $sc-mono; }
+        dd { margin: 0; color: $sc-ink-2; }
+        ul { margin: 5px 0 0; padding-left: 15px; font-size: 0.74rem; }
+        li { margin: 1px 0; }
+
+        &--good { --k: #{rgba($sc-green, 0.55)}; background: rgba($sc-green, 0.07); }
+        &--bad { --k: #{rgba($sc-red, 0.5)}; background: rgba($sc-red, 0.06); }
+        &--warn { --k: #{rgba($sc-amber, 0.5)}; background: rgba($sc-amber, 0.06); }
+        &--cool { --k: #{rgba($sc-blue, 0.45)}; background: rgba($sc-blue, 0.06); }
+        &--ghost { background: none; border-style: dashed; }
+        &--wide { flex-grow: 2; }
+    }
+
+    &__arrow {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 30px;
+        color: $sc-muted;
+        font-size: 0.66rem;
+        line-height: 1.3;
+        text-align: center;
+
+        &::after { content: '→'; color: #6f7076; font-size: 1.2rem; line-height: 1; }
+        &--down::after { content: '↓'; }
+        &--up::after { content: '↑'; }
+        &--both::after { content: '↔'; }
+        &--none::after { content: '×'; color: #{rgba($sc-red, 0.8)}; }
+    }
+
+    &__tag {
+        display: inline-block;
+        padding: 1px 6px;
+        border: 1px solid $sc-line-2;
+        border-radius: 999px;
+        color: $sc-muted;
+        font-family: $sc-mono;
+        font-size: 0.68rem;
+    }
+
+    // Gestapelte Schichten (Docker-Image, Adressräume): gemeinsame Kanten, oben die jüngste Schicht
+    &__stack { display: flex; flex: 1 1 200px; min-width: 0; flex-direction: column; gap: 3px; }
+
+    &__layer {
+        --k: #{$sc-line-2};
+        padding: 6px 10px;
+        border: 1px solid var(--k);
+        border-radius: 7px;
+        background: $sc-surface;
+        color: $sc-ink-2;
+        font-family: $sc-mono;
+        font-size: 0.72rem;
+
+        span { float: right; color: $sc-muted; font-family: $sc-sans; font-size: 0.68rem; }
+        &--rw { --k: #{rgba($sc-green, 0.5)}; background: rgba($sc-green, 0.07); color: $sc-ink; }
+        &--ro { color: $sc-muted; }
+    }
+
+    &__cap { width: 100%; margin: 0; color: $sc-muted; font-size: 0.72rem; text-align: center; }
+
+    // Verzeichnisbaum oder Dateiausschnitt als Textblock (white-space: pre, also mit Strichen ausgerichtet)
+    &__tree {
+        flex: 1 1 260px;
+        min-width: 0;
+        margin: 0;
+        padding: 10px 12px;
+        border: 1px solid $sc-line;
+        border-radius: 10px;
+        background: $sc-bg-deep;
+        color: $sc-ink-2;
+        font-family: $sc-mono;
+        font-size: 0.74rem;
+        line-height: 1.7;
+        overflow-x: auto;
+
+        > span { display: block; white-space: pre; }
+        i { color: #4a4b50; font-style: normal; }
+        b { color: $sc-ink; font-weight: 700; }
+        em { color: $sc-muted; font-style: normal; }
+        mark { padding: 0 3px; border-radius: 4px; background: rgba($sc-amber, 0.2); color: $sc-ink; }
+        ins { padding: 0 3px; border-radius: 4px; background: rgba($sc-green, 0.18); color: $sc-ink; text-decoration: none; }
+        del { color: $sc-muted; text-decoration-color: rgba($sc-red, 0.8); }
+    }
+
+    // Eine Zeile Ausgabe, Spalte für Spalte beschriftet
+    &__cols {
+        display: flex;
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+
+        > div { display: flex; flex-direction: column; gap: 3px; }
+        b { color: $sc-ink; font-family: $sc-mono; font-size: 0.8rem; white-space: pre; }
+        em { max-width: 13ch; color: $sc-muted; font-size: 0.68rem; font-style: normal; line-height: 1.35; }
+        i { height: 7px; border-left: 1px solid $sc-line-2; }
+    }
+
+    // Kleine Matrix: Kopfzeile aus <span>, Zellen aus <div> (Spalten über grid-template-columns am Element)
+    &__matrix {
+        display: grid;
+        flex: 1 1 100%;
+        gap: 4px;
+        font-size: 0.74rem;
+
+        > span, > div { min-width: 0; overflow-wrap: anywhere; }
+        > span { align-self: end; padding: 2px 8px; color: $sc-muted; font-size: 0.7rem; line-height: 1.3; }
+        > span b { color: $sc-ink; font-family: $sc-mono; font-size: 0.74rem; }
+        > div {
+            padding: 7px 9px;
+            border: 1px solid $sc-line-2;
+            border-radius: 8px;
+            background: $sc-surface;
+            color: $sc-ink-2;
+            line-height: 1.35;
+        }
+        > div b { color: $sc-ink; font-family: $sc-mono; font-size: 0.74rem; }
+        .is-reset { border-color: rgba($sc-red, 0.45); background: rgba($sc-red, 0.07); color: $sc-ink; }
+        .is-keep { border-color: rgba($sc-green, 0.4); background: rgba($sc-green, 0.06); }
+        @media (max-width: 720px) { font-size: 0.68rem; > div { padding: 5px 6px; } }
+    }
+
+    // Kleine Datenliste in einer Kiste (vor/nach einem Befehl)
+    &__mono {
+        margin: 6px 0 0;
+        color: $sc-ink-2;
+        font-family: $sc-mono;
+        font-size: 0.72rem;
+        line-height: 1.65;
+
+        span { display: block; white-space: pre; }
+        b { color: $sc-ink; font-weight: 700; }
+        em { color: $sc-muted; font-style: normal; }
+    }
+}
+
+.sc-dia .sc-dia { flex: 1 1 260px; min-width: 0; }
+// In der Spalte behält jedes Kind seine eigene Höhe (sonst teilen sich alle die Höhe gleichmäßig auf).
+// Steht bewusst hier unten: muss die flex-Angaben von __cols, __tree und verschachtelten .sc-dia überschreiben.
+.sc-dia.sc-dia--col > * { flex: 0 0 auto; }
+
+// Commit-Graph (anim: git-graph): Kreise sind Commits, die hellen gehören zum Branch
+.sc-cg {
+    &__edge { fill: none; stroke: $sc-line-2; stroke-width: 2; }
+    &__c { fill: $sc-surface-2; stroke: $sc-muted; stroke-width: 2; }
+    &__c--b { fill: rgba($sc-blue, 0.2); stroke: $sc-blue; }
+    &__c--m { fill: rgba($sc-green, 0.2); stroke: $sc-green; }
+}
+.sc-cg-ff { animation: sc-cg-ff 3s $sc-ease infinite; }
+@keyframes sc-cg-ff { 0%, 20% { transform: none; } 55%, 85% { transform: translateX(100px); } 100% { transform: none; } }
+
+// grep: ein Suchbalken läuft über die Zeilen, Treffer bleiben markiert
+.sc-scan__line { animation: sc-scan-pass 5s linear infinite; animation-delay: calc(var(--i) * 0.3s); }
+@keyframes sc-scan-pass { 0%, 2% { background: none; } 4% { background: rgba($sc-ink, 0.12); } 9%, 100% { background: none; } }
+.sc-scan__hit { opacity: 0; animation: sc-scan-hit 5s linear infinite; animation-delay: calc(var(--i) * 0.3s); }
+@keyframes sc-scan-hit { 0%, 3% { opacity: 0; } 6%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+// Kettenlicht: jede Kiste leuchtet 1/N der Runde, N aus der Klasse
+.sc-dia--seq .sc-dia__box, .sc-dia--seq .sc-dia__layer {
+    animation-delay: calc(var(--i) * var(--t));
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+.sc-dia--seq3 { --t: 1.2s; .sc-dia__box, .sc-dia__layer { animation-name: sc-dia-lit3; animation-duration: 3.6s; } }
+.sc-dia--seq4 { --t: 1.1s; .sc-dia__box, .sc-dia__layer { animation-name: sc-dia-lit4; animation-duration: 4.4s; } }
+.sc-dia--seq5 { --t: 1s; .sc-dia__box, .sc-dia__layer { animation-name: sc-dia-lit5; animation-duration: 5s; } }
+@keyframes sc-dia-lit3 {
+    0%, 28% { border-color: $sc-ink-2; box-shadow: inset 0 0 0 99em rgba($sc-ink, 0.06); }
+    33%, 100% { border-color: var(--k); box-shadow: inset 0 0 0 99em transparent; }
+}
+@keyframes sc-dia-lit4 {
+    0%, 21% { border-color: $sc-ink-2; box-shadow: inset 0 0 0 99em rgba($sc-ink, 0.06); }
+    25%, 100% { border-color: var(--k); box-shadow: inset 0 0 0 99em transparent; }
+}
+@keyframes sc-dia-lit5 {
+    0%, 17% { border-color: $sc-ink-2; box-shadow: inset 0 0 0 99em rgba($sc-ink, 0.06); }
+    20%, 100% { border-color: var(--k); box-shadow: inset 0 0 0 99em transparent; }
+}
+
+// Einzelne Bewegungen
+.sc-dia-fade { animation: sc-dia-fade 6s infinite; }
+@keyframes sc-dia-fade { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0.12; } 100% { opacity: 1; } }
+.sc-dia-blink { animation: sc-dia-blink 1.6s steps(1) infinite; }
+@keyframes sc-dia-blink { 50% { opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-dia *, .sc-dia-fade, .sc-dia-blink, .sc-scan__line, .sc-scan__hit { animation: none !important; }
+    .sc-scan__hit { opacity: 1; }
+}
+
+// ---------------------------------------------------------------- Mathe-Diagramme (anim: …)
+// Selbst gezeichnete SVG-Bilder zu den Erklärschritten: Sekante/Tangente, Streifen, Pfeile, Baum.
+.sc-fn {
+    &__grid { fill: none; stroke: rgba(255, 255, 255, 0.05); }
+    &__ax { fill: none; stroke: #5a5b61; stroke-width: 1.2; }
+    &__curve { fill: none; stroke: $sc-green; stroke-width: 2.4; stroke-linejoin: round; }
+    &__sec { fill: none; stroke: $sc-amber; stroke-width: 2; }
+    &__tan { fill: none; stroke: #c9c9ce; stroke-width: 2; stroke-dasharray: 7 6; }
+    &__rect { fill: rgba($sc-blue, 0.2); stroke: rgba($sc-blue, 0.55); }
+    &__rect--up { fill: none; stroke: rgba($sc-amber, 0.7); stroke-dasharray: 3 3; }
+    &__pt { fill: $sc-ink; stroke: $sc-bg-deep; stroke-width: 2; }
+    &__pt--q { fill: $sc-amber; }
+    &__vec { fill: none; stroke: $sc-green; stroke-width: 2.6; }
+    &__vec--b { stroke: $sc-amber; }
+    &__vec--s { stroke: $sc-blue; }
+    &__vec--ghost { stroke: #5a5b61; stroke-width: 2; stroke-dasharray: 5 4; }
+    &__edge { fill: none; stroke: $sc-line-2; stroke-width: 1.6; }
+    &__tip { fill: none; stroke: #c9c9ce; stroke-width: 1.4; }
+    &__box { fill: rgba($sc-blue, 0.12); stroke: rgba($sc-blue, 0.5); }
+    &__box--b { fill: rgba($sc-amber, 0.14); stroke: rgba($sc-amber, 0.6); }
+    &__box--m { fill: rgba(255, 255, 255, 0.05); stroke: #5a5b61; }
+    &__head { fill: $sc-green; }
+    &__head--b { fill: $sc-amber; }
+    &__head--s { fill: $sc-blue; }
+    &__head--g { fill: #5a5b61; }
+}
+
+// Baumdiagramm: rote und blaue Kugeln
+.sc-ptree__r { fill: rgba(#d48a84, 0.3); stroke: #d48a84; }
+.sc-ptree__b { fill: rgba($sc-blue, 0.25); stroke: $sc-blue; }
+
+// Drei Zustände, die sich abwechseln (Streifen immer schmaler, Sekante immer kürzer)
+.sc-ph3 { animation: sc-ph3a 7.5s infinite; }
+.sc-ph3--b { animation-name: sc-ph3b; }
+.sc-ph3--c { animation-name: sc-ph3c; }
+@keyframes sc-ph3a { 0%, 28% { opacity: 1; } 32%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes sc-ph3b { 0%, 28% { opacity: 0; } 32%, 61% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes sc-ph3c { 0%, 61% { opacity: 0; } 65%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+// Zehnerleiter: gleicher Abstand, gleicher Faktor
+.sc-log {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 3px;
+    align-items: end;
+
+    &__cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    &__bar {
+        width: 100%;
+        height: calc(var(--h) * 11px);
+        border-radius: 3px 3px 0 0;
+        background: linear-gradient(180deg, rgba($sc-green, 0.55), rgba($sc-green, 0.12));
+        animation: sc-log-grow 0.5s $sc-ease both;
+        animation-delay: calc(var(--i) * 70ms);
+        transform-origin: bottom;
+    }
+    b { color: $sc-ink; font-family: $sc-mono; font-size: 0.7rem; }
+    em { color: $sc-muted; font-size: 0.6rem; font-style: normal; font-variant-numeric: tabular-nums; }
+    @media (max-width: 560px) { em { display: none; } }
+}
+@keyframes sc-log-grow { from { transform: scaleY(0); opacity: 0; } }
+
+// Anteile als Balken (Grundrate)
+.sc-share {
+    display: flex;
+    width: 100%;
+    height: 22px;
+    overflow: hidden;
+    border: 1px solid $sc-line-2;
+    border-radius: 6px;
+
+    span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2px;
+        overflow: hidden;
+        color: $sc-bg;
+        font-family: $sc-sans;
+        font-size: 0.66rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    &__ill { background: #d48a84; }
+    &__false { background: $sc-amber; }
+    &__well { background: #3a3c42; color: $sc-ink-2; }
+    @media (max-width: 560px) { span { font-size: 0.6rem; } }
+}
+
+// Hundert Kacheln, ein paar davon markiert
+.sc-tiles {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 3px;
+
+    i {
+        aspect-ratio: 1;
+        border-radius: 2px;
+        background: #2a2b30;
+        animation: sc-sm-in 0.3s $sc-ease both;
+        animation-delay: calc(var(--i) * 12ms);
+    }
+    .is-ill { background: #d48a84; }
+    .is-false { background: $sc-amber; }
+    @media (max-width: 560px) { grid-template-columns: repeat(10, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-ph3, .sc-log__bar, .sc-tiles i { animation: none !important; }
+    .sc-ph3--b, .sc-ph3--c { opacity: 0; }
+}

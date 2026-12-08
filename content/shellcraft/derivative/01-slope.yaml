@@ -86,6 +86,7 @@ steps:
       Die Ableitung an einer Stelle **ist** also die Tangentensteigung dort. Deshalb kannst du jede Frage nach
       $f'(1)$ auch so lesen: „Wie steil ist die Kurve an dieser Stelle?“ Und umgekehrt: Ist die Tangente
       $t(x) = 3x - 1$, dann ist $f'$ an dieser Stelle 3 – mehr ist dazu nicht zu rechnen.
+    anim: secant-tangent
 
   - type: number
     id: secant

@@ -1,0 +1,44 @@
+{# Streifen (anim: riemann): Unter- und Obersumme zu f(x) = x² zwischen 0 und 3. Mit jeder Verdopplung der
+   Streifenzahl halbiert sich der Abstand zwischen beiden – der Grenzwert ist die Fläche 9. #}
+{% set phases = [
+    {n: 3, c: '', lo: '5', hi: '14'},
+    {n: 6, c: ' sc-ph3--b', lo: '6,88', hi: '11,38'},
+    {n: 12, c: ' sc-ph3--c', lo: '7,91', hi: '10,16'}
+] %}
+{% set pts = [] %}
+{% for i in 0..30 %}
+    {% set x = i / 10 %}
+    {% set pts = pts|merge([(40 + x * 113)|round(1) ~ ',' ~ (195 - x * x * 17)|round(1)]) %}
+{% endfor %}
+<figure class="sc-sci sc-sci--riemann">
+    <svg viewBox="0 0 400 215" role="img" aria-label="Die Fläche unter der Parabel zwischen 0 und 3 wird mit 3, dann 6, dann 12 Rechtecken angenähert. Unter- und Obersumme rücken zusammen.">
+        <path d="M40 205 V20 M34 195 H390" class="sc-fn__ax"/>
+        {% for x in [1, 2, 3] %}<text x="{{ 40 + x * 113 }}" y="212" class="sc-sci__tiny">{{ x }}</text>{% endfor %}
+        {% for p in phases %}
+            {% set h = 3 / p.n %}
+            <g class="sc-ph3{{ p.c }}">
+                {% for k in 0..(p.n - 1) %}
+                    {% set xl = k * h %}
+                    {% set yh = (xl + h) * (xl + h) %}
+                    <rect x="{{ (40 + xl * 113)|round(1) }}" y="{{ (195 - yh * 17)|round(1) }}" width="{{ (h * 113)|round(1) }}" height="{{ (yh * 17)|round(1) }}" class="sc-fn__rect sc-fn__rect--up"/>
+                {% endfor %}
+                {% for k in 0..(p.n - 1) %}
+                    {% set xl = k * h %}
+                    {% set yl = xl * xl %}
+                    {% if yl > 0 %}
+                        <rect x="{{ (40 + xl * 113)|round(1) }}" y="{{ (195 - yl * 17)|round(1) }}" width="{{ (h * 113)|round(1) }}" height="{{ (yl * 17)|round(1) }}" class="sc-fn__rect"/>
+                    {% endif %}
+                {% endfor %}
+                <text x="120" y="30" class="sc-sci__tiny">{{ p.n }} Streifen · Untersumme {{ p.lo }} · Obersumme {{ p.hi }}</text>
+            </g>
+        {% endfor %}
+        <polyline points="{{ pts|join(' ') }}" class="sc-fn__curve"/>
+        <text x="330" y="60" class="sc-sci__tiny">f(x) = x²</text>
+    </svg>
+    <p class="sc-dia__cap">Von unten 5 → 6,88 → 7,91, von oben 14 → 11,38 → 10,16. Die Zange schließt sich um den
+        einen Wert, der dazwischen übrig bleibt: <b>9</b>.</p>
+    <figcaption>Pro Verdopplung der Streifenzahl <b>halbiert</b> sich der Abstand zwischen Unter- und Obersumme –
+        das ist im Bild der schmale Rand, der oben über die Kurve hinausragt. Deshalb gibt es genau einen Wert, der
+        von beiden Seiten eingeklemmt wird, und deshalb schreibt man ihn als Grenzwert. Und man sieht, warum das nur
+        bei einer Kurve ohne Sprünge funktioniert.</figcaption>
+</figure>

@@ -97,6 +97,7 @@ steps:
 
       `cd -` ist der Pendel-Befehl: Du springst zwischen zwei Orten hin und her, ohne zu tippen. Die Shell merkt sich
       den vorherigen Ordner dafür in `$OLDPWD`.
+    anim: path-tree
 
   - type: choice
     id: pwd
@@ -135,6 +136,7 @@ steps:
       ```
 
       Der erste Eintrag `.` ist der Ordner selbst – deshalb taucht er mit `-a` mit auf.
+    anim: ls-long
 
   - type: command
     id: ls-all

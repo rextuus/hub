@@ -1,0 +1,29 @@
+{# Der Linux-Baum (anim: fs-tree): ein Haus mit Zimmern statt Laufwerksbuchstaben. Links der Baum, rechts die Frage,
+   die jedes Zimmer beantwortet. #}
+<figure class="sc-sci sc-sci--fstree">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia__tree" aria-label="Der Verzeichnisbaum unter der Wurzel mit den wichtigsten Ordnern">
+            <span><b>/</b> <em>die Wurzel – es gibt nur diesen einen Baum</em></span>
+            <span><i>├──</i> <b>etc/</b>   <em>Einstellungen, reiner Text</em></span>
+            <span><i>├──</i> <b>home/</b>  <em>deine Sachen</em></span>
+            <span><i>│   └──</i> <b>wolfgang/</b> <em>= ~</em></span>
+            <span><i>├──</i> <b>var/</b>   <em>was wächst: Logs, Datenbanken</em></span>
+            <span><i>│   ├──</i> <b>log/</b>  <em>Protokolle</em></span>
+            <span><i>│   └──</i> <b>lib/</b>  <em>Daten von Diensten</em></span>
+            <span><i>├──</i> <b>usr/</b>   <em>Programme, die mitgeliefert wurden</em></span>
+            <span><i>├──</i> <b>opt/</b>   <em>selbst Dazugestelltes</em></span>
+            <span><i>├──</i> <b>tmp/</b>   <em>weg beim Neustart</em></span>
+            <span><i>├──</i> <b>dev/</b>   <em>Geräte als Dateien</em></span>
+            <span><i>└──</i> <b>proc/</b>  <em>der Kernel zum Nachlesen</em></span>
+        </div>
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box sc-dia__box--good"><b>Ich will etwas einstellen</b><em><code>/etc</code> – und zwar immer als Textdatei, die du mit <code>cat</code> lesen kannst</em></div>
+            <div class="sc-dia__box sc-dia__box--warn"><b>Die Platte ist voll</b><em><code>/var</code> – Logs und Datenbanken wachsen, sonst fast nichts</em></div>
+            <div class="sc-dia__box sc-dia__box--cool"><b>Was tut der Rechner gerade?</b><em><code>/proc</code> – keine echten Dateien, sondern der Kernel, der Auskunft gibt</em></div>
+        </div>
+    </div>
+    <figcaption>Am Pfad einer Datei kannst du also ablesen, <b>was</b> sie ist: Was in <code>/etc</code> liegt,
+        gehört ins Backup und ins Git. Was in <code>/var</code> liegt, wächst und muss überwacht werden. Und was in
+        <code>/proc</code> liegt, ist gar keine Datei, sondern eine Frage an den Kernel – deshalb zeigt
+        <code>ls -l</code> dort überall 0 Bytes.</figcaption>
+</figure>

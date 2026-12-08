@@ -1,0 +1,34 @@
+{# Die drei Orte (anim: git-areas): Arbeitsverzeichnis → Vormerkliste → Repository, mit den Befehlen auf den Pfeilen
+   und darunter, was git diff jeweils vergleicht. #}
+<figure class="sc-sci sc-sci--gitareas">
+    <div class="sc-dia sc-dia--seq sc-dia--seq3 sc-dia--center">
+        <div class="sc-dia__box" style="--i: 0">
+            <b>Arbeitsverzeichnis</b>
+            <em>die Dateien, wie sie auf der Platte liegen. Hier tippst du</em>
+            <div class="sc-dia__mono"><span><em>modified:</em> src/Kernel.php</span></div>
+        </div>
+        <span class="sc-dia__arrow">git add</span>
+        <div class="sc-dia__box sc-dia__box--warn" style="--i: 1">
+            <b>Vormerkliste</b>
+            <em>was in den <strong>nächsten</strong> Commit soll – technisch die Datei <code>.git/index</code></em>
+            <div class="sc-dia__mono"><span><em>staged:</em> src/Kernel.php</span></div>
+        </div>
+        <span class="sc-dia__arrow">git commit</span>
+        <div class="sc-dia__box sc-dia__box--good" style="--i: 2">
+            <b>Repository</b>
+            <em>die festgehaltene Geschichte, unveränderlich</em>
+            <div class="sc-dia__mono"><span>8d75987 Kernel aufgeräumt</span></div>
+        </div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box sc-dia__box--ghost"><b>git diff</b><em>vergleicht Platte ↔ Vormerkliste: „was fehlt noch in der Liste?“</em></div>
+        <div class="sc-dia__box sc-dia__box--ghost"><b>git diff --staged</b><em>vergleicht Vormerkliste ↔ Repository: „was landet im Commit?“</em></div>
+        <div class="sc-dia__box sc-dia__box--ghost"><b>git restore --staged</b><em>einen Schritt zurück – harmlos, die Änderung bleibt</em></div>
+        <div class="sc-dia__box sc-dia__box--bad"><b>git restore</b><em>zwei Schritte zurück – die Änderung ist weg</em></div>
+    </div>
+    <figcaption>Im Bild stehen die beiden Fragen, die Anfänger am häufigsten stellen, direkt nebeneinander: Warum
+        zeigt <code>git diff</code> nach einem <code>add</code> nichts mehr (es vergleicht nach <b>links</b>), und
+        was ist überhaupt „staged“ (die mittlere Kiste – eine echte Datei, <code>.git/index</code>). Mit
+        <code>git add -p</code> wandert übrigens nicht einmal eine ganze Datei, sondern einzelne Abschnitte nach
+        rechts.</figcaption>
+</figure>

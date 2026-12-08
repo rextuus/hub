@@ -1,0 +1,33 @@
+{# Verpacken (anim: wg-tunnel): was wirklich über die Leitung geht. Innen das Paket, das deine Programme sehen,
+   außen ein ganz normales UDP-Paket zwischen zwei öffentlichen Adressen. #}
+<figure class="sc-sci sc-sci--wg">
+    <div class="sc-dia sc-dia--col">
+        <div class="sc-dia__box sc-dia__box--cool">
+            <b>außen: ein gewöhnliches UDP-Paket</b>
+            <em>Das sieht jeder Router auf dem Weg – und mehr nicht.</em>
+            <div class="sc-dia__cols">
+                <div><b>203.0.113.7</b><i></i><em>öffentliche Adresse des VPS</em></div>
+                <div><b>→ 84.…:51820</b><i></i><em>Anschluss zu Hause, UDP-Port</em></div>
+                <div><b>verschlüsselte Nutzlast</b><i></i><em>nicht lesbar, nicht veränderbar</em></div>
+            </div>
+            <div class="sc-dia__box sc-dia__box--good">
+                <b>innen: das Paket, das deine Programme sehen</b>
+                <em>Erst hier drin stehen die Tunneladressen – und das wird beim Empfänger wieder ausgepackt.</em>
+                <div class="sc-dia__cols">
+                    <div><b>10.8.0.1</b><i></i><em>wg0 des VPS</em></div>
+                    <div><b>→ 10.8.0.2:8197</b><i></i><em>wg0 von abyss</em></div>
+                    <div><b>GET /hub</b><i></i><em>die eigentliche Anfrage</em></div>
+                </div>
+            </div>
+        </div>
+        <div class="sc-dia">
+            <div class="sc-dia__box"><b>wg0</b><em>eine neue Netzwerkschnittstelle mit eigener Adresse. Für jedes Programm sieht sie aus wie eine Netzwerkkarte</em></div>
+            <div class="sc-dia__box"><b>PrivateKey</b><em>bleibt auf dem Gerät. Der öffentliche Schlüssel des anderen steht in der Konfiguration – das ist die ganze „Anmeldung“</em></div>
+            <div class="sc-dia__box"><b>51820/udp</b><em>ein Port, kein Verbindungsaufbau. Wer nicht passend signiert, bekommt gar keine Antwort</em></div>
+        </div>
+    </div>
+    <figcaption>Dieses Verpacken ist der ganze Trick eines VPN: Nach außen hin reden zwei öffentliche Adressen per
+        UDP miteinander, innen liegt ein vollständiges Paket mit den Tunneladressen. Daran hängt auch eine
+        praktische Folge – weil außen ein paar Bytes Verpackung dazukommen, muss innen ein kleines Paket passen;
+        darum steht in manchen Konfigurationen eine kleinere <code>MTU</code>.</figcaption>
+</figure>

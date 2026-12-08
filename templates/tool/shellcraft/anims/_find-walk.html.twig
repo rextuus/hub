@@ -1,0 +1,24 @@
+{# find (anim: find-walk): der Befehl liest sich als Satz – Ort, Bedingung, Aktion. Links der Baum, den find abläuft,
+   rechts die drei Satzteile, die der Reihe nach aufleuchten. #}
+<figure class="sc-sci sc-sci--find">
+    <div class="sc-dia sc-dia--seq sc-dia--seq3">
+        <div class="sc-dia__box" style="--i: 0"><b>find /var/log</b><em>Wo? Von hier an alles – auch jeden Unterordner</em></div>
+        <span class="sc-dia__arrow">dann</span>
+        <div class="sc-dia__box sc-dia__box--warn" style="--i: 1"><b>-name "*.log" -mtime +7</b><em>Welche? Bedingungen gelten alle gleichzeitig (UND)</em></div>
+        <span class="sc-dia__arrow">dann</span>
+        <div class="sc-dia__box sc-dia__box--good" style="--i: 2"><b>-delete</b><em>Was tun? Ohne Aktion druckt find die Treffer nur</em></div>
+    </div>
+    <div class="sc-dia__tree" aria-label="find läuft den Baum unter /var/log ab und markiert die passenden Dateien">
+        <span><b>/var/log/</b></span>
+        <span><i>├──</i> <mark>syslog.1.log</mark> <em>14 Tage alt → passt</em></span>
+        <span><i>├──</i> <em>syslog.log</em> <em>von heute → zu jung</em></span>
+        <span><i>├──</i> <b>caddy/</b></span>
+        <span><i>│   ├──</i> <mark>access-11.log</mark> <em>31 Tage alt → passt</em></span>
+        <span><i>│   └──</i> <em>access.log</em> <em>von heute → zu jung</em></span>
+        <span><i>└──</i> <em>journal/</em> <em>keine .log-Datei → passt nicht</em></span>
+    </div>
+    <figcaption>Der Baum zeigt, warum <code>find</code> kein <code>-r</code> braucht: Es läuft <b>von sich aus</b>
+        in jeden Unterordner. Der Ort ist damit die halbe Antwort – <code>find /var/log</code> und
+        <code>find /</code> unterscheiden sich um Minuten und um ein paar tausend Zeilen „Permission
+        denied“.</figcaption>
+</figure>

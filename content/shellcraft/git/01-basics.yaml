@@ -73,6 +73,7 @@ steps:
       Der Zwischenschritt mit der Vormerkliste sieht unnötig aus, ist aber der Grund, warum Git-Commits so sauber
       sind: Du hast fünf Dateien angefasst, aber nur drei gehören zu *dieser* einen Sache – dann committest du nur die
       drei.
+    anim: git-areas
 
   - type: explain
     title: Vier Befehle, ein Arbeitstag

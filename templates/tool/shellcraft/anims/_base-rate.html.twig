@@ -1,0 +1,36 @@
+{# Grundraten-Täuschung (anim: base-rate): 1 von 1000 ist krank, der Test ist bei 1 % der Gesunden falsch positiv.
+   Der rote Splitter oben wird unten zu 9 % – mehr nicht. #}
+<figure class="sc-sci sc-sci--baserate">
+    <div class="sc-dia sc-dia--col">
+        <div>
+            <p class="sc-dia__cap">100 000 Menschen</p>
+            <div class="sc-share" role="img" aria-label="Von 100 000 Menschen sind 100 krank, 999 Gesunde werden falsch positiv getestet, der Rest ist gesund und negativ">
+                <span class="sc-share__ill" style="width: 0.1%"></span>
+                <span class="sc-share__false" style="width: 1%"></span>
+                <span class="sc-share__well" style="width: 98.9%">99 900 gesund – davon 1 % falsch positiv</span>
+            </div>
+        </div>
+        <div>
+            <p class="sc-dia__cap">… von denen 1 099 ein <b>positives</b> Ergebnis bekommen</p>
+            <div class="sc-share" role="img" aria-label="Von 1099 positiven Ergebnissen sind 100 wirklich krank und 999 Fehlalarme">
+                <span class="sc-share__ill" style="width: 9.1%">100 krank</span>
+                <span class="sc-share__false" style="width: 90.9%">999 Fehlalarme</span>
+            </div>
+        </div>
+        <div>
+            <p class="sc-dia__cap">Von 100 positiven Tests sind also <b>9</b> wirklich krank</p>
+            <div class="sc-tiles" role="img" aria-label="Hundert Kacheln für hundert positive Tests, neun davon markiert">
+                {% for i in 1..100 %}<i class="{{ i <= 9 ? 'is-ill' : 'is-false' }}" style="--i: {{ i }}"></i>{% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="sc-dia">
+        <div class="sc-dia__box"><b>100 Kranke</b><em>1 von 1000 – der Test erkennt alle, also 100 richtig positive</em></div>
+        <div class="sc-dia__box sc-dia__box--warn"><b>999 Fehlalarme</b><em>1 % von 99 900 Gesunden. Wenig Prozent, aber von einer riesigen Gruppe</em></div>
+        <div class="sc-dia__box sc-dia__box--good"><b>100 / 1 099 ≈ 9 %</b><em>so wahrscheinlich ist die Krankheit nach einem positiven Test</em></div>
+    </div>
+    <figcaption>Der rote Splitter im oberen Balken ist die ganze Erklärung: Er ist so schmal, dass selbst 1 %
+        Fehlalarm aus dem grauen Rest ihn um das Zehnfache übertrifft. Im Bild wird auch sichtbar, was ein zweiter,
+        unabhängiger Test bringt – er beginnt nicht wieder bei 1 von 1000, sondern bei den 9 % des unteren
+        Balkens. Deshalb wird nachgetestet.</figcaption>
+</figure>

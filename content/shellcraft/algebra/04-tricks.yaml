@@ -144,6 +144,7 @@ steps:
       Und die erste macht Quadrate krummer Zahlen bequem:
 
       $$41^2 = (40+1)^2 = 1600 + 2 \cdot 40 + 1 = 1681$$
+    anim: binom-square
 
   - type: match
     id: binomial-back

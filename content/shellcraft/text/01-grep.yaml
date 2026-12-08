@@ -69,6 +69,7 @@ steps:
       Der merkwürdige Name kommt aus dem alten Editor `ed`, wo der Befehl `g/re/p` hieß: *global, regular expression,
       print*. Übersetzt: „Geh alles durch, such dieses Muster, gib es aus.“ Daraus wurde ein eigenes Programm – und das
       meistbenutzte Werkzeug der Unix-Welt.
+    anim: grep-scan
 
   - type: explain
     title: Die Schalter für jeden Tag

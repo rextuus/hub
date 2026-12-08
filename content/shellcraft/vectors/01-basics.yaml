@@ -84,6 +84,7 @@ steps:
       2 nach oben“ endet am selben Punkt wie „2 nach oben, 3 nach rechts“. Deshalb beschreibt man mit Vektoren
       Kräfte, Geschwindigkeiten und Wege, die sich überlagern: Strömung plus eigene Fahrtrichtung ergibt die
       tatsächliche Bahn, und zwei an einem Punkt ziehende Kräfte ergeben eine resultierende.
+    anim: vector-add
 
   - type: number
     id: length-2d
@@ -150,6 +151,7 @@ steps:
 
       In der Physik steckt dasselbe Produkt hinter der Arbeit: Nur der Anteil der Kraft **in** Bewegungsrichtung
       zählt. Schiebt man senkrecht zur Bewegung, ist die Arbeit null.
+    anim: dot-product
 
   - type: number
     id: dot

@@ -75,6 +75,7 @@ steps:
 
       `docker volume ls` zeigt alle Volumes auf dem Host. Und `docker compose down` lässt benannte Volumes stehen –
       erst `down -v` löscht sie mit.
+    anim: docker-volume
 
   - type: explain
     title: Container finden sich über ihren Namen
@@ -100,6 +101,7 @@ steps:
 
       - `"8081:80"` – von überall erreichbar, oft auch an der Firewall vorbei
       - `"127.0.0.1:8081:80"` – nur vom Server selbst
+    anim: docker-net
 
   - type: choice
     id: why-volume

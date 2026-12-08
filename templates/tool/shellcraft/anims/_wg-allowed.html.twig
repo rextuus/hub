@@ -1,0 +1,33 @@
+{# AllowedIPs (anim: wg-allowed): ein Eintrag, zwei Wirkungen – Route nach draußen, Filter nach drinnen. #}
+<figure class="sc-sci sc-sci--wgallowed">
+    <div class="sc-dia">
+        <div class="sc-dia__box sc-dia__box--good">
+            <b>hinaus: eine Route</b>
+            <em>„Pakete an diese Adressen gehen durch diesen Tunnel.“ WireGuard setzt den Eintrag beim Start als Route ins System.</em>
+            <dl><dt>10.8.0.2/32</dt><dd>nur dieser eine Partner</dd><dt>10.8.0.0/24</dt><dd>das ganze Tunnelnetz</dd><dt>0.0.0.0/0</dt><dd>alles – auch der Weg ins Internet</dd></dl>
+        </div>
+        <div class="sc-dia__box sc-dia__box--warn">
+            <b>herein: ein Türsteher</b>
+            <em>„Von diesem Partner nehme ich nur Pakete an, deren Absender hier steht.“ Alles andere wird verworfen, ohne Antwort.</em>
+            <dl><dt>Folge</dt><dd>ein Partner kann sich nicht als ein anderer ausgeben</dd><dt>Fehlerbild</dt><dd>Handshake klappt, aber kein Ping – fast immer zu enge AllowedIPs</dd></dl>
+        </div>
+    </div>
+    <div class="sc-dia__matrix" style="grid-template-columns: 1fr 1fr 1fr">
+        <span><b>Ziel</b></span>
+        <span><b>passt zu AllowedIPs?</b></span>
+        <span><b>Weg</b></span>
+        <div><code>10.8.0.2</code></div>
+        <div class="is-keep">ja</div>
+        <div>durch den Tunnel</div>
+        <div><code>192.168.1.50</code></div>
+        <div class="is-reset">nein</div>
+        <div>normal über den Router</div>
+        <div><code>1.1.1.1</code></div>
+        <div class="is-reset">nein – außer bei <code>0.0.0.0/0</code></div>
+        <div>normal ins Internet</div>
+    </div>
+    <figcaption>Derselbe Eintrag wirkt also in beide Richtungen, und das erklärt zwei typische Rätsel: Ein zu
+        <b>enger</b> Eintrag heißt „kommt nicht an“ (keine Route), ein zu <b>weiter</b> heißt „plötzlich läuft der
+        ganze Verkehr durch den Tunnel“. Und zwei Partner dürfen sich dieselbe Adresse nie teilen – sonst weiß
+        WireGuard nicht, wem es antworten soll.</figcaption>
+</figure>

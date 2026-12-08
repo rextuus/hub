@@ -1,0 +1,30 @@
+{# Container-Netz (anim: docker-net): im eigenen Netz sprechen Container über ihren Namen; von außen kommt man nur
+   durch einen veröffentlichten Port – und der geht an der Firewall vorbei. #}
+<figure class="sc-sci sc-sci--dnet">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia__box sc-dia__box--ghost">
+            <b>Internet</b>
+            <em>sieht nur, was veröffentlicht ist</em>
+        </div>
+        <span class="sc-dia__arrow">8197 → 80</span>
+        <div class="sc-dia__box sc-dia__box--cool sc-dia__box--wide">
+            <b>Netz hub_default</b>
+            <em>Docker gibt jedem Container einen DNS-Namen: den Servicenamen aus der <code>compose.yaml</code>.</em>
+            <div class="sc-dia sc-dia--tight sc-dia--center">
+                <div class="sc-dia__box"><b>web</b><em>:80 veröffentlicht</em></div>
+                <span class="sc-dia__arrow">php:9000</span>
+                <div class="sc-dia__box"><b>php</b><em>kein Port nach außen</em></div>
+                <span class="sc-dia__arrow">db:3306</span>
+                <div class="sc-dia__box"><b>db</b><em>kein Port nach außen</em></div>
+            </div>
+        </div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box sc-dia__box--good"><b>host: db</b><em>im selben Netz der richtige Weg – kein <code>localhost</code>, keine IP, kein Port nach außen</em></div>
+        <div class="sc-dia__box sc-dia__box--bad"><b>ports: "3306:3306"</b><em>öffnet die Datenbank für das ganze Netz – und zwar <strong>vor</strong> der Firewall</em></div>
+    </div>
+    <figcaption>Das Netz heißt nach dem Ordner, in dem die <code>compose.yaml</code> liegt
+        (<code>hub_default</code>) – <code>docker network inspect hub_default</code> zeigt, wer darin steckt. Zwei
+        Stacks in zwei Ordnern haben also zwei getrennte Netze und sehen sich nicht, selbst wenn beide einen Service
+        <code>db</code> haben. Das ist bequem und die häufigste Überraschung zugleich.</figcaption>
+</figure>

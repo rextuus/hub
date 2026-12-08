@@ -1,0 +1,27 @@
+{# Sitzung (anim: session): HTTP vergisst nach jeder Antwort alles. Das Cookie ist die Garderobenmarke, die
+   eigentlichen Daten liegen beim Server. #}
+<figure class="sc-sci sc-sci--session">
+    <div class="sc-dia sc-dia--col">
+        <div class="sc-dia sc-dia--center">
+            <div class="sc-dia__box sc-dia__box--ghost"><b>1. POST /login</b><em>Name und Passwort – einmal</em></div>
+            <span class="sc-dia__arrow">prüft</span>
+            <div class="sc-dia__box sc-dia__box--cool"><b>Server legt eine Sitzung an</b><em>Zufalls-ID <code>a7f3…</code>, dazu intern: Benutzer 42, Rollen, Zeitpunkt</em></div>
+            <span class="sc-dia__arrow">antwortet</span>
+            <div class="sc-dia__box sc-dia__box--good"><b>Set-Cookie: sid=a7f3…</b><em>die Garderobenmarke – ohne Inhalt, nur eine Nummer</em></div>
+        </div>
+        <div class="sc-dia sc-dia--center">
+            <div class="sc-dia__box"><b>2. GET /profil</b><em>der Browser schickt das Cookie von allein mit, bei jeder Anfrage</em></div>
+            <span class="sc-dia__arrow">sucht a7f3…</span>
+            <div class="sc-dia__box sc-dia__box--cool"><b>Server erkennt dich wieder</b><em>die Nummer zeigt auf die Sitzungsdaten. Steht sie nicht im Speicher: abgemeldet</em></div>
+            <span class="sc-dia__arrow">logout</span>
+            <div class="sc-dia__box sc-dia__box--bad"><b>Sitzung löschen</b><em>serverseitig, nicht nur das Cookie wegwerfen – sonst gilt die Marke weiter</em></div>
+        </div>
+    </div>
+    <p class="sc-dia__cap"><code>HttpOnly</code> kein Zugriff per JavaScript · <code>Secure</code> nur über HTTPS ·
+        <code>SameSite=Lax</code> nicht bei fremden Formularen · <code>Max-Age</code> wann sie von selbst
+        verfällt</p>
+    <figcaption>Zwei Dinge, die man im Bild sieht und sonst leicht verwechselt: Das <b>Abmelden</b> muss beim
+        Server passieren – ein weggeworfenes Cookie löscht die Sitzung nicht, die Marke gilt weiter. Und „angemeldet
+        bleiben“ ist kein zweites Verfahren, sondern dieselbe Marke mit längerem <code>Max-Age</code>. Wie es ohne
+        Liste beim Server geht, zeigt später das JWT – das trägt seinen Inhalt selbst mit sich.</figcaption>
+</figure>

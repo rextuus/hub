@@ -1,0 +1,24 @@
+{# Drei Wege für Daten (anim: docker-volume): nichts, Named Volume, Bind Mount – und wie lange die Daten leben. #}
+<figure class="sc-sci sc-sci--volume">
+    <div class="sc-dia">
+        <div class="sc-dia__box sc-dia__box--bad">
+            <b>gar nichts angeben</b>
+            <em>Die Datenbank schreibt in die Schreibschicht des Containers.</em>
+            <dl><dt>lebt bis</dt><dd>docker rm / neues Image</dd><dt>Backup</dt><dd>praktisch keines</dd></dl>
+        </div>
+        <div class="sc-dia__box sc-dia__box--good">
+            <b>db-data:/var/lib/mysql</b>
+            <em>Named Volume: Docker verwaltet den Ort (<code>/var/lib/docker/volumes/…</code>).</em>
+            <dl><dt>lebt bis</dt><dd>docker volume rm</dd><dt>gut für</dt><dd>Datenbanken, Uploads</dd></dl>
+        </div>
+        <div class="sc-dia__box sc-dia__box--cool">
+            <b>./src:/app/src</b>
+            <em>Bind Mount: ein echter Ordner von deinem Rechner wird hineingespiegelt.</em>
+            <dl><dt>lebt bis</dt><dd>du ihn löschst</dd><dt>gut für</dt><dd>Code in der Entwicklung</dd></dl>
+        </div>
+    </div>
+    <p class="sc-dia__cap">Die Zeile liest sich immer gleich: <b>außen</b><code>:</code><b>innen</b> – links der Ort
+        auf dem Host oder der Volume-Name, rechts der Pfad im Container.</p>
+    <figcaption>Die Frage ist nie „Volume oder nicht“, sondern: <b>Darf das weg sein, wenn der Container neu
+        gebaut wird?</b> Bei Logs ja, bei der Datenbank niemals.</figcaption>
+</figure>

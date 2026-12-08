@@ -95,6 +95,7 @@ steps:
 
       Praktischer Rat: immer **erst die Wurzel, dann die Potenz**. $\sqrt[3]{8}$ ist eine freundliche Zahl,
       $8^2 = 64$ führt zur dritten Wurzel aus 64 – dasselbe Ergebnis, mehr Arbeit.
+    anim: power-ladder
 
   - type: number
     id: two-to-five

@@ -1,0 +1,22 @@
+{# systemd (anim: systemd-states): die Zustände einer Unit, der Neustart-Kreislauf und die Verben, die man
+   verwechselt. #}
+<figure class="sc-sci sc-sci--systemd">
+    <div class="sc-dia sc-dia--seq sc-dia--seq4 sc-dia--center">
+        <div class="sc-dia__box" style="--i: 0"><b>inactive</b><em>gestoppt – aus Sicht von systemd völlig in Ordnung</em></div>
+        <span class="sc-dia__arrow">start</span>
+        <div class="sc-dia__box sc-dia__box--warn" style="--i: 1"><b>activating</b><em>startet gerade</em></div>
+        <span class="sc-dia__arrow">bereit</span>
+        <div class="sc-dia__box sc-dia__box--good" style="--i: 2"><b>active (running)</b><em>läuft. Genau das will <code>systemctl status</code> dir zeigen</em></div>
+        <span class="sc-dia__arrow">Absturz</span>
+        <div class="sc-dia__box sc-dia__box--bad" style="--i: 3"><b>failed</b><em>abgebrochen, mit Exit-Code. Mit <code>Restart=always</code> geht es zurück nach <code>activating</code></em></div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box sc-dia__box--ghost"><b>Restart=on-failure</b><em>neu starten, wenn der Dienst mit Fehler endet – nicht bei einem geordneten Stopp</em></div>
+        <div class="sc-dia__box sc-dia__box--ghost"><b>RestartSec=5</b><em>Pause vor dem nächsten Versuch, damit nicht hundertmal pro Sekunde gestartet wird</em></div>
+        <div class="sc-dia__box sc-dia__box--ghost"><b>start-limit-hit</b><em>zu viele Versuche in kurzer Zeit: systemd gibt auf und lässt die Unit in <code>failed</code></em></div>
+    </div>
+    <figcaption>Dass ein Dienst von selbst wieder hochkommt, ist der eigentliche Gewinn gegenüber einem Skript, das
+        man von Hand startet. Zwei Zustände sollte man dabei auseinanderhalten: <code>inactive</code> ist völlig in
+        Ordnung („ist aus“), <code>failed</code> heißt „hat es versucht und ist gescheitert“ – und nur das Zweite
+        muss dich interessieren. Der Exit-Code dazu steht in <code>systemctl status</code>.</figcaption>
+</figure>

@@ -1,0 +1,31 @@
+{# Image, Container, Schicht (anim: docker-layers): das Image ist ein Stapel unveränderlicher Schichten, jeder
+   Container legt eine eigene Schreibschicht darauf – und die ist beim docker rm weg. #}
+<figure class="sc-sci sc-sci--layers">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia__stack">
+            <p class="sc-dia__cap">Image <code>hub-php:latest</code> – nur lesen</p>
+            <div class="sc-dia__layer sc-dia__layer--ro">COPY . /app <span>12 MB</span></div>
+            <div class="sc-dia__layer sc-dia__layer--ro">composer install <span>48 MB</span></div>
+            <div class="sc-dia__layer sc-dia__layer--ro">docker-php-ext-install <span>31 MB</span></div>
+            <div class="sc-dia__layer sc-dia__layer--ro">FROM php:8.4-fpm <span>140 MB</span></div>
+            <div class="sc-dia__layer sc-dia__layer--ro">Debian-Basis <span>74 MB</span></div>
+        </div>
+        <span class="sc-dia__arrow sc-dia__arrow--both">geteilt von beiden</span>
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__stack">
+                <p class="sc-dia__cap">Container <code>hub-php-1</code></p>
+                <div class="sc-dia__layer sc-dia__layer--rw">Schreibschicht <span>3 MB</span></div>
+            </div>
+            <div class="sc-dia__stack">
+                <p class="sc-dia__cap">Container <code>hub-php-2</code></p>
+                <div class="sc-dia__layer sc-dia__layer--rw">Schreibschicht <span>0 MB</span></div>
+            </div>
+            <div class="sc-dia__box sc-dia__box--bad"><b>docker rm</b><em>löscht nur die grüne Schicht. Das Image bleibt, der Rest war nie dein Eigentum</em></div>
+        </div>
+    </div>
+    <figcaption>Zwei Container aus demselben Image belegen <b>nicht</b> zweimal 305 MB – sie lesen dieselben
+        Schichten und legen nur je eine dünne eigene darüber. Daran hängt auch der Bau-Trick: Jede Zeile im
+        <code>Dockerfile</code> ist eine Schicht, und Docker baut nur die neu, die sich geändert hat. Deshalb steht
+        <code>composer install</code> <b>vor</b> dem <code>COPY</code> des Codes – sonst lädt jeder Build alle
+        Abhängigkeiten neu.</figcaption>
+</figure>

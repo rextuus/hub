@@ -86,6 +86,7 @@ steps:
       Und die Idee ist nicht auf Flächen beschränkt: Summiert man Geschwindigkeit über die Zeit, kommt eine Strecke
       heraus; summiert man Leistung über die Zeit, kommt Energie heraus. Deshalb taucht das Integral in jeder
       Naturwissenschaft auf.
+    anim: riemann
 
   - type: number
     id: rectangle

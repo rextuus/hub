@@ -1,0 +1,30 @@
+{# Portangaben lesen (anim: ports-map): links immer der Host, rechts immer der Container. Mit vorangestellter
+   Adresse wird daraus eine Begrenzung auf localhost. #}
+<figure class="sc-sci sc-sci--ports">
+    <div class="sc-dia__cols">
+        <div><b>127.0.0.1</b><i></i><em>wer darf anklopfen? ohne Angabe: alle</em></div>
+        <div><b>:</b><i></i><em></em></div>
+        <div><b>8197</b><i></i><em>Port auf dem Host – den tippst du im Browser</em></div>
+        <div><b>:</b><i></i><em></em></div>
+        <div><b>80</b><i></i><em>Port im Container – den der Dienst dort wirklich belegt</em></div>
+    </div>
+    <div class="sc-dia sc-dia--tight">
+        <div class="sc-dia__box sc-dia__box--bad">
+            <b>"8197:80"</b>
+            <em>lauscht auf <code>0.0.0.0</code> – jedes Gerät im Netz kommt dran, auch ohne Firewall-Freigabe</em>
+        </div>
+        <div class="sc-dia__box sc-dia__box--good">
+            <b>"127.0.0.1:8197:80"</b>
+            <em>nur von diesem Rechner aus erreichbar – von außen muss ein Proxy oder ein Tunnel davor</em>
+        </div>
+        <div class="sc-dia__box sc-dia__box--ghost">
+            <b>kein ports:</b>
+            <em>nur im Container-Netz sichtbar. Für <code>db</code> und <code>php</code> genau richtig</em>
+        </div>
+    </div>
+    <p class="sc-dia__cap"><code>ss -tlnp</code> zeigt dieselbe Entscheidung von der anderen Seite:
+        <code>0.0.0.0:8197</code> heißt „offen für alle“, <code>127.0.0.1:8197</code> heißt „nur hier“.</p>
+    <figcaption>Der vierte Teil vorne ist der, den fast niemand kennt – und der den Unterschied zwischen „im
+        Heimnetz offen“ und „nur hier“ macht. Nachsehen kann man es jederzeit:
+        <code>docker compose ps</code> zeigt die Zuordnung, wie Docker sie wirklich angelegt hat.</figcaption>
+</figure>

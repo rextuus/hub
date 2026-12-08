@@ -1,0 +1,39 @@
+{# Sekante → Tangente (anim: secant-tangent): f(x) = x², Punkt P(1|1). Der zweite Punkt rückt näher, die Sekante
+   kippt in die Tangente. Die Steigungen 4 → 3 → 2,5 nähern sich f'(1) = 2. #}
+{% set pts = [] %}
+{% for i in 0..30 %}
+    {% set x = i / 10 %}
+    {% set pts = pts|merge([(30 + x * 118)|round(1) ~ ',' ~ (200 - x * x * 18)|round(1)]) %}
+{% endfor %}
+{% set phases = [
+    {c: '', qx: 384, qy: 38, sx: 131, sy: 192.4, ex: 401, ey: 27.6, m: '4', lx: 350, ly: 20, h: '3'},
+    {c: ' sc-ph3--b', qx: 266, qy: 128, sx: 130, sy: 190.3, ex: 284, ey: 119.7, m: '3', lx: 300, ly: 112, h: '2'},
+    {c: ' sc-ph3--c', qx: 207, qy: 159.5, sx: 120, sy: 192.7, ex: 235, ey: 148.8, m: '2,5', lx: 262, ly: 146, h: '1,5'}
+] %}
+<figure class="sc-sci sc-sci--secant">
+    <svg viewBox="0 0 420 215" role="img" aria-label="Die Parabel f von x gleich x Quadrat mit dem Punkt P bei 1. Drei Sekanten mit den Steigungen 4, 3 und 2,5 rücken an die Tangente mit der Steigung 2 heran.">
+        {% for x in [1, 2, 3] %}<path d="M{{ 30 + x * 118 }} 205 V25" class="sc-fn__grid"/>{% endfor %}
+        {% for y in [1, 4, 9] %}<path d="M24 {{ 200 - y * 18 }} H415" class="sc-fn__grid"/>{% endfor %}
+        <path d="M30 205 V25 M24 200 H415" class="sc-fn__ax"/>
+        {% for x in [1, 2, 3] %}<text x="{{ 30 + x * 118 }}" y="213" class="sc-sci__tiny">{{ x }}</text>{% endfor %}
+        <polyline points="{{ pts|join(' ') }}" class="sc-fn__curve"/>
+        <path d="M77 203.6 L384 110" class="sc-fn__tan"/>
+        <text x="392" y="106" class="sc-sci__tiny">Tangente: f′(1) = 2</text>
+        {% for p in phases %}
+            <g class="sc-ph3{{ p.c }}">
+                <path d="M{{ p.sx }} {{ p.sy }} L{{ p.ex }} {{ p.ey }}" class="sc-fn__sec"/>
+                <path d="M148 182 H{{ p.qx }} M{{ p.qx }} 182 V{{ p.qy }}" class="sc-fn__grid" stroke-dasharray="3 3"/>
+                <circle cx="{{ p.qx }}" cy="{{ p.qy }}" r="5" class="sc-fn__pt sc-fn__pt--q"/>
+                <text x="{{ p.lx }}" y="{{ p.ly }}" class="sc-sci__tiny">Q bei x = {{ p.h }} · m = {{ p.m }}</text>
+            </g>
+        {% endfor %}
+        <circle cx="148" cy="182" r="5" class="sc-fn__pt"/>
+        <text x="146" y="196" class="sc-sci__tiny">P(1|1)</text>
+    </svg>
+    <p class="sc-dia__cap">Sekantensteigung = <b>Δy / Δx</b>: von P zu Q bei x = 3 sind das (9 − 1)/(3 − 1) = 4.
+        Je näher Q heranrückt, desto kleiner wird beides – das Verhältnis aber nähert sich 2.</p>
+    <figcaption>Der Trick des Grenzübergangs steht im Bild: Δy und Δx werden beide winzig – einzeln also nahezu 0,
+        ihr <b>Verhältnis</b> aber nähert sich 2. Darum schreibt man die Ableitung als Bruch und nicht als Differenz,
+        und darum ist <code>f′(1) = 2</code> keine Steigung „über ein Stück“, sondern die an genau einer
+        Stelle.</figcaption>
+</figure>

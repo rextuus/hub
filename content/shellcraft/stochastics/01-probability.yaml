@@ -151,6 +151,7 @@ steps:
 
       Die typische Fehlerquelle ist das Vergessen des zweiten Pfades – „genau eine“ sagt nämlich nichts darüber,
       **wann** sie kommt.
+    anim: prob-tree
 
   - type: number
     id: without-replacement
@@ -220,6 +221,7 @@ steps:
 
       Deshalb wird bei Screenings nachgetestet, und deshalb lohnt es sich, bei jeder solchen Zahl zu fragen: *Wie
       häufig ist das überhaupt?*
+    anim: base-rate
 
   - type: choice
     id: base-rate

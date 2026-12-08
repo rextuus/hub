@@ -1,0 +1,33 @@
+{# Pipeline (anim: pipe): jedes Glied bekommt die Ausgabe des vorherigen, die Datenmenge schrumpft von links nach
+   rechts. Die Kette leuchtet der Reihe nach durch. #}
+<figure class="sc-sci sc-sci--pipe">
+    <div class="sc-dia sc-dia--seq sc-dia--seq4 sc-dia--center">
+        <div class="sc-dia__box" style="--i: 0">
+            <b>cat access.log</b>
+            <em>liest die Datei</em>
+            <div class="sc-dia__mono"><span>12 480 Zeilen</span></div>
+        </div>
+        <span class="sc-dia__arrow">|</span>
+        <div class="sc-dia__box" style="--i: 1">
+            <b>grep " 404 "</b>
+            <em>lässt nur Zeilen durch, die passen</em>
+            <div class="sc-dia__mono"><span>37 Zeilen</span></div>
+        </div>
+        <span class="sc-dia__arrow">|</span>
+        <div class="sc-dia__box" style="--i: 2">
+            <b>sort | uniq -c</b>
+            <em>ordnet und zählt Gleiches zusammen</em>
+            <div class="sc-dia__mono"><span>9 Zeilen</span></div>
+        </div>
+        <span class="sc-dia__arrow">|</span>
+        <div class="sc-dia__box sc-dia__box--good" style="--i: 3">
+            <b>head -3</b>
+            <em>zeigt den Anfang</em>
+            <div class="sc-dia__mono"><span>3 Zeilen</span></div>
+        </div>
+    </div>
+    <figcaption>Zwei Dinge zeigt das Bild, die man leicht übersieht: Die Datenmenge wird von Glied zu Glied
+        <b>kleiner</b> – deshalb ist die Reihenfolge nicht beliebig, früh filtern spart Arbeit. Und es entsteht
+        <b>keine einzige Datei</b>: Alles läuft durch den Arbeitsspeicher, die Glieder arbeiten sogar gleichzeitig,
+        sobald die ersten Zeilen da sind.</figcaption>
+</figure>

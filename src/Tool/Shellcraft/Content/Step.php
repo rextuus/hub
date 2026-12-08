@@ -28,7 +28,20 @@ final readonly class Step
     public const string CLOZE = 'cloze';
 
     /** Animationen für `anim:` (templates/tool/shellcraft/anims/_<name>.html.twig). */
-    public const array ANIMS = ['forces', 'standard-model', 'light-clock', 'proton-hop', 'ph-scale', 'battery', 'double-slit', 'entropy', 'transistor', 'crispr', 'mrna'];
+    public const array ANIMS = [
+        // Natur
+        'forces', 'standard-model', 'light-clock', 'proton-hop', 'ph-scale', 'battery', 'double-slit', 'entropy', 'transistor', 'crispr', 'mrna',
+        // Terminal
+        'path-tree', 'ls-long', 'inode', 'pipe', 'streams', 'grep-scan', 'find-walk', 'sort-uniq', 'fs-tree',
+        'git-areas', 'git-graph', 'git-reset', 'docker-layers', 'docker-volume', 'docker-net',
+        'compose-stack', 'ports-map', 'health', 'make-dag', 'systemd-states', 'systemd-verbs',
+        'osi-ladder', 'net-errors', 'request-path', 'ssh-keys', 'ssh-tunnel', 'wg-tunnel', 'wg-allowed',
+        // Wissen
+        'session', 'oauth-code', 'jwt',
+        // Mathe
+        'power-ladder', 'log-scale', 'binom-square', 'secant-tangent', 'riemann', 'vector-add',
+        'dot-product', 'prob-tree', 'base-rate',
+    ];
 
     /** Lücke in einem cloze-Text. */
     public const string GAP = '___';

@@ -1,0 +1,23 @@
+{# Fehlersuche von unten nach oben (anim: osi-ladder): dieselben fünf Stufen wie im Text, dazu Werkzeug und
+   typische Meldung. Die Leiter leuchtet von unten nach oben durch. #}
+{% set rungs = [
+    {n: '5 · Antwort der Anwendung', q: 'Was sagt der Dienst selbst?', t: 'curl -v https://… · Logs', f: '500, 502, falsche Seite'},
+    {n: '4 · Port und Dienst', q: 'Lauscht auf der Zieladresse jemand?', t: 'ss -tlnp · nc -vz host 443', f: 'Connection refused'},
+    {n: '3 · Namensauflösung', q: 'Wird aus dem Namen eine Adresse?', t: 'dig +short name · getent hosts name', f: 'Could not resolve host'},
+    {n: '2 · IP-Verbindung', q: 'Kommen Pakete raus und zurück?', t: 'ping ziel · traceroute ziel', f: 'Connection timed out'},
+    {n: '1 · Adresse und Route', q: 'Hat der Rechner eine IP und ein Gateway?', t: 'ip a · ip route', f: 'kein Weg, falsches Netz'}
+] %}
+<figure class="sc-sci sc-sci--osi">
+    <div class="sc-dia sc-dia--col sc-dia--seq sc-dia--seq5">
+        {% for r in rungs %}
+            <div class="sc-dia__box" style="--i: {{ rungs|length - loop.index }}">
+                <b>{{ r.n }}</b>
+                <em>{{ r.q }}</em>
+                <dl><dt>Werkzeug</dt><dd><code>{{ r.t }}</code></dd><dt>typisch</dt><dd>{{ r.f }}</dd></dl>
+            </div>
+        {% endfor %}
+    </div>
+    <figcaption>Zwei Stufen liegen auf <b>deinem</b> Rechner (1 und 3), zwei auf dem Weg und am Ziel (2 und 4) – und
+        erst die fünfte ist die Anwendung, über die man sich eigentlich ärgert. Kommt bei HTTPS noch ein Zertifikat
+        dazu, sitzt es zwischen 4 und 5: <code>openssl s_client -connect host:443</code> zeigt es dir.</figcaption>
+</figure>

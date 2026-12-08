@@ -306,12 +306,12 @@ Jede Lektion hängt an **Alltagsbeispielen** (Stuhl, GPS, Natron, Handy-Akku); S
 Missverständnisse, Stufe 4 den Stand der Forschung und offene Fragen. Formeln wie im Bereich Mathe (`$…$`),
 kleine Rechnungen als `number`.
 
-### anim – Animation
+### anim – Bild oder Animation
 
 An `explain` und `choice`: `anim: light-clock` bindet eine fertige Szene aus
-`templates/tool/shellcraft/anims/_<name>.html.twig` ein (SVG/CSS, läuft in Schleife, Stile in `_shellcraft.scss`
-→ „Natur-Animationen“). Vorhanden: `forces`, `standard-model`, `light-clock`, `proton-hop`, `ph-scale`,
-`battery`. Eine neue Szene: Template anlegen, Namen in `Step::ANIMS` eintragen – `validate` kennt nur diese Liste.
+`templates/tool/shellcraft/anims/_<name>.html.twig` ein (SVG/CSS, läuft in Schleife, kein JS). Eine neue Szene:
+Template anlegen, Namen in `Step::ANIMS` eintragen – `validate` kennt nur diese Liste, und
+`ShellcraftPagesTest::testScienceAnimationsRender` rendert jede davon.
 
 ```yaml
 - type: explain
@@ -319,6 +319,28 @@ An `explain` und `choice`: `anim: light-clock` bindet eine fertige Szene aus
   body: Links ruht die Uhr, rechts fährt sie mit 0,6 c.
   anim: light-clock
 ```
+
+**Stand 08.12.2026: 51 Szenen.** Die elf Natur-Szenen (`forces`, `standard-model`, `light-clock`, `proton-hop`,
+`ph-scale`, `battery`, `double-slit`, `entropy`, `transistor`, `crispr`, `mrna`) sind frei gezeichnetes SVG, Stile
+in `_shellcraft.scss` → „Bereich Natur: Animationen“. Die 40 Szenen für Terminal, Wissen und Mathe benutzen den
+**Baukasten `.sc-dia`** (`_shellcraft.scss` → „Lern-Diagramme“), damit alle gleich aussehen:
+
+| Baustein | wofür |
+| --- | --- |
+| `.sc-dia` / `--col` / `--tight` / `--center` | Reihe oder Spalte; alles bricht auf schmalen Schirmen um |
+| `.sc-dia__box` (`--good --bad --warn --cool --ghost`) | beschriftete Kiste: `<b>` Titel, `<em>` Satz, `<dl>` Wertepaare |
+| `.sc-dia__arrow` (`--down --both --none`) | Pfeil mit Beschriftung darüber |
+| `.sc-dia__stack` / `__layer` | gestapelte Schichten (Docker-Image, Adressräume) |
+| `.sc-dia__tree` | Verzeichnisbaum oder Dateiausschnitt, `white-space: pre`, mit `<mark>`/`<ins>` hervorheben |
+| `.sc-dia__cols` | eine Zeile Ausgabe, Spalte für Spalte beschriftet (`ls -l`, Portangabe) |
+| `.sc-dia__matrix` | kleine Tabelle (`grid-template-columns` am Element), Zellen `is-keep` / `is-reset` |
+| `.sc-dia--seq3/4/5` + `--i` | die Kette leuchtet der Reihe nach durch |
+| `.sc-fn__*`, `.sc-cg__*`, `.sc-log`, `.sc-share`, `.sc-tiles` | Mathe-SVG, Commit-Graph, Zehnerleiter, Anteilsbalken, Hundertfeld |
+
+Zwei Regeln für den Inhalt einer Szene: Sie **wiederholt den Erklärtext nicht**, sondern zeigt, was im Fließtext
+schwer zu sagen ist (Wege, Schichten, Größenverhältnisse) – und die `<figcaption>` bringt einen Gedanken, der
+sonst nirgends steht. Was eine spätere Aufgabe abfragt, darf darin vorkommen; was ein späterer Erklärschritt erst
+aufbaut, möglichst nicht.
 
 ## Bereich „Sprache“ (Fremdwörter)
 

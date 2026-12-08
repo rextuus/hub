@@ -64,6 +64,7 @@ steps:
       Gelesen: „Zeig alle Container – und davon nur die Zeilen mit *hub*.“ Und: „Listet den Ordner – und zähl die
       Zeilen.“ Die Pipe ist der Grund, warum man mit wenigen Befehlen so weit kommt: Du kombinierst sie, statt für
       jede Frage ein eigenes Programm zu suchen.
+    anim: pipe
 
   - type: explain
     title: Drei Kanäle und zwei Pfeile
@@ -87,6 +88,7 @@ steps:
       $ echo "Backup ok" >> backup.log
       $ make test > test.log 2>&1
       ```
+    anim: streams
 
   - type: command
     id: pipe-grep

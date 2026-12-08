@@ -1,0 +1,42 @@
+{# Potenzleiter (anim: power-ladder): jede Sprosse nach unten ist ein Schritt „geteilt durch 2“ – und genau deshalb
+   ist 2⁰ = 1 kein Sonderfall, sondern die Mitte der Leiter. #}
+{% set rungs = [
+    {e: '3', v: '8', n: '2 · 2 · 2'},
+    {e: '2', v: '4', n: '2 · 2'},
+    {e: '1', v: '2', n: '2'},
+    {e: '0', v: '1', n: 'kein Faktor mehr übrig'},
+    {e: '−1', v: '1/2', n: 'eins durch 2'},
+    {e: '−2', v: '1/4', n: 'eins durch 4'}
+] %}
+<figure class="sc-sci sc-sci--power">
+    <div class="sc-dia">
+        <div class="sc-dia sc-dia--col sc-dia--tight">
+            {% for r in rungs %}
+                {% if not loop.first %}<span class="sc-dia__arrow sc-dia__arrow--down">÷ 2</span>{% endif %}
+                <div class="sc-dia__box{{ r.e == '0' ? ' sc-dia__box--good' : (r.e starts with '−' ? ' sc-dia__box--warn' : '') }}">
+                    <b>2<sup>{{ r.e }}</sup> = {{ r.v }}</b>
+                    <em>{{ r.n }}</em>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box sc-dia__box--good">
+                <b>a<sup>0</sup> = 1</b>
+                <em>Man muss nichts auswendig lernen: Von 2 durch 2 geteilt bleibt 1. Dieselbe Leiter funktioniert mit jeder Basis – außer 0.</em>
+            </div>
+            <div class="sc-dia__box sc-dia__box--warn">
+                <b>a<sup>−n</sup> = 1 / a<sup>n</sup></b>
+                <em>Das Minus wandert <strong>unter</strong> den Bruchstrich, es macht das Ergebnis nicht negativ:
+                    <code>4⁻² = 1/16</code>, nicht <code>−16</code>.</em>
+            </div>
+            <div class="sc-dia__box sc-dia__box--cool">
+                <b>a<sup>1/n</sup> = ⁿ√a</b>
+                <em>Der Nenner zieht die Wurzel, der Zähler potenziert: <code>8^(2/3) = (∛8)² = 4</code>.
+                    Immer erst die Wurzel – ∛8 ist freundlich, 8² = 64 nicht.</em>
+            </div>
+        </div>
+    </div>
+    <figcaption>Nach oben <b>mal 2</b>, nach unten <b>durch 2</b> – die Leiter hört bei 1 einfach nicht auf. Genau
+        deshalb muss man sich die drei „merkwürdigen“ Exponenten nicht merken: Man zählt die Sprossen nach. Und man
+        sieht, warum 2<sup>−3</sup> nichts Negatives ist, sondern nur eine sehr kleine positive Zahl.</figcaption>
+</figure>

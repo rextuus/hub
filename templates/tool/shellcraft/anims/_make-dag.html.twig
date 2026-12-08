@@ -1,0 +1,24 @@
+{# make (anim: make-dag): Ziele hängen an Voraussetzungen, und make vergleicht Zeitstempel. Wo keine Datei dahinter
+   liegt, braucht es .PHONY. #}
+<figure class="sc-sci sc-sci--make">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box"><b>src/*.php</b><em>geändert: <strong>14:02</strong></em></div>
+            <div class="sc-dia__box"><b>composer.json</b><em>geändert: 09:30</em></div>
+        </div>
+        <span class="sc-dia__arrow">Voraussetzung von</span>
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box sc-dia__box--warn"><b>vendor/</b><em>gebaut: 13:55 – älter als <code>src</code>? nein, hängt nur an composer.json → bleibt</em></div>
+            <div class="sc-dia__box sc-dia__box--bad"><b>var/cache/prod</b><em>gebaut: <strong>13:40</strong> – älter als <code>src</code> → wird neu gebaut</em></div>
+        </div>
+        <span class="sc-dia__arrow">Voraussetzung von</span>
+        <div class="sc-dia__box sc-dia__box--good"><b>deploy</b><em>keine Datei dieses Namens → ohne <code>.PHONY: deploy</code> würde make irgendwann sagen „nothing to be done“</em></div>
+    </div>
+    <div class="sc-dia__tree" aria-label="Ein Makefile mit Ziel, Voraussetzungen und Befehlszeile">
+        <span><b>cache:</b> <em>src/*.php</em>      <em># Ziel: Voraussetzungen</em></span>
+        <span><mark>→Tab</mark>bin/console cache:warmup  <em># Befehl, eingerückt mit einem echten Tab</em></span>
+    </div>
+    <figcaption>make ist kein Skript-Starter, sondern ein <b>Datums-Vergleicher</b>: Es baut ein Ziel nur neu, wenn
+        eine Voraussetzung jünger ist. Darum ist ein zweites <code>make</code> sofort fertig – und darum muss alles,
+        was keine Datei erzeugt, in <code>.PHONY</code>.</figcaption>
+</figure>

@@ -64,6 +64,7 @@ steps:
       Anders als bei einer virtuellen Maschine läuft darunter **kein eigener Kernel**. Ein Container ist nur ein
       Prozess auf deinem Host, dem der Kernel eine eigene Sicht auf Dateisystem, Netzwerk und Prozessliste vorspielt.
       Daher startet er in Millisekunden – und daher ist er auch nichts, was man wie einen Server „pflegt“.
+    anim: docker-layers
 
   - type: explain
     title: Vier Befehle, um nachzusehen

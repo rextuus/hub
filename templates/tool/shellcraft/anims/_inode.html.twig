@@ -1,0 +1,21 @@
+{# Löschen (anim: inode): rm entfernt nur den Namen. Der Datenblock verschwindet erst, wenn kein Name mehr zeigt. #}
+<figure class="sc-sci sc-sci--inode">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box"><b>notiz.txt</b><em>Name im Ordner</em></div>
+            <div class="sc-dia__box sc-dia__box--ghost sc-dia-fade"><b>kopie.txt</b><em>zweiter Name, gleiche Datei (<code>ln</code>)</em></div>
+        </div>
+        <span class="sc-dia__arrow">zeigt auf</span>
+        <div class="sc-dia__box sc-dia__box--cool">
+            <b>Inode 391211</b>
+            <dl><dt>Namen</dt><dd><span class="sc-dia-fade">2</span> → 1 → 0</dd><dt>Rechte</dt><dd>rw-r--r--</dd><dt>Blöcke</dt><dd>12, 13, 14</dd></dl>
+        </div>
+        <span class="sc-dia__arrow">verweist auf</span>
+        <div class="sc-dia__box sc-dia__box--good"><b>Daten</b><em>die Bytes auf der Platte – kein Papierkorb, kein Zwischenlager</em></div>
+    </div>
+    <figcaption><code>rm</code> heißt eigentlich <i>unlink</i>: Es streicht den <b>Namen</b>. Zeigt noch ein
+        zweiter Name auf dieselbe Datei, ist gar nichts passiert – war es der letzte, gibt der Kernel die Blöcke
+        frei. Daran hängen zwei Dinge, die sonst rätselhaft bleiben: Löschen braucht keinen Platz und dauert bei
+        einer 10-GB-Datei genauso lang wie bei einer kleinen – und ein laufendes Programm kann aus einer Datei
+        weiterlesen, die du gerade gelöscht hast.</figcaption>
+</figure>

@@ -1,0 +1,33 @@
+{# compose.yaml (anim: compose-stack): links die Datei, rechts, was daraus entsteht. Jeder Service wird ein
+   Container, jeder Servicename ein Name im Netz. #}
+<figure class="sc-sci sc-sci--compose">
+    <div class="sc-dia sc-dia--center">
+        <div class="sc-dia__tree" aria-label="Eine compose.yaml mit den Services web, php und db">
+            <span><b>services:</b></span>
+            <span>  <ins>web:</ins></span>
+            <span>    image: caddy:2</span>
+            <span>    <mark>ports: ["8197:80"]</mark></span>
+            <span>    depends_on: [php]</span>
+            <span>  <ins>php:</ins></span>
+            <span>    build: .</span>
+            <span>    environment:</span>
+            <span>      DATABASE_URL: <em>…@db:3306</em></span>
+            <span>  <ins>db:</ins></span>
+            <span>    image: mariadb:11</span>
+            <span>    <mark>volumes: [db-data:/var/lib/mysql]</mark></span>
+            <span><b>volumes:</b></span>
+            <span>  db-data:</span>
+        </div>
+        <span class="sc-dia__arrow">docker compose up -d</span>
+        <div class="sc-dia sc-dia--col">
+            <div class="sc-dia__box"><b>web</b><em>Container · erreichbar auf Port 8197 des Hosts</em></div>
+            <div class="sc-dia__box"><b>php</b><em>Container · aus deinem Dockerfile gebaut</em></div>
+            <div class="sc-dia__box"><b>db</b><em>Container · Daten im Volume <code>db-data</code></em></div>
+            <div class="sc-dia__box sc-dia__box--cool"><b>hub_default</b><em>ein Netz für alle drei, Namen = Servicenamen</em></div>
+            <div class="sc-dia__box sc-dia__box--good"><b>db-data</b><em>Volume · überlebt <code>down</code> und Neubau</em></div>
+        </div>
+    </div>
+    <figcaption>Aus einer Datei entstehen <b>fünf Dinge</b>: drei Container, ein Netz, ein Volume. Darum ist
+        <code>docker compose up -d</code> auf einem frischen Rechner alles, was es braucht – und <code>down</code>
+        räumt genau dasselbe wieder weg (das Volume nur mit <code>-v</code>).</figcaption>
+</figure>
