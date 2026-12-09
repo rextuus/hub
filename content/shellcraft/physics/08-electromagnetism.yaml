@@ -81,6 +81,34 @@ steps:
     anim: mag-field
 
   - type: explain
+    title: Warum Eisen und nicht Kupfer?
+    body: |
+      Ein Magnet zieht einen Nagel an, aber keinen Kupferdraht und keine Münze. Woran liegt das?
+
+      Magnetismus entsteht aus drehenden Ladungen – und das kleinste drehende Ding ist das **Elektron** selbst.
+      Jedes Elektron ist ein winziger Magnet. In den meisten Stoffen sitzen die Elektronen paarweise mit
+      entgegengesetzter Drehrichtung zusammen und heben sich dadurch restlos auf. Bei Eisen, Kobalt und Nickel
+      bleiben in einer bestimmten Schale einige **unpaarige** Elektronen übrig, und die richten sich sogar
+      freiwillig aneinander aus.
+
+      Deshalb ist ein Eisennagel nicht magnetisch, sondern **magnetisierbar**. Er besteht aus mikroskopischen
+      Bereichen, den **Weiss-Bezirken**, in denen schon alles ausgerichtet ist – nur zeigen die Bezirke in alle
+      Richtungen durcheinander und heben sich nach außen auf. Ein äußeres Feld dreht sie in eine Linie, und
+      plötzlich ist der Nagel selbst ein Magnet.
+
+      Daraus folgt alles, was man über Magnete im Alltag wissen muss:
+
+      - **Weiches Eisen** vergisst die Ausrichtung sofort wieder, sobald das Feld weg ist – perfekt für den
+        Elektromagneten und den Kern eines Transformators.
+      - **Harte Legierungen** (mit Neodym, Eisen und Bor) halten sie fest – das sind Dauermagnete.
+      - **Hitze macht alles kaputt.** Über der **Curie-Temperatur** – bei Eisen 770 °C – wackeln die Atome so
+        heftig, dass keine Ausrichtung überlebt. Ein überhitzter Magnet ist dauerhaft entmagnetisiert, ein
+        heruntergefallener teilweise.
+      - **Kupfer und Aluminium** haben keine solchen Bezirke und bleiben kalt. Bewegt man sie **schnell** in
+        einem Feld, passiert trotzdem etwas – dazu kommen wir bei der Induktion.
+    anim: domains
+
+  - type: explain
     title: Strom macht Magnetfeld
     body: |
       Am 21. April 1820 bemerkte Hans Christian Ørsted während einer Vorlesung, dass eine Kompassnadel
@@ -103,27 +131,31 @@ steps:
       Strom der Musik das Feld im Takt ändert.
     anim: oersted
 
-  - type: choice
-    id: monopole
-    question: Du zersägst einen Stabmagneten genau in der Mitte. Was hast du danach?
-    options:
-      - zwei vollständige Magnete mit je Nord- und Südpol
-      - einen Nordpol und einen Südpol, getrennt
-      - zwei unmagnetische Eisenstücke
-      - einen Magneten und ein unmagnetisches Stück
-    answer: zwei vollständige Magnete mit je Nord- und Südpol
-    explain: Einzelne magnetische Pole hat noch nie jemand gefunden – anders als bei elektrischer Ladung.
+  - type: explain
+    title: Der größte Magnet in deiner Nähe
+    body: |
+      Der Magnet, auf den du dich jeden Tag verlässt, ist der Planet unter dir.
 
-  - type: choice
-    id: electromagnet
-    question: Was unterscheidet einen Elektromagneten von einem Dauermagneten?
-    options:
-      - Er lässt sich ein- und ausschalten und in der Stärke regeln.
-      - Er hat nur einen Pol.
-      - Er zieht auch Kupfer und Aluminium an.
-      - Er funktioniert ohne Strom.
-    answer: Er lässt sich ein- und ausschalten und in der Stärke regeln.
-    explain: Genau deshalb steckt er in Relais, Türöffnern, Ventilen und Lautsprechern.
+      Die Erde hat kein Eisenstück im Inneren – bei den Temperaturen dort könnte kein Dauermagnet überleben
+      (Curie-Temperatur!). Ihr Feld kommt von **Strömungen flüssigen Eisens** im äußeren Erdkern: Ströme erzeugen
+      ein Feld, das Feld lenkt die Ströme, und das Ganze erhält sich selbst. Ein **Geodynamo**.
+
+      Das Feld ist schwach – 25 bis 65 Mikrotesla, etwa ein Tausendstel eines Kühlschrankmagneten. Trotzdem hängt
+      viel daran:
+
+      - **Die Kompassnadel** richtet sich darin aus. Kleine Verwirrung am Rande: Der geografische Nordpol ist
+        magnetisch gesehen ein **Südpol** – sonst würde die Nadel nicht dorthin zeigen.
+      - **Es ist ein Schild.** Der Sonnenwind, ein Strom geladener Teilchen, wird an den Feldlinien abgelenkt.
+        Was durchkommt, läuft zu den Polen und bringt die Luft dort zum Leuchten: **Polarlicht**.
+      - **Es ist nicht festgenagelt.** Der magnetische Nordpol wandert derzeit um mehrere Dutzend Kilometer pro
+        Jahr – Flughäfen müssen ihre Landebahn-Nummern deswegen gelegentlich neu beschriften.
+      - **Es kippt.** In der Erdgeschichte haben sich die Pole hunderte Male vertauscht, das letzte Mal vor etwa
+        780 000 Jahren. Lesen kann man das in erstarrtem Lavagestein auf dem Meeresboden, das die Richtung
+        seiner Zeit eingefroren hat.
+
+      Und der Vergleich, der hängen bleibt: Der **Mars** hat sein Feld früh verloren. Ohne Schild trug der
+      Sonnenwind seine Atmosphäre ab.
+    anim: earth-field
 
   - type: explain
     title: Magnetfeld macht Kraft – der Motor
@@ -142,17 +174,6 @@ steps:
       Dauermagneten und ist an die Membran geklebt. Der Musikstrom lässt sie vor- und zurückschnellen – 20- bis
       20 000-mal pro Sekunde.
     anim: motor
-
-  - type: choice
-    id: lorentz
-    question: In welche Richtung wirkt die Kraft auf einen stromdurchflossenen Draht im Magnetfeld?
-    options:
-      - senkrecht zum Strom und senkrecht zum Magnetfeld
-      - in Stromrichtung
-      - entlang der Feldlinien, zum Nordpol hin
-      - entgegen der Stromrichtung
-    answer: senkrecht zum Strom und senkrecht zum Magnetfeld
-    explain: Deshalb dreht sich eine Leiterschleife im Feld, statt hin- und hergezogen zu werden.
 
   - type: explain
     title: Bewegung macht Strom – die Induktion
@@ -176,28 +197,6 @@ steps:
       Wäre es andersherum, würde sich jeder Generator von selbst immer schneller drehen. Die Lenzsche Regel ist
       der zweite Hauptsatz, der auch hier aufpasst.
     anim: induction
-
-  - type: choice
-    id: static-magnet
-    question: Ein starker Magnet liegt bewegungslos mitten in einer Spule. Was zeigt das Messgerät an?
-    options:
-      - gar nichts – ohne Änderung keine Induktion
-      - eine konstante Spannung, solange der Magnet drin liegt
-      - eine Wechselspannung
-      - eine Spannung, die langsam abnimmt
-    answer: gar nichts – ohne Änderung keine Induktion
-    explain: Induziert wird nur bei **Änderung** des Feldes. Ruhendes Feld, keine Spannung – egal wie stark der Magnet ist.
-
-  - type: choice
-    id: lenz
-    question: Warum tritt sich ein Fahrraddynamo schwerer, sobald die Lampe brennt?
-    options:
-      - Der induzierte Strom erzeugt ein Feld, das der Bewegung entgegenwirkt (Lenzsche Regel).
-      - Die Lampe erwärmt den Dynamo und erhöht die Reibung.
-      - Das Kabel zieht am Rad.
-      - Das ist Einbildung – es ändert sich nichts.
-    answer: Der induzierte Strom erzeugt ein Feld, das der Bewegung entgegenwirkt (Lenzsche Regel).
-    explain: Die Tretarbeit ist genau die elektrische Energie, die herauskommt. Sonst käme Energie aus dem Nichts.
 
   - type: explain
     title: Generator und Transformator
@@ -224,6 +223,106 @@ steps:
       direkt), beim **kabellosen Laden**, in der **RFID-Karte**, die ihre Energie aus dem Lesefeld zieht, im
       **Mikrofon** und in der **E-Gitarre**.
     anim: transformer
+
+  - type: explain
+    title: Wo du Induktion jeden Tag benutzt
+    body: |
+      Jetzt kennst du beide Richtungen – Strom im Feld gibt Kraft, Bewegung im Feld gibt Spannung – und damit
+      liest du eine ganze Reihe von Geräten auf einen Schlag.
+
+      - **Lautsprecher.** An der Membran sitzt eine Spule im Feld eines Dauermagneten. Musik ist nichts anderes
+        als ein Strom, der dauernd seine Richtung wechselt; die Spule zuckt im Takt und schiebt Luft.
+      - **Mikrofon und Tonabnehmer.** Dasselbe Bauteil, andersherum benutzt: Bewegt sich die Membran, entsteht
+        Spannung. Bei der E-Gitarre bewegt sich die Saite selbst – deshalb funktioniert ein Tonabnehmer nur mit
+        Stahlsaiten, nicht mit Nylon.
+      - **Induktionsherd.** Unter dem Glas liegt eine Spule mit einem Wechselfeld. Im Topfboden entstehen daraus
+        Wirbelströme, und die machen das **Metall selbst** zur Heizung. Die Kochfläche bleibt kühl, und
+        Aluminiumtöpfe funktionieren nicht gut – es braucht magnetisierbaren Stahl.
+      - **Kabelloses Laden.** Zwei Spulen ohne Eisenkern: ein Transformator, dessen Hälften man auseinandernehmen
+        kann. Genau deshalb muss das Handy mittig liegen.
+      - **Bremsen im E-Auto.** Beim Bremsen wird der Motor zum Generator. Das Schwer-Werden, das du am
+        Fahrraddynamo spürst, **ist** hier die zurückgewonnene Energie – sie landet im Akku statt als Hitze in
+        der Bremsscheibe.
+
+      Fast alles, was sich in deinem Haushalt dreht oder schwingt, ist eine Spule in einem Feld.
+    anim: induction-uses
+
+  - type: explain
+    title: Und am Ende steht das Licht
+    body: |
+      Jetzt kommt der Gedanke, der alles zusammenbindet. James Clerk Maxwell fasste 1865 alles Bekannte über
+      Elektrizität und Magnetismus in wenige Gleichungen – und bemerkte etwas Seltsames:
+
+      - Ein sich änderndes **Magnetfeld** erzeugt ein **elektrisches** Feld (das ist die Induktion).
+      - Ein sich änderndes **elektrisches** Feld erzeugt ein **magnetisches**.
+
+      Beides zusammen kann sich gegenseitig am Leben halten: Das eine Feld erzeugt im Vergehen das andere, und
+      diese Ablösung läuft als **Welle** durch den leeren Raum davon – ohne Draht, ohne Luft, ohne irgendetwas.
+
+      Maxwell rechnete die Geschwindigkeit dieser Welle aus seinen Gleichungen aus. Heraus kam 300 000 km/s. Das
+      war seit Jahrzehnten als **Lichtgeschwindigkeit** gemessen – und damit war klar: **Licht ist eine
+      elektromagnetische Welle.** Heinrich Hertz erzeugte sie 1887 im Labor künstlich, wenige Jahre später funkte
+      Marconi über den Atlantik.
+
+      Alles, was wir heute Radio, WLAN, Mikrowelle, Infrarot, Licht, UV, Röntgen und Gammastrahlung nennen, ist
+      **dieselbe** Welle – nur in verschiedenen Frequenzen. Dein WLAN und das Licht deiner Lampe unterscheiden
+      sich nicht in der Art, sondern nur in der Tonhöhe.
+    anim: em-wave
+
+  - type: choice
+    id: monopole
+    question: Du zersägst einen Stabmagneten genau in der Mitte. Was hast du danach?
+    options:
+      - zwei vollständige Magnete mit je Nord- und Südpol
+      - einen Nordpol und einen Südpol, getrennt
+      - zwei unmagnetische Eisenstücke
+      - einen Magneten und ein unmagnetisches Stück
+    answer: zwei vollständige Magnete mit je Nord- und Südpol
+    explain: Einzelne magnetische Pole hat noch nie jemand gefunden – anders als bei elektrischer Ladung.
+
+  - type: choice
+    id: electromagnet
+    question: Was unterscheidet einen Elektromagneten von einem Dauermagneten?
+    options:
+      - Er lässt sich ein- und ausschalten und in der Stärke regeln.
+      - Er hat nur einen Pol.
+      - Er zieht auch Kupfer und Aluminium an.
+      - Er funktioniert ohne Strom.
+    answer: Er lässt sich ein- und ausschalten und in der Stärke regeln.
+    explain: Genau deshalb steckt er in Relais, Türöffnern, Ventilen und Lautsprechern.
+
+  - type: choice
+    id: lorentz
+    question: In welche Richtung wirkt die Kraft auf einen stromdurchflossenen Draht im Magnetfeld?
+    options:
+      - senkrecht zum Strom und senkrecht zum Magnetfeld
+      - in Stromrichtung
+      - entlang der Feldlinien, zum Nordpol hin
+      - entgegen der Stromrichtung
+    answer: senkrecht zum Strom und senkrecht zum Magnetfeld
+    explain: Deshalb dreht sich eine Leiterschleife im Feld, statt hin- und hergezogen zu werden.
+
+  - type: choice
+    id: static-magnet
+    question: Ein starker Magnet liegt bewegungslos mitten in einer Spule. Was zeigt das Messgerät an?
+    options:
+      - gar nichts – ohne Änderung keine Induktion
+      - eine konstante Spannung, solange der Magnet drin liegt
+      - eine Wechselspannung
+      - eine Spannung, die langsam abnimmt
+    answer: gar nichts – ohne Änderung keine Induktion
+    explain: Induziert wird nur bei **Änderung** des Feldes. Ruhendes Feld, keine Spannung – egal wie stark der Magnet ist.
+
+  - type: choice
+    id: lenz
+    question: Warum tritt sich ein Fahrraddynamo schwerer, sobald die Lampe brennt?
+    options:
+      - Der induzierte Strom erzeugt ein Feld, das der Bewegung entgegenwirkt (Lenzsche Regel).
+      - Die Lampe erwärmt den Dynamo und erhöht die Reibung.
+      - Das Kabel zieht am Rad.
+      - Das ist Einbildung – es ändert sich nichts.
+    answer: Der induzierte Strom erzeugt ein Feld, das der Bewegung entgegenwirkt (Lenzsche Regel).
+    explain: Die Tretarbeit ist genau die elektrische Energie, die herauskommt. Sonst käme Energie aus dem Nichts.
 
   - type: number
     id: transformer
@@ -253,28 +352,6 @@ steps:
       - ['Fahrraddynamo', 'Induktion durch einen rotierenden Magneten']
       - ['Induktionsherd', 'Wirbelströme heizen den Topfboden direkt']
       - ['Netzteil', 'Transformator setzt die Spannung herunter']
-
-  - type: explain
-    title: Und am Ende steht das Licht
-    body: |
-      Jetzt kommt der Gedanke, der alles zusammenbindet. James Clerk Maxwell fasste 1865 alles Bekannte über
-      Elektrizität und Magnetismus in wenige Gleichungen – und bemerkte etwas Seltsames:
-
-      - Ein sich änderndes **Magnetfeld** erzeugt ein **elektrisches** Feld (das ist die Induktion).
-      - Ein sich änderndes **elektrisches** Feld erzeugt ein **magnetisches**.
-
-      Beides zusammen kann sich gegenseitig am Leben halten: Das eine Feld erzeugt im Vergehen das andere, und
-      diese Ablösung läuft als **Welle** durch den leeren Raum davon – ohne Draht, ohne Luft, ohne irgendetwas.
-
-      Maxwell rechnete die Geschwindigkeit dieser Welle aus seinen Gleichungen aus. Heraus kam 300 000 km/s. Das
-      war seit Jahrzehnten als **Lichtgeschwindigkeit** gemessen – und damit war klar: **Licht ist eine
-      elektromagnetische Welle.** Heinrich Hertz erzeugte sie 1887 im Labor künstlich, wenige Jahre später funkte
-      Marconi über den Atlantik.
-
-      Alles, was wir heute Radio, WLAN, Mikrowelle, Infrarot, Licht, UV, Röntgen und Gammastrahlung nennen, ist
-      **dieselbe** Welle – nur in verschiedenen Frequenzen. Dein WLAN und das Licht deiner Lampe unterscheiden
-      sich nicht in der Art, sondern nur in der Tonhöhe.
-    anim: em-wave
 
   - type: choice
     id: maxwell

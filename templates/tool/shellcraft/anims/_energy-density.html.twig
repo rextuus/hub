@@ -1,0 +1,26 @@
+{# Energie pro Kilogramm (anim: energy-density): warum Lithium – und warum Benzin trotzdem gewinnt. #}
+<figure class="sc-sci sc-sci--density">
+    <div class="sc-dia sc-dia--col sc-dia--tight sc-dia--seq sc-dia--seq5">
+        {% set rows = [
+            {n: 'Blei-Akku (Starterbatterie)', v: '35 Wh/kg', w: 4, c: '#8e8e93'},
+            {n: 'Nickel-Metallhydrid', v: '80 Wh/kg', w: 8, c: '#8e8e93'},
+            {n: 'Lithium-Ionen', v: '150–260 Wh/kg', w: 20, c: '#3fb950'},
+            {n: 'Benzin (Tank)', v: '12 000 Wh/kg', w: 100, c: '#d48a84'},
+            {n: 'Benzin, nach Motorverlust', v: 'davon nutzbar ≈ 3000 Wh/kg', w: 25, c: '#c9b27a'}
+        ] %}
+        {% for r in rows %}
+            <div class="sc-dia__box" style="--i: {{ loop.index0 }}">
+                <b>{{ r.n }}</b>
+                <em>{{ r.v }}</em>
+                <div class="sc-dia__meter"><span style="--w: {{ r.w }}; --mc: {{ r.c }}"></span></div>
+            </div>
+        {% endfor %}
+    </div>
+    <p class="sc-dia__cap">Benzin trägt rund fünfzigmal mehr Energie pro Kilogramm – aber ein Verbrennungsmotor
+        verwirft zwei Drittel davon als Wärme, ein Elektromotor nur wenige Prozent. Der Abstand schrumpft damit
+        auf etwa das Zehnfache.</p>
+    <figcaption>Lithium ist das leichteste Metall und gibt sein Elektron bereitwilliger ab als jedes andere – das
+        ist genau die Kombination, die eine Zelle leicht und ihre Spannung hoch macht (3,7 V statt 1,5 V). Deshalb
+        steckt es in allem, was getragen wird. Und deshalb bleibt Fliegen das schwierigste Kapitel der
+        Elektrifizierung: Ein Flugzeug muss seine Energie mittragen.</figcaption>
+</figure>

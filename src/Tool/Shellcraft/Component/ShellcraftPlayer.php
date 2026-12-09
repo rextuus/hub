@@ -213,6 +213,37 @@ final class ShellcraftPlayer
         return $this->content->module((string) $lesson?->moduleId)?->area ?? 'terminal';
     }
 
+    /**
+     * Führung (Bereich Natur): Erklären steht im Vordergrund, die Aufgaben am Ende sind Bonus. Nur im Modus
+     * „lesson“ – in Wiederholung und Fremdwort-Runde gibt es nur Aufgaben.
+     */
+    public function getIsTour(): bool
+    {
+        $lesson = $this->getLesson();
+
+        return null !== $lesson && ($this->content->module($lesson->moduleId)?->isTour() ?? false);
+    }
+
+    /** Führung: Schritt-Index, ab dem die Bonusfragen beginnen (null = keine Führung oder keine Aufgaben). */
+    public function getBonusStart(): ?int
+    {
+        return $this->getIsTour() ? $this->getLesson()?->bonusStart() : null;
+    }
+
+    /** Die Führung ist gelesen – ab hier darf man abschließen, ohne die Bonusfragen zu beantworten. */
+    public function getCanFinish(): bool
+    {
+        $start = $this->getBonusStart();
+
+        return null !== $start && $this->index >= $start && self::FINISHED !== $this->status;
+    }
+
+    /** Bonusfragen: die wievielte von wie vielen (für die Zeile über der Aufgabe). */
+    public function getBonusCount(): int
+    {
+        return \count($this->getLesson()?->exercises() ?? []);
+    }
+
     public function getModuleTitle(): string
     {
         $lesson = $this->getStepLesson() ?? $this->getLesson();
@@ -459,6 +490,16 @@ final class ShellcraftPlayer
     {
         $this->level = max(1, min(4, $level));
         $this->progress->chooseLevel($this->user(), $this->level);
+    }
+
+    /** Führung: nach dem letzten Erklärschritt abschließen und die Bonusfragen liegen lassen. */
+    #[LiveAction]
+    public function finishTour(): void
+    {
+        if (!$this->getCanFinish()) {
+            return;
+        }
+        $this->finish();
     }
 
     #[LiveAction]
@@ -793,10 +834,12 @@ final class ShellcraftPlayer
     {
         $exercises = 0;
         $firstTry = 0;
+        $answered = 0;
         foreach ($this->steps() as $i => $step) {
             if ($step->isExercise()) {
                 ++$exercises;
                 $firstTry += 'ok' === ($this->results[$i] ?? null) ? 1 : 0;
+                $answered += \in_array($this->results[$i] ?? null, ['ok', 'hint', 'revealed'], true) ? 1 : 0;
             }
         }
         $resumed = \in_array('seen', $this->results, true);
@@ -812,6 +855,8 @@ final class ShellcraftPlayer
             'xp' => $this->sessionXp,
             'firstTry' => $firstTry,
             'exercises' => $exercises,
+            'tour' => $this->getIsTour(),
+            'answered' => $answered,
             'perfect' => $perfect,
             'streak' => $this->progress->currentStreak($profile),
             'levelUp' => $after['level'] > $before['level'],

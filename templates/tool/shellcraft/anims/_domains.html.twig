@@ -1,0 +1,27 @@
+{# Weiss-Bezirke (anim: domains): Eisen ist nicht magnetisch, es ist magnetisierbar. #}
+{% set mixed = [0, 90, 180, 270, 90, 0, 270, 180, 180, 270, 0, 90, 270, 180, 90, 0] %}
+{% set aligned = [90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90] %}
+{% set hot = [270, 180, 90, 0, 180, 90, 0, 270, 90, 0, 270, 180, 0, 270, 180, 90] %}
+<figure class="sc-sci sc-sci--domains">
+    <svg viewBox="0 0 440 176" role="img" aria-label="Drei Eisenstücke: ungeordnete Bezirke, im äußeren Feld gleichgerichtete Bezirke und über der Curie-Temperatur wieder ungeordnete Bezirke.">
+        {% for panel in [{x: 16, a: mixed, t: 'unmagnetisiert', s: 'Bezirke zeigen kreuz und quer'}, {x: 155, a: aligned, t: 'im Feld', s: 'alle Bezirke gleich gerichtet'}, {x: 294, a: hot, t: 'über 770 °C', s: 'Wärme wirft alles um'}] %}
+            <g>
+                <rect class="sc-sci__box" x="{{ panel.x }}" y="16" width="118" height="92" rx="8"/>
+                {% for deg in panel.a %}
+                    <path class="sc-sci__field" style="stroke-width: 1.8"
+                          transform="translate({{ panel.x + 22 + (loop.index0 % 4) * 25 }} {{ 34 + ((loop.index0 // 4) * 22) }}) rotate({{ deg }})"
+                          d="M0 7 L0 -7 M-3.5 -2.5 L0 -7 L3.5 -2.5"/>
+                {% endfor %}
+                <text class="sc-sci__tiny" x="{{ panel.x + 59 }}" y="128">{{ panel.t }}</text>
+                <text class="sc-sci__tiny" x="{{ panel.x + 59 }}" y="142">{{ panel.s }}</text>
+            </g>
+        {% endfor %}
+        <text class="sc-sci__tiny" x="220" y="168">außen angelegtes Feld →</text>
+    </svg>
+    <figcaption>Ein Eisennagel ist nicht magnetisch, sondern <b>magnetisierbar</b>: Er besteht aus winzigen
+        Bereichen, in denen die Elektronenspins schon ausgerichtet sind – nur zeigen diese Bereiche in alle
+        Richtungen und heben sich auf. Ein äußeres Feld dreht sie in eine Linie. Weiches Eisen vergisst das
+        sofort wieder (gut für Elektromagnete), harte Legierungen behalten es (Dauermagnete). Und über der
+        <b>Curie-Temperatur</b> – bei Eisen 770 °C – ist alles vorbei: Deshalb verliert ein überhitzter Magnet
+        seine Kraft für immer.</figcaption>
+</figure>

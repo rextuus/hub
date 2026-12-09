@@ -74,6 +74,21 @@ final readonly class Lesson
         return [new Step(Step::LEVELS, $this->id), ...$this->steps];
     }
 
+    /**
+     * Führung (Module::isTour()): Index des ersten Bonus-Schritts in playSteps() – null, wenn die Lektion keine
+     * Aufgaben hat. In einer Führung stehen alle Aufgaben am Ende, ab hier darf man abschließen.
+     */
+    public function bonusStart(): ?int
+    {
+        foreach ($this->steps as $i => $step) {
+            if ($step->isExercise()) {
+                return $i + 1; // playSteps() stellt die Stufen-Auswahl voran
+            }
+        }
+
+        return null;
+    }
+
     /** @return list<Step> */
     public function exercises(): array
     {
@@ -86,5 +101,13 @@ final readonly class Lesson
         $explains = \count($this->steps) - \count($this->exercises());
 
         return max(2, (int) ceil(\count($this->exercises()) + 0.5 * $explains + 1));
+    }
+
+    /** Führung: Dauer ohne die freiwilligen Bonusfragen. */
+    public function tourMinutes(): int
+    {
+        $explains = \count($this->steps) - \count($this->exercises());
+
+        return max(2, (int) ceil(0.5 * $explains + 1));
     }
 }

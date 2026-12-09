@@ -93,6 +93,139 @@ steps:
     body: Achte auf zwei Dinge – wie weit jede Kraft reicht, und wie stark sie ist.
     anim: forces
 
+  - type: explain
+    title: Wie man eine Kraft wirft
+    body: |
+      Wie merkt ein Elektron überhaupt, dass da ein zweites ist? Es fasst es ja nicht an. Die Antwort der
+      modernen Physik ist überraschend handfest: **Die beiden werfen sich Teilchen zu.**
+
+      Zwei Elektronen tauschen **Photonen** aus – und jeder Wurf gibt einen kleinen Rückstoß. Viele Würfe, und
+      die beiden treiben auseinander. Genau das nennen wir „elektrische Abstoßung“. Jede der vier Kräfte hat ihr
+      eigenes Wurfgeschoss, und daran hängt alles andere:
+
+      - **Masse des Botenteilchens → Reichweite.** Ein masseloses Teilchen darf beliebig weit fliegen, ein
+        schweres nur für einen winzigen Augenblick existieren. Das Photon ist masselos, deshalb sehen wir
+        Galaxien. Das W-Boson ist 80-mal schwerer als ein Proton – deshalb hört die schwache Kraft nach einem
+        Tausendstel Kerndurchmesser auf.
+      - **Wie oft geworfen wird → Stärke.** Die schwache Kraft ist nicht deshalb schwach, weil ihr Stoß sanft
+        wäre, sondern weil der Wurf so selten gelingt.
+
+      Behalte das im Kopf, wenn wir gleich in den Kern gehen: Dort wirft die starke Kraft mit **Gluonen** – und
+      die haben eine Eigenart, die alles verändert.
+    anim: force-range
+
+  - type: explain
+    title: Was du im Alltag wirklich spürst
+    body: |
+      Fast alles, was du anfassen kannst, ist **Elektromagnetismus**.
+
+      Du sitzt auf einem Stuhl und fällst nicht hindurch – nicht, weil Materie „voll“ wäre (ein Atom ist fast
+      komplett leer), sondern weil sich die **Elektronenhüllen** deiner Atome und die des Stuhls abstoßen.
+      Dasselbe gilt für Reibung, Härte, Kleben, Oberflächenspannung und jede chemische Reaktion.
+
+      Die **Gravitation** dagegen ist die mit Abstand schwächste der vier – rund $10^{36}$-mal schwächer als die
+      elektrische Kraft zwischen zwei Protonen. Du merkst sie nur deshalb so deutlich, weil ein ganzer Planet
+      an dir zieht. Ein kleiner Magnet hebt eine Büroklammer gegen die Anziehung der **gesamten Erde**.
+
+      Warum bestimmt die schwächste Kraft dann das Weltall? Weil sie **nur anzieht**: Es gibt keine negative
+      Masse, also hebt sich nichts auf. Elektrische Ladungen gleichen sich dagegen fast immer aus – ein Stein hat
+      gleich viele Protonen wie Elektronen und wirkt nach außen neutral.
+    anim: atom-touch
+
+  - type: explain
+    title: Im Kern – stark und schwach
+    body: |
+      Im Atomkern sitzen Protonen dicht beieinander – alle positiv geladen, alle stoßen sich heftig ab. Dass
+      ein Kern trotzdem hält, ist die Leistung der **starken Kraft**. Sie wirkt zwischen den **Quarks** im
+      Inneren von Protonen und Neutronen und wird von **Gluonen** übertragen (von englisch *glue*, Kleber).
+      Ihre Reichweite endet nach etwa $10^{-15}$ m – ungefähr dem Durchmesser eines Kerns.
+
+      Weil ihre Reichweite dort endet, hält die starke Kraft immer nur die **unmittelbaren Nachbarn** zusammen –
+      ein Kern wird also nicht immer fester, je größer er wird. Am festesten gebunden ist **Eisen-56**. Darunter
+      gewinnt man Energie durch **Verschmelzen** (so brennt die Sonne), darüber durch **Spalten** (so arbeitet
+      ein Kernkraftwerk). Beides holt dieselbe Energie aus derselben Kraft, nur von zwei Seiten.
+
+      Die **schwache Kraft** macht etwas, das keine andere kann: Sie **verwandelt Teilchen ineinander**. Wie das
+      genau aussieht, schauen wir uns gleich an.
+    anim: nucleus-balance
+
+  - type: explain
+    title: Der Beta-Zerfall, Quark für Quark
+    body: |
+      Die schwache Kraft kann etwas, das sonst keine kann: Sie **ändert die Sorte** eines Quarks. Schauen wir
+      genau hin, was beim Beta-Zerfall passiert.
+
+      Ein Neutron besteht aus **udd**, ein Proton aus **uud** – der Unterschied ist ein einziges Quark. Die
+      schwache Kraft macht aus einem Down- ein Up-Quark, und damit aus dem Neutron ein Proton. Weil dabei die
+      Ladung von 0 auf +1 steigt, muss etwas Negatives weg: Es entsteht ein **Elektron**. Und weil in der Natur
+      noch eine zweite Buchhaltung aufgehen muss, kommt ein **Antineutrino** dazu.
+
+      Übertragen wird das von einem **W-Boson**, dem Botenteilchen der schwachen Kraft. Es ist extrem schwer und
+      darf deshalb nur für einen winzigen Augenblick existieren – das macht die schwache Kraft so träge.
+
+      Dieser eine Schritt ist überall:
+
+      - **C-14-Datierung:** Ein Kohlenstoff-14-Kern wird so zu Stickstoff. Nach 5700 Jahren ist die Hälfte davon
+        umgewandelt – daraus liest man das Alter von Knochen und Holz ab.
+      - **Kernfusion in der Sonne:** Derselbe Schritt steckt im ersten Glied der Fusionskette – dazu gleich
+        mehr, denn er entscheidet darüber, wie lange eine Sonne lebt.
+      - **PET und Szintigrafie:** Dieselbe Umwandlung, nur andersherum (Proton → Neutron), liefert die
+        Positronen für die Bildgebung im Krankenhaus.
+    anim: beta-decay
+
+  - type: explain
+    title: Warum die Sonne nicht einfach explodiert
+    body: |
+      Jetzt haben wir alle vier zusammen – und können die Sonne lesen. In ihrem Kern arbeiten alle vier Kräfte
+      gleichzeitig, jede mit einer eigenen Rolle, und zwei von ihnen liefern sich ein Patt.
+
+      Die **Gravitation** presst eine Gaskugel mit 330 000 Erdmassen zusammen, bis es im Kern 15 Millionen Kelvin
+      heiß ist. Der **Elektromagnetismus** hält die Protonen auseinander: Alle sind positiv, alle stoßen sich ab.
+      Selbst bei diesen Temperaturen reicht der Anlauf nicht über diesen Wall – die Protonen kommen nur hinüber,
+      weil sie quantenmechanisch **durch** ihn hindurchtunneln (dazu kommen wir in der Quanten-Lektion).
+
+      Und dann wird es interessant. Sind zwei Protonen einmal beieinander, bleiben sie nicht: Zwei Protonen
+      allein bilden keinen stabilen Kern. Erst wenn die **schwache Kraft** eines von beiden in ein Neutron
+      verwandelt, entsteht Deuterium – und darauf wartet ein einzelnes Proton im Sonnenkern im Schnitt
+      **neun Milliarden Jahre**. Danach geht der Rest in Sekunden: Die **starke Kraft** baut Helium, und 0,7 % der
+      Masse werden zu Energie.
+
+      Dieser absurd langsame Zwischenschritt ist der Grund, dass du das hier lesen kannst. Eine Sonne, in der die
+      schwache Kraft flott arbeitet, wäre in Minuten durch. Unsere brennt zehn Milliarden Jahre.
+    anim: sun-forces
+
+  - type: explain
+    title: Was wäre, wenn man an den Kräften dreht?
+    body: |
+      Die Stärken der vier Kräfte stehen in keiner Formel – man muss sie **messen**. Niemand weiß, warum die
+      starke Kraft gerade so stark ist, wie sie ist. Deshalb ist es ein beliebtes Gedankenspiel, am Knopf zu
+      drehen und zu schauen, was aus der Welt wird.
+
+      Dreh die starke Kraft ein paar Prozent **herunter**: Deuterium hält nicht mehr zusammen, und die
+      Fusionskette aus der letzten Seite startet nie. Keine Sonne. Dreh sie ein paar Prozent **hoch**: Zwei
+      Protonen hielten auch ohne Umwandlung zusammen – dann wäre der Wasserstoff schon in den ersten Minuten
+      nach dem Urknall zu Helium verbrannt. Kein Sternenbrennstoff, kein Wasser.
+
+      Das heißt nicht, dass hier jemand feinjustiert hat – wie belastbar solche Rechnungen sind, ist unter
+      Physikern umstritten, weil man nie nur an einem Knopf dreht. Aber es zeigt, wie viel an diesen vier Zahlen
+      hängt: Chemie, Sterne, Zeit zum Leben.
+    anim: what-if
+
+  - type: explain
+    title: Vier Kräfte – oder am Ende doch eine?
+    body: |
+      Physiker vermuten seit Langem, dass die vier Kräfte nur verschiedene Gesichter derselben Sache sind.
+
+      Für zwei davon ist das **bewiesen**: Bei hohen Energien werden Elektromagnetismus und schwache Kraft zu
+      einer einzigen, der *elektroschwachen* Wechselwirkung. Nobelpreis 1979, bestätigt 1983 durch den Nachweis
+      der W- und Z-Bosonen am CERN.
+
+      Für die starke Kraft gibt es Theorien (*GUT*), aber keinen Beweis. Und die **Gravitation** passt bis heute
+      gar nicht ins Bild: Die anderen drei beschreibt die Quantenfeldtheorie, die Gravitation die Allgemeine
+      Relativitätstheorie als Krümmung der Raumzeit. Eine Theorie, die beides verbindet, ist der große offene
+      Wunsch der Physik.
+    anim: unify-tree
+
   - type: match
     id: match-messenger
     question: Welches Botenteilchen gehört zu welcher Kraft?
@@ -112,24 +245,6 @@ steps:
       - Schwache Kraft
       - Gravitation
     hint: Die Kraft, die du jeden Tag spürst, ist die schwächste.
-
-  - type: explain
-    title: Was du im Alltag wirklich spürst
-    body: |
-      Fast alles, was du anfassen kannst, ist **Elektromagnetismus**.
-
-      Du sitzt auf einem Stuhl und fällst nicht hindurch – nicht, weil Materie „voll“ wäre (ein Atom ist fast
-      komplett leer), sondern weil sich die **Elektronenhüllen** deiner Atome und die des Stuhls abstoßen.
-      Dasselbe gilt für Reibung, Härte, Kleben, Oberflächenspannung und jede chemische Reaktion.
-
-      Die **Gravitation** dagegen ist die mit Abstand schwächste der vier – rund $10^{36}$-mal schwächer als die
-      elektrische Kraft zwischen zwei Protonen. Du merkst sie nur deshalb so deutlich, weil ein ganzer Planet
-      an dir zieht. Ein kleiner Magnet hebt eine Büroklammer gegen die Anziehung der **gesamten Erde**.
-
-      Warum bestimmt die schwächste Kraft dann das Weltall? Weil sie **nur anzieht**: Es gibt keine negative
-      Masse, also hebt sich nichts auf. Elektrische Ladungen gleichen sich dagegen fast immer aus – ein Stein hat
-      gleich viele Protonen wie Elektronen und wirkt nach außen neutral.
-    anim: atom-touch
 
   - type: choice
     id: chair
@@ -153,23 +268,6 @@ steps:
     answer: Sie zieht nur an und reicht unendlich weit – nichts hebt sie auf, alles addiert sich.
     explain: Plus- und Minusladungen gleichen sich in großen Körpern aus. Masse ist immer positiv – sie summiert sich.
 
-  - type: explain
-    title: Im Kern – stark und schwach
-    body: |
-      Im Atomkern sitzen Protonen dicht beieinander – alle positiv geladen, alle stoßen sich heftig ab. Dass
-      ein Kern trotzdem hält, ist die Leistung der **starken Kraft**. Sie wirkt zwischen den **Quarks** im
-      Inneren von Protonen und Neutronen und wird von **Gluonen** übertragen (von englisch *glue*, Kleber).
-      Ihre Reichweite endet nach etwa $10^{-15}$ m – ungefähr dem Durchmesser eines Kerns.
-
-      Weil ihre Reichweite dort endet, hält die starke Kraft immer nur die **unmittelbaren Nachbarn** zusammen –
-      ein Kern wird also nicht immer fester, je größer er wird. Am festesten gebunden ist **Eisen-56**. Darunter
-      gewinnt man Energie durch **Verschmelzen** (so brennt die Sonne), darüber durch **Spalten** (so arbeitet
-      ein Kernkraftwerk). Beides holt dieselbe Energie aus derselben Kraft, nur von zwei Seiten.
-
-      Die **schwache Kraft** macht etwas, das keine andere kann: Sie **verwandelt Teilchen ineinander**. Wie das
-      genau aussieht, schauen wir uns gleich an.
-    anim: nucleus-balance
-
   - type: choice
     id: helium
     question: Im Heliumkern sitzen zwei Protonen dicht beieinander – beide positiv geladen. Warum fliegen sie nicht auseinander?
@@ -189,31 +287,6 @@ steps:
     hint: Englisch *glue*.
     explain: Acht verschiedene Gluonen gibt es; anders als Photonen tragen sie selbst die „Farbladung“ der starken Kraft.
 
-  - type: explain
-    title: Der Beta-Zerfall, Quark für Quark
-    body: |
-      Die schwache Kraft kann etwas, das sonst keine kann: Sie **ändert die Sorte** eines Quarks. Schauen wir
-      genau hin, was beim Beta-Zerfall passiert.
-
-      Ein Neutron besteht aus **udd**, ein Proton aus **uud** – der Unterschied ist ein einziges Quark. Die
-      schwache Kraft macht aus einem Down- ein Up-Quark, und damit aus dem Neutron ein Proton. Weil dabei die
-      Ladung von 0 auf +1 steigt, muss etwas Negatives weg: Es entsteht ein **Elektron**. Und weil in der Natur
-      noch eine zweite Buchhaltung aufgehen muss, kommt ein **Antineutrino** dazu.
-
-      Übertragen wird das von einem **W-Boson**, dem Botenteilchen der schwachen Kraft. Es ist extrem schwer und
-      darf deshalb nur für einen winzigen Augenblick existieren – das macht die schwache Kraft so träge.
-
-      Dieser eine Schritt ist überall:
-
-      - **C-14-Datierung:** Ein Kohlenstoff-14-Kern wird so zu Stickstoff. Nach 5700 Jahren ist die Hälfte davon
-        umgewandelt – daraus liest man das Alter von Knochen und Holz ab.
-      - **Kernfusion in der Sonne:** Zwei Protonen allein bleiben nicht zusammen. Erst wenn die schwache Kraft
-        eines davon in ein Neutron verwandelt, entsteht **Deuterium** – der erste Schritt der Fusionskette. Ohne
-        sie würde die Sonne nicht brennen.
-      - **PET und Szintigrafie:** Dieselbe Umwandlung, nur andersherum (Proton → Neutron), liefert die
-        Positronen für die Bildgebung im Krankenhaus.
-    anim: beta-decay
-
   - type: cloze
     id: cloze-beta
     text: Beim Beta-Zerfall verwandelt sich ein Neutron in ein Proton – verantwortlich ist die ___ Kraft.
@@ -232,21 +305,6 @@ steps:
       - nur Elektromagnetismus (Licht)
     answer: alle vier
     explain: Gravitation drückt zusammen, Elektromagnetismus stößt ab und trägt das Licht hinaus, die schwache Kraft macht aus einem Proton ein Neutron, die starke Kraft verschmilzt die Kerne.
-
-  - type: explain
-    title: Vier Kräfte – oder am Ende doch eine?
-    body: |
-      Physiker vermuten seit Langem, dass die vier Kräfte nur verschiedene Gesichter derselben Sache sind.
-
-      Für zwei davon ist das **bewiesen**: Bei hohen Energien werden Elektromagnetismus und schwache Kraft zu
-      einer einzigen, der *elektroschwachen* Wechselwirkung. Nobelpreis 1979, bestätigt 1983 durch den Nachweis
-      der W- und Z-Bosonen am CERN.
-
-      Für die starke Kraft gibt es Theorien (*GUT*), aber keinen Beweis. Und die **Gravitation** passt bis heute
-      gar nicht ins Bild: Die anderen drei beschreibt die Quantenfeldtheorie, die Gravitation die Allgemeine
-      Relativitätstheorie als Krümmung der Raumzeit. Eine Theorie, die beides verbindet, ist der große offene
-      Wunsch der Physik.
-    anim: unify-tree
 
   - type: choice
     id: unification

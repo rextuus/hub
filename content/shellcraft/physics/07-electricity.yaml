@@ -101,6 +101,159 @@ steps:
       falsch gestellt: Das entscheidet das Gerät.
     anim: water-circuit
 
+  - type: explain
+    title: Das Ohmsche Gesetz
+    body: |
+      Die drei Größen hängen zusammen, und zwar so einfach, wie es nur geht:
+
+      $$U = R \cdot I$$
+
+      In Worten: Bei doppeltem Druck fließt doppelt so viel – bei doppelter Engstelle nur noch halb so viel.
+      Umgestellt brauchst du es meistens so:
+
+      - $I = \dfrac{U}{R}$ – „Wie viel fließt, wenn ich das anschließe?“
+      - $R = \dfrac{U}{I}$ – „Welchen Widerstand hat dieses Gerät?“
+
+      Ein Beispiel: Eine Glühlampe mit 1150 Ω an der Steckdose (230 V) zieht $230 / 1150 = 0{,}2$ A.
+
+      Zwei Vorsichtshinweise, die in der Schule gern fehlen: Das Gesetz gilt **nicht** für alles. Eine LED hat
+      keinen festen Widerstand, eine Glühwendel wird im Betrieb heiß und damit hochohmiger – beim Einschalten
+      zieht sie deshalb kurz ein Vielfaches ihres normalen Stroms.
+    anim: ohm-triangle
+
+  - type: explain
+    title: Leistung und Kilowattstunden
+    body: |
+      **Leistung** sagt, wie viel Energie pro Sekunde umgesetzt wird:
+
+      $$P = U \cdot I$$
+
+      Ein Wasserkocher an 230 V mit 9 A hat also rund 2000 W. Leistung ist das, was auf dem Typenschild steht –
+      sie sagt noch nichts darüber, was es kostet. Dafür brauchst du die **Zeit**:
+
+      $$\text{Energie} = P \cdot t$$
+
+      Gemessen wird sie in **Kilowattstunden**: 1 kWh = 1000 Watt, eine Stunde lang. Der Wasserkocher (2 kW)
+      braucht in 15 Minuten also 0,5 kWh.
+
+      Damit lässt sich jede Stromrechnung selbst nachrechnen. Und man sieht sofort, worauf es ankommt: Nicht die
+      Geräte, die **viel** ziehen, sind teuer, sondern die, die viel ziehen und **lange** laufen. Eine
+      Stehlampe mit 8 W, die abends vier Stunden brennt, braucht im Jahr etwa so viel wie sechs Mal Wäsche
+      waschen.
+    anim: power-bars
+
+  - type: explain
+    title: Reihe oder parallel
+    body: |
+      Zwei Bauteile lassen sich auf genau zwei Arten verbinden, und der Unterschied ist groß:
+
+      - **In Reihe** (hintereinander): Durch beide fließt **derselbe Strom**, die Spannung teilt sich auf.
+        Reißt die Kette an einer Stelle, ist überall Schluss – das war die alte Lichterkette, bei der man jedes
+        Lämpchen einzeln durchprobieren musste.
+      - **Parallel** (nebeneinander): An beiden liegt die **volle Spannung**, der Strom teilt sich auf. Jedes
+        Gerät läuft für sich, und wenn eines ausfällt, stört das die anderen nicht.
+
+      Alle Steckdosen einer Wohnung hängen deshalb **parallel**. Das hat eine Folge, die man kennen sollte: Jedes
+      zusätzlich eingeschaltete Gerät erhöht den **Gesamtstrom** in der Zuleitung. Wasserkocher (9 A), Toaster
+      (4 A) und Heizlüfter (8 A) an derselben Leitung ergeben 21 A – und die 16-A-Sicherung fliegt. Nicht weil zu
+      viel Spannung anliegt, sondern weil die Summe der Ströme die Leitung überhitzen würde.
+    anim: series-parallel
+
+  - type: explain
+    title: Wechselstrom – und warum Leitungen 380 000 Volt führen
+    body: |
+      Aus der Steckdose kommt kein gleichmäßiger Druck. Die Spannung schwingt als **Sinus** mit **50 Hz** hin
+      und her, die Richtung wechselt also 100-mal pro Sekunde. Die berühmten „230 V“ sind der **Effektivwert** –
+      der Wert, der dieselbe Heizwirkung hat wie eine gleich große Gleichspannung. Die Spitze liegt bei rund
+      **325 V**.
+
+      Dass es Wechselstrom ist, hat einen handfesten Grund: Nur Wechselspannung lässt sich mit einem
+      **Transformator** fast verlustfrei hoch- und runtersetzen. Und das braucht man, weil der Verlust auf einer
+      Leitung so aussieht:
+
+      $$P_\text{Verlust} = I^2 \cdot R$$
+
+      Entscheidend ist der **Strom**, nicht die Spannung – und er geht quadratisch ein. Transformiert man
+      dieselbe Leistung auf die zehnfache Spannung, fließt nur ein Zehntel des Stroms, und der Verlust sinkt auf
+      ein **Hundertstel**. Deshalb gehen Überlandleitungen mit 110 000 bis 380 000 V quer durchs Land, und erst
+      der Trafo im Ortsnetz macht wieder 230 V daraus.
+    anim: ac-grid
+
+  - type: explain
+    title: Vom Kraftwerk in die Steckdose
+    body: |
+      Jetzt lässt sich der ganze Weg lesen, den der Strom bis zu deiner Lampe nimmt – und warum er so viele
+      Stationen hat.
+
+      Ein Generator liefert einige Kilovolt. Für die Reise über Land wird daraufgespannt: **220 000 bis 380 000
+      Volt**, weil bei zehnfacher Spannung nur ein Zehntel des Stroms fließt und die Verluste mit dem **Quadrat**
+      des Stroms gehen – ein Hundertstel also. Danach geht es stufenweise herunter: 110 kV für die Region, 20 kV
+      für den Stadtteil, und die letzte Trafostation macht daraus die 400 V, die als drei Außenleiter im Haus
+      ankommen. Jede Wohnung hängt an einem davon, zwischen Außenleiter und Neutralleiter liegen die bekannten
+      230 V.
+
+      Das Erstaunliche ist, was dieses Netz leistet: Es kann **nichts speichern**. Was in diesem Augenblick
+      verbraucht wird, muss im selben Augenblick erzeugt werden – europaweit, von Portugal bis Polen, im
+      Gleichtakt.
+
+      Der Anzeiger für dieses Gleichgewicht ist die **Netzfrequenz**. Wird mehr entnommen als eingespeist, bremsen
+      die Generatoren messbar ab und die 50 Hz sinken; wird zu viel eingespeist, steigen sie. Im Normalbetrieb
+      bleibt die Abweichung unter 0,05 Hz. Ab 49,8 Hz werden Reserven zugeschaltet, ab 49,0 Hz wird Verbrauch
+      abgeschaltet, ab 47,5 Hz trennen sich Kraftwerke selbst – und dann ist es ein Blackout.
+
+      Übrigens hängt an derselben Frequenz auch die Zeit: Ältere Radiowecker zählen die Netzschwingungen, statt
+      eine eigene Uhr zu haben. In Europa wird die Frequenz deshalb über den Tag so nachgeregelt, dass die Summe
+      der Schwingungen stimmt.
+    anim: grid-path
+
+  - type: explain
+    title: Wie viel Strom ist gefährlich?
+    body: |
+      Bevor es um Sicherungen geht, die Frage, auf die es wirklich ankommt. Gefährlich ist nicht die Spannung,
+      sondern der **Strom durch den Körper** – und der ist überraschend klein:
+
+      - **0,5 mA** – man spürt ein Kribbeln.
+      - **10 mA** – die Muskeln verkrampfen so, dass man den Leiter **nicht mehr loslassen kann**. Das ist die
+        tückischste Schwelle, weil sie die Dauer verlängert.
+      - **30 mA** – die Atemmuskulatur macht nicht mehr richtig mit. Genau hier löst ein FI-Schalter aus.
+      - **ab etwa 50 mA** – das Herz kann aus dem Takt geraten (Kammerflimmern). Lebensgefahr.
+
+      Rechne das mit dem Ohmschen Gesetz von vorhin gegen: Trockene Haut hat 1000 bis 2000 Ω. Bei 230 V fließen
+      damit über **100 mA** – ein Mehrfaches der gefährlichen Schwelle. Nasse Haut hat nur noch ein Zehntel des
+      Widerstands, und Badewasser verbindet großflächig. Deshalb gilt im Bad die strengste Elektrik der Wohnung.
+
+      Zwei Dinge entscheiden außerdem:
+
+      - **Der Weg.** Hand zu Hand oder Hand zu Fuß führt quer durchs Herz; Finger zu Finger derselben Hand ist
+        deutlich harmloser.
+      - **Die Dauer.** Je kürzer, desto eher kommt das Herz nicht aus dem Rhythmus – darauf beruht die
+        Schutztechnik im nächsten Schritt.
+
+      Und deshalb ist „Hochspannung“ allein kein Maß: Ein Weidezaun gibt 10 000 V ab, aber nur in
+      millisekundenkurzen Stößen mit wenig Energie. Eine Autobatterie hat dagegen nur 12 V – die reichen nicht
+      durch die Haut, obwohl sie Hunderte Ampere liefern kann.
+    anim: shock-ladder
+
+  - type: explain
+    title: Sicherung, FI und warum Vögel nichts passiert
+    body: |
+      Zum Schluss das, was im Zweifel wirklich zählt.
+
+      **Gefährlich ist der Strom, nicht die Spannung.** Ab etwa 30 mA durch den Körper wird es kritisch, ab
+      50 mA lebensgefährlich – das ist weniger, als eine LED-Lampe zieht. Wie viel fließt, bestimmt dein
+      Körperwiderstand: trocken rund 2000 Ω, nass nur ein paar hundert. Deshalb ist das Badezimmer der
+      gefährlichste Raum der Wohnung.
+
+      **Die Sicherung schützt die Leitung, nicht dich.** Sie löst bei 16 A aus – da bist du längst tot. Dafür
+      gibt es den **FI-Schalter** (RCD): Er vergleicht ständig, wie viel Strom hin- und wie viel zurückfließt.
+      Fehlen mehr als 30 mA, nimmt dieser Strom offenbar einen anderen Weg – zum Beispiel durch einen Menschen
+      ins Erdreich – und er schaltet in Millisekunden ab.
+
+      **Und warum passiert dem Vogel auf der Leitung nichts?** Weil er nur **einen** Draht berührt. Strom fließt
+      nur, wenn es einen Unterschied gibt – zwischen seinen beiden Füßen liegen aber nur Zentimeter desselben
+      Drahts und damit fast keine Spannung. Gefährlich wird es erst, wenn er gleichzeitig den Mast berührt.
+    anim: rcd
+
   - type: choice
     id: closed
     question: Warum braucht ein Stromkreis immer zwei Leitungen?
@@ -132,26 +285,6 @@ steps:
       - ['Widerstand', 'Ohm (Ω)']
       - ['Leistung', 'Watt (W)']
 
-  - type: explain
-    title: Das Ohmsche Gesetz
-    body: |
-      Die drei Größen hängen zusammen, und zwar so einfach, wie es nur geht:
-
-      $$U = R \cdot I$$
-
-      In Worten: Bei doppeltem Druck fließt doppelt so viel – bei doppelter Engstelle nur noch halb so viel.
-      Umgestellt brauchst du es meistens so:
-
-      - $I = \dfrac{U}{R}$ – „Wie viel fließt, wenn ich das anschließe?“
-      - $R = \dfrac{U}{I}$ – „Welchen Widerstand hat dieses Gerät?“
-
-      Ein Beispiel: Eine Glühlampe mit 1150 Ω an der Steckdose (230 V) zieht $230 / 1150 = 0{,}2$ A.
-
-      Zwei Vorsichtshinweise, die in der Schule gern fehlen: Das Gesetz gilt **nicht** für alles. Eine LED hat
-      keinen festen Widerstand, eine Glühwendel wird im Betrieb heiß und damit hochohmiger – beim Einschalten
-      zieht sie deshalb kurz ein Vielfaches ihres normalen Stroms.
-    anim: ohm-triangle
-
   - type: number
     id: ohm-current
     question: Ein Heizlüfter hat 23 Ω Widerstand und hängt an 230 V. Wie viel Strom fließt? ($I = U/R$)
@@ -170,27 +303,6 @@ steps:
     hint: Spannung durch Stromstärke.
     explain: $230 / 0{,}4 = 575$ Ω.
 
-  - type: explain
-    title: Leistung und Kilowattstunden
-    body: |
-      **Leistung** sagt, wie viel Energie pro Sekunde umgesetzt wird:
-
-      $$P = U \cdot I$$
-
-      Ein Wasserkocher an 230 V mit 9 A hat also rund 2000 W. Leistung ist das, was auf dem Typenschild steht –
-      sie sagt noch nichts darüber, was es kostet. Dafür brauchst du die **Zeit**:
-
-      $$\text{Energie} = P \cdot t$$
-
-      Gemessen wird sie in **Kilowattstunden**: 1 kWh = 1000 Watt, eine Stunde lang. Der Wasserkocher (2 kW)
-      braucht in 15 Minuten also 0,5 kWh.
-
-      Damit lässt sich jede Stromrechnung selbst nachrechnen. Und man sieht sofort, worauf es ankommt: Nicht die
-      Geräte, die **viel** ziehen, sind teuer, sondern die, die viel ziehen und **lange** laufen. Eine
-      Stehlampe mit 8 W, die abends vier Stunden brennt, braucht im Jahr etwa so viel wie sechs Mal Wäsche
-      waschen.
-    anim: power-bars
-
   - type: number
     id: power
     question: Ein Staubsauger zieht an 230 V genau 3 A. Welche Leistung hat er? ($P = U \cdot I$)
@@ -208,23 +320,6 @@ steps:
     tolerance: 0.005
     hint: 6 Minuten sind 0,1 Stunden – und 2000 W sind 2 kW.
     explain: $2 \text{ kW} \cdot 0{,}1 \text{ h} = 0{,}2$ kWh. Bei 30 ct/kWh also 6 Cent pro Kanne.
-
-  - type: explain
-    title: Reihe oder parallel
-    body: |
-      Zwei Bauteile lassen sich auf genau zwei Arten verbinden, und der Unterschied ist groß:
-
-      - **In Reihe** (hintereinander): Durch beide fließt **derselbe Strom**, die Spannung teilt sich auf.
-        Reißt die Kette an einer Stelle, ist überall Schluss – das war die alte Lichterkette, bei der man jedes
-        Lämpchen einzeln durchprobieren musste.
-      - **Parallel** (nebeneinander): An beiden liegt die **volle Spannung**, der Strom teilt sich auf. Jedes
-        Gerät läuft für sich, und wenn eines ausfällt, stört das die anderen nicht.
-
-      Alle Steckdosen einer Wohnung hängen deshalb **parallel**. Das hat eine Folge, die man kennen sollte: Jedes
-      zusätzlich eingeschaltete Gerät erhöht den **Gesamtstrom** in der Zuleitung. Wasserkocher (9 A), Toaster
-      (4 A) und Heizlüfter (8 A) an derselben Leitung ergeben 21 A – und die 16-A-Sicherung fliegt. Nicht weil zu
-      viel Spannung anliegt, sondern weil die Summe der Ströme die Leitung überhitzen würde.
-    anim: series-parallel
 
   - type: choice
     id: parallel
@@ -248,26 +343,6 @@ steps:
     answer: Die Sicherung fliegt – 21 A zusammen sind zu viel für die Leitung.
     explain: Parallel addieren sich die Ströme. Die Sicherung schützt dabei die Leitung, nicht die Geräte.
 
-  - type: explain
-    title: Wechselstrom – und warum Leitungen 380 000 Volt führen
-    body: |
-      Aus der Steckdose kommt kein gleichmäßiger Druck. Die Spannung schwingt als **Sinus** mit **50 Hz** hin
-      und her, die Richtung wechselt also 100-mal pro Sekunde. Die berühmten „230 V“ sind der **Effektivwert** –
-      der Wert, der dieselbe Heizwirkung hat wie eine gleich große Gleichspannung. Die Spitze liegt bei rund
-      **325 V**.
-
-      Dass es Wechselstrom ist, hat einen handfesten Grund: Nur Wechselspannung lässt sich mit einem
-      **Transformator** fast verlustfrei hoch- und runtersetzen. Und das braucht man, weil der Verlust auf einer
-      Leitung so aussieht:
-
-      $$P_\text{Verlust} = I^2 \cdot R$$
-
-      Entscheidend ist der **Strom**, nicht die Spannung – und er geht quadratisch ein. Transformiert man
-      dieselbe Leistung auf die zehnfache Spannung, fließt nur ein Zehntel des Stroms, und der Verlust sinkt auf
-      ein **Hundertstel**. Deshalb gehen Überlandleitungen mit 110 000 bis 380 000 V quer durchs Land, und erst
-      der Trafo im Ortsnetz macht wieder 230 V daraus.
-    anim: ac-grid
-
   - type: choice
     id: highvoltage
     question: Warum werden Überlandleitungen mit mehreren hunderttausend Volt betrieben?
@@ -286,26 +361,6 @@ steps:
     answer: Effektivwert
     hint: Der Wert, der dieselbe Wirkung hat wie eine Gleichspannung.
     explain: $U_\text{eff} = \hat{U}/\sqrt{2}$, also $325/1{,}41 \approx 230$ V.
-
-  - type: explain
-    title: Sicherung, FI und warum Vögel nichts passiert
-    body: |
-      Zum Schluss das, was im Zweifel wirklich zählt.
-
-      **Gefährlich ist der Strom, nicht die Spannung.** Ab etwa 30 mA durch den Körper wird es kritisch, ab
-      50 mA lebensgefährlich – das ist weniger, als eine LED-Lampe zieht. Wie viel fließt, bestimmt dein
-      Körperwiderstand: trocken rund 2000 Ω, nass nur ein paar hundert. Deshalb ist das Badezimmer der
-      gefährlichste Raum der Wohnung.
-
-      **Die Sicherung schützt die Leitung, nicht dich.** Sie löst bei 16 A aus – da bist du längst tot. Dafür
-      gibt es den **FI-Schalter** (RCD): Er vergleicht ständig, wie viel Strom hin- und wie viel zurückfließt.
-      Fehlen mehr als 30 mA, nimmt dieser Strom offenbar einen anderen Weg – zum Beispiel durch einen Menschen
-      ins Erdreich – und er schaltet in Millisekunden ab.
-
-      **Und warum passiert dem Vogel auf der Leitung nichts?** Weil er nur **einen** Draht berührt. Strom fließt
-      nur, wenn es einen Unterschied gibt – zwischen seinen beiden Füßen liegen aber nur Zentimeter desselben
-      Drahts und damit fast keine Spannung. Gefährlich wird es erst, wenn er gleichzeitig den Mast berührt.
-    anim: rcd
 
   - type: choice
     id: rcd

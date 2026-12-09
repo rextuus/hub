@@ -236,3 +236,52 @@ der Fortschritt bleibt also erhalten.
 Zum Gegenlesen: <http://localhost:8197/shellcraft/physics/electricity>,
 <http://localhost:8197/shellcraft/physics/electromagnetism> und einmal quer durch
 <http://localhost:8197/shellcraft/physics/forces> bis <http://localhost:8197/shellcraft/physics/semiconductors>.
+
+## Planung: zwei neue Bereiche und die Muster-Liste (08.12.2026, nur Papier)
+
+Hier ist **noch kein Code und kein Inhalt** entstanden – nur die Planung in
+[concept.md](concept.md), wie gewünscht („Leg dafür erstmal du die Planungen an und setze dir noch nicht wirklich
+um“). Zum Gegenlesen, bevor ich anfange:
+
+| Abschnitt in `concept.md` | Was darin entschieden ist |
+| --- | --- |
+| *Bereich „Menschen“* | Nobelpreisträger **und** Autoren, Politiker, Denker in einem Bereich (`$ whois einstein`); vier Module, Pakete mit je fünf Namen; der Steckbrief „bekannt für ≠ Preis für“ als Kernmuster; eigenes Paket „Die Übergangenen“; keine Porträts, sondern Diagramme der Leistung; Jahreszahlen nie abtippen |
+| *Bereich „Technik“* | Geräte von innen (`$ whatis mrt`); fünf Module von Medizintechnik bis Energie; feste Dramaturgie Problem → Trick → Aufbau → was man merkt → Mythen; erste Lektion ist das MRT |
+| *Muster in der Software-Entwicklung* | Modul `patterns` im Bereich Wissen, acht Lektionen von „warum Muster“ bis Anti-Muster, Beispiele in PHP 8.4 und aus diesem Repo |
+| *Phasen → Phase 4* | Reihenfolge (Menschen → Technik → Muster) und was ein neuer Bereich im Code kostet |
+
+Wenn dir an der Aufteilung etwas nicht passt, ist jetzt der günstigste Moment: Die Bereichs-IDs (`menschen`,
+`technik`) und die Modul-IDs (`nobel`, `writers`, `power`, `thinkers`, `medtech`, `home`, `signals`, `mobility`,
+`energy`, `patterns`) sind später nicht mehr änderbar, weil der Fortschritt daran hängt.
+
+## Naturwissenschaft ist jetzt eine Führung (09.12.2026)
+
+Dein Wunsch: „Es soll bei diesen ganzen Naturwissenschaften (bis auf Mathe) vielmehr erklärt als gefragt werden.
+Da sollen die Fragen quasi nur nen Bonus sein.“ Umgesetzt für den ganzen Bereich **Natur** – Mathe, Terminal,
+Wissen und Sprache bleiben unverändert.
+
+**Neu im Player:** Erst die ganze Führung, dann die Aufgaben. Der Krümelpfad zählt „Führung 4/9“ bzw. „Bonus 2/9“,
+die Bonus-Segmente im Fortschrittsbalken sind gedimmt, beim Übergang steht ein Hinweis, und ab da bietet die
+Rückmeldeleiste **„Lektion abschließen“** an. Wer so abschließt, hat die Lektion erledigt (XP, Streak, Abzeichen
+wie immer); die offenen Fragen bleiben für später. Auf der Modulseite steht jetzt „~7 Min. Führung ·
+9 Bonusfragen“.
+
+**31 neue Erklärschritte mit eigenem Bild** (31 neue Szenen, insgesamt 129). Worauf du achten könntest:
+
+| Lektion | neu in der Führung |
+| --- | --- |
+| Physik 1 Grundkräfte | Kraft als Teilchenwurf (Reichweite hängt an der Masse des Botenteilchens) · warum die Sonne nicht explodiert (die schwache Kraft als Flaschenhals, 9 Mrd. Jahre pro Proton) · was wäre, wenn man an den Kräften dreht |
+| Physik 2 Elementarteilchen | woher man das alles weiß (Spuren im Magnetfeld, Positron 1932, „Wer hat das bestellt?“) · was das Standardmodell **nicht** erklärt (5 % des Universums) |
+| Physik 3 Relativität | „gleichzeitig“ hört auf zu bedeuten · Einsteins glücklichster Gedanke (Äquivalenzprinzip, Eddington 1919) · Schwarze Löcher |
+| Physik 4 Quanten | warum Atome Farben haben (Spektrallinien, Helium im Sonnenlicht) · was heißt hier „messen“ (Deutungen, Dekohärenz, Bell-Test) · Qubits |
+| Physik 5 Wärme | wie unwahrscheinlich „von allein heiß“ ist (Boltzmann) · die drei Wege der Wärme (und warum ein Pullover nicht wärmt) · der Pfeil der Zeit |
+| Physik 6 Halbleiter | warum ausgerechnet Silizium (das Oxid!) · wie aus Transistoren Erinnerung wird (SRAM/DRAM/Flash) |
+| Physik 7 Strom | vom Kraftwerk in die Steckdose (Spannungsebenen, 50 Hz als Waage) · wie viel Strom gefährlich ist (mA statt Volt) |
+| Physik 8 Magnetismus | warum Eisen und nicht Kupfer (Weiss-Bezirke, Curie) · der größte Magnet in deiner Nähe (Erdfeld) · wo du Induktion täglich benutzt |
+| Chemie 1 Säuren | stark heißt nicht viel · warum dein Blut nicht umkippt (Puffer, Hyperventilieren, Ozeane) · dazu Bilder für drei Schritte, die bisher keins hatten |
+| Chemie 2 Akku | warum ausgerechnet Lithium (Wh/kg gegen Benzin) · was nach dem Lithium-Ionen-Akku kommt |
+
+Keine Aufgabe wurde geändert oder entfernt – alle IDs und Lösungen sind unverändert, dein Fortschritt bleibt.
+
+Zum Durchklicken: <http://localhost:8197/shellcraft/physics/forces> (und die anderen neun). Für die Stile einmal
+`make sass`.

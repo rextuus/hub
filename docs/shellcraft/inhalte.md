@@ -62,6 +62,13 @@ führt Schritt für Schritt hindurch.
 dann folgen die nächsten vier. Dort steht also nur ein `explain` vor der ersten Aufgabe – die Strecke wechselt
 blockweise zwischen Erklären und Fragen (erklärt 08.12.2026, bewusst so gebaut).
 
+**Ausnahme Natur – die Führung:** In den Bereichen aus `Module::TOUR_AREAS` (heute `natur`, später `technik` und
+`menschen`) gilt seit 09.12.2026 die umgekehrte Reihenfolge: **erst die ganze Führung, dann alle Aufgaben**.
+Erklären ist dort der Zweck, die Aufgaben sind **Bonusfragen** – man kann die Lektion nach dem letzten
+Erklärschritt abschließen. `app:shellcraft:validate` erzwingt das: Steht in einer solchen Lektion ein
+`explain` hinter einer Aufgabe, ist es ein Fehler. Beim Schreiben heißt das: alle `explain`-Blöcke zuerst in die
+Datei, danach die Aufgaben in der Reihenfolge, in der sie gefragt werden sollen.
+
 **Stand 08.12.2026:** Alle 49 Lektionen haben eine Strecke. Zum Prüfen:
 
 ```bash
@@ -320,7 +327,7 @@ Template anlegen, Namen in `Step::ANIMS` eintragen – `validate` kennt nur dies
   anim: light-clock
 ```
 
-**Stand 08.12.2026: 98 Szenen.** Sie teilen sich in drei Bauarten, die man mischen darf (viele Physik-Szenen
+**Stand 09.12.2026: 129 Szenen.** Sie teilen sich in drei Bauarten, die man mischen darf (viele Physik-Szenen
 bestehen aus einem SVG **und** einer Kistenreihe darunter):
 
 1. **Frei gezeichnetes SVG** – alles, was einen Vorgang oder eine Geometrie zeigt (Lichtuhr, Doppelspalt,
@@ -359,6 +366,10 @@ Für SVG-Szenen zusätzlich (Abschnitt „Physik-Diagramme“):
 `transform="translate(…)"` springt dadurch auf den Nullpunkt. Solche Elemente gehören in ein
 `<g transform="translate(…)">`, animiert wird das Kind. Ebenso überschreiben die CSS-Klassen ein
 `stroke="…"`-Attribut: eine abweichende Farbe als `style="stroke: …"` setzen.
+
+**Pfeile im SVG** zeichnet man als Pfad, nicht als Zeichen: `↑ → ↓ ←` kommen je nach Schriftart farbig aus einer
+Emoji-Fallback-Schrift. Vorlage aus `_domains`: ein `<path d="M0 7 L0 -7 M-3.5 -2.5 L0 -7 L3.5 -2.5"/>` in
+`transform="translate(x y) rotate(grad)"`, 0° zeigt nach oben.
 
 Zwei Regeln für den Inhalt einer Szene: Sie **wiederholt den Erklärtext nicht**, sondern zeigt, was im Fließtext
 schwer zu sagen ist (Wege, Schichten, Größenverhältnisse) – und die `<figcaption>` bringt einen Gedanken, der

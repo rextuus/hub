@@ -93,31 +93,29 @@ steps:
     anim: energy-steps
 
   - type: explain
+    title: Warum Atome Farben haben
+    body: |
+      Die Treppe aus dem letzten Schritt kannst du **sehen** – jeden Abend, in jeder Straßenlaterne.
+
+      Fällt ein Elektron im Atom von einer Stufe auf eine tiefere, muss der Unterschied irgendwohin. Er wird als
+      **ein Photon** abgegeben, und zwar mit genau der Energie der Stufendifferenz. Energie heißt beim Licht
+      Farbe. Weil jedes Element seine eigene Treppe hat, strahlt jedes Element in **seinen** Farben – immer
+      denselben, scharf wie ein Strichcode.
+
+      Deshalb leuchtet Neon rot-orange, Natrium gelb und Quecksilber bläulich. Eine Glühbirne dagegen leuchtet in
+      allen Farben, weil dort nichts springt, sondern einfach glühendes Metall strahlt.
+
+      Das Schöne daran: Es funktioniert auch über große Entfernungen. Zerlegt man das Licht eines Sterns, fehlen
+      genau die Farben, die seine Atmosphäre wieder einsammelt – dunkle Linien an genau den Stellen, an denen
+      derselbe Stoff im Labor hell leuchtet. So weiß man, woraus Sterne bestehen, ohne je einen besucht zu haben.
+      **Helium** wurde 1868 auf diese Weise entdeckt: als Linie im Sonnenspektrum, die zu keinem Element auf der
+      Erde gehörte. Gefunden hat man es auf der Erde erst 27 Jahre später.
+    anim: spectrum
+
+  - type: explain
     title: Der Doppelspalt
     body: Das berühmteste Experiment der Physik – Richard Feynman nannte es „das einzige Rätsel“ der Quantenmechanik.
     anim: double-slit
-
-  - type: choice
-    id: slit
-    question: Elektronen werden **einzeln** durch einen Doppelspalt geschickt. Was sieht man nach vielen Elektronen auf dem Schirm?
-    options:
-      - ein Streifenmuster, als wäre jedes Elektron als Welle durch beide Spalte gegangen
-      - zwei Streifen, einen hinter jedem Spalt
-      - eine gleichmäßig graue Fläche
-      - nichts – einzelne Elektronen kommen nicht durch
-    answer: ein Streifenmuster, als wäre jedes Elektron als Welle durch beide Spalte gegangen
-    explain: Jedes einzelne Elektron landet als Punkt – aber an Stellen, die das Wellenmuster vorgibt. 1989 wurde das mit einzelnen Elektronen gefilmt (Tonomura).
-
-  - type: choice
-    id: watch
-    question: Man misst, durch welchen Spalt jedes Elektron fliegt. Was passiert mit dem Streifenmuster?
-    options:
-      - Es verschwindet – es bleiben zwei Streifen wie bei Kugeln.
-      - Es wird deutlicher.
-      - Nichts, die Messung ist egal.
-      - Die Elektronen bleiben stehen.
-    answer: Es verschwindet – es bleiben zwei Streifen wie bei Kugeln.
-    explain: Weg-Information zerstört die Überlagerung. Ob ein Mensch hinsieht, ist egal – es reicht, dass die Information irgendwo festgehalten wird.
 
   - type: explain
     title: Licht in Portionen
@@ -136,17 +134,6 @@ steps:
       Helleres Licht heißt **mehr** Photonen, nicht energiereichere. Reicht ein einzelnes nicht aus, passiert
       gar nichts. Genau dafür bekam Einstein 1921 den Nobelpreis – nicht für die Relativitätstheorie.
     anim: photo-effect
-
-  - type: choice
-    id: photoeffect
-    question: Sehr helles rotes Licht schlägt keine Elektronen aus Zink, schwaches UV-Licht schon. Warum?
-    options:
-      - Es kommt auf die Energie eines einzelnen Photons an – und die hängt von der Frequenz ab, nicht von der Helligkeit.
-      - Rotes Licht ist zu langsam.
-      - Zink reflektiert rotes Licht vollständig.
-      - UV-Licht ist heißer.
-    answer: Es kommt auf die Energie eines einzelnen Photons an – und die hängt von der Frequenz ab, nicht von der Helligkeit.
-    explain: $E = h \cdot f$. Helleres Licht heißt mehr Photonen, nicht stärkere. Für diese Erklärung bekam Einstein 1921 den Nobelpreis.
 
   - type: explain
     title: Die Unschärferelation
@@ -190,17 +177,6 @@ steps:
         Transistor wird undicht. Das ist eine der Grenzen von Moores Gesetz.
     anim: tunneling
 
-  - type: choice
-    id: flash
-    question: Wo nutzt du den Tunneleffekt jeden Tag?
-    options:
-      - in der SSD – Elektronen tunneln durch eine Isolierschicht, um ein Bit zu speichern
-      - im WLAN-Router – Funkwellen tunneln durch Wände
-      - im Kühlschrank – Kälte tunnelt durch die Tür
-      - in Glasfaserkabeln – Licht tunnelt durch die Erde
-    answer: in der SSD – Elektronen tunneln durch eine Isolierschicht, um ein Bit zu speichern
-    explain: Flash-Speicher (SSD, USB-Stick, Handy) arbeitet mit Quantentunneln. Dass WLAN durch Wände geht, ist dagegen ganz normale Wellenphysik.
-
   - type: explain
     title: Verschränkung – und warum große Dinge brav sind
     body: |
@@ -223,6 +199,100 @@ steps:
       quantenhaft verhält: Er ist ständig in Kontakt mit seiner Umgebung. Dieselbe Dekohärenz ist auch der größte
       Feind jedes Quantencomputers – deshalb stehen die Dinger in Kühlschränken nahe am absoluten Nullpunkt.
     anim: entangle
+
+  - type: explain
+    title: Was heißt hier eigentlich „messen“?
+    body: |
+      An dieser Stelle wird jede ehrliche Führung unsicher. Die Rechnung ist eindeutig, die **Erzählung** dazu
+      nicht – und das ist keine Lücke in dieser Lektion, sondern eine in der Physik.
+
+      Die Theorie beschreibt, wie sich ein überlagerter Zustand entwickelt. Sie beschreibt nicht, warum beim
+      Hinsehen genau **ein** Ergebnis übrig bleibt. Erwin Schrödinger machte sich 1935 mit seiner Katze über
+      diese Lücke lustig: Kopple eine überlagerte Atomsache an etwas Großes, und schon wäre eine Katze „halb
+      tot“. Sein Beispiel war als Spott gemeint, nicht als Behauptung über Katzen.
+
+      Es gibt mehrere Deutungen, und keine ist bisher widerlegt. Was man **weiß**, ist der Mechanismus, der die
+      Überlagerung im Alltag unsichtbar macht: **Dekohärenz**. Ein Staubkorn hat ständig Kontakt mit Luftmolekülen
+      und Wärmestrahlung; jede Wechselwirkung verteilt seine Überlagerung in die Umgebung, und das in
+      unvorstellbar kurzer Zeit. Deshalb sind große Dinge brav, ohne dass man dafür eine Extraregel bräuchte –
+      und deshalb muss ein Quantenrechner so aufwendig gekühlt und abgeschirmt werden.
+
+      Eine Frage ist allerdings entschieden, und das ist die, über die Einstein sich geirrt hat: 1964 fand John
+      Bell einen Test für „die Teilchen hatten ihre Werte von Anfang an dabei“. Seit den 1980er-Jahren wird er
+      immer sauberer durchgeführt, und das Ergebnis ist eindeutig: Die Natur verhält sich **nicht** so. Dafür gab
+      es 2022 den Nobelpreis (Aspect, Clauser, Zeilinger).
+    anim: interpretations
+
+  - type: explain
+    title: Vom Rätsel zur Technik – Qubits
+    body: |
+      Wenn Überlagerung echt ist, kann man damit rechnen. Genau das ist ein **Quantencomputer**.
+
+      Ein klassisches Bit ist 0 oder 1. Ein **Qubit** ist eine Überlagerung aus beidem, und mehrere Qubits sind
+      miteinander verschränkt – ihr Zustand steckt in den Beziehungen, nicht in den einzelnen Teilen. Ein
+      Rechenschritt wirkt dadurch auf alle Möglichkeiten gleichzeitig. Der Trick besteht darin, das Rechnen so
+      anzulegen, dass sich die **falschen** Möglichkeiten gegenseitig auslöschen und am Ende die richtige
+      übrig bleibt.
+
+      Das ist kein „Computer, nur schneller“. Es hilft bei einer Handvoll Problemen und bei allem anderen gar
+      nicht:
+
+      - **Faktorzerlegung** (Shor-Algorithmus): Große Zahlen in ihre Primfaktoren zerlegen wird von
+        „praktisch unmöglich“ zu „machbar“. Genau darauf beruht RSA, also ein Großteil der heutigen
+        Verschlüsselung.
+      - **Chemie und Material** simulieren: Moleküle *sind* Quantensysteme, und ein Quantenrechner rechnet in
+        ihrer eigenen Sprache.
+      - **Nichts von deinem Alltag.** Tabellen, Webseiten, Videos – da bleibt der normale Rechner schneller.
+
+      Der Flaschenhals ist die Dekohärenz von vorhin: Qubits verlieren ihren Zustand in Mikrosekunden, und für
+      ein verlässliches Qubit braucht es heute Hunderte bis Tausende physische. Trotzdem wird die Verschlüsselung
+      **jetzt** umgestellt – auf Verfahren, die „post-quanten-sicher“ heißen. Der Grund ist unangenehm einfach:
+      Wer heute verschlüsselte Daten mitschneidet und aufbewahrt, kann sie in zwanzig Jahren entschlüsseln.
+    anim: qubits
+
+  - type: choice
+    id: slit
+    question: Elektronen werden **einzeln** durch einen Doppelspalt geschickt. Was sieht man nach vielen Elektronen auf dem Schirm?
+    options:
+      - ein Streifenmuster, als wäre jedes Elektron als Welle durch beide Spalte gegangen
+      - zwei Streifen, einen hinter jedem Spalt
+      - eine gleichmäßig graue Fläche
+      - nichts – einzelne Elektronen kommen nicht durch
+    answer: ein Streifenmuster, als wäre jedes Elektron als Welle durch beide Spalte gegangen
+    explain: Jedes einzelne Elektron landet als Punkt – aber an Stellen, die das Wellenmuster vorgibt. 1989 wurde das mit einzelnen Elektronen gefilmt (Tonomura).
+
+  - type: choice
+    id: watch
+    question: Man misst, durch welchen Spalt jedes Elektron fliegt. Was passiert mit dem Streifenmuster?
+    options:
+      - Es verschwindet – es bleiben zwei Streifen wie bei Kugeln.
+      - Es wird deutlicher.
+      - Nichts, die Messung ist egal.
+      - Die Elektronen bleiben stehen.
+    answer: Es verschwindet – es bleiben zwei Streifen wie bei Kugeln.
+    explain: Weg-Information zerstört die Überlagerung. Ob ein Mensch hinsieht, ist egal – es reicht, dass die Information irgendwo festgehalten wird.
+
+  - type: choice
+    id: photoeffect
+    question: Sehr helles rotes Licht schlägt keine Elektronen aus Zink, schwaches UV-Licht schon. Warum?
+    options:
+      - Es kommt auf die Energie eines einzelnen Photons an – und die hängt von der Frequenz ab, nicht von der Helligkeit.
+      - Rotes Licht ist zu langsam.
+      - Zink reflektiert rotes Licht vollständig.
+      - UV-Licht ist heißer.
+    answer: Es kommt auf die Energie eines einzelnen Photons an – und die hängt von der Frequenz ab, nicht von der Helligkeit.
+    explain: $E = h \cdot f$. Helleres Licht heißt mehr Photonen, nicht stärkere. Für diese Erklärung bekam Einstein 1921 den Nobelpreis.
+
+  - type: choice
+    id: flash
+    question: Wo nutzt du den Tunneleffekt jeden Tag?
+    options:
+      - in der SSD – Elektronen tunneln durch eine Isolierschicht, um ein Bit zu speichern
+      - im WLAN-Router – Funkwellen tunneln durch Wände
+      - im Kühlschrank – Kälte tunnelt durch die Tür
+      - in Glasfaserkabeln – Licht tunnelt durch die Erde
+    answer: in der SSD – Elektronen tunneln durch eine Isolierschicht, um ein Bit zu speichern
+    explain: Flash-Speicher (SSD, USB-Stick, Handy) arbeitet mit Quantentunneln. Dass WLAN durch Wände geht, ist dagegen ganz normale Wellenphysik.
 
   - type: choice
     id: ftl

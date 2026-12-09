@@ -92,25 +92,30 @@ steps:
     body: Die ganze bekannte Materie und drei der vier Kräfte – in einer Tabelle.
     anim: standard-model
 
-  - type: choice
-    id: proton
-    question: Woraus besteht ein Proton?
-    options:
-      - zwei Up-Quarks und einem Down-Quark
-      - einem Up-Quark und zwei Down-Quarks
-      - drei Elektronen
-      - einem Quark und einem Gluon
-    answer: zwei Up-Quarks und einem Down-Quark
-    explain: uud – Ladung ⅔ + ⅔ − ⅓ = +1. Das Neutron ist udd und damit neutral.
+  - type: explain
+    title: Woher man das alles weiß
+    body: |
+      Eine berechtigte Zwischenfrage: Niemand hat je ein Quark gesehen. Woher kommt diese Tabelle also?
 
-  - type: match
-    id: match-groups
-    question: Was passt zu welchem Teilchen?
-    pairs:
-      - ['Elektron', 'Lepton']
-      - ['Charm', 'Quark']
-      - ['Photon', 'Botenteilchen']
-      - ['Higgs', 'gibt Teilchen über sein Feld Masse']
+      Aus **Spuren**. Jedes geladene Teilchen hinterlässt auf seinem Weg eine Fährte – früher Tröpfchen in einer
+      Nebelkammer, heute elektrische Signale in Silizium. Legt man ein **Magnetfeld** an, biegt sich jede Bahn:
+      positive Teilchen in die eine Richtung, negative in die andere. Wie **scharf** die Kurve ist, verrät den
+      Impuls. Aus Biegung, Länge und Energie der Spur rechnet man zurück, was da geflogen ist.
+
+      So wurden die Teilchen der Tabelle einzeln eingesammelt:
+
+      - **1932, Positron.** Carl Anderson findet auf einer Kammeraufnahme eine Elektronenspur, die falsch herum
+        abbiegt – das erste Antiteilchen, vier Jahre nach Diracs Vorhersage.
+      - **1936, Myon.** In der Höhenstrahlung taucht ein Teilchen auf, das wie ein schweres Elektron aussieht und
+        in der Theorie niemandem fehlte. „Wer hat *das* denn bestellt?“, soll der Physiker Isidor Rabi gefragt
+        haben. Es war die erste Spur der zweiten Generation.
+      - **1995, Top-Quark.** Das schwerste Teilchen des Standardmodells, aus Zerfallsprodukten erschlossen – es
+        lebt nur $10^{-25}$ Sekunden und fliegt nie weit genug, um selbst eine Spur zu ziehen.
+
+      Am LHC kollidieren heute 40 Millionen Protonenpakete pro Sekunde. Fast alles davon wird verworfen; nur
+      wenige Hundert Ereignisse pro Sekunde sehen interessant genug aus, um gespeichert zu werden. Das
+      Higgs-Boson steckte in einem von einer Milliarde Stößen.
+    anim: detector
 
   - type: explain
     title: Ladung zum Nachrechnen
@@ -128,24 +133,6 @@ steps:
       Deshalb ist ein Atom nach außen neutral, wenn es genauso viele Elektronen wie Protonen hat.
     anim: quark-charge
 
-  - type: number
-    id: neutron-charge
-    question: Ein Up-Quark hat die Ladung $+\tfrac{2}{3}$, ein Down-Quark $-\tfrac{1}{3}$. Welche Ladung hat ein Teilchen aus **uud**?
-    answer: 1
-    hint: Einfach zusammenzählen – zwei Mal Up, einmal Down.
-    explain: $\tfrac{2}{3} + \tfrac{2}{3} - \tfrac{1}{3} = 1$ – das ist das Proton.
-
-  - type: choice
-    id: everyday
-    question: Welche Elementarteilchen brauchst du, um alle Atome in deinem Körper zu bauen?
-    options:
-      - Up-Quark, Down-Quark und Elektron
-      - alle 17 Teilchen des Standardmodells
-      - Proton, Neutron und Elektron – die sind elementar
-      - nur Elektronen und Photonen
-    answer: Up-Quark, Down-Quark und Elektron
-    explain: Proton und Neutron sind nicht elementar – sie bestehen aus Quarks. Die anderen Generationen zerfallen in Bruchteilen von Sekunden.
-
   - type: explain
     title: Drei Generationen – und die Geisterteilchen
     body: |
@@ -159,25 +146,6 @@ steps:
       Sekunde durch jeden Quadratzentimeter deiner Haut, auch nachts, dann von unten durch die ganze Erde
       hindurch. Um ein paar davon zu fangen, braucht man Detektoren aus Tausenden Tonnen Wasser oder Eis.
     anim: generations
-
-  - type: choice
-    id: neutrino
-    question: Rund 60 Milliarden Neutrinos aus der Sonne fliegen jede Sekunde durch deinen Daumennagel. Warum merkst du nichts?
-    options:
-      - Sie haben keine Ladung und fast keine Masse – sie spüren nur die schwache Kraft und fliegen einfach durch.
-      - Die Haut schirmt sie ab.
-      - Nachts sind es keine, und tagsüber ist man daran gewöhnt.
-      - Sie sind zu langsam, um etwas anzustoßen.
-    answer: Sie haben keine Ladung und fast keine Masse – sie spüren nur die schwache Kraft und fliegen einfach durch.
-    explain: Neutrinos durchqueren sogar die ganze Erde – nachts kommen sie von unten. Ein Neutrino-Detektor braucht deshalb tausende Tonnen Wasser oder Eis.
-
-  - type: cloze
-    id: cloze-generations
-    text: Das Myon ist wie ein schweres Elektron – es gehört zur zweiten ___ der Leptonen.
-    options: [Generation, Schale, Ladung, Bahn]
-    answer: Generation
-    hint: Die drei Spalten der Tabelle.
-    explain: Drei Generationen, jede schwerer als die vorige. Warum es genau drei sind, weiß niemand.
 
   - type: explain
     title: Woher die Masse kommt
@@ -193,17 +161,6 @@ steps:
 
       Anders gesagt: Du wiegst vor allem, weil in dir Energie gebunden ist.
     anim: higgs-field
-
-  - type: choice
-    id: mass
-    question: Woher kommt der größte Teil der Masse eines Protons?
-    options:
-      - aus der Bewegungs- und Bindungsenergie der Quarks und Gluonen
-      - aus den Massen der drei Quarks, die das Higgs-Feld liefert
-      - aus den Elektronen um den Kern
-      - aus dem Higgs-Boson im Inneren
-    answer: aus der Bewegungs- und Bindungsenergie der Quarks und Gluonen
-    explain: Die Quark-Massen machen nur rund 1 % aus. Der Rest ist Energie, die nach $E = mc^2$ als Masse wirkt.
 
   - type: explain
     title: Zu jedem Teilchen ein Gegenteilchen
@@ -225,14 +182,6 @@ steps:
       Auf etwa eine Milliarde Antiteilchen kam ein Teilchen zu viel. **Warum**, weiß niemand.
     anim: annihilation
 
-  - type: cloze
-    id: cloze-antiparticle
-    text: Das Antiteilchen des Elektrons heißt ___ – gleiche Masse, aber positive Ladung.
-    options: [Positron, Proton, Neutrino, Photon]
-    answer: Positron
-    hint: positiv + Elektron.
-    explain: Trifft ein Positron auf ein Elektron, zerstrahlen beide in Photonen. Genutzt wird das in der PET-Untersuchung im Krankenhaus.
-
   - type: explain
     title: Warum niemand ein Quark allein sieht
     body: |
@@ -252,6 +201,103 @@ steps:
       - Die Energie im Band ist genau der Grund, warum ein Proton so viel mehr wiegt als seine drei Quarks:
         Das Band wiegt mit.
     anim: confinement
+
+  - type: explain
+    title: Und was das alles nicht erklärt
+    body: |
+      Das Standardmodell ist die genaueste Theorie, die die Physik hat: Manche seiner Vorhersagen stimmen auf
+      zwölf Stellen hinter dem Komma. Und trotzdem ist es ein Fragment.
+
+      - **Es kennt keine Gravitation.** Drei Kräfte beschreibt es, die vierte passt nicht hinein.
+      - **Es erklärt 5 % des Universums.** Der Rest ist dunkle Materie, die nur über ihre Schwerkraft auffällt,
+        und dunkle Energie, von der niemand weiß, was sie ist.
+      - **Es sagt nicht, warum.** Rund 19 Zahlen – Massen, Kopplungsstärken, Mischungswinkel – stehen nicht in
+        der Theorie, sie werden gemessen und eingesetzt. Warum das Myon 207-mal schwerer ist als das Elektron,
+        folgt aus nichts.
+      - **Es hätte uns nicht erlaubt.** Materie und Antimaterie hätten sich beim Urknall restlos vernichten
+        müssen.
+      - **Neutrinos sollten masselos sein** – sind sie aber nicht. Das weiß man erst seit 1998, und es ist bis
+        heute nicht sauber eingebaut.
+
+      Das ist keine Schwäche, sondern die Stelle, an der die Physik gerade arbeitet. Wenn du irgendwann liest,
+      am CERN sei „neue Physik“ gefunden worden, dann ist eine dieser fünf Zeilen gemeint.
+    anim: dark-budget
+
+  - type: choice
+    id: proton
+    question: Woraus besteht ein Proton?
+    options:
+      - zwei Up-Quarks und einem Down-Quark
+      - einem Up-Quark und zwei Down-Quarks
+      - drei Elektronen
+      - einem Quark und einem Gluon
+    answer: zwei Up-Quarks und einem Down-Quark
+    explain: uud – Ladung ⅔ + ⅔ − ⅓ = +1. Das Neutron ist udd und damit neutral.
+
+  - type: match
+    id: match-groups
+    question: Was passt zu welchem Teilchen?
+    pairs:
+      - ['Elektron', 'Lepton']
+      - ['Charm', 'Quark']
+      - ['Photon', 'Botenteilchen']
+      - ['Higgs', 'gibt Teilchen über sein Feld Masse']
+
+  - type: number
+    id: neutron-charge
+    question: Ein Up-Quark hat die Ladung $+\tfrac{2}{3}$, ein Down-Quark $-\tfrac{1}{3}$. Welche Ladung hat ein Teilchen aus **uud**?
+    answer: 1
+    hint: Einfach zusammenzählen – zwei Mal Up, einmal Down.
+    explain: $\tfrac{2}{3} + \tfrac{2}{3} - \tfrac{1}{3} = 1$ – das ist das Proton.
+
+  - type: choice
+    id: everyday
+    question: Welche Elementarteilchen brauchst du, um alle Atome in deinem Körper zu bauen?
+    options:
+      - Up-Quark, Down-Quark und Elektron
+      - alle 17 Teilchen des Standardmodells
+      - Proton, Neutron und Elektron – die sind elementar
+      - nur Elektronen und Photonen
+    answer: Up-Quark, Down-Quark und Elektron
+    explain: Proton und Neutron sind nicht elementar – sie bestehen aus Quarks. Die anderen Generationen zerfallen in Bruchteilen von Sekunden.
+
+  - type: choice
+    id: neutrino
+    question: Rund 60 Milliarden Neutrinos aus der Sonne fliegen jede Sekunde durch deinen Daumennagel. Warum merkst du nichts?
+    options:
+      - Sie haben keine Ladung und fast keine Masse – sie spüren nur die schwache Kraft und fliegen einfach durch.
+      - Die Haut schirmt sie ab.
+      - Nachts sind es keine, und tagsüber ist man daran gewöhnt.
+      - Sie sind zu langsam, um etwas anzustoßen.
+    answer: Sie haben keine Ladung und fast keine Masse – sie spüren nur die schwache Kraft und fliegen einfach durch.
+    explain: Neutrinos durchqueren sogar die ganze Erde – nachts kommen sie von unten. Ein Neutrino-Detektor braucht deshalb tausende Tonnen Wasser oder Eis.
+
+  - type: cloze
+    id: cloze-generations
+    text: Das Myon ist wie ein schweres Elektron – es gehört zur zweiten ___ der Leptonen.
+    options: [Generation, Schale, Ladung, Bahn]
+    answer: Generation
+    hint: Die drei Spalten der Tabelle.
+    explain: Drei Generationen, jede schwerer als die vorige. Warum es genau drei sind, weiß niemand.
+
+  - type: choice
+    id: mass
+    question: Woher kommt der größte Teil der Masse eines Protons?
+    options:
+      - aus der Bewegungs- und Bindungsenergie der Quarks und Gluonen
+      - aus den Massen der drei Quarks, die das Higgs-Feld liefert
+      - aus den Elektronen um den Kern
+      - aus dem Higgs-Boson im Inneren
+    answer: aus der Bewegungs- und Bindungsenergie der Quarks und Gluonen
+    explain: Die Quark-Massen machen nur rund 1 % aus. Der Rest ist Energie, die nach $E = mc^2$ als Masse wirkt.
+
+  - type: cloze
+    id: cloze-antiparticle
+    text: Das Antiteilchen des Elektrons heißt ___ – gleiche Masse, aber positive Ladung.
+    options: [Positron, Proton, Neutrino, Photon]
+    answer: Positron
+    hint: positiv + Elektron.
+    explain: Trifft ein Positron auf ein Elektron, zerstrahlen beide in Photonen. Genutzt wird das in der PET-Untersuchung im Krankenhaus.
 
   - type: choice
     id: confinement

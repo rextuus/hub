@@ -327,6 +327,46 @@ final class ShellcraftPlayerTest extends WebTestCase
         self::assertStringContainsString('oauth-client.yaml', $player->render()->toString());
     }
 
+    /**
+     * Führung (Bereich Natur): Nach dem letzten Erklärschritt darf man abschließen, ohne die Bonusfragen zu
+     * beantworten – die Lektion gilt dann als erledigt.
+     */
+    public function testTourCanBeFinishedWithoutTheBonusQuestions(): void
+    {
+        $lesson = self::getContainer()->get(ContentRepository::class)->lesson('physics.forces');
+        self::assertNotNull($lesson);
+        $bonusStart = $lesson->bonusStart();
+        self::assertNotNull($bonusStart, 'die Führung hat Bonusfragen');
+
+        $player = $this->createLiveComponent('ShellcraftPlayer', ['lessonId' => 'physics.forces', 'mode' => 'lesson'], $this->client)
+            ->actingAs($this->user);
+        self::assertSame($bonusStart, $player->component()->getBonusStart());
+        self::assertFalse($player->component()->getCanFinish(), 'vor der Führung nicht abschließbar');
+
+        for ($i = 0; $i < $bonusStart; ++$i) {
+            $player->call('next');
+        }
+        self::assertSame($bonusStart, $player->component()->index, 'alle Erklärschritte sind Erklärschritte – keiner blockiert');
+        self::assertTrue($player->component()->getCanFinish());
+        $html = $player->render()->toString();
+        self::assertStringContainsString('Die Führung ist durch', $html, 'der Übergang wird angekündigt');
+        self::assertStringContainsString('finishTour', $html, 'der Knopf zum Abschließen ist da');
+        self::assertStringContainsString('Bonus 1/', $html);
+
+        $player->call('finishTour');
+        self::assertSame(ShellcraftPlayer::FINISHED, $player->component()->status);
+        $summary = $player->component()->summary;
+        self::assertTrue($summary['tour']);
+        self::assertSame(0, $summary['answered'], 'keine Bonusfrage beantwortet');
+        self::assertSame(0, $summary['xp'], 'ohne Aufgaben keine XP');
+        self::assertFalse($summary['perfect']);
+
+        $this->em->clear();
+        $progress = self::getContainer()->get(ShellcraftLessonProgressRepository::class)->findOneFor($this->user, 'physics.forces');
+        self::assertNotNull($progress);
+        self::assertTrue($progress->isCompleted(), 'die gelesene Führung schließt die Lektion ab');
+    }
+
     // ------------------------------------------------------------------ Hilfen
 
     private function player(): TestLiveComponent

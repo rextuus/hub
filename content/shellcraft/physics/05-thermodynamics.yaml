@@ -94,27 +94,28 @@ steps:
     body: Nichts schiebt die Teilchen nach rechts – es gibt dort nur viel mehr Platz, also viel mehr Möglichkeiten.
     anim: entropy
 
-  - type: choice
-    id: coffee
-    question: Warum wird heißer Kaffee von allein kalt, aber kalter nie von allein heiß?
-    options:
-      - Wärme fließt von selbst nur von warm nach kalt – das ist der zweite Hauptsatz.
-      - Der Kaffee verliert Energie, die dabei vernichtet wird.
-      - Kälte aus der Luft dringt in den Kaffee ein.
-      - Weil die Tasse die Wärme aufsaugt und speichert.
-    answer: Wärme fließt von selbst nur von warm nach kalt – das ist der zweite Hauptsatz.
-    explain: Die Energie geht nicht verloren (erster Hauptsatz) – sie verteilt sich im Raum, und die Entropie steigt.
+  - type: explain
+    title: Wie unwahrscheinlich ist „von allein heiß“?
+    body: |
+      Jetzt kommt die Stelle, an der die Wärmelehre überraschend ehrlich wird: Der Kaffee **dürfte** wieder heiß
+      werden. Kein Gesetz verbietet es. Es ist nur so unfassbar unwahrscheinlich, dass es nie passiert.
 
-  - type: choice
-    id: sweater
-    question: Ein Wollpullover und ein Eiswürfel – was passiert, wenn du den Eiswürfel in den Pullover wickelst?
-    options:
-      - Er schmilzt langsamer – Wolle bremst den Wärmefluss, egal in welche Richtung.
-      - Er schmilzt schneller, weil Wolle wärmt.
-      - Er schmilzt genauso schnell.
-      - Er gefriert noch stärker.
-    answer: Er schmilzt langsamer – Wolle bremst den Wärmefluss, egal in welche Richtung.
-    explain: Ein Pullover erzeugt keine Wärme, er isoliert. Dich hält er warm, weil dein Körper die Wärme selbst erzeugt.
+      Rechne es für vier Teilchen in einem Kasten nach: Jedes kann links oder rechts sein, das sind 16
+      Anordnungen – und genau eine davon hat alle vier links. Eine Chance von 1 zu 16, so etwas sieht man beim
+      Würfeln. Bei 100 Teilchen sind es 2¹⁰⁰, also etwa 10³⁰ Anordnungen. In einem Liter Luft sind 3 · 10²²
+      Teilchen, und die Zahl ihrer Anordnungen hat mehr Stellen, als das Universum Atome hat.
+
+      Genau das meint **Entropie**: nicht „Unordnung“ im Sinne eines unaufgeräumten Zimmers, sondern die Zahl der
+      Möglichkeiten, die zum selben Anblick führen. Ludwig Boltzmann hat es in eine Formel gefasst, die heute auf
+      seinem Grabstein steht: **S = k · ln W**.
+
+      Dass Materie aus Teilchen besteht, war zu seinen Lebzeiten übrigens noch umstritten; Boltzmann wurde für
+      diese Rechnungen angegriffen und nahm sich 1906 das Leben, wenige Jahre bevor Einstein und Perrin die
+      Existenz der Atome außer Zweifel stellten.
+
+      Die Zeitrichtung, die wir „vorwärts“ nennen, ist also nichts anderes als der Weg von wenigen zu vielen
+      Möglichkeiten.
+    anim: boltzmann
 
   - type: explain
     title: Die drei Hauptsätze
@@ -136,6 +137,124 @@ steps:
       alle drei schieben ihre Entropie nach draußen, als Abwärme und Abfall. Nur die **Summe** aus System und
       Umgebung muss wachsen. Erwin Schrödinger nannte das 1944: Leben ernährt sich von negativer Entropie.
     anim: laws-three
+
+  - type: explain
+    title: Kelvin – warum Celsius nicht reicht
+    body: |
+      **Kelvin** hat dieselbe Schrittweite wie Celsius, beginnt aber beim absoluten Nullpunkt. Umrechnen heißt
+      deshalb nur addieren:
+
+      $$T[\text{K}] = \vartheta[^\circ\text{C}] + 273{,}15$$
+
+      Für jede Formel der Thermodynamik brauchst du Kelvin, und der Grund ist einfach: In den Formeln stehen
+      **Verhältnisse** von Temperaturen, und ein Verhältnis ist nur sinnvoll, wenn die Null auch wirklich „nichts“
+      bedeutet. Von 1 °C auf 2 °C ist keine Verdopplung der Teilchenbewegung – von 150 K auf 300 K schon.
+
+      Ein paar Marken zum Einordnen: Weltall-Hintergrund 2,7 K, flüssiger Stickstoff 77 K, Eis 273 K, dein Körper
+      310 K, kochendes Wasser 373 K, Sonnenoberfläche rund 5800 K.
+    anim: kelvin-scale
+
+  - type: explain
+    title: Die drei Wege der Wärme
+    body: |
+      Wenn Wärme von warm nach kalt fließt – wie kommt sie dort eigentlich hin? Es gibt genau drei Wege, und wer
+      sie kennt, versteht jede Heizung, jede Jacke und jedes Fenster.
+
+      1. **Leitung.** Teilchen stoßen ihre Nachbarn an, ohne selbst zu wandern. Metalle können das sehr gut,
+         Luft fast nicht. Deshalb fühlt sich eine Fliese kälter an als ein Holzbrett daneben, obwohl beide gleich
+         warm sind: Die Fliese zieht die Wärme schneller aus deinem Fuß.
+      2. **Strömung.** Warmes Gas oder Wasser ist leichter, steigt auf, kaltes sinkt nach. Die Wärme reist mit dem
+         Stoff. Deshalb sitzen Heizkörper unter dem Fenster – die aufsteigende Warmluft fängt den kalten Abzug
+         ab.
+      3. **Strahlung.** Jeder warme Körper sendet Infrarotlicht, ganz ohne Material dazwischen. So kommt die
+         Wärme der Sonne durch das Vakuum, so wärmt ein Lagerfeuer von vorn, und so verliert dein Körper Wärme an
+         eine kalte Fensterscheibe, selbst wenn die Luft im Zimmer warm ist.
+
+      Damit lässt sich auch die Frage beantworten, die Kinder richtig stellen: **Ein Pullover wärmt nicht.** Er
+      ist kälter als du. Er hält deine Wärme fest, indem er Luft in kleinen Kammern einschließt – und Luft leitet
+      kaum. Der Isolator ist die Luft, die Wolle nur ihr Gerüst. Drückt man die Kammern zusammen oder füllt sie
+      mit Wasser, ist die Wirkung weg; deshalb taugt eine nasse Daunenjacke nichts.
+
+      Und die **Thermoskanne** ist die Meisterin, weil sie alle drei Wege gleichzeitig abschneidet: doppelte Wand
+      gegen Leitung, Vakuum dazwischen gegen Strömung, Verspiegelung gegen Strahlung.
+    anim: heat-ways
+
+  - type: explain
+    title: Kühlschrank, Wärmepumpe, Motor
+    body: |
+      **Kühlschrank und Wärmepumpe sind dieselbe Maschine**, nur anders herum aufgestellt: Ein Kältemittel
+      verdampft auf der kalten Seite und nimmt dabei Wärme auf, der Kompressor verdichtet es, auf der warmen
+      Seite gibt es die Wärme wieder ab. Beim Kühlschrank ist die kalte Seite innen und die warme hinten am
+      Gitter, bei der Wärmepumpe ist die kalte Seite draußen und die warme dein Heizkörper.
+
+      Deshalb liefert eine Wärmepumpe aus 1 kWh Strom 3 bis 4 kWh Wärme: Sie **erzeugt** die Wärme nicht, sie
+      **pumpt** sie herein. Auch Luft mit 0 °C ist 273 K über dem Nullpunkt und damit voller Wärme.
+
+      Dreht man dieselbe Maschine um, wird aus ihr eine **Wärmekraftmaschine**: Wärme strömt von der heißen zur
+      kalten Seite, und ein Teil davon lässt sich auf dem Weg als Arbeit abzweigen. Motor, Kraftwerk, Turbine –
+      alle arbeiten so. Nur drei Teile braucht es dafür immer: eine **heiße Seite**, eine **kalte Seite** und
+      etwas, das dazwischen strömt. Fehlt die kalte Seite, passiert nichts.
+    anim: heat-cycle
+
+  - type: explain
+    title: Wie viel Wärme darf Arbeit werden?
+    body: |
+      Für jede Wärmekraftmaschine gibt es eine harte Obergrenze, und sie hängt **nur** von den beiden
+      Temperaturen ab – nicht von der Bauart, nicht vom Geld, nicht vom Erfindergeist. Das ist der
+      Carnot-Wirkungsgrad:
+
+      $$\eta = 1 - \frac{T_\text{kalt}}{T_\text{heiß}}$$
+
+      (In Kelvin, versteht sich.) Der Rest **muss** als Abwärme an die Umgebung gehen – kein technischer Mangel,
+      sondern der zweite Hauptsatz. Deshalb stehen Kraftwerke am Fluss und haben Kühltürme.
+
+      Zum Einordnen: Ein Automotor schafft rund 25–35 %, ein modernes Gaskraftwerk mit Dampfstufe etwa 60 %, ein
+      Kohlekraftwerk rund 45 %. Und je kleiner der Temperaturunterschied, desto weniger geht: Aus 90 °C warmem
+      Fernwärmewasser lässt sich kaum Strom machen, obwohl riesige Mengen Wärme darin stecken.
+    anim: carnot-bar
+
+  - type: explain
+    title: Der Pfeil der Zeit – und wie das alles endet
+    body: |
+      Zum Schluss der Blick nach ganz weit draußen, denn derselbe Satz gilt auch dort.
+
+      Wenn die Entropie überall wächst, läuft das Universum auf einen Zustand zu, in dem es **kein Gefälle mehr**
+      gibt: alles gleich warm, keine Sterne, keine Unterschiede, aus denen man noch Arbeit ziehen könnte. Die
+      Energie ist dann nicht weg – sie ist nur gleichmäßig verteilt und damit nutzlos. Diesen Endzustand nennt man
+      den **Wärmetod**. Bis dahin dauert es unfassbar lange: Die letzten Sterne verglühen in etwa 10¹⁴ Jahren, und
+      Schwarze Löcher verdampfen noch Jahrzehntausende von Zehnerpotenzen länger.
+
+      Das eigentliche Rätsel liegt aber am **anderen** Ende. Dass die Entropie wächst, ist bloß Abzählen. Dass sie
+      vor 13,8 Milliarden Jahren so winzig **war**, erklärt die Thermodynamik nicht. Nach dem Urknall war alles
+      heiß und dicht, aber erstaunlich gleichmäßig – und für die Gravitation ist gleichmäßig verteilte Materie der
+      ungeordnetste, möglichkeitsärmste Anfang: Sie hatte alles Klumpen noch vor sich. Sterne, Planeten, Leben
+      sind Nebenprodukte dieses Nachholens.
+
+      Jeder Kaffee, der kalt wird, erbt seine Zeitrichtung also von diesem Anfang. Warum der so geordnet war, ist
+      eine der großen offenen Fragen der Kosmologie.
+    anim: time-arrow
+
+  - type: choice
+    id: coffee
+    question: Warum wird heißer Kaffee von allein kalt, aber kalter nie von allein heiß?
+    options:
+      - Wärme fließt von selbst nur von warm nach kalt – das ist der zweite Hauptsatz.
+      - Der Kaffee verliert Energie, die dabei vernichtet wird.
+      - Kälte aus der Luft dringt in den Kaffee ein.
+      - Weil die Tasse die Wärme aufsaugt und speichert.
+    answer: Wärme fließt von selbst nur von warm nach kalt – das ist der zweite Hauptsatz.
+    explain: Die Energie geht nicht verloren (erster Hauptsatz) – sie verteilt sich im Raum, und die Entropie steigt.
+
+  - type: choice
+    id: sweater
+    question: Ein Wollpullover und ein Eiswürfel – was passiert, wenn du den Eiswürfel in den Pullover wickelst?
+    options:
+      - Er schmilzt langsamer – Wolle bremst den Wärmefluss, egal in welche Richtung.
+      - Er schmilzt schneller, weil Wolle wärmt.
+      - Er schmilzt genauso schnell.
+      - Er gefriert noch stärker.
+    answer: Er schmilzt langsamer – Wolle bremst den Wärmefluss, egal in welche Richtung.
+    explain: Ein Pullover erzeugt keine Wärme, er isoliert. Dich hält er warm, weil dein Körper die Wärme selbst erzeugt.
 
   - type: cloze
     id: cloze-perpetuum
@@ -165,22 +284,6 @@ steps:
     answer: Sie sind offene Systeme und geben mehr Entropie als Wärme und Abfall ab, als sie innen abbauen.
     explain: Schrödinger 1944 – Leben „ernährt sich von negativer Entropie“. Insgesamt (Lebewesen plus Umgebung) steigt die Entropie trotzdem.
 
-  - type: explain
-    title: Kelvin – warum Celsius nicht reicht
-    body: |
-      **Kelvin** hat dieselbe Schrittweite wie Celsius, beginnt aber beim absoluten Nullpunkt. Umrechnen heißt
-      deshalb nur addieren:
-
-      $$T[\text{K}] = \vartheta[^\circ\text{C}] + 273{,}15$$
-
-      Für jede Formel der Thermodynamik brauchst du Kelvin, und der Grund ist einfach: In den Formeln stehen
-      **Verhältnisse** von Temperaturen, und ein Verhältnis ist nur sinnvoll, wenn die Null auch wirklich „nichts“
-      bedeutet. Von 1 °C auf 2 °C ist keine Verdopplung der Teilchenbewegung – von 150 K auf 300 K schon.
-
-      Ein paar Marken zum Einordnen: Weltall-Hintergrund 2,7 K, flüssiger Stickstoff 77 K, Eis 273 K, dein Körper
-      310 K, kochendes Wasser 373 K, Sonnenoberfläche rund 5800 K.
-    anim: kelvin-scale
-
   - type: number
     id: kelvin
     question: Wie viel Kelvin sind 27 °C? (0 °C ≈ 273 K)
@@ -189,23 +292,6 @@ steps:
     tolerance: 0.2
     hint: Gleiche Schrittweite, nur verschoben.
     explain: 27 + 273 = 300 K (genau 300,15 K).
-
-  - type: explain
-    title: Kühlschrank, Wärmepumpe, Motor
-    body: |
-      **Kühlschrank und Wärmepumpe sind dieselbe Maschine**, nur anders herum aufgestellt: Ein Kältemittel
-      verdampft auf der kalten Seite und nimmt dabei Wärme auf, der Kompressor verdichtet es, auf der warmen
-      Seite gibt es die Wärme wieder ab. Beim Kühlschrank ist die kalte Seite innen und die warme hinten am
-      Gitter, bei der Wärmepumpe ist die kalte Seite draußen und die warme dein Heizkörper.
-
-      Deshalb liefert eine Wärmepumpe aus 1 kWh Strom 3 bis 4 kWh Wärme: Sie **erzeugt** die Wärme nicht, sie
-      **pumpt** sie herein. Auch Luft mit 0 °C ist 273 K über dem Nullpunkt und damit voller Wärme.
-
-      Dreht man dieselbe Maschine um, wird aus ihr eine **Wärmekraftmaschine**: Wärme strömt von der heißen zur
-      kalten Seite, und ein Teil davon lässt sich auf dem Weg als Arbeit abzweigen. Motor, Kraftwerk, Turbine –
-      alle arbeiten so. Nur drei Teile braucht es dafür immer: eine **heiße Seite**, eine **kalte Seite** und
-      etwas, das dazwischen strömt. Fehlt die kalte Seite, passiert nichts.
-    anim: heat-cycle
 
   - type: choice
     id: fridge
@@ -228,23 +314,6 @@ steps:
       - Ja, deshalb funktionieren Wärmepumpen nur im Sommer.
     answer: Nein – die Wärme kommt aus der Umgebungsluft, der Strom pumpt sie nur nach drinnen.
     explain: Auch Luft bei 0 °C steckt voller Wärme (273 K über dem Nullpunkt). Die Wärmepumpe ist ein Kühlschrank, der die Welt kühlt und das Haus heizt.
-
-  - type: explain
-    title: Wie viel Wärme darf Arbeit werden?
-    body: |
-      Für jede Wärmekraftmaschine gibt es eine harte Obergrenze, und sie hängt **nur** von den beiden
-      Temperaturen ab – nicht von der Bauart, nicht vom Geld, nicht vom Erfindergeist. Das ist der
-      Carnot-Wirkungsgrad:
-
-      $$\eta = 1 - \frac{T_\text{kalt}}{T_\text{heiß}}$$
-
-      (In Kelvin, versteht sich.) Der Rest **muss** als Abwärme an die Umgebung gehen – kein technischer Mangel,
-      sondern der zweite Hauptsatz. Deshalb stehen Kraftwerke am Fluss und haben Kühltürme.
-
-      Zum Einordnen: Ein Automotor schafft rund 25–35 %, ein modernes Gaskraftwerk mit Dampfstufe etwa 60 %, ein
-      Kohlekraftwerk rund 45 %. Und je kleiner der Temperaturunterschied, desto weniger geht: Aus 90 °C warmem
-      Fernwärmewasser lässt sich kaum Strom machen, obwohl riesige Mengen Wärme darin stecken.
-    anim: carnot-bar
 
   - type: number
     id: carnot

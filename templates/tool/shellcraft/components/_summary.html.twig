@@ -26,7 +26,7 @@
         <div class="sc-rise sc-d1">
             <p class="sc-crumb">{{ words ? 'Fremdwörter' : (review ? 'Wiederholung' : this.moduleTitle ~ ' / ' ~ this.lesson.title) }}</p>
             <h1 class="sc-title sc-title--big">
-                {% if s.perfect %}Perfekt{{ review ? '!' : 'e Lektion!' }}{% elseif words %}Runde geschafft!{% elseif review %}Wiederholung geschafft!{% else %}Lektion geschafft!{% endif %}
+                {% if s.perfect %}Perfekt{{ review ? '!' : 'e Lektion!' }}{% elseif words %}Runde geschafft!{% elseif review %}Wiederholung geschafft!{% elseif s.tour and s.answered == 0 %}Führung durch!{% else %}Lektion geschafft!{% endif %}
             </h1>
         </div>
 
@@ -36,8 +36,13 @@
                 <span class="sc-stat__label">XP</span>
             </div>
             <div class="sc-stat">
-                <span class="sc-stat__value">{{ s.firstTry }}/{{ s.exercises }}</span>
-                <span class="sc-stat__label">auf Anhieb</span>
+                {% if s.tour and s.answered < s.exercises %}
+                    <span class="sc-stat__value">{{ s.answered }}/{{ s.exercises }}</span>
+                    <span class="sc-stat__label">Bonusfragen</span>
+                {% else %}
+                    <span class="sc-stat__value">{{ s.firstTry }}/{{ s.exercises }}</span>
+                    <span class="sc-stat__label">auf Anhieb</span>
+                {% endif %}
             </div>
             <div class="sc-stat">
                 <span class="sc-stat__value"><span class="sc-flame">{{ ux_icon('lucide:flame') }}</span>{{ s.streak }}</span>
@@ -80,5 +85,9 @@
             {% endif %}
             <a class="sc-btn sc-btn--ghost sc-btn--big" href="{{ path('app_shellcraft_index') }}">Zur Übersicht</a>
         </div>
+
+        {% if s.tour and s.answered < s.exercises %}
+            <p class="sc-small sc-muted sc-rise sc-d5">Die {{ s.exercises - s.answered }} offenen Bonusfragen bleiben dir – öffne die Lektion einfach wieder, die Führung kannst du überspringen.</p>
+        {% endif %}
     </section>
 {% endif %}

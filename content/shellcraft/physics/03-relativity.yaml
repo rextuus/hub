@@ -97,28 +97,6 @@ steps:
       im Zug, rechts siehst du dieselbe Uhr vom Bahnsteig aus.
     anim: light-clock
 
-  - type: choice
-    id: light-speed
-    question: Ein Raumschiff fliegt mit halber Lichtgeschwindigkeit und schaltet nach vorn einen Scheinwerfer an. Wie schnell ist das Licht für jemanden, der zusieht?
-    options:
-      - genau Lichtgeschwindigkeit, wie für die Crew auch
-      - 1,5-fache Lichtgeschwindigkeit
-      - halbe Lichtgeschwindigkeit
-      - je nach Blickwinkel verschieden
-    answer: genau Lichtgeschwindigkeit, wie für die Crew auch
-    explain: Das ist der Kern der Speziellen Relativitätstheorie – Geschwindigkeiten addieren sich nicht einfach, *c* ist für alle gleich.
-
-  - type: choice
-    id: light-clock
-    question: Warum tickt die bewegte Lichtuhr langsamer?
-    options:
-      - Das Licht läuft schräg, also einen längeren Weg – bei gleicher Lichtgeschwindigkeit dauert jeder Tick länger.
-      - Das Licht wird durch die Bewegung abgebremst.
-      - Die Spiegel werden durch die Bewegung schwerer.
-      - Der Zug schüttelt die Uhr.
-    answer: Das Licht läuft schräg, also einen längeren Weg – bei gleicher Lichtgeschwindigkeit dauert jeder Tick länger.
-    explain: Weil *c* für alle gleich ist, muss die Zeit nachgeben – das ist die Zeitdilatation.
-
   - type: explain
     title: Wie stark ist der Effekt?
     body: |
@@ -140,40 +118,31 @@ steps:
       Verschiedenes (Hafele-Keating, 1971).
     anim: gamma-curve
 
-  - type: number
-    id: twin
-    question: Ein Raumschiff fliegt mit $0{,}6\,c$ – dabei ist $\gamma = 1{,}25$. An Bord vergehen **8 Jahre**. Wie viele Jahre vergehen auf der Erde?
-    answer: 10
-    unit: Jahre
-    hint: Auf der Erde vergeht mehr Zeit – mal $\gamma$.
-    explain: $8 \cdot 1{,}25 = 10$. Die Crew kommt zwei Jahre jünger zurück als die Daheimgebliebenen.
+  - type: explain
+    title: „Gleichzeitig“ hört auf zu bedeuten
+    body: |
+      Dass Uhren verschieden gehen, ist noch die harmlose Folge. Die unheimliche kommt jetzt.
 
-  - type: number
-    id: gamma
-    question: Berechne $\gamma = \dfrac{1}{\sqrt{1 - v^2/c^2}}$ für $v = 0{,}8\,c$.
-    answer: 5/3
-    tolerance: 0.01
-    hint: $0{,}8^2 = 0{,}64$, also $1 - 0{,}64 = 0{,}36$ – und davon die Wurzel.
-    explain: $\sqrt{0{,}36} = 0{,}6$, also $\gamma = 1/0{,}6 = 5/3 \approx 1{,}67$.
+      Stell dir einen Waggon vor, in dessen Mitte eine Lampe aufblitzt. Für die Fahrgäste ist der Fall klar: Das
+      Licht läuft nach beiden Seiten gleich schnell und gleich weit, also erreicht es **beide Enden
+      gleichzeitig**. Vom Bahnsteig aus sieht man dasselbe Ereignis anders: Das hintere Ende fährt dem Licht
+      entgegen, das vordere läuft ihm davon. Also trifft das Licht **hinten zuerst** ein.
 
-  - type: choice
-    id: muons
-    question: Myonen entstehen in 15 km Höhe und leben nur 2,2 µs – genug für etwa 660 m. Warum kommen trotzdem viele am Boden an?
-    options:
-      - Sie fliegen fast mit Lichtgeschwindigkeit, ihre innere Uhr läuft für uns stark verlangsamt.
-      - Sie sind schneller als das Licht.
-      - Die Atmosphäre bremst ihren Zerfall.
-      - Sie werden am Boden neu erzeugt.
-    answer: Sie fliegen fast mit Lichtgeschwindigkeit, ihre innere Uhr läuft für uns stark verlangsamt.
-    explain: Aus Sicht des Myons ist dafür die Atmosphäre verkürzt (Längenkontraktion) – beide Sichtweisen ergeben dasselbe Ergebnis.
+      Beide messen richtig. Es gibt keinen Schiedsrichter, der sagt, welche Reihenfolge die wahre ist –
+      „gleichzeitig“ ist keine Eigenschaft der Welt, sondern eine Angabe über den Beobachter. Zwei Ereignisse an
+      verschiedenen Orten haben keine objektive Reihenfolge, solange kein Licht von einem zum anderen kommen kann.
 
-  - type: cloze
-    id: cloze-dilation
-    text: Dass bewegte Uhren langsamer gehen, nennt man ___.
-    options: [Zeitdilatation, Längenkontraktion, Rotverschiebung, Trägheit]
-    answer: Zeitdilatation
-    hint: Lateinisch *dilatare* – ausdehnen. Die Zeit wird „gedehnt“.
-    explain: '*Zeitdilatation* – das Gegenstück im Raum ist die *Längenkontraktion*.'
+      Daran hängt mehr, als es scheint:
+
+      - **Längenkontraktion** folgt direkt daraus. Eine Länge messen heißt, Anfang und Ende *gleichzeitig*
+        festhalten – und wenn „gleichzeitig“ wackelt, wackelt auch die Länge. Ein Zug ist für den Bahnsteig
+        kürzer als für seine Fahrgäste.
+      - **Ursache und Wirkung bleiben trotzdem sicher.** Vertauschen lässt sich die Reihenfolge nur bei
+        Ereignissen, zwischen denen nicht einmal Licht hin und her käme – die können einander also ohnehin nicht
+        beeinflussen. Deshalb kippt die Welt nicht in Widersprüche.
+      - Und deshalb kann **nichts** schneller als Licht sein: Sonst wäre für irgendeinen Beobachter die Wirkung
+        vor der Ursache da.
+    anim: simultaneity
 
   - type: explain
     title: Das Zwillingsparadoxon
@@ -190,16 +159,34 @@ steps:
       darüber einig. Ein echtes Paradoxon ist das also nicht, sondern nur eins auf den ersten Blick.
     anim: twin-paths
 
-  - type: choice
-    id: twins
-    question: Ein Zwilling reist zu einem Stern und zurück. Warum ist danach **er** jünger und nicht der Zwilling zu Hause?
-    options:
-      - Nur er kehrt um – er wechselt sein Bezugssystem, die Situation ist nicht symmetrisch.
-      - Weil er sich mehr bewegt hat und deshalb weniger altert, egal wie.
-      - Beide sind gleich alt, der Effekt hebt sich auf.
-      - Weil Sterne die Zeit anhalten.
-    answer: Nur er kehrt um – er wechselt sein Bezugssystem, die Situation ist nicht symmetrisch.
-    explain: Das Zwillingsparadoxon ist nur ein scheinbares Paradoxon (ein Wort aus dem Fremdwörter-Paket „Denken“).
+  - type: explain
+    title: Einsteins glücklichster Gedanke
+    body: |
+      Zehn Jahre später war Einstein noch nicht fertig. Die Theorie von 1905 kannte keine Schwerkraft – und was
+      er 1907 dagegen einfiel, nannte er später den **glücklichsten Gedanken seines Lebens**:
+
+      > Ein Mensch im freien Fall spürt sein eigenes Gewicht nicht.
+
+      Probier es im Kopf aus: Im fallenden Aufzug schwebt alles, die Waage zeigt null. Genau deshalb schweben die
+      Astronauten auf der ISS – nicht weil dort keine Schwerkraft wäre (sie ist fast so stark wie am Boden),
+      sondern weil Station und Besatzung **gemeinsam fallen**, einfach so schnell seitwärts, dass sie an der Erde
+      vorbeifallen.
+
+      Und umgekehrt: In einer Rakete, die mit 9,81 m/s² beschleunigt, fällt ein Ball genauso wie zu Hause. Kein
+      Experiment im Inneren kann die beiden Zimmer unterscheiden. Beschleunigung und Schwerkraft sind
+      **dasselbe** – das ist das Äquivalenzprinzip.
+
+      Daraus zog Einstein eine Vorhersage, die niemand erwartete. Schickt man in der beschleunigenden Rakete
+      einen Lichtstrahl quer durch den Raum, trifft er die gegenüberliegende Wand ein Stück tiefer, weil die Wand
+      inzwischen nach oben gerückt ist. Sieht man es von innen, ist der Strahl **krumm**. Wenn die beiden Zimmer
+      ununterscheidbar sind, muss Licht also auch im Schwerefeld krumm laufen – obwohl Licht keine Masse hat.
+
+      Am 29. Mai 1919 hielt Arthur Eddington das bei einer Sonnenfinsternis fest: Sterne nahe am verdeckten
+      Sonnenrand standen um knapp **1,75 Bogensekunden** verschoben – doppelt so viel, wie Newton erlaubt hätte,
+      genau so viel, wie Einstein gerechnet hatte. Die Zeitungen machten ihn über Nacht weltberühmt. Heute ist
+      derselbe Effekt ein Werkzeug: Ferne Galaxien erscheinen als Bögen und Mehrfachbilder, wenn eine Masse im
+      Weg steht – **Gravitationslinsen**, mit denen man wiegt, was man nicht sieht.
+    anim: equivalence
 
   - type: explain
     title: Masse krümmt Raum und Zeit
@@ -238,17 +225,6 @@ steps:
       zu langsam, damit sie oben richtig gehen. Relativitätstheorie steckt also fest verdrahtet in jedem Navi.
     anim: gps-clock
 
-  - type: choice
-    id: gps
-    question: Warum müssen GPS-Satelliten ihre Uhren relativistisch korrigieren?
-    options:
-      - Ihre Uhren gehen insgesamt rund 38 µs pro Tag schneller – ohne Korrektur läge die Position täglich etwa 10 km daneben.
-      - Weil es im Weltall kalt ist und die Quarze langsamer schwingen.
-      - Weil Funksignale schneller als Licht sind.
-      - Das müssen sie nicht – GPS ist zu ungenau dafür.
-    answer: Ihre Uhren gehen insgesamt rund 38 µs pro Tag schneller – ohne Korrektur läge die Position täglich etwa 10 km daneben.
-    explain: Tempo bremst die Uhren (−7 µs), die schwächere Gravitation da oben beschleunigt sie (+45 µs). Beides zusammen ergibt +38 µs.
-
   - type: explain
     title: E = mc² – Masse ist Energie
     body: |
@@ -265,6 +241,38 @@ steps:
       sind schwerer als vorher – nur so unmessbar wenig, dass es im Alltag niemand merkt. Im Atomkern dagegen ist
       der Effekt groß, und darauf beruhen Kernkraftwerk, Kernwaffe und Sonne gleichermaßen.
     anim: emc2
+
+  - type: explain
+    title: Wenn die Krümmung kein Ende findet
+    body: |
+      Drück genug Masse in einen kleinen Raum, und die Krümmung läuft davon: Es entsteht ein **Schwarzes Loch**.
+      Die Rechnung dazu legte Karl Schwarzschild 1916 vor – als Soldat an der Front, wenige Monate vor seinem
+      Tod, kaum ein Jahr nach Einsteins Veröffentlichung.
+
+      Sein Ergebnis ist eine einzige Grenze, der **Ereignishorizont**. Von dort an führt kein Weg mehr nach
+      draußen, auch nicht für Licht. Wie groß diese Grenze ist, hängt nur von der Masse ab: Die Sonne müsste man
+      auf **3 Kilometer** zusammendrücken, die Erde auf **9 Millimeter**.
+
+      Dort passiert mit der Zeit dasselbe wie beim GPS-Satelliten, nur ins Extreme getrieben. Für dich von außen
+      geht eine Uhr am Horizont immer langsamer und bleibt am Ende scheinbar stehen; ein Signal von dort kommt
+      immer tiefer, immer röter, immer seltener an – und verschwindet. Wer hinunterfällt, merkt davon nichts
+      Besonderes: Für ihn tickt seine Uhr normal weiter, und er überquert den Horizont, ohne dass es dort etwas
+      zu sehen gäbe.
+
+      Lange war das Mathematik. Inzwischen ist es Beobachtung:
+
+      - **2019** veröffentlichte das Event-Horizon-Teleskop das erste Bild – ein heller Ring um den Schatten des
+        Schwarzen Lochs in der Galaxie M87, 55 Millionen Lichtjahre entfernt.
+      - **2022** kam das Bild von Sagittarius A* dazu, dem Schwarzen Loch im Zentrum **unserer** Milchstraße,
+        viereinhalb Millionen Sonnenmassen schwer.
+      - Die Sterne dort oben laufen auf engen Bahnen um etwas Unsichtbares. Für diese Messungen gab es 2020 den
+        Nobelpreis (Genzel, Ghez, Penrose).
+
+      Und mindestens zwei Dinge weiß niemand. Was **im** Horizont steckt, sagt die Theorie nicht – sie liefert
+      dort eine Singularität, also die Stelle, an der sie selbst aufgibt. Und Stephen Hawking zeigte 1974, dass
+      Schwarze Löcher ganz langsam **verdampfen**; was mit der Information passiert, die hineingefallen ist, ist
+      bis heute offen.
+    anim: horizon
 
   - type: explain
     title: Wellen in der Raumzeit
@@ -284,6 +292,85 @@ steps:
       Das ist der eigentliche Gewinn: eine Astronomie, die nicht auf Licht angewiesen ist. Schwarze Löcher
       leuchten nicht – aber sie wackeln.
     anim: grav-waves
+
+  - type: choice
+    id: light-speed
+    question: Ein Raumschiff fliegt mit halber Lichtgeschwindigkeit und schaltet nach vorn einen Scheinwerfer an. Wie schnell ist das Licht für jemanden, der zusieht?
+    options:
+      - genau Lichtgeschwindigkeit, wie für die Crew auch
+      - 1,5-fache Lichtgeschwindigkeit
+      - halbe Lichtgeschwindigkeit
+      - je nach Blickwinkel verschieden
+    answer: genau Lichtgeschwindigkeit, wie für die Crew auch
+    explain: Das ist der Kern der Speziellen Relativitätstheorie – Geschwindigkeiten addieren sich nicht einfach, *c* ist für alle gleich.
+
+  - type: choice
+    id: light-clock
+    question: Warum tickt die bewegte Lichtuhr langsamer?
+    options:
+      - Das Licht läuft schräg, also einen längeren Weg – bei gleicher Lichtgeschwindigkeit dauert jeder Tick länger.
+      - Das Licht wird durch die Bewegung abgebremst.
+      - Die Spiegel werden durch die Bewegung schwerer.
+      - Der Zug schüttelt die Uhr.
+    answer: Das Licht läuft schräg, also einen längeren Weg – bei gleicher Lichtgeschwindigkeit dauert jeder Tick länger.
+    explain: Weil *c* für alle gleich ist, muss die Zeit nachgeben – das ist die Zeitdilatation.
+
+  - type: number
+    id: twin
+    question: Ein Raumschiff fliegt mit $0{,}6\,c$ – dabei ist $\gamma = 1{,}25$. An Bord vergehen **8 Jahre**. Wie viele Jahre vergehen auf der Erde?
+    answer: 10
+    unit: Jahre
+    hint: Auf der Erde vergeht mehr Zeit – mal $\gamma$.
+    explain: $8 \cdot 1{,}25 = 10$. Die Crew kommt zwei Jahre jünger zurück als die Daheimgebliebenen.
+
+  - type: number
+    id: gamma
+    question: Berechne $\gamma = \dfrac{1}{\sqrt{1 - v^2/c^2}}$ für $v = 0{,}8\,c$.
+    answer: 5/3
+    tolerance: 0.01
+    hint: $0{,}8^2 = 0{,}64$, also $1 - 0{,}64 = 0{,}36$ – und davon die Wurzel.
+    explain: $\sqrt{0{,}36} = 0{,}6$, also $\gamma = 1/0{,}6 = 5/3 \approx 1{,}67$.
+
+  - type: choice
+    id: muons
+    question: Myonen entstehen in 15 km Höhe und leben nur 2,2 µs – genug für etwa 660 m. Warum kommen trotzdem viele am Boden an?
+    options:
+      - Sie fliegen fast mit Lichtgeschwindigkeit, ihre innere Uhr läuft für uns stark verlangsamt.
+      - Sie sind schneller als das Licht.
+      - Die Atmosphäre bremst ihren Zerfall.
+      - Sie werden am Boden neu erzeugt.
+    answer: Sie fliegen fast mit Lichtgeschwindigkeit, ihre innere Uhr läuft für uns stark verlangsamt.
+    explain: Aus Sicht des Myons ist dafür die Atmosphäre verkürzt (Längenkontraktion) – beide Sichtweisen ergeben dasselbe Ergebnis.
+
+  - type: cloze
+    id: cloze-dilation
+    text: Dass bewegte Uhren langsamer gehen, nennt man ___.
+    options: [Zeitdilatation, Längenkontraktion, Rotverschiebung, Trägheit]
+    answer: Zeitdilatation
+    hint: Lateinisch *dilatare* – ausdehnen. Die Zeit wird „gedehnt“.
+    explain: '*Zeitdilatation* – das Gegenstück im Raum ist die *Längenkontraktion*.'
+
+  - type: choice
+    id: twins
+    question: Ein Zwilling reist zu einem Stern und zurück. Warum ist danach **er** jünger und nicht der Zwilling zu Hause?
+    options:
+      - Nur er kehrt um – er wechselt sein Bezugssystem, die Situation ist nicht symmetrisch.
+      - Weil er sich mehr bewegt hat und deshalb weniger altert, egal wie.
+      - Beide sind gleich alt, der Effekt hebt sich auf.
+      - Weil Sterne die Zeit anhalten.
+    answer: Nur er kehrt um – er wechselt sein Bezugssystem, die Situation ist nicht symmetrisch.
+    explain: Das Zwillingsparadoxon ist nur ein scheinbares Paradoxon (ein Wort aus dem Fremdwörter-Paket „Denken“).
+
+  - type: choice
+    id: gps
+    question: Warum müssen GPS-Satelliten ihre Uhren relativistisch korrigieren?
+    options:
+      - Ihre Uhren gehen insgesamt rund 38 µs pro Tag schneller – ohne Korrektur läge die Position täglich etwa 10 km daneben.
+      - Weil es im Weltall kalt ist und die Quarze langsamer schwingen.
+      - Weil Funksignale schneller als Licht sind.
+      - Das müssen sie nicht – GPS ist zu ungenau dafür.
+    answer: Ihre Uhren gehen insgesamt rund 38 µs pro Tag schneller – ohne Korrektur läge die Position täglich etwa 10 km daneben.
+    explain: Tempo bremst die Uhren (−7 µs), die schwächere Gravitation da oben beschleunigt sie (+45 µs). Beides zusammen ergibt +38 µs.
 
   - type: match
     id: match-theories

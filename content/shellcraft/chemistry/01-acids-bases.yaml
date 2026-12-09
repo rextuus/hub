@@ -90,38 +90,17 @@ steps:
 
       Basen bilden umgekehrt **Hydroxid-Ionen** OH⁻, zum Beispiel Natronlauge: NaOH → Na⁺ + OH⁻. Treffen H₃O⁺
       und OH⁻ aufeinander, bleibt schlicht Wasser übrig – das ist die **Neutralisation**.
+    anim: bronsted
 
   - type: explain
     title: Ein Proton wechselt den Besitzer
     body: 'Oben gibt Salzsäure ein Proton an Wasser ab, unten neutralisieren sich Säure und Base zu Wasser.'
     anim: proton-hop
 
-  - type: choice
-    id: bronsted
-    question: Was ist eine Säure nach Brønsted?
-    options:
-      - ein Stoff, der Protonen (H⁺) abgibt
-      - ein Stoff, der Protonen aufnimmt
-      - alles, was sauer schmeckt
-      - ein Stoff, der Elektronen abgibt
-    answer: ein Stoff, der Protonen (H⁺) abgibt
-    explain: Säure = Protonen-Spender, Base = Protonen-Fänger. Elektronen abgeben ist etwas anderes – Oxidation (kommt beim Akku).
-
   - type: explain
     title: Die pH-Skala
     body: Von Magensäure bis Abflussreiniger – und alles dazwischen.
     anim: ph-scale
-
-  - type: order
-    id: order-ph
-    question: Sortiere von sauer nach basisch.
-    items:
-      - Magensaft
-      - Cola
-      - Kaffee
-      - Blut
-      - Seifenlauge
-    hint: Blut ist ganz leicht basisch (7,4).
 
   - type: explain
     title: Den pH-Wert verstehen
@@ -140,6 +119,92 @@ steps:
 
       Praktisch: Steht die Konzentration als glatte Zehnerpotenz da ($10^{-3}$ mol/l), ist der pH einfach der
       Exponent ohne Minus – hier also 3.
+    anim: ph-log
+
+  - type: explain
+    title: Stark heißt nicht viel
+    body: |
+      Zwei Wörter werden dauernd verwechselt, und der Unterschied erklärt eine Menge Alltag.
+
+      **Stark** sagt, wie *gern* eine Säure ihr Proton abgibt. Salzsäure ist stark: In Wasser bleibt praktisch
+      kein einziges HCl-Molekül ganz, alle geben ab. Essigsäure ist **schwach**: Von hundert Molekülen gibt etwa
+      eines sein Proton ab, die anderen 99 bleiben heil. Es stellt sich ein **Gleichgewicht** ein.
+
+      **Konzentriert** sagt dagegen nur, wie *viel* davon im Wasser ist. Beides lässt sich frei kombinieren:
+
+      - Verdünnte Salzsäure – **stark**, aber wenig davon.
+      - Essigessenz mit 25 % – **schwach**, aber konzentriert.
+
+      Deshalb ist Essigessenz unangenehm ätzend, obwohl Essigsäure eine schwache Säure ist, und deshalb hat
+      Magensaft mit pH 1–2 einen ähnlichen pH-Wert wie verdünnte Salzsäure – es *ist* Salzsäure, nur verdünnt.
+
+      Die schwachen Säuren haben dabei eine Eigenschaft, die gleich wichtig wird: Sie halten **Vorrat**. Gibt man
+      Base dazu, rücken unzerfallene Moleküle nach und geben nun ihr Proton ab – der pH-Wert bewegt sich kaum.
+      Eine starke Säure hat diesen Vorrat nicht und ist nach der ersten Zugabe erledigt.
+    anim: strong-weak
+
+  - type: explain
+    title: Warum dein Blut nicht umkippt
+    body: |
+      Jetzt kommt der Trick, den der Körper daraus baut. Dein Blut muss zwischen **pH 7,35 und 7,45** bleiben –
+      ein Fenster von einem Zehntel, auf einer Skala, bei der jede Stufe den Faktor zehn bedeutet. Darunter oder
+      darüber arbeiten Enzyme nicht mehr richtig, und es wird lebensgefährlich. Dabei isst und atmet man den
+      ganzen Tag Säuren hinein.
+
+      Die Lösung ist ein **Puffer**: ein Gemisch aus einer schwachen Säure und ihrer Base, das in **beide**
+      Richtungen abfangen kann. Im Blut ist es das Paar **Kohlensäure / Hydrogencarbonat**:
+
+      - Kommt Säure dazu, fängt Hydrogencarbonat sie ab; es entsteht CO₂ und Wasser.
+      - Kommt Base dazu, gibt die Kohlensäure ein Proton her.
+
+      Das Geniale ist, dass eine Hälfte dieses Puffers ein **Gas** ist. Damit lässt sich der pH-Wert über die
+      **Atmung** steuern: Schneller atmen treibt CO₂ aus und verschiebt alles ins Basische; langsamer atmen
+      sammelt CO₂ und säuert an. Deshalb kribbeln beim Hyperventilieren die Hände und Lippen, und deshalb hilft
+      dagegen ruhiges Atmen in die hohlen Hände. Die Nieren regeln dieselbe Waage über Tage, indem sie
+      Hydrogencarbonat behalten oder ausscheiden.
+
+      Und derselbe Puffer läuft im Großen: Das CO₂ der Luft löst sich im Meerwasser zu Kohlensäure. Die Ozeane
+      haben seit 1850 rund 0,1 pH-Einheiten verloren – also etwa **30 % mehr** Säure. Für Muscheln und Korallen,
+      deren Kalkschalen sich im Sauren schlechter bilden, ist das die eigentliche Rechnung des CO₂-Problems.
+    anim: buffer
+
+  - type: explain
+    title: Säure-Base in deiner Küche
+    body: |
+      - **Natron gegen Sodbrennen:** Natriumhydrogencarbonat (NaHCO₃) fängt Protonen der Magensäure ab. Dabei
+        entsteht CO₂ – deshalb muss man danach aufstoßen.
+        $$\mathrm{HCO_3^- + H_3O^+ \rightarrow CO_2 + 2\,H_2O}$$
+      - **Backpulver** ist genau das: Natron plus eine Säure. Das CO₂ lässt den Teig aufgehen.
+      - **Entkalken:** Kalk (CaCO₃) löst sich in Essig- oder Zitronensäure, es sprudelt wieder CO₂.
+      - **Dein Blut** hält mit einem **Puffer** den pH-Wert zwischen 7,35 und 7,45 – einer Mischung aus
+        Kohlensäure und Hydrogencarbonat, die Säure und Base abfängt.
+
+      Und ein verbreiteter Irrtum: „Säure ätzt, Lauge nicht.“ Starke Basen sind mindestens so gefährlich – sie
+      lösen Fette und Eiweiße auf (deshalb wirkt Abflussreiniger gegen Haare), und am Auge richten sie oft mehr
+      Schaden an als Säuren.
+    anim: kitchen-acids
+
+  - type: choice
+    id: bronsted
+    question: Was ist eine Säure nach Brønsted?
+    options:
+      - ein Stoff, der Protonen (H⁺) abgibt
+      - ein Stoff, der Protonen aufnimmt
+      - alles, was sauer schmeckt
+      - ein Stoff, der Elektronen abgibt
+    answer: ein Stoff, der Protonen (H⁺) abgibt
+    explain: Säure = Protonen-Spender, Base = Protonen-Fänger. Elektronen abgeben ist etwas anderes – Oxidation (kommt beim Akku).
+
+  - type: order
+    id: order-ph
+    question: Sortiere von sauer nach basisch.
+    items:
+      - Magensaft
+      - Cola
+      - Kaffee
+      - Blut
+      - Seifenlauge
+    hint: Blut ist ganz leicht basisch (7,4).
 
   - type: number
     id: ph-factor
@@ -163,21 +228,6 @@ steps:
     answer: Neutralisation
     hint: Am Ende ist die Lösung (fast) neutral.
     explain: $\mathrm{H_3O^+ + OH^- \rightarrow 2\,H_2O}$.
-
-  - type: explain
-    title: Säure-Base in deiner Küche
-    body: |
-      - **Natron gegen Sodbrennen:** Natriumhydrogencarbonat (NaHCO₃) fängt Protonen der Magensäure ab. Dabei
-        entsteht CO₂ – deshalb muss man danach aufstoßen.
-        $$\mathrm{HCO_3^- + H_3O^+ \rightarrow CO_2 + 2\,H_2O}$$
-      - **Backpulver** ist genau das: Natron plus eine Säure. Das CO₂ lässt den Teig aufgehen.
-      - **Entkalken:** Kalk (CaCO₃) löst sich in Essig- oder Zitronensäure, es sprudelt wieder CO₂.
-      - **Dein Blut** hält mit einem **Puffer** den pH-Wert zwischen 7,35 und 7,45 – einer Mischung aus
-        Kohlensäure und Hydrogencarbonat, die Säure und Base abfängt.
-
-      Und ein verbreiteter Irrtum: „Säure ätzt, Lauge nicht.“ Starke Basen sind mindestens so gefährlich – sie
-      lösen Fette und Eiweiße auf (deshalb wirkt Abflussreiniger gegen Haare), und am Auge richten sie oft mehr
-      Schaden an als Säuren.
 
   - type: choice
     id: heartburn

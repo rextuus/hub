@@ -1,0 +1,27 @@
+{# Drei Arten Erinnerung (anim: memory-cells): schnell, dicht oder dauerhaft – man bekommt nie alles. #}
+<figure class="sc-sci sc-sci--memory">
+    <div class="sc-dia sc-dia--col sc-dia--tight sc-dia--seq sc-dia--seq3">
+        <div class="sc-dia__box" style="--i: 0">
+            <b>SRAM · 6 Transistoren je Bit</b>
+            <em>Zwei Gatter halten sich gegenseitig im Zustand. Blitzschnell, aber platzhungrig – und leer, sobald
+                der Strom weg ist.</em>
+            <dl><dt>wo</dt><dd>Cache direkt in der CPU</dd><dt>hält</dt><dd>solange Spannung anliegt</dd></dl>
+        </div>
+        <div class="sc-dia__box sc-dia__box--cool" style="--i: 1">
+            <b>DRAM · 1 Transistor + 1 Kondensator</b>
+            <em>Die Ladung im winzigen Kondensator ist das Bit. Sie läuft aus, deshalb wird jede Zeile etwa alle
+                64 Millisekunden gelesen und neu geschrieben.</em>
+            <dl><dt>wo</dt><dd>Arbeitsspeicher</dd><dt>hält</dt><dd>Millisekunden, mit Auffrischen</dd></dl>
+        </div>
+        <div class="sc-dia__box sc-dia__box--warn" style="--i: 2">
+            <b>Flash · ein eingeschlossenes Gate</b>
+            <em>Elektronen tunneln durch eine Isolierschicht in ein abgeschlossenes Gate und bleiben dort liegen –
+                auch ohne Strom.</em>
+            <dl><dt>wo</dt><dd>SSD, USB-Stick, Handy</dd><dt>hält</dt><dd>Jahre, aber begrenzt oft
+                beschreibbar</dd></dl>
+        </div>
+    </div>
+    <figcaption>Jedes Schreiben jagt Elektronen mit Gewalt durch die Isolierschicht und beschädigt sie ein wenig –
+        nach einigen Hundert bis einigen Tausend Zyklen hält eine Zelle nicht mehr dicht. Deshalb verteilt der
+        Controller jeder SSD die Schreibzugriffe über alle Zellen und hält stille Reserven bereit.</figcaption>
+</figure>

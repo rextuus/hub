@@ -1,0 +1,25 @@
+{# Wie man Teilchen sieht (anim: detector): Im Magnetfeld verrät die Bahn, was durchgeflogen ist. #}
+<figure class="sc-sci sc-sci--detector">
+    <svg viewBox="0 0 440 168" role="img" aria-label="Detektorkammer im Magnetfeld: Von einem Kollisionspunkt laufen zwei gekrümmte Spuren nach rechts, eine nach oben und eine nach unten; ein neutrales Teilchen hinterlässt keine Spur.">
+        <rect class="sc-sci__box" x="18" y="16" width="404" height="116" rx="10"/>
+        {% for x in [60, 130, 200, 270, 340, 400] %}
+            {% for y in [34, 74, 114] %}
+                <text class="sc-sci__tiny" x="{{ x }}" y="{{ y }}">×</text>
+            {% endfor %}
+        {% endfor %}
+        <path class="sc-sci__trace" style="stroke-dasharray: 5 5" d="M70 74 H404"/>
+        <path class="sc-sci__field" style="stroke: #d48a84; stroke-width: 2.2" d="M70 74 Q230 46 404 26"/>
+        <path class="sc-sci__field" style="stroke: #7ea6d6; stroke-width: 2.2" d="M70 74 Q230 102 404 122"/>
+        <circle class="sc-sci__light" cx="70" cy="74" r="3.5"/>
+        <text class="sc-sci__tiny sc-sci__tiny--l" x="26" y="30">Magnetfeld</text>
+        <text class="sc-sci__tiny sc-sci__tiny--r" x="404" y="24">positiv</text>
+        <text class="sc-sci__tiny sc-sci__tiny--r" x="404" y="130">negativ</text>
+        <text class="sc-sci__tiny sc-sci__tiny--r" x="398" y="68">neutral: keine Spur</text>
+        <text class="sc-sci__tiny sc-sci__tiny--l" x="80" y="96">Kollision</text>
+        <text class="sc-sci__tiny" x="220" y="152">Richtung der Biegung = Ladung · Stärke der Biegung = Impuls</text>
+    </svg>
+    <figcaption>Mehr braucht es im Kern nicht: Ein Magnetfeld biegt jede geladene Bahn – die <b>Richtung</b> der
+        Biegung verrät das Vorzeichen der Ladung, die <b>Stärke</b> den Impuls. So fand Carl Anderson 1932 das
+        Positron: eine Spur, die sich wie ein Elektron verhielt, aber falsch herum abbog. Neutrale Teilchen
+        hinterlassen gar keine Spur und werden aus dem erschlossen, was fehlt.</figcaption>
+</figure>

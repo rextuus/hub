@@ -38,7 +38,8 @@
                             </span>
                             <span class="sc-path__summary">{{ lesson.summary }}</span>
                             <span class="sc-path__meta">
-                                ~{{ lesson.minutes }} Min. · {{ lesson.exercises|length }} Aufgaben
+                                {% if module.tour %}~{{ lesson.tourMinutes }} Min. Führung · {{ lesson.exercises|length }} Bonusfragen
+                                {% else %}~{{ lesson.minutes }} Min. · {{ lesson.exercises|length }} Aufgaben{% endif %}
                                 {% if item.state == 'done' %} · {{ item.progress.bestScore }}/{{ lesson.exercises|length }} auf Anhieb{% endif %}
                                 {% if item.state == 'started' %} · bei Schritt {{ item.progress.currentStep + 1 }}{% endif %}
                             </span>

@@ -95,6 +95,29 @@ steps:
     anim: band-gap
 
   - type: explain
+    title: Warum gerade Silizium?
+    body: |
+      Eine Frage, die sich lohnt: Silizium ist **nicht** der beste Halbleiter. In Galliumarsenid sind Elektronen
+      fünfmal schneller, und es kann Licht aussenden, was Silizium nicht kann. Warum steckt dann in jedem Chip
+      Silizium?
+
+      Drei Gründe, und der dritte ist der entscheidende:
+
+      1. **Es liegt herum.** Silizium ist nach Sauerstoff das zweithäufigste Element der Erdkruste – Quarzsand.
+      2. **Die Bandlücke passt.** 1,1 eV sind klein genug, um gezielt leitfähig zu werden, und groß genug, dass
+         der Chip bei 80 °C nicht von allein durchleitet.
+      3. **Es macht seinen eigenen Isolator.** Erhitzt man Silizium in Sauerstoff, wächst auf ihm eine Schicht
+         **SiO₂** – Quarzglas, atomar glatt, hervorragend isolierend und perfekt mit dem Kristall verzahnt. Kein
+         anderer Halbleiter hat so etwas. Genau diese Schicht ist später das Gate-Oxid, also der Teil, auf dem
+         jeder Transistor beruht.
+
+      Deshalb ist Silizium das Material, um das herum die ganze Industrie gewachsen ist. Die besseren Halbleiter
+      haben ihre Nischen – Galliumarsenid im Funkmodul und im Laser, **Siliziumkarbid und Galliumnitrid** mit
+      ihren großen Bandlücken dort, wo hohe Spannungen und Hitze im Spiel sind: im Wechselrichter des E-Autos und
+      in jedem auffällig kleinen Schnellladegerät.
+    anim: why-silicon
+
+  - type: explain
     title: Dotieren – ein Fremdatom pro Million
     body: |
       Der zweite und wichtigere Trick heißt **Dotieren**. Silizium hat vier Außenelektronen und bindet damit an
@@ -112,17 +135,6 @@ steps:
 
       Beides allein ist noch kein Bauteil. Interessant wird es, wenn n und p **aneinanderstoßen**.
     anim: doping
-
-  - type: choice
-    id: semiconductor
-    question: Was unterscheidet einen Halbleiter von Metall und Isolator?
-    options:
-      - eine kleine Bandlücke – Wärme, Licht oder Dotieren machen ihn leitfähig
-      - Er leitet genau halb so gut wie Kupfer.
-      - Er leitet nur Gleichstrom.
-      - Er besteht zur Hälfte aus Metall.
-    answer: eine kleine Bandlücke – Wärme, Licht oder Dotieren machen ihn leitfähig
-    explain: Silizium hat 1,1 eV Bandlücke, Glas rund 9 eV. Metalle haben gar keine.
 
   - type: explain
     title: Der pn-Übergang – eine Einbahnstraße für Strom
@@ -161,28 +173,6 @@ steps:
       glücklich zum Sonnenlicht.
     anim: led-solar
 
-  - type: choice
-    id: led-color
-    question: Wovon hängt die Farbe einer LED ab?
-    options:
-      - von der Bandlücke des Halbleiters – größere Lücke, blaueres Licht
-      - von der Farbe des Plastikgehäuses
-      - von der angelegten Stromstärke
-      - von der Temperatur der LED
-    answer: von der Bandlücke des Halbleiters – größere Lücke, blaueres Licht
-    explain: Jedes Photon trägt genau die Energie der Bandlücke. Blaue LEDs (Galliumnitrid) brachten 2014 den Nobelpreis – und weißes LED-Licht.
-
-  - type: choice
-    id: solar
-    question: Wie hängen LED und Solarzelle zusammen?
-    options:
-      - Die Solarzelle ist eine LED rückwärts – Licht erzeugt am pn-Übergang Strom.
-      - Gar nicht, Solarzellen enthalten keine Halbleiter.
-      - Eine Solarzelle ist eine LED, die nachts leuchtet.
-      - Beide speichern Strom.
-    answer: Die Solarzelle ist eine LED rückwärts – Licht erzeugt am pn-Übergang Strom.
-    explain: Ein Photon hebt ein Elektron über die Bandlücke, das Feld am pn-Übergang trennt Elektron und Loch.
-
   - type: explain
     title: Ein Transistor schaltet
     body: |
@@ -217,21 +207,30 @@ steps:
       Prozessor ist am Ende dasselbe Teil, milliardenfach wiederholt und geschickt verdrahtet.
     anim: nand-gate
 
-  - type: match
-    id: match-doping
-    question: Was gehört zusammen?
-    pairs:
-      - ['n-Dotierung', 'Phosphor – ein Elektron zu viel']
-      - ['p-Dotierung', 'Bor – ein Loch']
-      - ['Diode', 'lässt Strom nur in eine Richtung durch']
-      - ['Transistor', 'schaltet Strom mit einer Spannung am Gate']
+  - type: explain
+    title: Wie aus Transistoren Erinnerung wird
+    body: |
+      Rechnen können wir jetzt. Aber ein Computer muss sich auch etwas **merken** – und dafür gibt es drei
+      Bauarten, die alle aus demselben Silizium bestehen und doch völlig verschiedene Charaktere haben.
 
-  - type: number
-    id: bits
-    question: Ein Kibibyte (KiB) sind 1024 Byte, ein Byte hat 8 Bit. Wie viele Speicherzellen (je 1 Bit) braucht 1 KiB DRAM?
-    answer: 8192
-    hint: $1024 \cdot 8$
-    explain: 8192 Bit – jedes aus einem Transistor und einem winzigen Kondensator. Ein 32-GB-Riegel hat rund 275 Milliarden davon.
+      - **SRAM.** Sechs Transistoren pro Bit, zu einer Schleife verdrahtet, die sich selbst im Zustand hält.
+        Unschlagbar schnell, aber riesig und stromhungrig. Deshalb sitzt davon nur wenig direkt in der CPU: der
+        **Cache**.
+      - **DRAM.** Ein Transistor und ein winziger Kondensator pro Bit – die Ladung darin **ist** das Bit. Das ist
+        so klein, dass Milliarden auf einen Chip passen, aber die Ladung läuft aus. Deshalb liest der
+        Speichercontroller jede Zeile etwa alle **64 Millisekunden** und schreibt sie neu. Dieses ständige
+        Auffrischen (englisch *refresh*) steckt im *D* für *dynamic* – und es ist der Grund, warum dein
+        Arbeitsspeicher beim Ausschalten leer ist.
+      - **Flash.** Hier tunneln Elektronen (genau der Effekt aus der Quanten-Lektion) durch eine Isolierschicht
+        in ein vollständig eingeschlossenes Gate. Dort sitzen sie fest – auch ohne Strom, jahrelang. Das ist
+        deine SSD.
+
+      Der Preis dafür steht im Kleingedruckten: Jedes Schreiben jagt Elektronen mit Gewalt durch die
+      Isolierschicht und beschädigt sie ein wenig. Nach einigen Hundert bis einigen Tausend Schreibzyklen hält
+      eine Zelle nicht mehr dicht. Deshalb hat jede SSD einen Controller, der Schreibzugriffe über alle Zellen
+      verteilt und Reservezellen bereithält – und deshalb hat sie, anders als eine Festplatte, ein
+      vorhersagbares Verschleißbudget.
+    anim: memory-cells
 
   - type: explain
     title: Vom Sand zum Chip
@@ -255,6 +254,55 @@ steps:
       Übrigens: Eine Prozessbezeichnung wie „3 nm“ ist längst ein **Marketing-Name** für eine
       Technologiegeneration, keine gemessene Strukturbreite. Ein Siliziumatom misst rund 0,2 nm.
     anim: chip-steps
+
+  - type: choice
+    id: semiconductor
+    question: Was unterscheidet einen Halbleiter von Metall und Isolator?
+    options:
+      - eine kleine Bandlücke – Wärme, Licht oder Dotieren machen ihn leitfähig
+      - Er leitet genau halb so gut wie Kupfer.
+      - Er leitet nur Gleichstrom.
+      - Er besteht zur Hälfte aus Metall.
+    answer: eine kleine Bandlücke – Wärme, Licht oder Dotieren machen ihn leitfähig
+    explain: Silizium hat 1,1 eV Bandlücke, Glas rund 9 eV. Metalle haben gar keine.
+
+  - type: choice
+    id: led-color
+    question: Wovon hängt die Farbe einer LED ab?
+    options:
+      - von der Bandlücke des Halbleiters – größere Lücke, blaueres Licht
+      - von der Farbe des Plastikgehäuses
+      - von der angelegten Stromstärke
+      - von der Temperatur der LED
+    answer: von der Bandlücke des Halbleiters – größere Lücke, blaueres Licht
+    explain: Jedes Photon trägt genau die Energie der Bandlücke. Blaue LEDs (Galliumnitrid) brachten 2014 den Nobelpreis – und weißes LED-Licht.
+
+  - type: choice
+    id: solar
+    question: Wie hängen LED und Solarzelle zusammen?
+    options:
+      - Die Solarzelle ist eine LED rückwärts – Licht erzeugt am pn-Übergang Strom.
+      - Gar nicht, Solarzellen enthalten keine Halbleiter.
+      - Eine Solarzelle ist eine LED, die nachts leuchtet.
+      - Beide speichern Strom.
+    answer: Die Solarzelle ist eine LED rückwärts – Licht erzeugt am pn-Übergang Strom.
+    explain: Ein Photon hebt ein Elektron über die Bandlücke, das Feld am pn-Übergang trennt Elektron und Loch.
+
+  - type: match
+    id: match-doping
+    question: Was gehört zusammen?
+    pairs:
+      - ['n-Dotierung', 'Phosphor – ein Elektron zu viel']
+      - ['p-Dotierung', 'Bor – ein Loch']
+      - ['Diode', 'lässt Strom nur in eine Richtung durch']
+      - ['Transistor', 'schaltet Strom mit einer Spannung am Gate']
+
+  - type: number
+    id: bits
+    question: Ein Kibibyte (KiB) sind 1024 Byte, ein Byte hat 8 Bit. Wie viele Speicherzellen (je 1 Bit) braucht 1 KiB DRAM?
+    answer: 8192
+    hint: $1024 \cdot 8$
+    explain: 8192 Bit – jedes aus einem Transistor und einem winzigen Kondensator. Ein 32-GB-Riegel hat rund 275 Milliarden davon.
 
   - type: order
     id: order-chip

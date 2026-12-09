@@ -957,6 +957,9 @@ body.sc-page {
     &--hint { background: $sc-amber; }
     &--revealed { background: $sc-blue; }
     &--now { background: var(--c); animation: sc-now 1.6s ease-in-out infinite; }
+    // Führung (Bereich Natur): die Bonusfragen am Ende zählen leiser mit
+    &.is-bonus { opacity: 0.55; }
+    &--now.is-bonus { opacity: 1; }
 }
 @keyframes sc-now { 50% { opacity: 0.45; } }
 
@@ -995,7 +998,26 @@ body.sc-page {
 
 .sc-crumb { margin: 0 0 24px; color: var(--c); font-family: $sc-mono; font-size: 0.8rem; }
 .sc-crumb__sep { color: #484f58; }
-.sc-crumb__mode { color: $sc-muted; }
+.sc-crumb__mode {
+    color: $sc-muted;
+    &.is-bonus { color: var(--c); }
+}
+
+// Führung: Hinweis beim Übergang von der Führung zu den Bonusfragen
+.sc-bonusnote {
+    display: flex;
+    gap: 10px;
+    margin: -8px 0 24px;
+    padding: 12px 14px;
+    border: 1px solid $sc-line;
+    border-radius: 12px;
+    background: $sc-surface;
+    color: $sc-muted;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    svg { flex-shrink: 0; color: var(--c); }
+    strong { color: $sc-ink; }
+}
 
 .sc-step {
     display: flex;
@@ -2623,6 +2645,8 @@ $sc-hig: #c9b27a;  // Higgs
 
         b { display: block; color: $sc-ink; font-family: $sc-mono; font-size: 0.8rem; font-weight: 700; }
         em { display: block; color: $sc-muted; font-size: 0.72rem; font-style: normal; }
+        // Hervorhebung mitten im Fließtext einer Kiste bricht keine Zeile
+        em b, em strong, dd b, dd strong, li b, li strong { display: inline; color: $sc-ink; font-family: inherit; font-size: inherit; }
         code { color: $sc-ink; }
         dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 8px; margin: 6px 0 0; font-size: 0.72rem; }
         dt { color: $sc-muted; font-family: $sc-mono; }

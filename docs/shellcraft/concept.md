@@ -525,6 +525,8 @@ Alle vier sind komplett mit Tastatur bedienbar und funktionieren auf dem Handy (
 - **Betrieb**: Container vs. VM (Namespaces, cgroups), Backups nach 3-2-1, Secrets-Verwaltung, Logs und Monitoring.
 - **Software**: Symfony-Request-Lebenszyklus, ORM und Migrationen, Datenbank-Indizes und Transaktionen, Caching,
   Queues/Messenger, Git-Interna (Objekte, warum ein Commit ein Schnappschuss ist).
+- **Muster in der Software-Entwicklung** (`patterns`, Wunsch vom 08.12.2026): Entwurfsmuster, SOLID,
+  Architekturmuster und Anti-Muster in PHP – eigener Abschnitt weiter unten.
 
 ## Bereich „Mathe“ (Wunsch vom 05.12.2026)
 
@@ -650,6 +652,153 @@ Claude hat dazu entschieden:
   Antimaterie, Confinement, E = mc², Gravitationswellen, Zwillingsparadoxon, Unschärfe, Tunneln, Verschränkung,
   Carnot, Dotieren, LED/Solarzelle, NAND), steht jetzt ein eigener Erklärschritt davor.
 
+## Naturwissenschaft als Führung, Fragen als Bonus (entschieden 09.12.2026)
+
+Wunsch: „Es soll bei diesen ganzen Naturwissenschaften (bis auf Mathe) vielmehr erklärt als gefragt werden. Da
+sollen die Fragen quasi nur nen Bonus sein. Ich möchte stattdessen dort den Fokus auf ne spannende Führung durch
+das Thema haben.“ Das ändert die Form der Lektion in allen Natur-Bereichen:
+
+- **Eine Lektion ist eine Führung.** Erst die ganze Führung (nur Erklärschritte, jeder mit Bild), dann – gesammelt
+  am Ende – die Aufgaben als **Bonusfragen**. Nichts unterbricht die Erzählung mehr.
+- **Die Lektion ist abgeschlossen, wenn die Führung durch ist.** Ab der ersten Bonusfrage steht in der
+  Rückmeldeleiste „Lektion abschließen“; XP, Streak, Abzeichen und die Lektion selbst gelten als erledigt. Wer
+  Fragen beantwortet, bekommt die XP und die Leitner-Karten wie immer dazu – wer sie liegen lässt, verliert
+  nichts außer dem Abzeichen „perfekt“ und findet sie beim nächsten Öffnen wieder.
+- **Technisch** hängt das am Bereich, nicht an der Lektion: `Module::TOUR_AREAS` (heute `natur`, später `technik`
+  und `menschen`). Der Player kennt dazu `bonusStart` (ab welchem Schritt die Fragen beginnen), zeigt im
+  Krümelpfad „Führung 4/9“ bzw. „Bonus 2/7“, dimmt die Bonus-Segmente im Fortschrittsbalken und blendet beim
+  Übergang einen Hinweis ein. Auf der Modulseite steht „~6 Min. Führung · 9 Bonusfragen“.
+  `app:shellcraft:validate` erzwingt die Form: In einem Führungs-Bereich darf kein Erklärschritt hinter einer
+  Aufgabe stehen.
+- **Mathe bleibt wie es ist** (ausdrücklich ausgenommen): Dort ist das Rechnen der Zweck, nicht die Erzählung.
+  Terminal, Wissen und Sprache behalten ihre Lern-Strecke mit eingestreuten Aufgaben – beim Terminal ist das
+  Mittippen der Sinn, bei Sprache das Einsetzen des Wortes.
+- **Was eine gute Führung ausmacht** (Maßstab für alle neuen Natur-Lektionen):
+  1. **Ein Einstieg, der etwas verspricht** – eine Frage, auf die man die Antwort wirklich wissen will.
+  2. **Jeder Schritt ein Bild** und ein Gedanke, nicht drei. Lieber ein Schritt mehr als ein Absatz länger.
+  3. **Zahlen, die man sich merkt** (10³⁶-mal schwächer, 0,1 mm/s, 38 Mikrosekunden am Tag) statt Formeln ohne
+     Anschauung.
+  4. **Geschichten, wo es sie gibt** – wer hat das gemessen, und was ging dabei schief? Das verbindet den Bereich
+     später mit „Menschen“.
+  5. **Ein Schluss, der Türen offen lässt:** was die Forschung heute nicht weiß.
+  6. **Die Bonusfragen fragen nur, was die Führung erzählt hat** – sie sind Erinnerungsstützen, keine Prüfung.
+
+## Bereich „Menschen“: große Namen, endlich mit Inhalt (Wunsch vom 08.12.2026)
+
+Wunsch: „Bei vielen Leuten kennt man den Namen, weiß aber weder wofür sie wirklich berühmt sind, noch wofür sie
+den Nobelpreis erhalten haben“ – und ausdrücklich **über die MINT-Fächer hinaus**: „auch große Autoren, Politiker
+und so weiter. Halt Leute, die die Welt verändert haben.“ Claude hat dazu entschieden (noch nicht umgesetzt):
+
+- **Sechster Bereich** `area: menschen` mit eigener Reihe auf der Übersicht (`$ whois einstein`, Untertitel
+  „Namen, die jeder kennt – und endlich auch, wofür“). Nobelpreisträger und die übrigen großen Namen kommen in
+  **einen** Bereich statt in zwei: Es ist dieselbe Frage („wer war das, und was hat es verändert?“), und sieben
+  Reihen auf der Übersicht sind genug.
+- **Module** (in dieser Reihenfolge):
+  1. **Nobelpreise** (`nobel`) – das Kernmodul, acht Pakete: *Der Preis selbst* (Nobels Testament, warum ein
+     Dynamit-Erfinder einen Friedenspreis stiftet, die sechs Preise, höchstens drei Personen, nie posthum, kein
+     Preis für Mathematik → Fields-Medaille), *Physik*, *Chemie*, *Medizin*, *Literatur*, *Frieden*,
+     *Wirtschaft – der Preis, der keiner ist* (Sveriges Riksbank, 1968), *Die Übergangenen*.
+  2. **Literatur** (`writers`) – Autoren jenseits des Nobelpreises und was ihre Bücher ausgelöst haben
+     (Shakespeare, Goethe, Dostojewski, Orwell, Kafka, Austen, Cervantes, Christie).
+  3. **Politik und Macht** (`power`) – Lincoln, Bismarck, Gandhi, Mandela, Rosa Parks, Gorbatschow, Brandt und
+     die Gegenseite; nüchtern, mit Folgen statt Anekdoten.
+  4. **Denker** (`thinkers`) – Philosophie, Ökonomie, Psychologie: Sokrates bis Kant, Marx, Adam Smith, Keynes,
+     Freud, Darwin, Hannah Arendt, Simone de Beauvoir.
+  Später denkbar: *Musik und Kunst*, *Erfinder und Unternehmer*, *Entdeckerinnen und Ärzte*.
+- **Ein Paket = fünf Namen** (wie die Acht-Wort-Pakete bei den Fremdwörtern): ein Einstiegsschritt, fünf
+  Erklärschritte mit je einem Steckbrief-Bild, danach 8–10 Aufgaben. So bleibt eine Lektion unter zehn Minuten.
+- **Das Kernmuster „bekannt für ≠ Preis für“.** Jeder Steckbrief hat vier Zeilen: *Name und Jahre* · *Wofür man
+  den Namen kennt* · *Wofür es den Preis gab* · *Was danach anders war*. Die Signatur-Aufgabe ist ein `choice`
+  „Wofür bekam X den Nobelpreis?“, bei dem die **falschen** Antworten genau das Berühmte sind. Vorrat an Fällen,
+  die wirklich überraschen: Einstein 1921 für den **Photoeffekt**, nicht für die Relativitätstheorie · Marie
+  Curie als einzige in zwei Naturwissenschaften (Physik 1903, Chemie 1911) · Röntgen als Erster 1901, der auf
+  jedes Patent verzichtete · Feynman für die QED, nicht für seine Bücher · Fritz Haber für Ammoniak – „Brot aus
+  Luft“, und im selben Leben das Giftgas · Linus Pauling mit zwei Preisen (Chemie, Frieden) · Barry Marshall,
+  der die Bakterien selbst trank · Katalin Karikó 2023 für die mRNA-Technik, nach Jahren der Ablehnung ·
+  Bob Dylan 2016 und der Streit, ob Lieder Literatur sind.
+- **Die Übergangenen** sind ein eigenes Paket, nicht eine Fußnote: Rosalind Franklin (DNA-Struktur, starb vor der
+  Vergabe), Lise Meitner (Kernspaltung, der Preis ging an Hahn), Jocelyn Bell Burnell (Pulsare, der Preis ging
+  an den Doktorvater), Mendelejew (Periodensystem), Gandhi (fünfmal nominiert, nie ausgezeichnet), Stephen
+  Hawking (der bekannteste Physiker ohne Nobelpreis – und warum: der Preis braucht Messungen).
+- **Keine Porträts.** Keine Fotos (Rechte) und keine gezeichneten Gesichter – die Bilder zeigen die **Leistung**:
+  die Steckbrief-Karte, ein Zeitstrahl und das Diagramm der Entdeckung. Viele davon gibt es schon im
+  Natur-Baukasten (`double-slit`, `emc2`, `gps-clock`, `band-gap`, `crispr`, `mrna`), sie werden
+  wiederverwendet.
+- **Zwei neue Grundelemente im Diagramm-Baukasten**, gemeinsam mit dem Bereich Technik genutzt: `.sc-dia__card`
+  (die Steckbrief-Karte mit Kopfzeile und zwei gegenübergestellten Zeilen) und `.sc-dia__time` (Zeitstrahl mit
+  Marken). **Keine neuen Aufgabentypen** – `choice`, `match`, `order` und `cloze` reichen, der Player bleibt
+  unangetastet.
+- **Jahreszahlen werden nie abgetippt.** Chronologie prüft `order` auf dem Zeitstrahl („sortiere nach Jahr“),
+  alles andere `choice` (wofür der Preis kam, was vorher galt), `match` (Person ↔ Entdeckung, Person ↔ Fach)
+  und `cloze` (Begriffe im Satz).
+- **Haltung:** keine Heldenverehrung und keine Trivia-Fragen („wo geboren?“). Zu jedem Namen steht, **was vorher
+  galt und was danach anders war**. Bei strittigen Personen (Haber, Shockley, Lenard, Kissinger) stehen die
+  Folgen daneben; Stufe 4 heißt dort „was der Preis nicht entschuldigt“. Lebende Privatpersonen werden nicht
+  bewertet, Zeitgeschichte nur mit Abstand (Faustregel: die Wirkung muss zwanzig Jahre belegbar sein).
+- **Erklär-Stufen** im Bereich Menschen: 1 = wer das war, in einem Satz, ohne Fachbegriffe; 2 = Leben, Werk und
+  wofür der Preis kam; 3 = der Kontext – was vorher galt, was danach anders war; 4 = Streitfälle, Mitarbeitende
+  im Schatten und was der Preis verschweigt.
+
+## Bereich „Technik“: Geräte von innen (Wunsch vom 08.12.2026)
+
+Wunsch: „Außerdem hätte ich gerne was zu so Sachen wie Anwendungen in der realen Welt: z. B. nen MRT und so.
+Dafür brauchen wir auch ne Kategorie.“ Claude hat dazu entschieden (noch nicht umgesetzt):
+
+- **Siebter Bereich** `area: technik` mit eigener Reihe (`$ whatis mrt`, Untertitel „Geräte, die jeder benutzt –
+  von innen erklärt“). Eigener Bereich und kein Teil von „Natur“, weil die Richtung umgekehrt ist: Natur geht
+  vom Prinzip zum Beispiel, Technik vom Gerät zum Prinzip.
+- **Module** (in dieser Reihenfolge):
+  1. **Medizintechnik** (`medtech`): **MRT** (der ausdrückliche Wunsch, also die erste Lektion), Röntgen und CT,
+     Ultraschall, Pulsoximeter und EKG, PCR-Test, Defibrillator.
+  2. **Geräte im Haus** (`home`): Mikrowelle, Induktionskochfeld, Kühlschrank und Wärmepumpe,
+     Noise-Cancelling-Kopfhörer, Touchscreen und OLED, LED-Lampe.
+  3. **Funk und Daten** (`signals`): WLAN und Mobilfunk, GPS, Glasfaser, Kamerasensor, SSD, warum ein Foto
+     3 MB statt 70 MB groß ist.
+  4. **Unterwegs** (`mobility`): Verbrennungsmotor, E-Auto und Akku, ABS und ESP, die Tragfläche, die Rakete.
+  5. **Energie** (`energy`): Kraftwerk und die 50 Hz im Netz, Solaranlage, Windrad, Stromnetz und Blackout.
+- **Feste Dramaturgie jeder Lektion**, damit sie nicht zur Gerätebeschreibung wird: *Das Problem* → *Der Trick* →
+  *Der Aufbau im Bild* → *Was man davon im Alltag merkt* → *Grenzen und Mythen*. Beim MRT also: Weichteile sind
+  im Röntgenbild unsichtbar → Wasserstoffkerne kreiseln im Magnetfeld und antworten auf einen Radiopuls → Magnet,
+  Gradientenspulen, Empfangsspule → warum es so laut ist, warum nichts Metallisches mit hineindarf, warum eine
+  Untersuchung zwanzig Minuten dauert → was ein MRT **nicht** kann (keine Knochen wie im CT, keine Strahlung, aber
+  Tätowierungen können warm werden).
+- **Mythen gehören dazu**, weil sie der häufigste Grund sind, warum Leute etwas falsch erinnern: die Mikrowelle
+  macht Essen nicht radioaktiv, das MRT „strahlt“ nicht, „5G-Strahlung“ hat die falsche Energie zum Ionisieren,
+  die Wärmepumpe erzeugt keine Wärme, sondern verschiebt sie.
+- **Querverweise statt Wiederholung:** Jede Technik-Lektion nennt die Natur-Lektion, die dahintersteht (MRT →
+  Physik 4 *Quantenmechanik* und Physik 8 *Magnetismus*, Wärmepumpe → Physik 5, LED und Solarzelle → Physik 6,
+  GPS → Physik 3), erklärt das Nötige aber **trotzdem selbst**: Die Lern-Strecke gilt, es wird nichts
+  vorausgesetzt.
+- **Bilder überall**, gleicher Baukasten wie in Physik (`.sc-dia`, `.sc-sci__*`): für das MRT zum Beispiel Spins
+  ungeordnet → im Feld ausgerichtet → Radiopuls kippt sie → Relaxation sendet das Signal → der Gradient macht
+  daraus ein Schichtbild.
+- **Rechnen** als `number` mit Alltagszahlen (1,5 Tesla gegen 50 Mikrotesla Erdfeld, 12 cm Wellenlänge in der
+  Mikrowelle, Jahresverbrauch in kWh, Lichtlaufzeit zum Satelliten), sonst `choice`, `match`, `order`, `spot`
+  („welches Teil darf nicht in den MRT-Raum?“), `cloze`.
+- **Erklär-Stufen** im Bereich Technik: 1 = was das Gerät tut, mit einem Bild aus dem Alltag; 2 = der Trick, auf
+  dem es beruht; 3 = Zahlen, Grenzen und typische Missverständnisse; 4 = die technischen Feinheiten und was
+  daran heute noch Forschung ist.
+
+## Muster in der Software-Entwicklung (auf der Liste, 08.12.2026)
+
+Wunsch: „Setzt außerdem noch auf die Liste, dass ich was für Pattern in der Software-Entwicklung haben möchte.“
+Steht bewusst **hinter** den beiden neuen Bereichen auf der Liste; geplant, noch nicht angefangen.
+
+- **Kein eigener Bereich**, sondern ein Modul **`patterns`** im Bereich **„Wissen“**: Entwurfsmuster sind Wissen
+  über Code, man führt nichts aus. Die Typen dafür gibt es längst – `spot` („welche Zeile verletzt das Muster?“),
+  `fix` (Code umbauen), `match` (Muster ↔ Problem), `order` (Reihenfolge eines Refactorings).
+- **Beispiele in PHP 8.4**, nicht in Pseudocode – in der Sprache, in der du sie wiedererkennst; die
+  Architektur-Lektion zeigt echte Stellen aus diesem Repo (`ContentRepository`, der Player als Live-Komponente,
+  die Services unter `src/Tool/Shellcraft/Service`).
+- **Lektionen (Entwurf):** 1 *Warum Muster überhaupt* (Kopplung, Kohäsion, Muster als gemeinsame Sprache – und
+  wann ein Muster schlimmer ist als das Problem) · 2 *Erzeugen* (Factory, Builder, Singleton und warum man es
+  meidet) · 3 *Struktur* (Adapter, Decorator, Facade, Proxy) · 4 *Verhalten* (Strategy, Observer, Command, State,
+  Template Method) · 5 *SOLID an echtem Code* · 6 *Architektur* (Repository, Service Layer, Ports & Adapters,
+  CQRS, Event Sourcing – und wann das zu groß ist) · 7 *Muster, die Symfony dir schon schenkt* (DI-Container,
+  Events, Doctrine-Repository, Messenger) · 8 *Anti-Muster* (God-Service, anämisches Modell, Service Locator,
+  Flag-Parameter).
+- Das alte Sammel-Thema „Software“ in der Liste der Wissens-Module geht darin auf.
+
 ## Phasen
 
 **Vorab:** Registrierung mit Einladungscode und Anzeigename (siehe „Benutzer & Registrierung“).
@@ -694,6 +843,24 @@ Claude hat dazu entschieden:
   worauf achten“; du liest im Browser oder im Diff und committest selbst.
 - Nicht geplant (03.12.2026): Inhalts-Auswertung für Admins, falsches Dateisystem fürs Terminal, echte Sandbox.
   Erst wieder aufgreifen, wenn die Szenario-Terminals an Grenzen stoßen.
+
+**Phase 4 (Allgemeinbildung, entschieden 08.12.2026)** – geplant, noch nichts davon gebaut
+
+In dieser Reihenfolge, weil es der Reihenfolge der Wünsche entspricht:
+
+1. **Bereich „Menschen“**, zuerst das Modul Nobelpreise: *Der Preis selbst* → *Physik* → *Die Übergangenen*.
+   Danach Chemie, Medizin, Literatur, Frieden, Wirtschaft; anschließend die Module Literatur, Politik und Macht,
+   Denker.
+2. **Bereich „Technik“**, zuerst **MRT** (der ausdrückliche Wunsch), dann Mikrowelle und GPS – eine Lektion je
+   Modul, damit alle fünf Reihen sofort etwas zeigen.
+3. **Modul „Muster in der Software-Entwicklung“** im Bereich Wissen.
+
+**Was ein neuer Bereich im Code kostet** (einmal pro Bereich, alles klein): die Konstante in `Module::AREAS`, die
+vier Stufen-Untertitel in `Lesson::LEVEL_HINTS`, ein Eintrag in der `areas`-Map in `index.html.twig` (Label,
+Icon, Prompt-Zeile), die Module in `modules.yaml` – und je Modul eine Kachel-Szene in `_module_anim.html.twig`
+(ohne Szene erscheint das große Icon, das ist der Rückfall). Übersicht, Statistik, Wiederholung, Rangliste und
+die empfohlene Reihenfolge funktionieren ohne Änderung, weil sie über `Module::AREAS` laufen. Neue Aufgabentypen
+braucht keiner der drei Pläne.
 
 ## Offene Fragen
 

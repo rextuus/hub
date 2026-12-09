@@ -87,11 +87,102 @@ steps:
       - **Reduktion** = Elektronen **aufnehmen**
 
       Beides passiert immer gleichzeitig; was der eine abgibt, nimmt der andere auf.
+    anim: redox
 
   - type: explain
     title: Ein Lithium-Ionen-Akku beim Entladen
     body: Achte darauf, welchen Weg die Ionen nehmen – und welchen die Elektronen.
     anim: battery
+
+  - type: explain
+    title: Anode, Kathode, Elektrolyt
+    body: |
+      Drei Bauteile, drei Aufgaben:
+
+      - **Anode** – hier wird **oxidiert** (Elektronen abgegeben). Beim Entladen ist das der Minuspol.
+      - **Kathode** – hier wird **reduziert** (Elektronen aufgenommen). Beim Entladen der Pluspol.
+      - **Elektrolyt** – leitet **Ionen**, aber keine Elektronen. Dazu ein **Separator**, der die beiden Seiten
+        mechanisch trennt und Kurzschlüsse verhindert.
+
+      Eselsbrücke: **A**node – **O**xidation (zwei Vokale), **K**athode – **R**eduktion (zwei Konsonanten).
+
+      Im **Lithium-Ionen-Akku** sitzen die Lithium-Atome zwischen den Schichten einer Graphit-Anode. Beim
+      Entladen gibt jedes ein Elektron ab ($\mathrm{Li \rightarrow Li^+ + e^-}$). Das Ion wandert innen durch
+      den Elektrolyten zur Kathode aus Metalloxid, das Elektron außen durch dein Gerät. Beim **Laden** drückt das
+      Netzteil beides wieder zurück.
+    anim: cell-parts
+
+  - type: explain
+    title: Warum ausgerechnet Lithium?
+    body: |
+      Warum steckt in jedem Handy, jedem Werkzeug und jedem E-Auto dasselbe Metall?
+
+      Lithium ist das **leichteste Metall** überhaupt – Platz 3 im Periodensystem, direkt hinter Wasserstoff und
+      Helium. Und es gibt sein Außenelektron bereitwilliger ab als fast jedes andere Element. Genau diese zwei
+      Eigenschaften sind es, auf die eine Zelle ankommt: Die Bereitwilligkeit macht die **Spannung** hoch
+      (3,7 V statt 1,5 V bei Alkali), das geringe Gewicht macht die **Energie pro Kilogramm** groß.
+
+      Zum Einordnen, alles pro Kilogramm:
+
+      - Blei-Starterbatterie: 35 Wh
+      - Nickel-Metallhydrid (die alten Akkus im AA-Format): 80 Wh
+      - Lithium-Ionen: 150 bis 260 Wh
+      - **Benzin: 12 000 Wh**
+
+      Die letzte Zeile ist der ehrliche Teil: Chemische Brennstoffe tragen vielfach mehr Energie, weil sie den
+      Sauerstoff zum Verbrennen nicht mitschleppen müssen – er kommt aus der Luft. Ein Akku muss **beide** Seiten
+      der Reaktion an Bord haben.
+
+      Dafür verwirft ein Verbrennungsmotor nach dem Carnot-Satz aus der Thermodynamik zwei Drittel seiner Energie
+      als Abwärme, ein Elektromotor nur wenige Prozent. Aus dem Faktor 50 wird so ein Faktor 10. Für das Auto
+      reicht das inzwischen; für das Flugzeug, das seine Energie mittragen muss, ist es die entscheidende
+      Hürde.
+    anim: energy-density
+
+  - type: explain
+    title: Spannung, Kapazität, Alterung
+    body: |
+      **Spannung** hängt nur davon ab, **welche** Stoffe beteiligt sind, nicht von der Größe: Lithium gibt
+      Elektronen besonders bereitwillig ab, deshalb liefert eine Li-Ionen-Zelle rund 3,6–3,7 V, eine
+      Alkali-Batterie 1,5 V. Die **Größe** bestimmt dagegen die Ladungsmenge in Amperestunden.
+
+      Energie ist beides zusammen: $\text{Wh} = \text{V} \times \text{Ah}$. Eine Powerbank mit 3,7 V und
+      10 Ah speichert also 37 Wh – die Zahl steht auf dem Gehäuse, weil im Flugzeug ohne Genehmigung 100 Wh die
+      Grenze sind.
+
+      **Warum Akkus altern:**
+
+      - Bei jedem Zyklus wächst an der Anode eine Schutzschicht (*SEI*) und verbraucht etwas Lithium.
+      - Ganz voll und ganz leer bedeuten chemischen Stress, **Hitze** beschleunigt alles. Daher die Faustregel
+        20–80 % und nicht in der Sonne laden.
+      - Schnellladen in der Kälte kann metallisches Lithium abscheiden, das im schlimmsten Fall den Separator
+        durchwächst.
+
+      Den „Memory-Effekt“ hatten alte Nickel-Cadmium-Akkus. Lithium-Ionen-Akkus muss man **nicht** leer fahren –
+      es schadet ihnen sogar.
+    anim: battery-aging
+
+  - type: explain
+    title: Was nach dem Lithium-Ionen-Akku kommt
+    body: |
+      Zum Schluss der Blick nach vorn – und ein Werkzeug, mit dem du künftige Schlagzeilen über „Wunderakkus“
+      selbst einordnen kannst. Denn verändert wird fast immer nur **eines der vier Teile** aus dem Bauplan.
+
+      - **Andere Kathode: LFP.** Eisenphosphat statt Nickel und Kobalt. Weniger Energie pro Kilogramm, dafür
+        deutlich langlebiger, brandsicherer und ohne die Rohstoffe, deren Abbau am meisten in der Kritik steht.
+        Steckt heute in vielen Autos und fast allen Heimspeichern.
+      - **Anderes Ion: Natrium.** Natrium sitzt im Periodensystem direkt unter Lithium und steckt in jedem
+        Meersalz. Es ist schwerer, die Zelle also schwächer – aber billig und von knappen Vorkommen unabhängig.
+        Erste Serienzellen gibt es.
+      - **Anderer Elektrolyt: Feststoff.** Die brennbare Flüssigkeit wird durch ein festes Material ersetzt. Das
+        würde Energiedichte und Sicherheit auf einmal verbessern; die Schwierigkeit sind die Grenzflächen, an
+        denen fest auf fest Kontakt halten muss. Angekündigt ist das seit Jahren.
+      - **Und am Ende: Recycling.** Die Rohstoffe sind nicht verbraucht, nur verbaut. Moderne Verfahren holen
+        über 90 % des Lithiums, Nickels und Kobalts zurück – die Frage ist weniger die Chemie als die Logistik.
+
+      Frag bei der nächsten Meldung also: Welches Teil wurde getauscht, und was ist dafür schlechter geworden?
+      Eine Zelle, die in jeder Hinsicht besser ist, hat es bisher nicht gegeben.
+    anim: beyond-lithium
 
   - type: choice
     id: why-wire
@@ -122,23 +213,6 @@ steps:
     hint: Ein Wort aus „Elektro-“ und griechisch *lytos*, lösbar.
     explain: Im Lithium-Ionen-Akku ein organisches Lösungsmittel mit Lithiumsalz – brennbar, deshalb die Brandgefahr.
 
-  - type: explain
-    title: Anode, Kathode, Elektrolyt
-    body: |
-      Drei Bauteile, drei Aufgaben:
-
-      - **Anode** – hier wird **oxidiert** (Elektronen abgegeben). Beim Entladen ist das der Minuspol.
-      - **Kathode** – hier wird **reduziert** (Elektronen aufgenommen). Beim Entladen der Pluspol.
-      - **Elektrolyt** – leitet **Ionen**, aber keine Elektronen. Dazu ein **Separator**, der die beiden Seiten
-        mechanisch trennt und Kurzschlüsse verhindert.
-
-      Eselsbrücke: **A**node – **O**xidation (zwei Vokale), **K**athode – **R**eduktion (zwei Konsonanten).
-
-      Im **Lithium-Ionen-Akku** sitzen die Lithium-Atome zwischen den Schichten einer Graphit-Anode. Beim
-      Entladen gibt jedes ein Elektron ab ($\mathrm{Li \rightarrow Li^+ + e^-}$). Das Ion wandert innen durch
-      den Elektrolyten zur Kathode aus Metalloxid, das Elektron außen durch dein Gerät. Beim **Laden** drückt das
-      Netzteil beides wieder zurück.
-
   - type: order
     id: order-discharge
     question: Bring das Entladen eines Lithium-Ionen-Akkus in die richtige Reihenfolge.
@@ -166,28 +240,6 @@ steps:
       - aus der Wärme der Hand
     answer: aus dem Zink, das sich auflöst (oxidiert) – der Saft ist nur der Elektrolyt
     explain: Statt der Zitrone geht auch Salzwasser. Der Nagel wird mit der Zeit dünner, die Zitrone bleibt Zitrone.
-
-  - type: explain
-    title: Spannung, Kapazität, Alterung
-    body: |
-      **Spannung** hängt nur davon ab, **welche** Stoffe beteiligt sind, nicht von der Größe: Lithium gibt
-      Elektronen besonders bereitwillig ab, deshalb liefert eine Li-Ionen-Zelle rund 3,6–3,7 V, eine
-      Alkali-Batterie 1,5 V. Die **Größe** bestimmt dagegen die Ladungsmenge in Amperestunden.
-
-      Energie ist beides zusammen: $\text{Wh} = \text{V} \times \text{Ah}$. Eine Powerbank mit 3,7 V und
-      10 Ah speichert also 37 Wh – die Zahl steht auf dem Gehäuse, weil im Flugzeug ohne Genehmigung 100 Wh die
-      Grenze sind.
-
-      **Warum Akkus altern:**
-
-      - Bei jedem Zyklus wächst an der Anode eine Schutzschicht (*SEI*) und verbraucht etwas Lithium.
-      - Ganz voll und ganz leer bedeuten chemischen Stress, **Hitze** beschleunigt alles. Daher die Faustregel
-        20–80 % und nicht in der Sonne laden.
-      - Schnellladen in der Kälte kann metallisches Lithium abscheiden, das im schlimmsten Fall den Separator
-        durchwächst.
-
-      Den „Memory-Effekt“ hatten alte Nickel-Cadmium-Akkus. Lithium-Ionen-Akkus muss man **nicht** leer fahren –
-      es schadet ihnen sogar.
 
   - type: choice
     id: care

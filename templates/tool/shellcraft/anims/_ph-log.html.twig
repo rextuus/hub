@@ -1,0 +1,24 @@
+{# Der pH-Wert als Logarithmus (anim: ph-log): eine Stufe ist der Faktor zehn. #}
+<figure class="sc-sci sc-sci--phlog">
+    <div class="sc-dia sc-dia--col sc-dia--tight sc-dia--seq sc-dia--seq5">
+        {% set rows = [
+            {ph: 'pH 1', c: '10⁻¹ mol/l', w: 'Magensaft', m: 100},
+            {ph: 'pH 3', c: '10⁻³ mol/l', w: 'Cola, Essig', m: 62},
+            {ph: 'pH 5', c: '10⁻⁵ mol/l', w: 'Kaffee, Regen', m: 40},
+            {ph: 'pH 7', c: '10⁻⁷ mol/l', w: 'reines Wasser – neutral', m: 22},
+            {ph: 'pH 11', c: '10⁻¹¹ mol/l', w: 'Seifenlauge', m: 6}
+        ] %}
+        {% for r in rows %}
+            <div class="sc-dia__box{{ r.ph == 'pH 7' ? ' sc-dia__box--good' : '' }}" style="--i: {{ loop.index0 }}">
+                <b>{{ r.ph }} · {{ r.c }}</b>
+                <em>{{ r.w }}</em>
+                <div class="sc-dia__meter"><span style="--w: {{ r.m }}; --mc: #8e8e93"></span></div>
+            </div>
+        {% endfor %}
+    </div>
+    <p class="sc-dia__cap">Der Balken zeigt nicht die Menge, sondern den Exponenten – anders ließe sich das nicht
+        zeichnen: Zwischen der ersten und der letzten Zeile liegt der Faktor <b>10¹⁰</b>.</p>
+    <figcaption>Genau deshalb rechnet man hier logarithmisch: Schriebe man die Konzentrationen aus, stünden in
+        einer Tabelle Zahlen von 0,1 bis 0,00000000001. Und deshalb ist der Unterschied zwischen pH 5 und pH 3
+        kein kleiner – es ist hundertmal mehr Säure.</figcaption>
+</figure>

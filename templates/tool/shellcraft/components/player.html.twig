@@ -9,6 +9,7 @@
 {% set finished = this.status == 'finished' %}
 {% set color = this.moduleColor %}
 {% set history = this.terminal|map(l => l.in) %}
+{% set bonusStart = this.bonusStart %}{# Führung (Bereich Natur): ab hier sind die Fragen Bonus #}
 {% set rich = this.moduleArea != 'terminal' %}{# Markdown/Formeln in Antworttexten (order, match), nicht bei Befehlen #}
 <div {{ attributes.defaults({class: 'sc-player sc-player--' ~ this.moduleArea ~ (this.compact ? ' sc-player--compact' : ''), style: '--c: ' ~ color}).defaults(stimulus_controller('shellcraft-player', {history: history})) }}>
 
@@ -18,7 +19,7 @@
         <a class="sc-close" href="{{ lesson ? path('app_shellcraft_module', {module: lesson.moduleId}) : path('app_shellcraft_index') }}" aria-label="{{ finished ? 'Schließen' : 'Lektion beenden' }}" data-sc-key="esc">{{ ux_icon('lucide:x') }}</a>
         {% if this.steps|length > 0 %}
             <div class="sc-segs" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="{{ this.steps|length }}" aria-valuenow="{{ finished ? this.steps|length : this.index }}" style="--n: {{ this.steps|length }}">
-                {% for seg in this.segments %}<span class="sc-seg sc-seg--{{ finished and seg == 'now' ? 'ok' : seg }}"></span>{% endfor %}
+                {% for seg in this.segments %}<span class="sc-seg sc-seg--{{ finished and seg == 'now' ? 'ok' : seg }}{{ bonusStart is not null and loop.index0 >= bonusStart ? ' is-bonus' : '' }}"></span>{% endfor %}
             </div>
         {% else %}
             <div class="sc-segs"></div>
@@ -48,9 +49,16 @@
             {% if not this.compact %}
             {% if this.mode == 'review' %}<span class="sc-crumb__mode">Wiederholung {{ this.index + 1 }}/{{ this.steps|length }}</span> · {% endif %}
             {% if this.mode == 'words' %}<span class="sc-crumb__mode">Fremdwörter {{ this.index + 1 }}/{{ this.steps|length }}</span> · {% endif %}
+            {% if bonusStart is not null and this.index > 0 %}
+                {% if this.index < bonusStart %}<span class="sc-crumb__mode">Führung {{ this.index }}/{{ bonusStart - 1 }}</span> · {% else %}<span class="sc-crumb__mode is-bonus">Bonus {{ this.index - bonusStart + 1 }}/{{ this.steps|length - bonusStart }}</span> · {% endif %}
+            {% endif %}
             {% endif %}
             {{ this.moduleTitle }} <span class="sc-crumb__sep">/</span> {{ stepLesson.title }}
         </p>
+
+        {% if bonusStart is not null and this.index == bonusStart and not this.compact %}
+            <p class="sc-bonusnote">{{ ux_icon('lucide:gift') }} <span><strong>Die Führung ist durch.</strong> Was jetzt kommt, ist freiwillig: ein paar Fragen zum Festhalten – oder du schließt die Lektion hier ab.</span></p>
+        {% endif %}
 
         <section class="sc-step" id="sc-step-{{ this.index }}" {% if step.type != 'levels' %}aria-live="polite"{% endif %}
                  {% if step.type in ['command', 'terminal'] %}{{ stimulus_controller('shellcraft-complete', {words: this.completionWords}) }}{% endif %}>
@@ -313,6 +321,9 @@
                     {% elseif step.type == 'terminal' %}Tippe Befehle – {{ sc.kbd('Enter') }} führt sie aus, {{ sc.kbd('Tab') }} ergänzt.
                     {% else %}Tippe den Befehl und drücke {{ sc.kbd('Enter') }} – {{ sc.kbd('Tab') }} ergänzt.{% endif %}
                 </p>
+                {% if this.canFinish %}
+                    <button type="button" class="sc-btn sc-btn--ghost" data-action="live#action" data-live-action-param="finishTour">Lektion abschließen</button>
+                {% endif %}
                 {% if not exercise %}
                     <button type="button" class="sc-btn sc-btn--primary sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
                         {{ step.type == 'levels' ? 'Los geht’s' : 'Weiter' }}
@@ -334,9 +345,14 @@
                         {% elseif this.lastBox %}Kasten {{ this.lastBox }} · kommt in {{ constant('App\\Tool\\Shellcraft\\Entity\\ShellcraftCard::INTERVALS')[this.lastBox] }} {{ this.lastBox == 1 ? 'Tag' : 'Tagen' }} wieder.{% endif %}
                     </p>
                 </div>
-                <button type="button" class="sc-btn sc-btn--ok sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
-                    {{ this.index + 1 >= this.steps|length ? (this.mode != 'lesson' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
-                </button>
+                <div class="sc-feedback__actions">
+                    {% if this.canFinish and this.index + 1 < this.steps|length %}
+                        <button type="button" class="sc-btn sc-btn--ghost" data-action="live#action" data-live-action-param="finishTour">Abschließen</button>
+                    {% endif %}
+                    <button type="button" class="sc-btn sc-btn--ok sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
+                        {{ this.index + 1 >= this.steps|length ? (this.mode != 'lesson' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
+                    </button>
+                </div>
 
             {% elseif this.status == 'wrong' %}
                 <span class="sc-feedback__icon sc-pop">{{ ux_icon('lucide:x') }}</span>
@@ -376,9 +392,14 @@
                     {% if step.explain %}<div class="sc-feedback__text">{{ step.explain|sc_inline }}</div>{% endif %}
                     <p class="sc-feedback__note">Kein Problem – die Aufgabe kommt morgen zur Wiederholung.</p>
                 </div>
-                <button type="button" class="sc-btn sc-btn--info sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
-                    {{ this.index + 1 >= this.steps|length ? (this.mode != 'lesson' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
-                </button>
+                <div class="sc-feedback__actions">
+                    {% if this.canFinish and this.index + 1 < this.steps|length %}
+                        <button type="button" class="sc-btn sc-btn--ghost" data-action="live#action" data-live-action-param="finishTour">Abschließen</button>
+                    {% endif %}
+                    <button type="button" class="sc-btn sc-btn--info sc-btn--big" data-action="live#action" data-live-action-param="next" data-sc-key="enter">
+                        {{ this.index + 1 >= this.steps|length ? (this.mode != 'lesson' ? 'Fertig' : 'Lektion abschließen') : 'Weiter' }}
+                    </button>
+                </div>
             {% endif %}
             </div>
         </div>

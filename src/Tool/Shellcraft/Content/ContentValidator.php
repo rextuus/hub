@@ -69,6 +69,30 @@ final readonly class ContentValidator
             }
         }
 
+        // Führung (Module::isTour(), entschieden 09.12.2026): Die Aufgaben stehen gesammelt am Ende, damit die
+        // Erklärung nicht von Fragen unterbrochen wird.
+        foreach ($data['modules'] as $module) {
+            if (!$module->isTour()) {
+                continue;
+            }
+            foreach ($module->lessons as $lesson) {
+                $exercise = null;
+                foreach ($lesson->steps as $step) {
+                    if ($step->isExercise()) {
+                        $exercise = $step->shortId();
+                        continue;
+                    }
+                    if (null !== $exercise) {
+                        $errors[] = \sprintf(
+                            '%s: Führung – „%s“ erklärt noch etwas, obwohl mit „%s“ die Aufgaben schon begonnen haben. Im Bereich %s gehören alle Aufgaben ans Ende.',
+                            basename($lesson->file), $step->title ?? mb_substr($step->text, 0, 30), $exercise, $module->area
+                        );
+                        break;
+                    }
+                }
+            }
+        }
+
         return [
             'errors' => $errors,
             'modules' => \count($data['modules']),

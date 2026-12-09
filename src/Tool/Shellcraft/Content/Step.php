@@ -38,6 +38,9 @@ final readonly class Step
         'energy-steps', 'photo-effect', 'uncertainty', 'tunneling', 'entangle',
         'heat-mix', 'laws-three', 'kelvin-scale', 'heat-cycle', 'carnot-bar',
         'band-gap', 'doping', 'pn-junction', 'led-solar', 'nand-gate', 'chip-steps',
+        'force-range', 'sun-forces', 'what-if', 'detector', 'dark-budget', 'simultaneity', 'equivalence', 'horizon', 'spectrum', 'interpretations', 'qubits', 'boltzmann', 'heat-ways', 'time-arrow', 'why-silicon', 'memory-cells', 'grid-path', 'shock-ladder', 'domains', 'earth-field', 'induction-uses',
+        'bronsted', 'ph-log', 'strong-weak', 'buffer', 'kitchen-acids',
+        'redox', 'cell-parts', 'energy-density', 'battery-aging', 'beyond-lithium',
         // Natur: Strom, Magnetismus, Induktion
         'current-flow', 'water-circuit', 'ohm-triangle', 'power-bars', 'series-parallel', 'ac-grid', 'rcd',
         'mag-field', 'oersted', 'motor', 'induction', 'transformer', 'em-wave',
