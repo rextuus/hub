@@ -6,7 +6,7 @@
 |---|---|---|
 | `web` | `hub-web:prod` (Caddy 2.11, gebaut) | einziger Host-Port `10.0.0.2:8197`. Liefert die kompilierten Assets, leitet `/img/*` an imgproxy weiter, alles andere an PHP |
 | `app` | `hub-app:prod` (PHP 8.5 FPM, gebaut) | Symfony. Schreibt Uploads in den Medienordner |
-| `imgproxy` | `ghcr.io/imgproxy/imgproxy:v4.0.25` | rechnet Bildgrößen auf Abruf, liest den Medienordner nur lesend, kein Host-Port |
+| `imgproxy` | `ghcr.io/imgproxy/imgproxy:v4.0.27` | rechnet Bildgrößen auf Abruf, liest den Medienordner nur lesend, kein Host-Port |
 | `migrate` | wie `app` | `doctrine:migrations:migrate` bei jedem Deploy, beendet sich danach |
 | `database` | `mysql:8.4.13` | Datenbank `hub` |
 | `backup` | `mysql:8.4.13` | Dump auf Abruf (Profil) nach `/srv/hub/backups` |

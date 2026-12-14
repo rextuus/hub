@@ -111,7 +111,7 @@ services:
   # erreichbar und nur mit gültiger Signatur. Liest den Medienordner nur lesend; Benutzer nobody in der Gruppe
   # www-data (GID 82), der die Dateien gehören.
   imgproxy:
-    image: ghcr.io/imgproxy/imgproxy:v4.0.25
+    image: ghcr.io/imgproxy/imgproxy:v4.0.27
     restart: unless-stopped
     logging: *logging
     user: "65534:82"

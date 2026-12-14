@@ -18,7 +18,7 @@ Caddy auf dem VPS, der TLS macht und über WireGuard an `10.0.0.2:8197` weiterle
 | Dienst | Image | Aufgabe |
 |---|---|---|
 | `web` | `hub-web:prod` (Caddy 2.11, gebaut) | einziger Host-Port `10.0.0.2:8197`, liefert die Assets aus, leitet `/img/*` an `imgproxy` und alles andere an `app` weiter. Healthcheck `/healthz` (bis zur Datenbank) |
-| `imgproxy` | `ghcr.io/imgproxy/imgproxy:v4.0.25` | Bilder in passender Größe aus dem Medienordner (nur lesend), nur mit gültiger Signatur. Kein Host-Port (Baustein `homelab/docs/baustein-imgproxy.md`) |
+| `imgproxy` | `ghcr.io/imgproxy/imgproxy:v4.0.27` | Bilder in passender Größe aus dem Medienordner (nur lesend), nur mit gültiger Signatur. Kein Host-Port (Baustein `homelab/docs/baustein-imgproxy.md`) |
 | `app` | `hub-app:prod` (PHP 8.5 FPM, gebaut) | Symfony. Healthcheck per FPM-Ping |
 | `migrate` | wie `app` | läuft bei jedem Deploy einmal `doctrine:migrations:migrate`, beendet sich danach. `app` startet erst, wenn das geklappt hat |
 | `database` | `mysql:8.4.13` | Datenbank `hub`, kein Host-Port |
