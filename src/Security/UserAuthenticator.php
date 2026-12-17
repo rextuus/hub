@@ -48,8 +48,14 @@ class UserAuthenticator extends AbstractLoginFormAuthenticator
             return new RedirectResponse($targetPath);
         }
 
-        // Nur Admins dürfen ins Backend; alle anderen landen auf der Startseite (sonst 403 direkt nach dem Login)
-        $route = \in_array('ROLE_ADMIN', $token->getRoleNames(), true) ? 'admin' : 'app_landing_page';
+        // Nur Admins dürfen ins Backend; Praxisinhaber landen auf ihrer Liste, alle anderen auf der Startseite
+        // (sonst 403 direkt nach dem Login)
+        $roles = $token->getRoleNames();
+        $route = match (true) {
+            \in_array('ROLE_ADMIN', $roles, true) => 'admin',
+            \in_array('ROLE_PRACTICE', $roles, true) => 'app_practice_index',
+            default => 'app_landing_page',
+        };
 
         return new RedirectResponse($this->urlGenerator->generate($route));
     }

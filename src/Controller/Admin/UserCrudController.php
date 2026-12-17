@@ -41,6 +41,7 @@ class UserCrudController extends AbstractCrudController
                 ->setChoices([
                     'User' => 'ROLE_USER',
                     'Admin' => 'ROLE_ADMIN',
+                    'Praxis-IT' => 'ROLE_PRACTICE',
                 ])
                 ->allowMultipleChoices()
                 ->renderExpanded(),

@@ -1,0 +1,50 @@
+{# Ein Punkt mit Verlauf und Antwortformular. Variablen: item, actions, admin, today, view, maxLength. #}
+{% set state = item.state %}
+{% set itemActions = actions[item.key] ?? [] %}
+<article class="pr-item pr-item--{{ state.value }} {{ item.archived ? 'pr-item--archived' }}" id="item-{{ item.key }}">
+    <div class="pr-item-head">
+        <span class="pr-badge pr-badge--{{ item.type.value }}">{{ item.type.label }}</span>
+        <span class="pr-badge pr-badge--state-{{ state.value }}">{{ item.archived ? 'archiviert' : state.label }}</span>
+        {% if item.dueDate %}
+            <span class="pr-due {{ item.isOverdue(today) ? 'is-overdue' : (item.isDueWithin(today, 7) ? 'is-soon') }}">bis {{ item.dueDate|date('d.m.Y') }}</span>
+        {% endif %}
+    </div>
+    <h3 class="pr-item-title">{{ item.title }}</h3>
+
+    {% if item.needsReview and state.open %}
+        <p class="pr-review">Hier gibt es etwas Neues: Die Frage wurde ergänzt oder es gibt eine Rückfrage. Bitte noch einmal ansehen.</p>
+    {% endif %}
+
+    {% if item.text %}<div class="pr-text">{{ item.text|nl2br }}</div>{% endif %}
+
+    {% if admin %}
+        <p class="pr-internal"><code>{{ item.key }}</code>{% if item.internalNote %} · {{ item.internalNote }}{% endif %}</p>
+    {% endif %}
+
+    {% if item.entries is not empty %}
+        <ol class="pr-history">
+            {% for entry in item.entries %}
+                <li class="pr-entry pr-entry--{{ entry.kind.value }}">
+                    <div class="pr-entry-meta">{{ entry.createdAt|date('d.m.Y H:i') }} · {{ entry.authorName }} · {{ entry.kind.label }}</div>
+                    {% if entry.body %}<div class="pr-entry-body">{{ entry.body|nl2br }}</div>{% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+
+    {% if itemActions is not empty %}
+        <form method="post" action="{{ path('app_practice_item_action', {key: item.key}) }}" class="pr-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('practice-item-' ~ item.key) }}">
+            <input type="hidden" name="view" value="{{ view }}">
+            <label class="visually-hidden" for="body-{{ item.key }}">Antwort oder Anmerkung</label>
+            <textarea id="body-{{ item.key }}" name="body" rows="3" maxlength="{{ maxLength }}"
+                      placeholder="{{ item.type.value == 'question' and state.open ? 'Eure Antwort …' : 'Anmerkung (optional) …' }}">{{ app.session.get('practice_draft_' ~ item.key) }}</textarea>
+            <div class="pr-buttons">
+                {% for a in itemActions %}
+                    <button type="submit" name="action" value="{{ a.action }}"
+                            class="pr-btn {{ loop.first ? 'pr-btn--primary' }} {{ a.action in ['follow_up', 'archive', 'restore'] ? 'pr-btn--admin' }}">{{ a.label }}</button>
+                {% endfor %}
+            </div>
+        </form>
+    {% endif %}
+</article>

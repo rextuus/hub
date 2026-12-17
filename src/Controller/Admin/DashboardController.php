@@ -10,6 +10,9 @@ use App\Tool\Advent\Controller\Admin\AdventParticipantCrudController;
 use App\Tool\Advent\Controller\Admin\AdventWinStageCrudController;
 use App\Tool\EscVoting\Controller\Admin\CountryCrudController;
 use App\Tool\Shellcraft\Controller\Admin\ShellcraftProfileCrudController;
+use App\Tool\Practice\Controller\Admin\PracticeApiTokenCrudController;
+use App\Tool\Practice\Controller\Admin\PracticeBackupCrudController;
+use App\Tool\Practice\Controller\Admin\PracticeItemCrudController;
 use App\Tool\Fotokalender\Controller\Admin\PhotoCalendarCrudController;
 use App\Tool\Fotokalender\Controller\Admin\PhotoCalendarMonthCrudController;
 use App\Tool\Fotokalender\Controller\Admin\PhotoCalendarPhotoCrudController;
@@ -92,6 +95,12 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::section('Shellcraft');
         yield MenuItem::linkToRoute('Zu Shellcraft', 'fas fa-external-link-alt', 'app_shellcraft_index');
         yield MenuItem::linkTo(ShellcraftProfileCrudController::class, 'Fortschritt', 'fas fa-terminal');
+
+        yield MenuItem::section('Praxis-IT');
+        yield MenuItem::linkToRoute('Zur Liste', 'fas fa-external-link-alt', 'app_practice_index');
+        yield MenuItem::linkTo(PracticeItemCrudController::class, 'Punkte', 'fas fa-clipboard-check');
+        yield MenuItem::linkTo(PracticeBackupCrudController::class, 'Sicherungen', 'fas fa-box-archive');
+        yield MenuItem::linkTo(PracticeApiTokenCrudController::class, 'API-Tokens', 'fas fa-key');
 
         yield MenuItem::section('BetAI');
         yield MenuItem::linkTo(GameWeekCrudController::class, 'Spielwochen', 'fas fa-calendar-week');

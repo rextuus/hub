@@ -14,7 +14,11 @@ class SecurityController extends AbstractController
     public function login(AuthenticationUtils $authenticationUtils, RegistrationController $registration): Response
     {
         if ($this->getUser()) {
-            return $this->redirectToRoute($this->isGranted('ROLE_ADMIN') ? 'admin' : 'app_landing_page');
+            return $this->redirectToRoute(match (true) {
+                $this->isGranted('ROLE_ADMIN') => 'admin',
+                $this->isGranted('ROLE_PRACTICE') => 'app_practice_index',
+                default => 'app_landing_page',
+            });
         }
 
         // get the login error if there is one

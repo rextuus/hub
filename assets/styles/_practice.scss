@@ -1,0 +1,312 @@
+// Praxis-IT (src/Tool/Practice): Liste für die Praxisinhaber. Hell, ruhig, große Schrift und Knöpfe, auch fürs Handy.
+
+body.pr-page {
+    background: #f6f5f2;
+    color: #22201c;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.pr-page {
+    --pr-ink: #22201c;
+    --pr-muted: #6b665e;
+    --pr-line: #e3e0da;
+    --pr-card: #fff;
+    --pr-accent: #1f5f8b;
+    --pr-warn: #b4540a;
+    --pr-ok: #2f7a4b;
+    --pr-admin: #7a4fb0;
+
+    .pr-shell {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 4rem;
+    }
+
+    .pr-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .pr-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .pr-sub {
+        margin: 0.15rem 0 0;
+        color: var(--pr-muted);
+    }
+
+    .pr-user {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        font-size: 0.9rem;
+        color: var(--pr-muted);
+
+        a {
+            color: var(--pr-accent);
+        }
+    }
+
+    .pr-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .pr-stat {
+        background: var(--pr-card);
+        border: 1px solid var(--pr-line);
+        border-radius: 10px;
+        padding: 0.6rem 0.8rem;
+
+        strong {
+            display: block;
+            font-size: 1.5rem;
+            line-height: 1.1;
+        }
+
+        span {
+            color: var(--pr-muted);
+            font-size: 0.85rem;
+        }
+
+        &--warn strong {
+            color: var(--pr-warn);
+        }
+    }
+
+    .pr-tabs {
+        display: flex;
+        gap: 0.4rem;
+        border-bottom: 1px solid var(--pr-line);
+        margin-bottom: 1rem;
+    }
+
+    .pr-tab {
+        padding: 0.5rem 0.9rem;
+        color: var(--pr-muted);
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+
+        &.is-active {
+            color: var(--pr-ink);
+            font-weight: 600;
+            border-bottom-color: var(--pr-accent);
+        }
+    }
+
+    .pr-flash {
+        border-radius: 8px;
+        padding: 0.6rem 0.9rem;
+        margin-bottom: 0.75rem;
+
+        &--success {
+            background: #e5f3ea;
+            color: var(--pr-ok);
+        }
+
+        &--danger {
+            background: #fbe9e4;
+            color: #a1361b;
+        }
+    }
+
+    .pr-privacy {
+        font-size: 0.9rem;
+        color: var(--pr-muted);
+        margin-bottom: 1.5rem;
+    }
+
+    .pr-area-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--pr-muted);
+        margin: 2rem 0 0.75rem;
+    }
+
+    .pr-item {
+        background: var(--pr-card);
+        border: 1px solid var(--pr-line);
+        border-left: 4px solid var(--pr-accent);
+        border-radius: 10px;
+        padding: 1rem 1.1rem;
+        margin-bottom: 0.9rem;
+        scroll-margin-top: 1rem;
+
+        &--answered,
+        &--done {
+            border-left-color: var(--pr-ok);
+        }
+
+        &--not_applicable,
+        &--archived {
+            border-left-color: var(--pr-line);
+        }
+    }
+
+    .pr-item-head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        align-items: center;
+        margin-bottom: 0.35rem;
+    }
+
+    .pr-badge {
+        font-size: 0.75rem;
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        background: #eeece7;
+        color: var(--pr-muted);
+
+        &--state-answered,
+        &--state-done {
+            background: #e5f3ea;
+            color: var(--pr-ok);
+        }
+    }
+
+    .pr-due {
+        font-size: 0.8rem;
+        color: var(--pr-muted);
+
+        &.is-soon {
+            color: var(--pr-warn);
+        }
+
+        &.is-overdue {
+            color: #a1361b;
+            font-weight: 600;
+        }
+    }
+
+    .pr-item-title {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin: 0 0 0.5rem;
+    }
+
+    .pr-review {
+        background: #fdf1e3;
+        color: var(--pr-warn);
+        border-radius: 6px;
+        padding: 0.4rem 0.7rem;
+        font-size: 0.9rem;
+    }
+
+    .pr-text {
+        line-height: 1.55;
+    }
+
+    .pr-internal {
+        margin: 0.6rem 0 0;
+        font-size: 0.85rem;
+        color: var(--pr-admin);
+
+        code {
+            color: inherit;
+        }
+    }
+
+    .pr-history {
+        list-style: none;
+        padding: 0;
+        margin: 0.9rem 0 0;
+        border-top: 1px dashed var(--pr-line);
+    }
+
+    .pr-entry {
+        padding: 0.5rem 0 0;
+
+        &--changed,
+        &--archived,
+        &--restored {
+            .pr-entry-meta {
+                font-style: italic;
+            }
+        }
+
+        &--follow_up .pr-entry-body {
+            border-left: 3px solid var(--pr-warn);
+            padding-left: 0.6rem;
+        }
+    }
+
+    .pr-entry-meta {
+        font-size: 0.8rem;
+        color: var(--pr-muted);
+    }
+
+    .pr-entry-body {
+        white-space: normal;
+        line-height: 1.5;
+    }
+
+    .pr-form {
+        margin-top: 0.9rem;
+
+        textarea {
+            width: 100%;
+            border: 1px solid var(--pr-line);
+            border-radius: 8px;
+            padding: 0.6rem 0.7rem;
+            font: inherit;
+            resize: vertical;
+            min-height: 4.5rem;
+
+            &:focus {
+                outline: 2px solid var(--pr-accent);
+                outline-offset: 1px;
+            }
+        }
+    }
+
+    .pr-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .pr-btn {
+        border: 1px solid var(--pr-line);
+        background: #fff;
+        color: var(--pr-ink);
+        border-radius: 8px;
+        padding: 0.5rem 0.9rem;
+        font-weight: 500;
+        min-height: 44px;
+
+        &:hover {
+            border-color: var(--pr-accent);
+        }
+
+        &--primary {
+            background: var(--pr-accent);
+            border-color: var(--pr-accent);
+            color: #fff;
+        }
+
+        &--admin {
+            color: var(--pr-admin);
+            border-style: dashed;
+        }
+    }
+
+    .pr-empty {
+        text-align: center;
+        color: var(--pr-muted);
+        padding: 3rem 0;
+    }
+}
