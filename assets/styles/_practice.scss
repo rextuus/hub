@@ -1,31 +1,34 @@
-// Praxis-IT (src/Tool/Practice): Liste und Passwörter für die Praxisinhaber. Look wie WH-Company (schwarz, Orange,
-// Playfair/Lato aus _wh.scss), locker statt Formular: kompakte Zeilen zum Aufklappen, Verlauf als Chat, fürs Handy
-// gebaut (große Tippflächen, nichts Wichtiges nur per Hover).
+// Praxis-IT (src/Tool/Practice): Liste und Passwörter für die Praxisinhaber. Hell und ruhig, Akzent gedecktes Petrol
+// (Nutzerwunsch 18.12.2026: hell, kein Orange), Playfair/Lato aus _wh.scss. Locker statt Formular: kompakte Zeilen
+// zum Aufklappen, Verlauf als Chat, fürs Handy gebaut (große Tippflächen, nichts Wichtiges nur per Hover).
 
 body.pr-page {
     margin: 0;
-    background: #0e0e0e;
-    color: #f2eee8;
+    background: #f6f5f2;
+    color: #1f1e1c;
     font-family: 'Lato', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
 .pr-page {
-    --pr-bg: #0e0e0e;
-    --pr-card: #181716;
-    --pr-card-hi: #211f1d;
-    --pr-ink: #f2eee8;
-    --pr-muted: #938e86;
-    --pr-line: rgba(255, 255, 255, 0.08);
-    --pr-orange: #d97824;
-    --pr-orange-soft: rgba(217, 120, 36, 0.14);
-    --pr-green: #6cc08b;
-    --pr-red: #e0664a;
-    --pr-admin: #b58cff;
+    --pr-bg: #f6f5f2;
+    --pr-card: #fff;
+    --pr-card-hi: #fff;
+    --pr-field: #fff;
+    --pr-ink: #1f1e1c;
+    --pr-muted: #75716a;
+    --pr-line: rgba(0, 0, 0, 0.09);
+    --pr-accent: #1f6f78;
+    --pr-accent-soft: rgba(31, 111, 120, 0.1);
+    --pr-bubble: #eceae5;
+    --pr-green: #2f8a55;
+    --pr-red: #c2462b;
+    --pr-warn: #a0601a;
+    --pr-admin: #7a4fb0;
     --pr-radius: 14px;
 
     a {
-        color: var(--pr-orange);
+        color: var(--pr-accent);
     }
 
     .pr-shell {
@@ -55,7 +58,7 @@ body.pr-page {
             width: 0.55rem;
             height: 0.55rem;
             border-radius: 50%;
-            background: var(--pr-orange);
+            background: var(--pr-accent);
             margin-right: 0.5rem;
             vertical-align: middle;
         }
@@ -120,7 +123,7 @@ body.pr-page {
         min-width: 1.3rem;
         padding: 0 0.35rem;
         border-radius: 999px;
-        background: var(--pr-orange);
+        background: var(--pr-accent);
         color: #fff;
         font-size: 0.75rem;
         text-align: center;
@@ -168,7 +171,7 @@ body.pr-page {
         }
 
         .is-warn strong {
-            color: var(--pr-orange);
+            color: var(--pr-warn);
         }
     }
 
@@ -197,17 +200,17 @@ body.pr-page {
     }
 
     .pr-item {
-        --pr-dot: var(--pr-orange);
+        --pr-dot: var(--pr-accent);
 
         background: var(--pr-card);
         border-radius: var(--pr-radius);
-        border: 1px solid transparent;
+        border: 1px solid var(--pr-line);
         scroll-margin-top: 4rem;
         transition: border-color 0.2s;
 
         &[open] {
-            border-color: var(--pr-line);
-            background: var(--pr-card-hi);
+            border-color: rgba(0, 0, 0, 0.16);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
         }
 
         &--answered,
@@ -266,7 +269,7 @@ body.pr-page {
 
     .pr-due {
         &.is-soon {
-            color: var(--pr-orange);
+            color: var(--pr-warn);
         }
 
         &.is-overdue {
@@ -276,8 +279,8 @@ body.pr-page {
     }
 
     .pr-new {
-        color: var(--pr-bg);
-        background: var(--pr-orange);
+        color: #fff;
+        background: var(--pr-accent);
         border-radius: 999px;
         padding: 0 0.45rem;
         font-weight: 700;
@@ -305,7 +308,7 @@ body.pr-page {
 
     .pr-text {
         line-height: 1.6;
-        color: #ddd8d0;
+        color: #3a3835;
 
         p {
             margin: 0 0 0.6rem;
@@ -342,7 +345,7 @@ body.pr-page {
             text-align: right;
 
             .pr-bubble {
-                background: var(--pr-orange);
+                background: var(--pr-accent);
                 color: #fff;
                 border-radius: 16px 16px 4px 16px;
                 text-align: left;
@@ -350,13 +353,13 @@ body.pr-page {
         }
 
         &--follow_up .pr-bubble {
-            box-shadow: inset 3px 0 0 var(--pr-orange);
+            box-shadow: inset 3px 0 0 var(--pr-accent);
         }
     }
 
     .pr-bubble {
         display: inline-block;
-        background: #2b2926;
+        background: var(--pr-bubble);
         border-radius: 16px 16px 16px 4px;
         padding: 0.55rem 0.85rem;
         line-height: 1.45;
@@ -373,7 +376,7 @@ body.pr-page {
         align-self: center;
         font-size: 0.75rem;
         color: var(--pr-muted);
-        background: rgba(255, 255, 255, 0.04);
+        background: rgba(0, 0, 0, 0.04);
         border-radius: 999px;
         padding: 0.2rem 0.7rem;
     }
@@ -388,13 +391,13 @@ body.pr-page {
         display: flex;
         align-items: flex-end;
         gap: 0.5rem;
-        background: var(--pr-bg);
+        background: var(--pr-field);
         border: 1px solid var(--pr-line);
         border-radius: 22px;
         padding: 0.35rem 0.35rem 0.35rem 0.9rem;
 
         &:focus-within {
-            border-color: var(--pr-orange);
+            border-color: var(--pr-accent);
         }
 
         textarea {
@@ -424,7 +427,7 @@ body.pr-page {
         flex: none;
         border: 0;
         border-radius: 999px;
-        background: var(--pr-orange);
+        background: var(--pr-accent);
         color: #fff;
         font-weight: 700;
         padding: 0 1.1rem;
@@ -501,6 +504,7 @@ body.pr-page {
 
     .pr-card {
         background: var(--pr-card);
+        border: 1px solid var(--pr-line);
         border-radius: var(--pr-radius);
         padding: 1.1rem;
     }
@@ -522,7 +526,7 @@ body.pr-page {
         input[type='text'],
         textarea {
             width: 100%;
-            background: var(--pr-bg);
+            background: var(--pr-field);
             border: 1px solid var(--pr-line);
             border-radius: 10px;
             color: var(--pr-ink);
@@ -531,7 +535,7 @@ body.pr-page {
 
             &:focus {
                 outline: none;
-                border-color: var(--pr-orange);
+                border-color: var(--pr-accent);
             }
         }
     }
@@ -560,12 +564,12 @@ body.pr-page {
         cursor: pointer;
 
         &:has(input:checked) {
-            border-color: var(--pr-orange);
-            background: var(--pr-orange-soft);
+            border-color: var(--pr-accent);
+            background: var(--pr-accent-soft);
         }
 
         input {
-            accent-color: var(--pr-orange);
+            accent-color: var(--pr-accent);
         }
     }
 
@@ -587,8 +591,8 @@ body.pr-page {
         input {
             flex: 1;
             min-width: 0;
-            background: var(--pr-bg);
-            border: 1px solid var(--pr-orange);
+            background: var(--pr-field);
+            border: 1px solid var(--pr-accent);
             border-radius: 10px;
             color: var(--pr-ink);
             padding: 0.6rem 0.7rem;
@@ -612,6 +616,7 @@ body.pr-page {
         align-items: center;
         gap: 0.5rem 1rem;
         background: var(--pr-card);
+        border: 1px solid var(--pr-line);
         border-radius: var(--pr-radius);
         padding: 0.8rem 1rem;
 
@@ -634,7 +639,7 @@ body.pr-page {
     }
 
     .pr-badge-wait {
-        color: var(--pr-orange);
+        color: var(--pr-accent);
     }
 
     .pr-badge-ok {
@@ -661,8 +666,8 @@ body.pr-page {
     }
 
     .pr-value {
-        background: var(--pr-bg);
-        border: 1px solid var(--pr-orange);
+        background: var(--pr-accent-soft);
+        border: 1px solid var(--pr-accent);
         border-radius: 10px;
         padding: 0.9rem;
         font-size: 1.05rem;
