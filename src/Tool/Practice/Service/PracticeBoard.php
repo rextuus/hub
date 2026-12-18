@@ -107,15 +107,34 @@ final readonly class PracticeBoard
         return $entry;
     }
 
+    /**
+     * Aufteilung für die Oberfläche: ein Senden-Knopf am Textfeld (Antwort bzw. Nachricht), daneben kleine Knöpfe für
+     * Haken & Co., Admin-Aktionen getrennt.
+     *
+     * @return array{send: ?array{action: string, label: string}, chips: list<array{action: string, label: string}>, admin: list<array{action: string, label: string}>}
+     */
+    public function layoutFor(PracticeItem $item, bool $admin): array
+    {
+        $actions = $this->actionsFor($item, $admin);
+        $send = \in_array(self::ANSWER, $actions, true) ? self::ANSWER : (\in_array(self::COMMENT, $actions, true) ? self::COMMENT : null);
+        $describe = static fn (string $a): array => ['action' => $a, 'label' => self::actionLabel($a, $item)];
+        $rest = array_values(array_diff($actions, [self::ANSWER, self::COMMENT]));
+
+        return [
+            'send' => null === $send ? null : $describe($send),
+            'chips' => array_map($describe, array_values(array_diff($rest, self::ADMIN_ONLY))),
+            'admin' => array_map($describe, array_values(array_intersect($rest, self::ADMIN_ONLY))),
+        ];
+    }
+
     public static function actionLabel(string $action, PracticeItem $item): string
     {
         return match ($action) {
-            self::ANSWER => 'Antwort senden',
-            self::COMMENT => $item->getState()->isOpen() ? (ItemType::Info === $item->getType() ? 'Rückfrage senden' : 'Nur Anmerkung senden') : 'Nachtrag senden',
-            self::DONE => ItemType::Info === $item->getType() ? 'Gelesen' : 'Erledigt',
+            self::ANSWER, self::COMMENT => 'Senden',
+            self::DONE => ItemType::Info === $item->getType() ? '👍 Gelesen' : '✓ Erledigt',
             self::NOT_APPLICABLE => 'Betrifft uns nicht',
-            self::REOPEN => 'Wieder öffnen',
-            self::FOLLOW_UP => 'Rückfrage (öffnet wieder)',
+            self::REOPEN => '↺ Wieder öffnen',
+            self::FOLLOW_UP => 'Als Rückfrage senden',
             self::ARCHIVE => 'Archivieren',
             self::RESTORE => 'Wiederherstellen',
             default => $action,

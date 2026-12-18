@@ -111,7 +111,8 @@ final readonly class PracticeImporter
             if (!$closed && $item->isArchived()) {
                 $item->setArchivedAt(null)->addEntry(new PracticeEntry($item, null, EntryKind::Restored, null, $now));
             }
-            if ($textChanged && !$closed) {
+            // Im Verlauf nur, wenn schon jemand reagiert hat; sonst wäre jede Korrektur vor der ersten Antwort Rauschen.
+            if ($textChanged && !$closed && !$item->getEntries()->isEmpty()) {
                 $item->addEntry(new PracticeEntry($item, null, EntryKind::Changed, null, $now));
             }
             if ($reopen) {

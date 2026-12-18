@@ -1,64 +1,32 @@
-{# Praxis-IT: Liste für die Inhaber (PracticeController). Schlicht und hell, auch fürs Handy (assets/styles/_practice.scss). #}
-{% extends 'base.html.twig' %}
+{# Liste für die Inhaber (PracticeController::index): kompakt, antippen klappt auf. #}
+{% extends 'tool/practice/layout.html.twig' %}
+{% set pr_tab = view %}
 
-{% set show_header = false %}
-{% set show_footer = false %}
+{% block pr_title %}{{ view == 'open' ? 'Offen' : (view == 'closed' ? 'Erledigt' : (view == 'archive' ? 'Archiv' : 'Alle')) }}{% endblock %}
 
-{% block title %}Praxis-IT · offene Punkte{% endblock %}
-{% block meta %}
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#f6f5f2">
-{% endblock %}
-{% block body_class %}pr-page{% endblock %}
-
-{% block body %}
-<div class="pr-shell">
-    <header class="pr-top">
-        <div>
-            <h1 class="pr-title">Praxis-IT</h1>
-            <p class="pr-sub">Fragen und Aufgaben von eurem IT-Dienstleister</p>
-        </div>
-        <div class="pr-user">
-            <span>{{ app.user.publicName }}</span>
-            {% if admin %}<a href="{{ path('admin') }}">Admin</a>{% endif %}
-            <a href="{{ path('app_logout') }}">Abmelden</a>
-        </div>
-    </header>
-
-    <section class="pr-stats" aria-label="Überblick">
-        <div class="pr-stat"><strong>{{ counts.open }}</strong><span>offen</span></div>
-        <div class="pr-stat {{ counts.due > 0 ? 'pr-stat--warn' }}"><strong>{{ counts.due }}</strong><span>bald fällig</span></div>
-        {% if counts.review > 0 %}<div class="pr-stat pr-stat--warn"><strong>{{ counts.review }}</strong><span>bitte prüfen</span></div>{% endif %}
-        <div class="pr-stat"><strong>{{ counts.closed }}</strong><span>erledigt</span></div>
+{% block content %}
+    <section class="pr-hello">
+        <h1>{% if view == 'open' %}{{ counts.open > 0 ? 'Was ich noch von euch brauche' : 'Alles erledigt 🎉' }}{% elseif view == 'closed' %}Schon erledigt{% elseif view == 'archive' %}Archiv{% else %}Alles auf einen Blick{% endif %}</h1>
+        <p class="pr-summary">
+            <span><strong>{{ counts.open }}</strong> offen</span>
+            {% if counts.due > 0 %}<span class="is-warn"><strong>{{ counts.due }}</strong> bald fällig</span>{% endif %}
+            {% if counts.review > 0 %}<span class="is-warn"><strong>{{ counts.review }}</strong> mit Neuigkeiten</span>{% endif %}
+            <span><strong>{{ counts.closed }}</strong> erledigt</span>
+        </p>
     </section>
-
-    <nav class="pr-tabs" aria-label="Ansicht">
-        {% set tabs = {open: 'Offen', closed: 'Erledigt', all: 'Alle'} %}
-        {% if admin %}{% set tabs = tabs|merge({archive: 'Archiv'}) %}{% endif %}
-        {% for key, label in tabs %}
-            <a href="{{ path('app_practice_index', {view: key}) }}" class="pr-tab {{ view == key ? 'is-active' }}"{% if view == key %} aria-current="page"{% endif %}>{{ label }}</a>
-        {% endfor %}
-    </nav>
-
-    {% for type, messages in app.flashes %}
-        {% for message in messages %}
-            <div class="pr-flash pr-flash--{{ type }}" role="status">{{ message }}</div>
-        {% endfor %}
-    {% endfor %}
-
-    <p class="pr-privacy">Bitte hier <strong>keine Patientendaten</strong> und keine Passwörter eintragen. Passwörter gebt ihr mir persönlich oder am Telefon.</p>
 
     {% for group in groups %}
         <section class="pr-area">
             <h2 class="pr-area-title">{{ group.area.title }}</h2>
-            {% for item in group.items %}
-                {{ include('tool/practice/_item.html.twig') }}
-            {% endfor %}
+            <div class="pr-list">
+                {% for item in group.items %}
+                    {{ include('tool/practice/_item.html.twig') }}
+                {% endfor %}
+            </div>
         </section>
     {% else %}
-        <p class="pr-empty">
-            {% if view == 'open' %}Gerade ist nichts offen. Danke!{% else %}Hier ist nichts.{% endif %}
-        </p>
+        <p class="pr-empty">{% if view == 'open' %}Gerade ist nichts offen. Danke euch! 🙌{% else %}Hier ist nichts.{% endif %}</p>
     {% endfor %}
-</div>
+
+    <p class="pr-privacy">Bitte keine Patientendaten hier reinschreiben. Passwörter nur über <a href="{{ path('app_practice_secrets') }}">🔒 Passwörter</a>.</p>
 {% endblock %}

@@ -1,0 +1,46 @@
+{# Praxis-IT: Rahmen für Liste und Passwörter. Dunkel mit Orange wie WH-Company, fürs Handy gebaut (_practice.scss). #}
+{% extends 'base.html.twig' %}
+
+{% set show_header = false %}
+{% set show_footer = false %}
+
+{% block title %}{% block pr_title %}Praxis-IT{% endblock %} · Praxis-IT{% endblock %}
+{% block meta %}
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0e0e0e">
+{% endblock %}
+{% block body_class %}pr-page{% endblock %}
+
+{% block body %}
+<div class="pr-shell">
+    <header class="pr-top">
+        <a class="pr-brand" href="{{ path('app_practice_index') }}">Praxis-IT</a>
+        <nav class="pr-user" aria-label="Konto">
+            <span>{{ app.user.publicName }}</span>
+            {% if is_granted('ROLE_ADMIN') %}<a href="{{ path('admin') }}">Admin</a>{% endif %}
+            <a href="{{ path('app_logout') }}">Abmelden</a>
+        </nav>
+    </header>
+
+    <nav class="pr-tabs" aria-label="Ansicht">
+        {% set current = pr_tab ?? 'open' %}
+        {% set tabs = {open: 'Offen', closed: 'Erledigt', all: 'Alle'} %}
+        {% if is_granted('ROLE_ADMIN') %}{% set tabs = tabs|merge({archive: 'Archiv'}) %}{% endif %}
+        {% for key, label in tabs %}
+            <a href="{{ path('app_practice_index', {view: key}) }}" class="pr-tab {{ current == key ? 'is-active' }}"{% if current == key %} aria-current="page"{% endif %}>
+                {{ label }}{% if key == 'open' and (counts.open ?? 0) > 0 %} <span class="pr-tab-count">{{ counts.open }}</span>{% endif %}
+            </a>
+        {% endfor %}
+        <a href="{{ path('app_practice_secrets') }}" class="pr-tab pr-tab--secrets {{ current == 'secrets' ? 'is-active' }}"{% if current == 'secrets' %} aria-current="page"{% endif %}>🔒 Passwörter</a>
+    </nav>
+
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="pr-flash pr-flash--{{ type }}" role="status">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+</div>
+{% endblock %}

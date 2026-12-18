@@ -1,50 +1,76 @@
-{# Ein Punkt mit Verlauf und Antwortformular. Variablen: item, actions, admin, today, view, maxLength. #}
+{# Ein Punkt: Zeile zum Aufklappen, darin Text, Verlauf als Chat und Antwortfeld. Variablen: item, actions, admin, today, view, openKey, maxLength. #}
 {% set state = item.state %}
-{% set itemActions = actions[item.key] ?? [] %}
-<article class="pr-item pr-item--{{ state.value }} {{ item.archived ? 'pr-item--archived' }}" id="item-{{ item.key }}">
-    <div class="pr-item-head">
-        <span class="pr-badge pr-badge--{{ item.type.value }}">{{ item.type.label }}</span>
-        <span class="pr-badge pr-badge--state-{{ state.value }}">{{ item.archived ? 'archiviert' : state.label }}</span>
-        {% if item.dueDate %}
-            <span class="pr-due {{ item.isOverdue(today) ? 'is-overdue' : (item.isDueWithin(today, 7) ? 'is-soon') }}">bis {{ item.dueDate|date('d.m.Y') }}</span>
+{% set layout = actions[item.key] ?? {send: null, chips: [], admin: []} %}
+{% set isOpen = openKey == item.key or (item.needsReview and state.open) %}
+<details class="pr-item pr-item--{{ state.value }} {{ item.archived ? 'pr-item--archived' }}" id="item-{{ item.key }}"{% if isOpen %} open{% endif %}>
+    <summary class="pr-row">
+        <span class="pr-dot" aria-hidden="true"></span>
+        <span class="pr-row-main">
+            <span class="pr-row-title">{{ item.title }}</span>
+            <span class="pr-row-meta">
+                <span>{{ item.type.label }}</span>
+                {% if not state.open or item.archived %}<span class="pr-state">{{ item.archived ? 'archiviert' : state.label }}</span>{% endif %}
+                {% if item.dueDate and state.open %}
+                    <span class="pr-due {{ item.isOverdue(today) ? 'is-overdue' : (item.isDueWithin(today, 7) ? 'is-soon') }}">bis {{ item.dueDate|date('d.m.') }}</span>
+                {% endif %}
+                {% if item.needsReview and state.open %}<span class="pr-new">neu</span>{% endif %}
+                {% if item.entries|length > 0 %}<span class="pr-count">💬 {{ item.entries|length }}</span>{% endif %}
+            </span>
+        </span>
+        <span class="pr-chevron" aria-hidden="true"></span>
+    </summary>
+
+    <div class="pr-body">
+        {% if item.text %}<div class="pr-text">{{ item.text|practice_text }}</div>{% endif %}
+
+        {% if admin %}
+            <p class="pr-internal"><code>{{ item.key }}</code>{% if item.internalNote %} · {{ item.internalNote }}{% endif %}</p>
+        {% endif %}
+
+        {% if item.entries is not empty %}
+            <ol class="pr-thread">
+                {% for entry in item.entries %}
+                    {% set mine = entry.author and entry.author.id == app.user.id %}
+                    {% if entry.body %}
+                        <li class="pr-msg {{ mine ? 'pr-msg--mine' }} pr-msg--{{ entry.kind.value }}">
+                            <div class="pr-bubble">{{ entry.body|nl2br }}</div>
+                            <div class="pr-msg-meta">{{ mine ? 'Du' : entry.authorName }} · {{ entry.createdAt|date('d.m. H:i') }}{% if entry.kind.value not in ['answer', 'comment'] %} · {{ entry.kind.label }}{% endif %}</div>
+                        </li>
+                    {% else %}
+                        <li class="pr-event">{{ mine ? 'Du' : entry.authorName }}: {{ entry.kind.label }} · {{ entry.createdAt|date('d.m. H:i') }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ol>
+        {% endif %}
+
+        {% if layout.send or layout.chips is not empty or layout.admin is not empty %}
+            <form method="post" action="{{ path('app_practice_item_action', {key: item.key}) }}" class="pr-form">
+                <input type="hidden" name="_token" value="{{ csrf_token('practice-item-' ~ item.key) }}">
+                <input type="hidden" name="view" value="{{ view }}">
+                {% if layout.send %}
+                    <div class="pr-compose">
+                        <label class="visually-hidden" for="body-{{ item.key }}">Nachricht</label>
+                        <textarea id="body-{{ item.key }}" name="body" rows="2" maxlength="{{ maxLength }}"
+                                  placeholder="{{ layout.send.action == 'answer' ? 'Eure Antwort …' : 'Nachricht …' }}">{{ app.session.get('practice_draft_' ~ item.key) }}</textarea>
+                        <button type="submit" name="action" value="{{ layout.send.action }}" class="pr-send">{{ layout.send.label }}</button>
+                    </div>
+                {% endif %}
+                {% if layout.chips is not empty %}
+                    <div class="pr-chips">
+                        {% for a in layout.chips %}
+                            <button type="submit" name="action" value="{{ a.action }}" class="pr-chip {{ a.action == 'done' ? 'pr-chip--main' }}">{{ a.label }}</button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% if layout.admin is not empty %}
+                    <div class="pr-chips pr-chips--admin">
+                        <span>Admin:</span>
+                        {% for a in layout.admin %}
+                            <button type="submit" name="action" value="{{ a.action }}" class="pr-chip pr-chip--admin">{{ a.label }}</button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </form>
         {% endif %}
     </div>
-    <h3 class="pr-item-title">{{ item.title }}</h3>
-
-    {% if item.needsReview and state.open %}
-        <p class="pr-review">Hier gibt es etwas Neues: Die Frage wurde ergänzt oder es gibt eine Rückfrage. Bitte noch einmal ansehen.</p>
-    {% endif %}
-
-    {% if item.text %}<div class="pr-text">{{ item.text|nl2br }}</div>{% endif %}
-
-    {% if admin %}
-        <p class="pr-internal"><code>{{ item.key }}</code>{% if item.internalNote %} · {{ item.internalNote }}{% endif %}</p>
-    {% endif %}
-
-    {% if item.entries is not empty %}
-        <ol class="pr-history">
-            {% for entry in item.entries %}
-                <li class="pr-entry pr-entry--{{ entry.kind.value }}">
-                    <div class="pr-entry-meta">{{ entry.createdAt|date('d.m.Y H:i') }} · {{ entry.authorName }} · {{ entry.kind.label }}</div>
-                    {% if entry.body %}<div class="pr-entry-body">{{ entry.body|nl2br }}</div>{% endif %}
-                </li>
-            {% endfor %}
-        </ol>
-    {% endif %}
-
-    {% if itemActions is not empty %}
-        <form method="post" action="{{ path('app_practice_item_action', {key: item.key}) }}" class="pr-form">
-            <input type="hidden" name="_token" value="{{ csrf_token('practice-item-' ~ item.key) }}">
-            <input type="hidden" name="view" value="{{ view }}">
-            <label class="visually-hidden" for="body-{{ item.key }}">Antwort oder Anmerkung</label>
-            <textarea id="body-{{ item.key }}" name="body" rows="3" maxlength="{{ maxLength }}"
-                      placeholder="{{ item.type.value == 'question' and state.open ? 'Eure Antwort …' : 'Anmerkung (optional) …' }}">{{ app.session.get('practice_draft_' ~ item.key) }}</textarea>
-            <div class="pr-buttons">
-                {% for a in itemActions %}
-                    <button type="submit" name="action" value="{{ a.action }}"
-                            class="pr-btn {{ loop.first ? 'pr-btn--primary' }} {{ a.action in ['follow_up', 'archive', 'restore'] ? 'pr-btn--admin' }}">{{ a.label }}</button>
-                {% endfor %}
-            </div>
-        </form>
-    {% endif %}
-</article>
+</details>

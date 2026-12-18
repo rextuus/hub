@@ -60,11 +60,12 @@ final class PracticeController extends AbstractController
         }
         $actions = [];
         foreach ($shown as $item) {
-            $actions[$item->getKey()] = array_map(static fn (string $a): array => ['action' => $a, 'label' => PracticeBoard::actionLabel($a, $item)], $this->board->actionsFor($item, $admin));
+            $actions[$item->getKey()] = $this->board->layoutFor($item, $admin);
         }
 
         $response = $this->render('tool/practice/index.html.twig', [
             'view' => $view,
+            'openKey' => $request->query->getString('open'),
             'groups' => array_values($groups),
             'actions' => $actions,
             'admin' => $admin,
@@ -91,7 +92,7 @@ final class PracticeController extends AbstractController
             throw new NotFoundHttpException();
         }
         $view = $request->request->getString('view', 'open');
-        $back = $this->generateUrl('app_practice_index', ['view' => \in_array($view, self::VIEWS, true) ? $view : 'open']).'#item-'.$item->getKey();
+        $back = $this->generateUrl('app_practice_index', ['view' => \in_array($view, self::VIEWS, true) ? $view : 'open', 'open' => $item->getKey()]).'#item-'.$item->getKey();
 
         if (!$this->isCsrfTokenValid('practice-item-'.$item->getKey(), $request->request->getString('_token'))) {
             $this->addFlash('danger', 'Die Seite war zu lange offen. Bitte noch einmal versuchen.');

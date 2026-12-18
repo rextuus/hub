@@ -41,7 +41,7 @@ final class PracticePagesTest extends WebTestCase
         $this->client->loginUser($this->user(['ROLE_PRACTICE']));
         $crawler = $this->client->request('GET', '/practice');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('#item-coffee-machine', 'Welche Kaffeemaschine');
+        self::assertSelectorTextContains('#item-coffee-machine .pr-row-title', 'Welche Kaffeemaschine');
         self::assertSelectorTextContains('.pr-area-title', 'Allgemein');
         self::assertStringNotContainsString('T-01', $crawler->html());
         self::assertSelectorNotExists('a[href="/practice?view=archive"]');
@@ -63,19 +63,19 @@ final class PracticePagesTest extends WebTestCase
         $crawler = $this->client->request('GET', '/practice');
 
         // Leere Antwort wird abgelehnt, Stand bleibt offen
-        $form = $crawler->filter('#item-coffee-machine form')->selectButton('Antwort senden')->form();
+        $form = $crawler->filter('#item-coffee-machine form')->selectButton('Senden')->form();
         $this->client->submit($form, ['body' => '  ']);
         self::assertResponseStatusCodeSame(303);
         $crawler = $this->client->followRedirect();
         self::assertSelectorTextContains('.pr-flash--danger', 'Textfeld');
 
-        $form = $crawler->filter('#item-coffee-machine form')->selectButton('Antwort senden')->form();
+        $form = $crawler->filter('#item-coffee-machine form')->selectButton('Senden')->form();
         $this->client->submit($form, ['body' => 'Eine rote mit Milchschäumer.']);
         self::assertResponseStatusCodeSame(303);
         $crawler = $this->client->followRedirect();
         self::assertSelectorTextContains('.pr-flash--success', 'Antwort');
 
-        $form = $crawler->filter('#item-water-plants form')->selectButton('Erledigt')->form();
+        $form = $crawler->filter('#item-water-plants form')->selectButton('✓ Erledigt')->form();
         $this->client->submit($form);
 
         $this->em->clear();

@@ -42,7 +42,7 @@ final class PracticeTestData
     public static function reset(EntityManagerInterface $em): void
     {
         $connection = $em->getConnection();
-        foreach (['practice_entry', 'practice_item', 'practice_area', 'practice_api_token', 'practice_backup_data', 'practice_backup'] as $table) {
+        foreach (['practice_entry', 'practice_item', 'practice_area', 'practice_api_token', 'practice_backup_data', 'practice_backup', 'practice_secret'] as $table) {
             $connection->executeStatement('DELETE FROM '.$table);
         }
         $connection->executeStatement('DELETE FROM `user` WHERE email LIKE ?', [self::EMAIL_PREFIX.'%']);
