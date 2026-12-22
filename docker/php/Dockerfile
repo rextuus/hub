@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Hub – Produktions-Images (compose.prod.yaml). Die Entwicklungsumgebung nutzt weiter das Dockerfile im
-# Projektordner (php:8.4.28-apache, compose.yaml).
-FROM php:8.5.13-fpm-alpine AS base
+# Projektordner (php:8.4.29-apache, compose.yaml).
+FROM php:8.5.14-fpm-alpine AS base
 
 RUN apk add --no-cache icu-libs icu-data-full libzip fcgi \
  && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS icu-dev libzip-dev linux-headers \
@@ -18,7 +18,7 @@ WORKDIR /srv/app
 
 # Tailwind (nur die Journey, config/packages/symfonycasts_tailwind.yaml): Das Standalone-Binary von v3 gibt es
 # nur für glibc, nicht für Alpine – deshalb eine eigene Stufe auf Debian. Version und Prüfsumme wie im Bundle.
-FROM debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS tailwind
+FROM debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS tailwind
 ADD --chmod=755 --checksum=sha256:7d24f7fa191d2193b78cd5f5a42a6093e14409521908529f42d80b11fde1f1d4 \
     https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.17/tailwindcss-linux-x64 /usr/local/bin/tailwindcss
 WORKDIR /src

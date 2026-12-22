@@ -104,7 +104,7 @@ final class PracticeImporterTest extends KernelTestCase
     public function testInvalidListIsRejectedCompletely(): void
     {
         $broken = str_replace(['type: task', 'due: 2030-01-31'], ['type: todo', 'due: 2030-02-31'], PracticeTestData::YAML)
-            ."  - key: coffee-machine\n    area: nowhere\n    type: info\n    title: Doppelt\n    colour: blau\n";
+            ."\n  - key: coffee-machine\n    area: nowhere\n    type: info\n    title: Doppelt\n    colour: blau\n";
         try {
             $this->importer->run($broken, true);
             self::fail('ImportException erwartet');

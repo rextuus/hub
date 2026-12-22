@@ -48,6 +48,10 @@ final class PracticeApiTest extends WebTestCase
         $this->em->persist($admin);
         $this->em->flush();
         $this->client->loginUser($admin);
+        // Erst eine normale Seite: Danach trägt nur noch das Sitzungs-Cookie den Login (loginUser legt den Token
+        // seit Symfony 8.1.15 zusätzlich direkt in den Token-Speicher, das gälte sonst auch für die nächste Anfrage).
+        $this->client->request('GET', '/practice');
+        self::assertResponseIsSuccessful();
         $this->client->request('GET', '/api/practice/export');
         self::assertResponseStatusCodeSame(401);
     }
